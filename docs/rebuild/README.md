@@ -22,14 +22,16 @@ evidence**, and the work is visible on the first screen.
 | [site-build.md](site-build.md) | What to change in `frontend/`: domain, structure, components, résumé, SEO, checks |
 | [profiles.md](profiles.md) | LinkedIn, GitHub, Contra, Hashnode, X and the old sites, surface by surface |
 | [facts-to-confirm.md](facts-to-confirm.md) | Facts that disagree across profiles and must be settled before anything ships |
+| [evidence/](evidence/README.md) | Every claim from the contributions claim store, per project, with its evidence |
 
 ## Rules that hold for all of it
 
 - Every fact and figure comes from the engineering-contributions claim store, as the
   information architecture already says. If it isn't there, it doesn't go on the site.
-- This repository is public. Nothing from a private employer or client repository goes in
-  here, or on the site, without that company's approval: no private code, no customer
-  data, no internal links, no screenshots of internal tools.
+- This repository is public. The claims in [evidence/](evidence/README.md) are written for CVs and
+  name private repositories without linking them. Nothing beyond that goes in here, or on the
+  site, without the company's approval: no private code, no customer data, no internal links,
+  no screenshots of internal tools.
 - Keep three kinds of work apart, because they prove different things: production systems
   I helped build and run, ventures I co-founded, and concepts or explorations.
 - Commit counts stay off the public surfaces. They mix hand-written work, merges and

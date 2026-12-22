@@ -1,6 +1,8 @@
 # Case studies
 
-Public evidence only. Each draft follows the same template, and each section is short.
+Each draft follows the same template, and each section is short. The links go to public evidence.
+The "Claims" line under each draft points to the matching facts in [evidence/](evidence/README.md),
+which hold the private evidence as well.
 
 **Problem → my part → architecture → the decision and its trade-off → outcome → evidence**
 
@@ -32,6 +34,7 @@ Lead with this one. The code and tests are public and attributable.
   feeds eight language targets. Say I contributed to the SDK programme, not that I wrote
   eight SDKs, and don't call every client production-ready: the support matrix labels them
   differently.
+- **Claims:** [`rixl.storage-rewrite`](evidence/rixl-ecosystem.md#rixlstorage-rewrite), [`rixl.openapi-sdk-fleet`](evidence/rixl-ecosystem.md#rixlopenapi-sdk-fleet).
 - **Interaction.** This is where the optional "follow an upload" sequence lives (see
   [site-build.md §4](site-build.md#4-the-one-interaction)).
 
@@ -49,6 +52,7 @@ Lead with this one. The code and tests are public and attributable.
 - **Outcome.** That handoff is atomic, and failed or stalled renditions are modelled
   explicitly. Claim no throughput or incident figures.
 - **Evidence.** [How I rebuilt Rixl's video pipeline with River, Postgres and transactions](https://ayaacodes.hashnode.dev/river-postgres-video-pipeline).
+- **Claims:** [`rixl.river-pipeline`](evidence/rixl-ecosystem.md#rixlriver-pipeline), [`rixl.parallel-encoding`](evidence/rixl-ecosystem.md#rixlparallel-encoding), [`rixl.perceptual-encoding`](evidence/rixl-ecosystem.md#rixlperceptual-encoding).
 - **Diagram.** Upload confirmed → preprocess → encode per rendition → package, with the
   transactional handoff highlighted. Redraw it at a high level. No internal screenshots.
 
@@ -79,6 +83,7 @@ Lead with this one. The code and tests are public and attributable.
   [facts-to-confirm.md](facts-to-confirm.md)). No accuracy figure for the photo
   measurements.
 - **Evidence.** [eazyfitfashion.com](https://www.eazyfitfashion.com/).
+- **Claims:** [`eazyfit.two-stage-escrow`](evidence/eazyfit.md#eazyfittwo-stage-escrow), [`eazyfit.transactional-webhooks`](evidence/eazyfit.md#eazyfittransactional-webhooks), [`eazyfit.single-writer-money`](evidence/eazyfit.md#eazyfitsingle-writer-money). These are the payment workflow the draft says to pick once dates are settled.
 
 ## 5. Cross-service authorization (Rixl, needs approval)
 
@@ -90,6 +95,7 @@ site only as a sanitized version Rixl has approved.
   without owning what each permission means.
 - **Proposed wording.** "Designed and implemented a cross-service authorization model that
   separated policy resolution from service-owned permission enforcement."
+- **Claims:** [`rixl.policy-authz`](evidence/rixl-ecosystem.md#rixlpolicy-authz), [`rixl.permbits-gen`](evidence/rixl-ecosystem.md#rixlpermbits-gen), [`rixl.grpcauth`](evidence/rixl-ecosystem.md#rixlgrpcauth).
 - **Before publishing.** Get written approval. Use a high-level diagram with no internal
   names, routes or customer details.
 
@@ -101,9 +107,22 @@ site only as a sanitized version Rixl has approved.
   with its companion repo [TheBraveByte/mail-app](https://github.com/TheBraveByte/mail-app).
 - The engineering notes already in [`stories/`](../../stories/).
 
-## Not featured yet
+## Next case studies, backed by claims
 
-Billing and analytics at Rixl, 1go, OmonAI, Unified Campus, Paymax, NHIA, Volomn, SQE.io,
-the studio's work and Busha all stay in the timeline. None of them gets a case study until
-one decision, my part in it and a shareable outcome are confirmed. Studio concepts are
-labelled as concepts.
+Each of these already has a claim and a dated report behind it, so it can go on the site
+as soon as it is written up.
+
+| Case | Claims | Public proof |
+|---|---|---|
+| Busha: a support bot that knows when to stop | [`busha.busy-bot`](evidence/busha.md#bushabusy-bot), [`busha.no-vector-db`](evidence/busha.md#bushano-vector-db) | None, private repo. Describe at theme level |
+| Busha: reading from a replica without reading stale data | [`busha.read-routing`](evidence/busha.md#busharead-routing) | None. Theme level only |
+| Busha: a reference shop for the payments API | [`busha.snackbox`](evidence/busha.md#bushasnackbox) | [TheBraveByte/busha-snackbox](https://github.com/TheBraveByte/busha-snackbox) |
+| Rixl: one refresh token, one use | [`rixl.token-atomicity`](evidence/rixl-ecosystem.md#rixltoken-atomicity), [`rixl.jti-blacklist`](evidence/rixl-ecosystem.md#rixljti-blacklist) | None, private repo |
+| Rixl: the flush that ran on a cancelled context | [`rixl.shutdown-flush`](evidence/rixl-ecosystem.md#rixlshutdown-flush) | None, private repo |
+| babit: proof of authority for agent actions | [independent-builds-2026.md](evidence/independent-builds-2026.md) | [TheBraveByte/babit](https://github.com/TheBraveByte/babit) |
+| Almal, Scholnet, omonai, BiTraq | See each evidence file | Private repos. Walkthrough on request |
+
+Billing and analytics at Rixl, 1go, Unified Campus, Paymax, NHIA, Volomn, SQE.io, the
+studio's work, Alvo and Linkr all stay in the timeline until a claim exists for them.
+Studio concepts are labelled as concepts. Busha stays at the level the claims are written
+at: no internal names, vendors, ticket identifiers or schemas.
