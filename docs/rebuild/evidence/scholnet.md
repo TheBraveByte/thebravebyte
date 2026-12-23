@@ -184,3 +184,45 @@ Dropped 33 generated queries with no caller and a sweep of stale comments in a r
 - **When:** 2026-08 to 2026-09 · **Role:** Principal architect (contract) · **Strength:** 2/5 · **Figures:** queries_removed 33
 - **Evidence:** written report `projects/scholnet.md` (private claim store)
 - **Topics:** maintainability, refactoring · **Verified:** 2026-09-19
+
+## From the report: figures and history
+
+Added on 2026-12-24 from the Scholnet contributions report. Use these with the claims above.
+
+| Figure | Value |
+|---|---:|
+| Human commits | 812 to 2026-09-19, 817 counted as unique patches on 2026-10-01. 100% of the human history |
+| By month | May 496 (the build sprint), Jun 127, Jul 111, Aug 32, Sep 46 |
+| By type | 270 feat, 229 chore, 86 fix, 53 docs, 30 refactor, 26 db, 11 test |
+| Tree | 860 Go files, 166 SQL files, 39 domain modules, a 16-package shared library |
+| Migrations / query files | 52 / 50 |
+| Roles in the RBAC matrix | 10 (super admin to applicant, including dean and department head) |
+
+**Stack:** Go, PostgreSQL 18 with a k-sortable ID extension, Redis, ClickHouse, River, chi, zap, argon2id,
+Docker Compose. Payments, email, SMS and media storage sit behind provider interfaces.
+
+**Shape of the history.** The May sprint stood the platform up. The 316 commits after it are almost all hardening,
+and that's the part worth showing:
+
+- **The tenant-isolation sweep** (`scholnet.tenant-isolation-sweep`, `scholnet.isolation-at-data-layer`). It opened
+  with an inventory of every endpoint and query plus one fix pattern, applied that pattern domain by domain with one
+  commit each (courses, including a withdraw IDOR, then admissions, attendance, assignments, quizzes, rubrics, grading,
+  billing, auth and the LMS-parity surface), and closed by finalising the inventory. It ran on its own branch lane
+  alongside feature work and was merged deliberately.
+- **Academic progression** (`scholnet.progression`). Deliberation outcomes are committed and the session rolled in
+  one atomic step. Enrolments are stamped with their session and a tenant guard.
+- **Admissions** (`scholnet.admissions`). A save-and-continue draft workspace with recommenders and an invite worker.
+  A payment webhook moves an application from draft to pending, and acceptance provisions the account.
+- **Deferred AI, kept** (`scholnet.deferred-ai`). The vector extension was provisioned in May with AI code forbidden.
+  The quiz-generation and chat-over-notes feature later landed in a top-level `ai/` module behind a provider
+  interface, as the contract said it would.
+- **Deletion as maintenance** (`scholnet.dead-code-removal`). 33 uncalled queries were dropped.
+
+**Diagrams the report already has**, ready to redraw for the site: the request flow (JWT identity into handler, service,
+repository), the domain map (modules over the shared library) and the admissions state machine (draft to provisioned).
+
+## Best case study
+
+**"Fixing a class of bug, not instances of it."** The tenant-isolation sweep: the inventory, the one fix pattern,
+the per-domain commits, and the move from handler checks to scoped SQL with tenancy taken from the token only.
+Private repo: walkthrough on request.

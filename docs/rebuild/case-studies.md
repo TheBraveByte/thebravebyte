@@ -120,9 +120,11 @@ as soon as it is written up.
 | Rixl: one refresh token, one use | [`rixl.token-atomicity`](evidence/rixl-ecosystem.md#rixltoken-atomicity), [`rixl.jti-blacklist`](evidence/rixl-ecosystem.md#rixljti-blacklist) | None, private repo |
 | Rixl: the flush that ran on a cancelled context | [`rixl.shutdown-flush`](evidence/rixl-ecosystem.md#rixlshutdown-flush) | None, private repo |
 | babit: proof of authority for agent actions | [independent-builds-2026.md](evidence/independent-builds-2026.md) | [TheBraveByte/babit](https://github.com/TheBraveByte/babit) |
-| Almal, Scholnet, omonai, BiTraq | See each evidence file | Private repos. Walkthrough on request |
+| Scholnet: fixing a class of bug, not instances of it | [`scholnet.tenant-isolation-sweep`](evidence/scholnet.md#scholnettenant-isolation-sweep), [`scholnet.isolation-at-data-layer`](evidence/scholnet.md#scholnetisolation-at-data-layer) | None, private repo. Walkthrough on request |
+| Alvo: a code that works exactly once | [`alvo.codes-once`](evidence/alvo.md#alvocodes-once), [`alvo.ledger-truth`](evidence/alvo.md#alvoledger-truth), [`alvo.lockers-as-devices`](evidence/alvo.md#alvolockers-as-devices) | None, private repo. Proposed claims: add to the claim store first |
+| Almal, omonai, BiTraq | See each evidence file | Private repos. Walkthrough on request |
 
 Billing and analytics at Rixl, 1go, Unified Campus, Paymax, NHIA, Volomn, SQE.io, the
-studio's work, Alvo and Linkr all stay in the timeline until a claim exists for them.
+studio's work and Linkr all stay in the timeline until a claim exists for them.
 Studio concepts are labelled as concepts. Busha stays at the level the claims are written
 at: no internal names, vendors, ticket identifiers or schemas.

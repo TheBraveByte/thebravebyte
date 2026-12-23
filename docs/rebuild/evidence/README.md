@@ -24,6 +24,7 @@ attributed history, not typing. Keep them off public surfaces. A named decision 
 | [Rixl ecosystem](rixl-ecosystem.md) | Co-lead, principal engineer, team of five | 6,802 | 2025-05 to 2026-12 | 24 |
 | [Eazyfit](eazyfit.md) | Principal backend engineer, 88% of the core API | 1,484 | 2025-06 to 2026-08 | 19 |
 | [Paymax GPMS](all-in-one-gpms.md) | Principal feature engineer, top two of a 30-plus team | 1,155 | 2025-01 to 2026-11 | 11 |
+| [Alvo](alvo.md) | Sole author (proposed claims, see file) | 490 | 2026-10 to 2026-12 | 12 proposed |
 | [Scholnet](scholnet.md) | Sole owner, principal architect | 817 | 2026-05 to 2026-09 | 22 |
 | [Busha](busha.md) | Backend engineer, employed, existing team | 626 | 2026-06 to 2026-12 | 10 |
 | [FoldLabs](foldlabs.md) | Co-founder, sole git author of all 30 repos | 495 | 2026-09 to 2026-09 | 6 |
@@ -41,7 +42,7 @@ attributed history, not typing. Keep them off public surfaces. A named decision 
 
 The total is 14,082 commits across 107 repositories, August 2024 to December 2026.
 
-**Reports with no claims extracted yet:** Alvo (sole author, 490 commits, 2026-10 to 2026-12); Linkr (sole author of the app, 76 commits, 2026-11 to 2026-11). Extract claims for these before they appear anywhere public.
+**Alvo** has 12 proposed claims drafted from its report in [alvo.md](alvo.md). Add them to the claim store before use. **Reports with no claims extracted yet:** Linkr (sole author of the app, 76 commits, 2026-11 to 2026-11). Extract claims for these before they appear anywhere public.
 
 ## Strongest claims for the site
 
