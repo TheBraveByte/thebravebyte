@@ -1,69 +1,74 @@
 <template>
-  <div class="page pt-14 md:pt-20">
-    <h1 class="sr-only">About</h1>
-    <!-- The portrait sits in the label rail, the column every section name uses, so the
-         page reads as one grid rather than a profile card. -->
-    <section class="rail" aria-label="About Yusuf Akinleye">
-      <figure class="portrait-wrap enter mb-8 flex items-end gap-4 md:mb-0 md:block">
-        <div class="portrait w-24 shrink-0 md:w-full">
-          <span class="portrait-frame" aria-hidden="true" />
-          <div class="portrait-photo">
-            <Media name="yusuf-sq" alt="Yusuf Akinleye" :width="800" :height="800" :widths="[480, 800]" sizes="(min-width: 768px) 144px, 96px" eager />
-          </div>
+  <div class="page pt-12 md:pt-16">
+    <h1 class="page-title enter">About</h1>
+    <section class="mt-8 grid gap-8 md:grid-cols-[13rem_minmax(0,46rem)] md:gap-10 min-[1060px]:grid-cols-[19rem_minmax(0,46rem)]" aria-label="Introduction">
+      <div class="portrait enter w-40 self-start md:w-full md:max-w-[15rem]" style="--i: 1">
+        <span class="portrait-frame" aria-hidden="true" />
+        <div class="portrait-photo">
+          <Media name="yusuf-sq" alt="Yusuf Akinleye" :width="800" :height="800" :widths="[480, 800]" sizes="240px" eager />
         </div>
-        <figcaption class="font-mono text-[14px] leading-snug text-text-muted md:mt-5">Yusuf<br class="md:hidden"> Akinleye</figcaption>
-      </figure>
-      <div class="enter space-y-4 text-text-secondary" style="--i: 2">
+      </div>
+      <div class="enter space-y-4 text-[17px] text-text-secondary" style="--i: 2">
         <p class="text-[20px] leading-snug tracking-[-0.01em] text-text md:text-[22px]">
-          For startups and businesses, I build the part of a product people never see, and I build
-          it to hold up when things go wrong.
+          I'm Yusuf Akinleye, a backend engineer. I mostly write Go.
         </p>
         <p>
-          I also research AI, robotics and automation. I built a machine-learning fire detection
-          system that runs on a Raspberry Pi 4.
+          At <NuxtLink to="/work/busha" class="quiet-link">Busha</NuxtLink> I work on business
+          verification, stocks and staff tools. At <NuxtLink to="/work/rixl" class="quiet-link">Rixl</NuxtLink>
+          I work on video encoding, billing and authentication. I've also built payment, delivery
+          and health insurance systems.
         </p>
         <p>
-          I founded <a href="https://foldlabs.pro" target="_blank" rel="noopener" class="quiet-link">FoldLabs</a>,
+          I founded <a :href="FOLDLABS" target="_blank" rel="noopener" class="quiet-link">FoldLabs</a>,
           where I build products and work through their interface and design decisions. I'm an
-          engineer first, with an active interest in product and design. I'm also learning
+          engineer first, with an active interest in product and design.
+        </p>
+        <p>
+          I also research AI, robotics and automation. I built a machine-learning fire detector
+          that runs on a Raspberry Pi 4, and I'm learning
           <a href="https://ziglang.org/learn/" target="_blank" rel="noopener" class="quiet-link">Zig</a>.
         </p>
       </div>
     </section>
 
-    <section class="rail mt-14" aria-labelledby="experience">
-      <h2 id="experience" class="rail-label" data-reveal>Where I've worked</h2>
-      <ul>
-        <li v-for="(r, i) in roles" :key="r.org + r.title" data-reveal :style="{ '--i': Math.min(i, 8) }" class="grid grid-cols-[6.5rem_1fr] gap-4 py-1.5 text-[16px] sm:grid-cols-[7.5rem_1fr]">
-          <span class="pt-1 font-mono text-[14px] tabular-nums text-text-muted">{{ when(r) }}</span>
-          <span class="text-text">{{ r.title }}, <span class="text-text-secondary">{{ r.org }}</span></span>
-        </li>
+    <section class="rail mt-14" aria-labelledby="experience" data-reveal>
+      <h2 id="experience" class="section-title">Experience</h2>
+      <ul class="rows">
+        <li v-for="r in roles" :key="r.org + r.title"><span class="when">{{ when(r) }}</span><span><b>{{ r.org }}</b> {{ r.title }}</span></li>
       </ul>
     </section>
 
-    <section class="rail mt-10" aria-labelledby="education">
-      <h2 id="education" class="rail-label" data-reveal>Education</h2>
-      <p data-reveal style="--i: 1" class="grid grid-cols-[6.5rem_1fr] gap-4 py-1.5 text-[16px] sm:grid-cols-[7.5rem_1fr]">
-        <span class="pt-1 font-mono text-[14px] tabular-nums text-text-muted">2018 to 2024</span>
-        <span class="text-text">B.Eng. Electrical and Electronics Engineering, <span class="text-text-secondary">University of Ilorin</span></span>
-      </p>
+    <section class="rail mt-10" aria-labelledby="education" data-reveal>
+      <h2 id="education" class="section-title">Education</h2>
+      <ul class="rows">
+        <li><span class="when">2018 to 2024</span><span><b>University of Ilorin</b> B.Eng. Electrical and Electronics Engineering</span></li>
+      </ul>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
 import { roles, when } from '~/data/career'
+import { FOLDLABS } from '~/data/site'
 
-useSeoMeta({
-  title: 'About | Yusuf Akinleye',
-  description: 'For startups and businesses, I build the part of a product people never see, and I build it to hold up when things go wrong.',
-  ogTitle: 'About | Yusuf Akinleye',
-  ogDescription: 'For startups and businesses, I build the part of a product people never see, and I build it to hold up when things go wrong.',
+usePageSeo({
+  title: 'About Yusuf Akinleye, backend engineer',
+  description: 'Yusuf Akinleye is a backend engineer who works in Go at Busha and Rixl, and the founder of FoldLabs. Experience, education and contact links.',
+  type: 'profile',
+  graph: site => [
+    { '@type': 'ProfilePage', url: `${site}/about`, name: 'About Yusuf Akinleye', mainEntity: personId(site) },
+    ...personGraph(site),
+  ],
 })
 </script>
 
 <style scoped>
-/* Square, grey portrait in the label rail. On hover an orange line scans down it once, like a
+.rows li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; padding: 0.7rem 0; border-top: 1px solid var(--color-border); line-height: 1.45; color: var(--color-text-secondary); }
+.rows li:first-child { padding-top: 0; border-top: 0; }
+.rows b { display: block; font-weight: 600; color: var(--color-text); }
+.when { padding-top: 0.1rem; font-family: var(--font-mono); font-size: 14px; font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
+
+/* Square, grey portrait. On hover an orange line scans down it once, like a
    sensor sweep, while the photo eases in and its offset frame steps out. */
 .portrait { position: relative; }
 .portrait-frame {

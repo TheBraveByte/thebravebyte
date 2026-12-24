@@ -7,16 +7,13 @@
            Vue strips template comments, so the link goes in as raw HTML. -->
       <span v-html="email" />
     </li>
-    <li v-for="l in links" :key="l.href" class="inline-flex min-h-11 items-center"><OutLink v-bind="l" class="min-h-11 hover:text-text" /></li>
+    <li v-for="l in profiles" :key="l.href" class="inline-flex min-h-11 items-center"><OutLink v-bind="l" class="min-h-11 hover:text-text" /></li>
   </ul>
 </template>
 
 <script setup lang="ts">
+import { profiles } from '~/data/site'
+
 const address = 'ayaaakinleye@gmail.com'
 const email = `<!--email_off--><a href="mailto:${address}" class="inline-flex min-h-11 items-center text-text underline decoration-text-muted underline-offset-[5px] hover:decoration-current">${address}</a><!--/email_off-->`
-const links = [
-  { label: 'GitHub', href: 'https://github.com/TheBraveByte' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yusuf-akinleye-bb35981b4/' },
-  { label: 'Hashnode', href: 'https://ayaacodes.hashnode.dev' },
-]
 </script>

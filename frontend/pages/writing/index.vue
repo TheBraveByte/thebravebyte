@@ -1,15 +1,13 @@
 <template>
-  <div class="page pt-14 md:pt-20">
-    <div class="offset enter">
-    <h1 class="text-[28px] font-semibold tracking-[-0.035em] md:text-[32px]">Writing</h1>
-    <p class="mt-4 text-text-secondary">
+  <div class="page pt-12 md:pt-16">
+    <h1 class="page-title enter">Writing</h1>
+    <p class="lead enter mt-4" style="--i: 1">
       Notes are short write-ups of one engineering decision. Articles are longer pieces on Go
       and backend systems, published on Hashnode.
     </p>
-    </div>
 
     <section class="rail mt-12" aria-labelledby="w-notes">
-      <h2 id="w-notes" class="rail-label" data-reveal>Notes</h2>
+      <h2 id="w-notes" class="section-title" data-reveal>Notes</h2>
       <ul class="space-y-4">
         <li v-for="(note, i) in notes" :key="note.slug" data-reveal :style="{ '--i': i + 1 }">
           <NuxtLink :to="`/writing/${note.slug}`" class="group block">
@@ -21,7 +19,7 @@
     </section>
 
     <section class="rail mt-12" aria-labelledby="w-articles">
-      <h2 id="w-articles" class="rail-label" data-reveal>Articles</h2>
+      <h2 id="w-articles" class="section-title" data-reveal>Articles</h2>
       <div>
         <ul v-if="articles.length" class="space-y-7">
           <li v-for="(a, i) in articles" :key="a.href" data-reveal :style="{ '--i': Math.min(i, 3) + 1 }">
@@ -63,10 +61,8 @@ const articles = computed(() => data.value ?? [])
 
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 
-useSeoMeta({
-  title: 'Writing | Yusuf Akinleye',
-  description: 'Engineering notes and articles on Go and backend systems.',
-  ogTitle: 'Writing | Yusuf Akinleye',
-  ogDescription: 'Engineering notes and articles on Go and backend systems.',
+usePageSeo({
+  title: 'Writing on Go and backend systems',
+  description: 'Engineering notes and articles by Yusuf Akinleye on Go, Postgres, payments, video encoding and moving a service back into the main application.',
 })
 </script>

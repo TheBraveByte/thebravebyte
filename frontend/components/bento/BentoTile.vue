@@ -20,16 +20,16 @@
 import { bentoFilter } from '~/utils/bento'
 
 const props = withDefaults(defineProps<{
-  area: string
+  area?: string
   kicker: string
   title: string
   text?: string
   to?: string
-  kinds: string[]
-  accent?: 'rixl' | 'venture' | 'client' | 'independent' | 'studio' | 'writing' | 'ai'
+  kinds?: string[]
+  accent?: 'busha' | 'rixl' | 'venture' | 'client' | 'independent' | 'studio' | 'writing' | 'ai'
   // stack: copy above the artefact. rise: artefact above the copy. split: side by side when wide.
   layout?: 'stack' | 'rise' | 'split'
-}>(), { layout: 'stack', accent: 'independent' })
+}>(), { layout: 'stack', accent: 'independent', kinds: () => [] })
 
 const filter = inject(bentoFilter, ref('Everything'))
 const dim = computed(() => filter.value !== 'Everything' && !props.kinds.includes(filter.value))

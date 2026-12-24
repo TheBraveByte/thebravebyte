@@ -33,6 +33,7 @@
   --color-ink: #1c1c20;
 
   /* One accent per kind of work, used on tile labels and artefacts. */
+  --accent-busha: #096e59;
   --accent-rixl: #285fbe;
   --accent-venture: #8d4e00;
   --accent-client: #6945c4;
@@ -59,6 +60,7 @@
   --color-text-muted: #93949c;
   --color-ink: #f6f6f7;
 
+  --accent-busha: #7fe1c2;
   --accent-rixl: #8bb8ff;
   --accent-venture: #ffd18b;
   --accent-client: #c3b2ff;
@@ -113,21 +115,20 @@
 }
 
 @layer components {
-  .page { width: 100%; max-width: 840px; margin-inline: auto; padding-inline: 1.25rem; }
+  /* One width for the header, footer and every page. */
+  .page { width: 100%; max-width: 1184px; margin-inline: auto; padding-inline: 1.25rem; }
   @media (min-width: 768px) { .page { padding-inline: 2rem; } }
-  /* The home page and header: wide enough for a six-column grid. */
-  .page-wide { width: 100%; max-width: 1184px; margin-inline: auto; padding-inline: 1.25rem; }
-  @media (min-width: 768px) { .page-wide { padding-inline: 2rem; } }
+  .page-title { font-size: clamp(2.1rem, 5.4vw, 3.5rem); font-weight: 600; line-height: 1.06; letter-spacing: -0.045em; text-wrap: balance; }
+  .lead { max-width: 42rem; font-size: 1.125rem; line-height: 1.5; color: var(--color-text-secondary); }
   .section-title { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.03em; }
-  /* The label rail: section names in a narrow left column, content on the right.
-     People scan down the left edge first (F-pattern), so that is where the anchors go. */
-  .rail { display: block; }
-  .rail-label { font-family: var(--font-mono); font-size: 14px; font-weight: 400; color: var(--color-text-muted); margin-bottom: 0.75rem; }
+  /* Inner-page sections: heading on the left, content on the right in a readable measure. */
+  .rail { padding-top: 1.5rem; border-top: 1px solid var(--color-border); }
+  .rail > .section-title { margin-bottom: 0.9rem; }
   @media (min-width: 768px) {
-    .rail { display: grid; grid-template-columns: 9rem minmax(0, 1fr); column-gap: 2.5rem; }
-    .rail-label { margin-bottom: 0; padding-top: 0.3rem; }
-    .offset { padding-left: 11.5rem; }
+    .rail { display: grid; grid-template-columns: 13rem minmax(0, 46rem); column-gap: 2.5rem; }
+    .rail > .section-title { margin-bottom: 0; line-height: 1.35; }
   }
+  @media (min-width: 1060px) { .rail { grid-template-columns: 19rem minmax(0, 46rem); } }
   .quiet-link {
     color: var(--color-text);
     text-decoration: underline;
@@ -201,11 +202,6 @@
 .js-reveal [data-reveal="wipe"][data-in] > * { clip-path: inset(0 0 0 0); }
 .js-reveal [data-reveal="wipe"] img { transform: scale(1.06); transition: transform 1400ms var(--ease-out); }
 .js-reveal [data-reveal="wipe"][data-in] img { transform: none; }
-
-/* Chains (an ownership trail): each step lands in turn. */
-.js-reveal [data-reveal="chain"] { opacity: 1; transform: none; }
-.js-reveal [data-reveal="chain"] > * { opacity: 0; transform: translateX(-8px); transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
-.js-reveal [data-reveal="chain"][data-in] > * { opacity: 1; transform: none; }
 
 /* Arrows lean toward where they go. */
 .arrow-r, .arrow-ur, .arrow-l { transition: transform 220ms var(--ease-out); }

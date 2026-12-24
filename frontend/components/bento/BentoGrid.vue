@@ -29,26 +29,28 @@ provide(bentoFilter, active)
     gap: 1rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
+      'busha rixl'
       'babit babit'
       'eazyfit formats'
-      'rixl rixl'
+      'paymax paymax'
       'writing takeover'
       'writing ai'
-      'paymax paymax'
-      'clients about';
+      'about about'
+      'clients clients';
   }
 }
-/* Wide: 2/3 + 1/3, flipped, then thirds beside a tall column, then flipped again. No two
-   neighbouring rows share a split. */
+/* Wide: current employers first as equal halves, then 2/3 + 1/3, flipped, then thirds beside
+   a tall column. No two neighbouring rows share a split. */
 @media (min-width: 1060px) {
   .bento {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-template-areas:
+      'busha busha busha rixl rixl rixl'
       'babit babit babit babit eazyfit eazyfit'
-      'formats formats rixl rixl rixl rixl'
+      'formats formats paymax paymax paymax paymax'
       'writing writing takeover takeover ai ai'
-      'writing writing paymax paymax paymax paymax'
-      'clients clients clients clients about about';
+      'writing writing about about about about'
+      'clients clients clients clients clients clients';
   }
 }
 </style>

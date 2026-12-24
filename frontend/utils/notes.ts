@@ -16,6 +16,8 @@ export interface Note {
   body: string
   // First sentence of the note's "What I learned" section.
   lesson: string
+  // Opening sentences of "Problem", up to about 160 characters: what the note is about.
+  summary: string
   // Title before the colon: "Unsure" is not "failed", for short lists.
   short: string
   date: string
@@ -35,7 +37,10 @@ function parse(slug: string, raw: string): Note {
     .trim()
   const learned = raw.split(/^## What I learned\s*$/m)[1]?.trim().replace(/\s+/g, ' ') ?? ''
   const lesson = learned.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? learned
-  return { slug, title, context, body, lesson, short: title.split(':')[0]!, date: published[slug] ?? '2026-10-03' }
+  const problem = raw.split(/^## Problem\s*$/m)[1]?.split(/^## /m)[0]?.trim().replace(/\s+/g, ' ') ?? ''
+  let summary = ''
+  for (const s of problem.match(/.*?[.!?](?=\s|$)/g) ?? []) if (!summary || (summary + s).length <= 165) summary += s; else break
+  return { slug, title, context, body, lesson, summary: summary || context, short: title.split(':')[0]!, date: published[slug] ?? '2026-10-03' }
 }
 
 export const notes: Note[] = Object.entries(files)

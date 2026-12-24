@@ -1,16 +1,14 @@
 <template>
   <NuxtLayout>
-    <div class="page pt-14 md:pt-20">
-      <div class="offset">
-        <p class="font-mono text-[14px] text-text-muted">{{ error?.statusCode ?? 404 }}</p>
-        <h1 class="mt-2 text-[28px] font-semibold tracking-[-0.035em] md:text-[32px]">
-          {{ error?.statusCode === 404 ? 'This page isn\'t here.' : 'Something went wrong.' }}
-        </h1>
-        <p class="mt-4 text-text-secondary">
-          Try the <NuxtLink to="/work" class="quiet-link text-text">work</NuxtLink> or
-          <NuxtLink to="/writing" class="quiet-link text-text">writing</NuxtLink> pages.
-        </p>
-      </div>
+    <div class="page pt-12 md:pt-16">
+      <p class="font-mono text-[14px] text-text-muted">{{ error?.statusCode ?? 404 }}</p>
+      <h1 class="page-title mt-2">
+        {{ error?.statusCode === 404 ? 'This page isn\'t here.' : 'Something went wrong.' }}
+      </h1>
+      <p class="lead mt-4">
+        Try the <NuxtLink to="/" class="quiet-link">home</NuxtLink>, <NuxtLink to="/work" class="quiet-link">work</NuxtLink> or
+        <NuxtLink to="/writing" class="quiet-link">writing</NuxtLink> pages.
+      </p>
     </div>
   </NuxtLayout>
 </template>

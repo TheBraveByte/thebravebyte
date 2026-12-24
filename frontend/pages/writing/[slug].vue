@@ -1,19 +1,19 @@
 <template>
-  <div class="page pt-14 md:pt-20">
+  <article class="page pt-8 md:pt-12">
     <div class="read-progress" aria-hidden="true" />
-    <div class="offset">
-      <!-- Engineering note, from the repo's stories/ folder -->
-      <article>
-        <header class="enter">
-          <h1 class="text-[28px] font-semibold leading-[1.15] tracking-[-0.035em] md:text-[32px]">{{ note.title }}</h1>
-          <p class="mt-3 font-mono text-[14px] text-text-muted">{{ note.context }}</p>
-        </header>
-        <div class="prose-content enter mt-10" style="--i: 2">
-          <MarkdownRenderer :content="note.body" />
-        </div>
-      </article>
+    <!-- Engineering note, from the repo's stories/ folder -->
+    <Crumbs to="/writing" label="Writing" :current="note.short" />
+    <h1 class="page-title enter mt-3 max-w-[22ch]" style="--i: 1">{{ note.title }}</h1>
+    <div class="rail mt-10">
+      <p class="enter mb-6 text-[15px] leading-relaxed text-text-muted md:mb-0" style="--i: 2">
+        By <NuxtLink to="/about" class="quiet-link">Yusuf Akinleye</NuxtLink><br>
+        <time :datetime="note.date">{{ fmt(note.date) }}</time><br>
+        {{ note.context }}
+      </p>
+      <div class="prose-content enter" style="--i: 3"><MarkdownRenderer :content="note.body" /></div>
     </div>
-  </div>
+    <p class="mt-12"><NuxtLink to="/writing" class="act font-medium"><Icon name="lucide:arrow-left" class="arrow-l h-4 w-4" aria-hidden="true" />All writing</NuxtLink></p>
+  </article>
 </template>
 
 <script setup lang="ts">
@@ -25,12 +25,17 @@ const found = findNote(String(route.params.slug))
 if (!found) throw createError({ statusCode: 404, statusMessage: 'Not found', fatal: true })
 const note = found
 
-useSeoMeta({
-  title: `${note.title} | Yusuf Akinleye`,
-  ogTitle: note.title,
-  description: note.context,
-  ogDescription: note.context,
-  ogType: 'article',
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+
+usePageSeo({
+  title: note.title,
+  description: note.summary,
+  type: 'article',
+  published: note.date,
+  graph: site => [
+    crumbs(site, [['Writing', '/writing'], [note.short, `/writing/${note.slug}`]]),
+    { '@type': 'TechArticle', headline: note.title, description: note.summary, datePublished: note.date, inLanguage: 'en', url: `${site}/writing/${note.slug}`, image: `${site}/og.png`, author: { '@type': 'Person', ...personId(site), name: 'Yusuf Akinleye', url: `${site}/` } },
+  ],
 })
 </script>
 

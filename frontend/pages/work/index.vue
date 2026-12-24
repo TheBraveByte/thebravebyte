@@ -1,43 +1,81 @@
 <template>
-  <div class="page pt-14 md:pt-20">
-    <div class="offset enter">
-      <h1 class="text-[28px] font-semibold tracking-[-0.035em] md:text-[32px]">Work</h1>
-      <p class="mt-4 text-text-secondary">
-        Public and live work first, then the companies I've built for, then a private project of my
-        own. Client systems are listed on the home page by what they are, without links.
-      </p>
-    </div>
-    <section v-for="g in groups" :key="g.label" class="rail mt-12" :aria-label="g.label">
-      <h2 class="rail-label" data-reveal>{{ g.label }}</h2>
-      <ul class="space-y-7">
-        <li v-for="(w, i) in g.items" :key="w.slug" data-reveal :style="{ '--i': i + 1 }">
-          <NuxtLink :to="`/work/${w.slug}`" class="group block">
-            <span class="flex items-baseline justify-between gap-4">
-              <span><span class="quiet-link text-text">{{ w.name }}</span><span v-if="w.status" class="ml-3 status">{{ w.status }}</span></span>
-              <span class="shrink-0 font-mono text-[14px] tabular-nums text-text-muted">{{ w.years }}</span>
-            </span>
-            <span class="mt-1 block text-[16px] leading-snug text-text-secondary">{{ w.what }}</span>
-            <span class="mt-1.5 block font-mono text-[14px] text-text-muted">{{ w.role }}<template v-if="w.duration"> · {{ w.duration }}</template></span>
-          </NuxtLink>
-        </li>
+  <div class="page pt-12 md:pt-16">
+    <h1 class="page-title enter">Work</h1>
+    <p class="lead enter mt-4" style="--i: 1">
+      The companies I've worked for, the studio I founded, my own projects, and client systems.
+    </p>
+
+    <section class="mt-12" aria-labelledby="companies">
+      <h2 id="companies" class="section-title" data-reveal>Companies</h2>
+      <ul class="tiles two">
+        <BentoTile
+          v-for="(w, i) in companies" :key="w.slug" :to="`/work/${w.slug}`" :accent="w.slug === 'busha' || w.slug === 'rixl' ? w.slug : 'venture'"
+          :kicker="`${w.role} · ${w.years}`" :title="w.name" :text="w.what"
+        >
+          <!-- Current roles carry the detail; earlier ones stay short. -->
+          <ul v-if="i < 2" class="did"><li v-for="d in w.did.slice(0, 3)" :key="d">{{ d }}</li></ul>
+          <p v-else class="did">{{ w.myRole }}</p>
+        </BentoTile>
       </ul>
+    </section>
+
+    <section class="rail mt-14" aria-labelledby="founder" data-reveal>
+      <h2 id="founder" class="section-title">Founder</h2>
+      <div>
+        <h3 class="text-[1.5rem] leading-tight tracking-[-0.025em]">FoldLabs</h3>
+        <p class="mt-2 text-text-secondary">
+          Since 2026. I build products there and work through their interface and design as well as
+          the code. I'm an engineer first.
+        </p>
+        <OutLink :href="FOLDLABS" label="foldlabs.pro" class="act font-medium" />
+      </div>
+    </section>
+
+    <section class="mt-14" aria-labelledby="independent">
+      <h2 id="independent" class="section-title" data-reveal>Independent projects</h2>
+      <ul class="tiles three">
+        <BentoTile
+          v-for="w in independent" :key="w.slug" :to="`/work/${w.slug}`" :accent="w.slug === 'babit' ? 'ai' : 'independent'"
+          :kicker="`${w.status} · ${w.years}`" :title="w.name" :text="w.what"
+        ><p class="stack">{{ w.stack }}</p></BentoTile>
+      </ul>
+    </section>
+
+    <section class="mt-14" aria-labelledby="clients">
+      <h2 id="clients" class="section-title" data-reveal>Client work</h2>
+      <p class="mt-1 text-text-secondary" data-reveal>These systems are private, so they are listed by what they do.</p>
+      <ClientWork class="mt-5" data-reveal />
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
+import { FOLDLABS } from '~/data/site'
 import { work } from '~/data/work'
 
-const groups = [
-  { label: 'Public work', items: work.filter(w => w.kind === 'public') },
-  { label: 'Experience', items: work.filter(w => w.kind === 'experience') },
-  { label: 'Independent, private', items: work.filter(w => w.kind === 'private') },
-]
+const companies = work.filter(w => w.kind === 'company')
+const independent = work.filter(w => w.kind === 'independent')
 
-useSeoMeta({
-  title: 'Work | Yusuf Akinleye',
-  description: 'Backend systems built for the moment things go wrong: payments, ledgers, media pipelines and compliance.',
-  ogTitle: 'Work | Yusuf Akinleye',
-  ogDescription: 'Backend systems built for the moment things go wrong: payments, ledgers, media pipelines and compliance.',
+usePageSeo({
+  title: 'Work: Busha, Rixl and independent projects',
+  description: 'Backend work by Yusuf Akinleye: business verification at Busha, video encoding and billing at Rixl, independent Go projects, and private client systems.',
+  graph: site => [
+    {
+      '@type': 'CollectionPage',
+      url: `${site}/work`,
+      name: 'Work',
+      about: personId(site),
+      mainEntity: { '@type': 'ItemList', itemListElement: [...companies, ...independent].map((w, i) => ({ '@type': 'ListItem', position: i + 1, name: w.name, url: `${site}/work/${w.slug}` })) },
+    },
+  ],
 })
 </script>
+
+<style scoped>
+.tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; margin-top: 1rem; }
+.did { display: grid; gap: 0.6rem; font-size: 15px; line-height: 1.5; color: var(--color-text-secondary); }
+ul.did li { padding-top: 0.6rem; border-top: 1px solid var(--color-border); }
+.stack { font-family: var(--font-mono); font-size: 13px; color: var(--color-text-muted); }
+@media (min-width: 700px) { .tiles { gap: 1rem; } .two { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>
