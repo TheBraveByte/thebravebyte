@@ -37,8 +37,6 @@ function next() {
 .track i[data-on='true']::after { transform: none; }
 .marks { display: flex; gap: 4px; margin-top: 0.4rem; font-family: var(--font-mono); font-size: 12px; line-height: 1.35; color: var(--color-text-muted); }
 .says { min-height: 3em; margin: 0.9rem 0; font-size: 15px; line-height: 1.5; }
-.pill { min-height: 44px; padding: 0 1rem; border-radius: 999px; background: var(--color-text); color: var(--color-bg); font-size: 14px; font-weight: 600; transition: transform 120ms var(--ease-out); }
-.pill:active { transform: scale(0.97); }
 .pill { align-self: flex-start; }
 @media (prefers-reduced-motion: reduce) { .track i::after, .pill { transition: none; } }
 </style>

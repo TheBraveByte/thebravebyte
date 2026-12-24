@@ -26,8 +26,6 @@ const human = ref(false)
 .view em { font-style: normal; color: var(--color-text); }
 .cursor { position: absolute; left: 62%; top: 62%; width: 1.25rem; height: 1.25rem; color: var(--tile); transition: transform 700ms var(--ease-out), color 250ms ease; }
 .browser[data-human='true'] .cursor { color: var(--color-accent); transform: translate(2.5rem, -2.4rem); }
-.pill { min-height: 44px; padding: 0 1rem; border-radius: 999px; background: var(--color-text); color: var(--color-bg); font-size: 14px; font-weight: 600; transition: transform 120ms var(--ease-out); }
-.pill:active { transform: scale(0.97); }
 .pill { margin: 0.6rem 0.75rem 0.75rem; }
 @media (prefers-reduced-motion: reduce) { .browser, .cursor, .pill { transition: none; } }
 </style>

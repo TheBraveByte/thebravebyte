@@ -3,36 +3,28 @@
 @theme {
   /* Instrument Sans for reading, IBM Plex Mono for labels and metadata. See docs/DESIGN.md. */
   --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
 
+/* Inline: utilities read the theme variables below directly, so dark mode just works. */
+@theme inline {
   --color-bg: var(--color-bg);
   --color-bg-secondary: var(--color-bg-secondary);
-  --color-bg-tertiary: var(--color-bg-tertiary);
   --color-border: var(--color-border);
   --color-text: var(--color-text);
   --color-text-secondary: var(--color-text-secondary);
   --color-text-muted: var(--color-text-muted);
   --color-accent: var(--color-accent);
-  --color-accent-hover: var(--color-accent-hover);
   --color-accent-text: var(--color-accent-text);
-  --color-on-accent: var(--color-on-accent);
-  --color-warn: var(--color-warn);
-  --color-good: var(--color-good);
-  --color-danger: var(--color-danger);
-  --color-ink: var(--color-ink);
-  --color-success: var(--color-success);
-  --color-warning: var(--color-warning);
-  --color-error: var(--color-error);
 }
 
 /* Ink on paper-white, one signal colour. The orange is an alarm colour, a nod to where
    this started (a fire detector), and it marks only the "then": what the system does
    when things go wrong. See docs/DESIGN.md. */
 :root {
+  color-scheme: light;
   --color-bg: #f8f8f9;
   --color-bg-secondary: #eeeeef;
-  --color-bg-tertiary: #e4e4e7;
   --color-surface: #ffffff;
   --color-border: #d9d9de;
   --color-text: #1c1c20;
@@ -50,35 +42,16 @@
   --accent-ai: #4b4b9a;
 
   --color-accent: #d9480f;
-  --color-accent-hover: #b53a0b;
   /* The accent for small text: 4.9:1 on the canvas, where --color-accent is 4.1:1. */
   --color-accent-text: #c2410c;
-  --color-on-accent: #ffffff;
-  --color-good: #2f7d4a;
-  --color-warn: #a86207;
-  --color-danger: #c42b1c;
-
-  --color-success: #2f7d4a;
-  --color-warning: #a86207;
-  --color-error: #c42b1c;
-
-  --color-code-bg: #f1f1ef;
-  --color-code-text: #111110;
-  --hljs-comment: #75746f;
-  --hljs-keyword: #b53a0b;
-  --hljs-string: #2f7d4a;
-  --hljs-title: #111110;
-  --hljs-variable: #a86207;
-  --hljs-built_in: #4d4c48;
-  --hljs-deletion: #c42b1c;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .dark {
+  color-scheme: dark;
   --color-bg: #121214;
   --color-bg-secondary: #25252a;
-  --color-bg-tertiary: #2f2f35;
   --color-surface: #1c1c20;
   --color-border: #39393d;
   --color-text: #f6f6f7;
@@ -95,32 +68,15 @@
   --accent-ai: #b3a3ff;
 
   --color-accent: #ff8a4c;
-  --color-accent-hover: #ffa778;
   --color-accent-text: #ff8a4c;
-  --color-on-accent: #0e0e0d;
-  --color-good: #5fcf86;
-  --color-warn: #f2b25c;
-  --color-danger: #ff7b6b;
-
-  --color-success: #5fcf86;
-  --color-warning: #f2b25c;
-  --color-error: #ff7b6b;
-
-  --color-code-bg: #171716;
-  --color-code-text: #ededeb;
-  --hljs-comment: #8a8984;
-  --hljs-keyword: #ff8a4c;
-  --hljs-string: #5fcf86;
-  --hljs-title: #ededeb;
-  --hljs-variable: #f2b25c;
-  --hljs-built_in: #b3b2ad;
-  --hljs-deletion: #ff7b6b;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem; /* clears the sticky header */
   }
+  html.is-changing { scroll-behavior: auto; }
   body {
     font-family: var(--font-sans);
     background-color: var(--color-bg);
@@ -146,85 +102,14 @@
 }
 
 @layer utilities {
-  .font-mono-label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.02em;
-    font-weight: 500;
-  }
-  .font-sans-label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.02em;
-    font-weight: 500;
-  }
-
   .hide-scrollbar::-webkit-scrollbar { display: none; }
   .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-  .prose-link {
-    text-decoration: underline;
-    text-decoration-color: var(--color-border);
-    text-underline-offset: 3px;
-    transition: text-decoration-color 0.15s ease;
-  }
-  .prose-link:hover {
-    text-decoration-color: var(--color-accent);
-    color: var(--color-accent);
-  }
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
     border-radius: 4px;
   }
-}
-
-/* Override Tailwind v4's built-in `container` utility (responsive max-widths,
-   no auto-margin) with a centered reading column. Defining it as @utility makes
-   it win over the core utility instead of colliding with it. */
-@utility container {
-  max-width: 720px;
-  margin-inline: auto;
-  padding-inline: 2rem;
-}
-
-@layer components {
-  .container-wide {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 1rem;
-  }
-  @media (min-width: 768px) {
-    .container-wide { padding: 0 2rem; }
-  }
-
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium;
-    transition: background-color 160ms ease, border-color 160ms ease, transform 120ms var(--ease-out);
-    background-color: var(--color-accent);
-    color: var(--color-on-accent);
-    border: 1px solid var(--color-accent);
-    border-radius: 999px;
-  }
-  .btn-primary:hover { background-color: var(--color-accent-hover); border-color: var(--color-accent-hover); }
-  .btn-primary:active, .btn-secondary:active { transform: translateY(1px); }
-
-  .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium;
-    transition: background-color 160ms ease, border-color 160ms ease, transform 120ms var(--ease-out);
-    background-color: transparent;
-    color: var(--color-text);
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
-  }
-  .btn-secondary:hover {
-    border-color: var(--color-text-muted);
-    background-color: var(--color-bg-secondary);
-  }
-}
-
-:root {
-  --header-height: 3.5rem;
 }
 
 @layer components {
@@ -233,11 +118,11 @@
   /* The home page and header: wide enough for a six-column grid. */
   .page-wide { width: 100%; max-width: 1184px; margin-inline: auto; padding-inline: 1.25rem; }
   @media (min-width: 768px) { .page-wide { padding-inline: 2rem; } }
-  .section-title { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.03em; scroll-margin-top: 5.5rem; }
+  .section-title { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.03em; }
   /* The label rail: section names in a narrow left column, content on the right.
      People scan down the left edge first (F-pattern), so that is where the anchors go. */
   .rail { display: block; }
-  .rail-label { font-family: var(--font-mono); font-size: 14px; scroll-margin-top: 1.5rem; font-weight: 400; color: var(--color-text-muted); margin-bottom: 0.75rem; }
+  .rail-label { font-family: var(--font-mono); font-size: 14px; font-weight: 400; color: var(--color-text-muted); margin-bottom: 0.75rem; }
   @media (min-width: 768px) {
     .rail { display: grid; grid-template-columns: 9rem minmax(0, 1fr); column-gap: 2.5rem; }
     .rail-label { margin-bottom: 0; padding-top: 0.3rem; }
@@ -253,7 +138,7 @@
   }
   .quiet-link:hover { text-decoration-color: currentColor; }
   /* Actions: links a visitor is meant to take. Ink, underlined, a full-height tap target. */
-  .act, .act-quiet {
+  .act {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -265,16 +150,10 @@
   }
   .act { color: var(--color-text); text-decoration-color: var(--color-text-muted); }
   .act:hover { color: var(--color-accent-text); text-decoration-color: currentColor; }
-  .act-quiet { color: var(--color-text-secondary); text-decoration-color: var(--color-border); }
-  .act-quiet:hover { color: var(--color-text); text-decoration-color: currentColor; }
+  /* The one button shape: ink on paper, full tap height. */
+  .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; background: var(--color-text); color: var(--color-bg); font-size: 14px; font-weight: 600; transition: transform 120ms var(--ease-out); }
+  .pill:active { transform: scale(0.97); }
   .status { font-family: var(--font-mono); font-size: 14px; color: var(--color-accent-text); }
-  /* Problem / what I built / evidence: a label column from 640px, stacked below it. */
-  .brief dt { font-family: var(--font-mono); font-size: 14px; color: var(--color-text-muted); }
-  .brief dd { color: var(--color-text-secondary); }
-  @media (min-width: 640px) {
-    .brief { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 1rem; }
-    .brief dt { padding-top: 0.15rem; }
-  }
   /* A screenshot with a dark twin: each shows only in its own theme. */
   .shot-dark, .dark .shot-light { display: none; }
   .dark .shot-dark { display: inline; }
