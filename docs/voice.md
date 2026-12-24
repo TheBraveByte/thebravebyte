@@ -47,6 +47,13 @@ praise), leverage, empower, journey, magic, "rock-solid", "blazing fast",
 breaker, Merkle root). Explain it in plain words the first time on the site,
 where readers may not be engineers.
 
+## Project descriptions
+
+Say what it is, what I did, and stop. Titles name the work ("Escrow for a tailoring marketplace"),
+not a slogan about it. Don't pair a claim with its clever opposite. For employers, stay at the level
+of what a customer or the company's own site already shows: no ticket numbers, vendors, service
+names, rules or regulator details.
+
 ## Grammar and style
 
 - First person ("I") on the profile, site and notes. Past tense for finished work.
@@ -58,7 +65,7 @@ where readers may not be engineers.
 - "Postgres" in prose; "PostgreSQL" in stack lines and technical specs.
 - Digits for every number. Every number must be traceable to the
   engineering-contributions claim store; if it isn't, leave it out.
-- Name employers that are already listed publicly (Rixl, Paymax, Eazyfit). Describe
+- Name employers that are already listed publicly (Busha, Rixl, Paymax, Eazyfit). Describe
   client projects by domain ("a compliance platform, client project"). Some work is
   confidential and never appears. This repository is public, so those names are not listed
   here either: ask before naming any company not already on the site.

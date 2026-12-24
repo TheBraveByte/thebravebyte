@@ -26,8 +26,8 @@ Flat. Everything is one click from home.
 
 ```
 /                     Home: intro, selected work, bento grid, career path, contact
-/work                 Public work, experience, then independent private work
-/work/[slug]          One case study
+/work                 Companies, founder, independent projects, client work
+/work/[slug]          One company or project
 /writing              Engineering notes, plus articles listed from Hashnode
 /writing/[slug]       One note (articles open on Hashnode)
 /about                Short bio, roles, education
@@ -49,21 +49,24 @@ its admin were removed on 2026-10-03.
 - Redirects (301, in nuxt.config routeRules): `/blog` → `/writing`, `/process` → `/work`,
   `/cv` → `/about`; the two articles that lived here (`/article/` and `/writing/`
   slugs) → their Hashnode posts; any other `/article/*` → `/writing`.
+- Companies live under `/work`. `/company` → `/work`, and `/company/[slug]` → `/work/[slug]`.
 
 ## Navigation
 
 - **Primary:** Work · Writing · About · Contact. Contact goes to the home page's last section; the name links home.
 - **Utility:** theme toggle. Search is dropped: with about ten pages, it adds
   chrome without helping anyone find anything.
-- **Footer:** email, GitHub, LinkedIn, Hashnode, with brand icons. One line.
-- **FoldLabs:** one link, on About.
-- No breadcrumbs; the hierarchy is never more than two levels deep.
+- **Footer:** the same menu, plus email, GitHub, LinkedIn and Hashnode. The home page ends with
+  those contact links, so its footer keeps only the menu.
+- The menu and profile links come from one file, `data/site.ts`.
+- **FoldLabs:** linked from Work and About.
+- **Breadcrumb:** on project pages and notes, back to Work or Writing.
 
 ## Content types and metadata
 
 | Type | Source | Fields |
 |---|---|---|
-| Project | `data/work.ts` in the repo | see the `WorkItem` type; private client work is a separate list with no names |
+| Project | `data/work.ts` in the repo | see the `WorkItem` type; private client work is a separate list, one line each, with no client names |
 | Engineering note | `stories/*.md` in the repo | title, context line, seven sections |
 | Article | Hashnode RSS feed, refreshed hourly | title, date, excerpt, link |
 
@@ -91,8 +94,7 @@ scaffolding. Revisit at around twenty.
 
 Every fact and figure must exist in the engineering-contributions claim store.
 Not supported, so removed: "2,100+ concurrent users", "ten-feature model",
-"nightly reconciliation against Stripe". The home page says "available for
-roles and contract work"; keep LinkedIn in step with it. Copy follows [voice.md](voice.md).
+"nightly reconciliation against Stripe". Copy follows [voice.md](voice.md).
 
 ## Gaps
 

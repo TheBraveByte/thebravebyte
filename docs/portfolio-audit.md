@@ -135,3 +135,27 @@ to the Rixl page.
 - FoldLabs' brand sheet says the name is "foldlab", lowercase. The site keeps "FoldLabs", which matches the domain and the owner's usage.
 - Whether Rixl is a contract or a permanent role. The site says contract, as before.
 - ClickUp was not read. Nothing here relies on it.
+
+## Third pass: one site, Busha and search
+
+**Why old and new appeared together.** Three separate causes:
+
+| Cause | Result |
+|---|---|
+| The home page had the new design. Every other page still used the previous narrow layout and label column | **Fixed.** All pages share one width, title style, tiles, menu and footer. The old styles are deleted |
+| `prototypes/` held a 1 MB export of the first prototype | **Fixed.** Deleted, with its gap analysis. Git history has both |
+| The previous site is still online at `thebravebyte.pages.dev`, and the owner's GitHub profile links to it. `main` also deploys the previous home page until this branch merges | Open: both are the owner's to change |
+
+There were no duplicate routes. `/company` never existed; it now redirects to `/work`.
+
+**Busha** is added as a current role, checked against merged pull requests. Pull requests that are
+open or were closed are not mentioned. The page stays at feature level.
+
+**Removed from project pages:** the "Owned end to end" and "Impact" sections, which repeated the list
+above them, and the Eazyfit award, which could not be verified. **Reworded:** the attendance, WhatsApp,
+arbitrage, compliance and parcel entries, now one sentence each. The arbitrage, compliance and parcel
+roles read "Backend engineer". The home page no longer says "available for roles and contract work".
+
+**Search and answer engines:** each page has its own title, description, canonical address and social
+text. Structured data covers the person, FoldLabs, the work list, breadcrumbs, notes and the two
+open repositories, and says only what the page shows. Note dates are in the sitemap.

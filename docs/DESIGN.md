@@ -9,10 +9,8 @@ Yusuf's work has one through-line, and it started with a fire detector: deciding
 sound the alarm when a missed fire costs more than a false one. Every system since answers
 the same question with more at stake: what should a system do when it isn't sure?
 
-The idea is carried, not lectured: one sentence on the home page ("I design them for the
-moment things stop going to plan"), one-line pitches that encode it ("Cross-border payouts
-that can't go out twice"), and a compact "When things go wrong" list on each system page.
-About tells the fire-alarm story in three short paragraphs.
+The idea is carried, not lectured: a short "When things go wrong" list on each project page, and
+demos that let a visitor cause the failure.
 
 ## Length
 
@@ -23,7 +21,10 @@ on a phone.
 
 ## System
 
-- **Width:** 1184px for the header and home page, 840px for reading pages.
+- **Width:** 1184px everywhere. Inner pages put the section heading on the left and text on the
+  right, no wider than 46rem.
+- **Titles:** every inner page opens with the same large title (`.page-title`), flush left like
+  the home headline.
 - **Type:** Instrument Sans for reading, IBM Plex Mono for labels and metadata. The home headline
   runs from 38px to 80px at -0.05em. Mono never carries a sentence.
 - **Colour:** near-black and off-white. Signal orange still means "what the system, or a person,
@@ -73,8 +74,8 @@ adapts to dark mode; PNGs and `favicon.ico` are rendered from the same paths).
 `prefers-reduced-motion`.
 - The mark draws itself once per visit (the header persists across routes).
 - The home headline's words rise out of a mask; the rest of the hero follows with a short stagger.
-- Below the fold, `data-reveal` elements fade up as they enter view. The variants are `wipe` for
-  images and `chain` for the ownership trail. The "→" in each "When things go wrong" line lands
+- Below the fold, `data-reveal` elements fade up as they enter view. The `wipe` variant is for
+  images. The "→" in each "When things go wrong" line lands
   just after its line. Hiding is opt-in via `html.js-reveal`, so content never depends on JS.
 - Arrows lean toward their destination on hover (fine pointers only).
 - Notes show a reading-progress hairline (CSS scroll-driven animation, where supported).
