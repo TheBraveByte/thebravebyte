@@ -21,6 +21,8 @@ export default defineNuxtConfig({
     "/writing/river-postgres-video-pipeline": { redirect: { to: "https://ayaacodes.hashnode.dev/river-postgres-video-pipeline", statusCode: 301 } },
     "/article/simple-telegram-bot": { redirect: { to: "https://ayaacodes.hashnode.dev/simple-telegram-bot", statusCode: 301 } },
     "/writing/simple-telegram-bot": { redirect: { to: "https://ayaacodes.hashnode.dev/simple-telegram-bot", statusCode: 301 } },
+    // Replaced: it described a queue design that never merged.
+    "/writing/explicit-work-not-polling": { redirect: { to: "/writing/one-range-one-retry", statusCode: 301 } },
     "/article/**": { redirect: { to: "/writing", statusCode: 301 } },
   },
 

@@ -39,18 +39,18 @@
           </div>
         </div>
 
-        <!-- Billing: a crash between two writes -->
+        <!-- Video: a worker dies mid-encode -->
         <div v-else-if="mode === 1" class="demo">
-          <div class="choice" role="group" aria-label="How the two writes are made">
-            <button type="button" :aria-pressed="atomic" @click="setAtomic(true)">One transaction</button>
-            <button type="button" :aria-pressed="!atomic" @click="setAtomic(false)">Two writes</button>
+          <div class="choice" role="group" aria-label="How the video is encoded">
+            <button type="button" :aria-pressed="split" @click="setSplit(true)">Short ranges</button>
+            <button type="button" :aria-pressed="!split" @click="setSplit(false)">Whole video</button>
           </div>
           <ul class="rows">
             <li v-for="r in crashRows" :key="r.name" :data-tone="r.tone"><span>{{ r.name }}</span><span>{{ r.state }}</span></li>
           </ul>
           <p class="verdict" aria-live="polite">{{ crashVerdict }}</p>
           <div class="actions">
-            <button type="button" class="primary" @click="crash">{{ crashStep === 'done' ? 'Crash it again' : 'Crash between writes' }}</button>
+            <button type="button" class="primary" @click="crash">{{ crashStep === 'done' ? 'Crash it again' : 'Crash a worker' }}</button>
             <NuxtLink :to="modes[1]!.href" class="out inline-flex items-center gap-1.5">{{ modes[1]!.link }}<Icon name="lucide:arrow-right" class="arrow-r h-4 w-4" aria-hidden="true" /></NuxtLink>
           </div>
         </div>
@@ -86,12 +86,12 @@ const modes = [
     note: 'Simulation. No file is uploaded. Server ingress was still pending when the PR merged.',
   },
   {
-    tab: 'Billing', kicker: 'Rixl / Stripe events', link: 'What I owned at Rixl', href: '/work/rixl',
-    deck: 'I save each Stripe event and the job that handles it in one Postgres transaction. Try crashing it between the writes.',
+    tab: 'Video', kicker: 'Rixl / video encoding', link: 'Read the decision', href: '/writing/one-range-one-retry',
+    deck: 'I built the stages that split a video into short ranges, encode them on many workers and join the result. Try crashing one.',
     note: 'Simulation. No Rixl system is contacted.',
   },
   {
-    tab: 'Payout', kicker: 'Remittance platform / client project', link: 'Read the decision', href: '/writing/unsure-is-not-failed',
+    tab: 'Payout', kicker: 'Remittance ledger / independent project', link: 'Read the decision', href: '/writing/unsure-is-not-failed',
     deck: 'Once a wallet is paid, the money is gone. So an answer the system can\'t read gets its own state.',
     note: 'Simulation. The vendor messages are examples.',
   },
@@ -146,12 +146,12 @@ function setMethod(on: boolean) {
 const uploadStatus = computed(() => sent.value === SIZE ? 'Complete' : sending.value ? 'Uploading' : sent.value === 0 ? 'Ready' : 'Interrupted')
 const uploadAction = computed(() => sent.value === SIZE ? 'Replay' : sending.value ? 'Interrupt' : sent.value === 0 ? 'Start upload' : resumable.value ? 'Resume upload' : 'Start over')
 
-// Billing
-const atomic = ref(true)
+// Video
+const split = ref(true)
 const crashStep = ref<'idle' | 'first' | 'done'>('idle')
-function setAtomic(on: boolean) {
+function setSplit(on: boolean) {
   clearTimers()
-  atomic.value = on
+  split.value = on
   crashStep.value = 'idle'
 }
 function crash() {
@@ -160,15 +160,15 @@ function crash() {
   timers.push(setTimeout(() => { crashStep.value = 'done' }, reduced.value ? 0 : 800))
 }
 const crashRows = computed(() => {
-  if (crashStep.value === 'idle') return [{ name: 'stripe event', state: 'waiting', tone: '' }, { name: 'job', state: 'waiting', tone: '' }]
-  if (crashStep.value === 'first') return [{ name: 'stripe event', state: 'written', tone: '' }, { name: 'job', state: 'process stopped', tone: 'bad' }]
-  return atomic.value
-    ? [{ name: 'stripe event', state: 'rolled back', tone: 'good' }, { name: 'job', state: 'never written', tone: 'good' }]
-    : [{ name: 'stripe event', state: 'orphaned', tone: 'bad' }, { name: 'job', state: 'missing', tone: 'bad' }]
+  if (crashStep.value === 'idle') return [{ name: 'finished work', state: 'most of it', tone: '' }, { name: 'worker', state: 'encoding', tone: '' }]
+  if (crashStep.value === 'first') return [{ name: 'finished work', state: 'most of it', tone: '' }, { name: 'worker', state: 'stopped', tone: 'bad' }]
+  return split.value
+    ? [{ name: 'finished work', state: 'kept', tone: 'good' }, { name: 'to encode again', state: 'one range', tone: 'good' }]
+    : [{ name: 'finished work', state: 'lost', tone: 'bad' }, { name: 'to encode again', state: 'the whole video', tone: 'bad' }]
 })
 const crashVerdict = computed(() => crashStep.value !== 'done'
-  ? (atomic.value ? 'BEGIN, two writes, COMMIT.' : 'Two separate commits.')
-  : atomic.value ? 'Nothing half-done is left behind. Stripe sends the event again.' : 'The event is saved. No job will ever handle it.')
+  ? (split.value ? 'Many workers, one short range each.' : 'One worker, the whole file.')
+  : split.value ? 'Another worker takes that range. The rest is kept.' : 'The encode starts again from zero.')
 
 // Payout
 const answers = [
@@ -180,7 +180,7 @@ const answer = ref<(typeof answers)[number]['id']>('unknown')
 const current = computed(() => answers.find(a => a.id === answer.value)!)
 
 const title = computed(() => {
-  if (mode.value === 1) return 'One commit, two writes'
+  if (mode.value === 1) return 'One range, one retry'
   if (mode.value === 2) return 'Unsure is not failed'
   if (sent.value === SIZE) return 'Upload complete'
   if (sending.value) return `Sending, ${Math.round((sent.value / SIZE) * 100)}%`
