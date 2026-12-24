@@ -46,8 +46,8 @@ export default defineNuxtConfig({
 
   googleFonts: {
     families: {
-      Inter: [400, 500, 600],
-      "Roboto Mono": [400, 500],
+      "Instrument Sans": [400, 500, 600],
+      "IBM Plex Mono": [400, 500],
     },
     display: "swap",
     prefetch: true,
@@ -70,6 +70,8 @@ export default defineNuxtConfig({
   },
 
   app: {
+    // A short fade between pages; off under reduced motion (assets/css/tailwind.css).
+    pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       htmlAttrs: { lang: "en" },
       title: "Yusuf Akinleye",
@@ -86,8 +88,8 @@ export default defineNuxtConfig({
       meta: [
         { name: "description", content: "Yusuf Akinleye, backend software and platform engineer. I build backend systems for payments, identity and safe deployments." },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        { name: "theme-color", content: "#fafaf9", media: "(prefers-color-scheme: light)" },
-        { name: "theme-color", content: "#0e0e0d", media: "(prefers-color-scheme: dark)" },
+        { name: "theme-color", content: "#f8f8f9", media: "(prefers-color-scheme: light)" },
+        { name: "theme-color", content: "#121214", media: "(prefers-color-scheme: dark)" },
         { property: "og:site_name", content: "Yusuf Akinleye" },
         { property: "og:title", content: "Yusuf Akinleye" },
         { property: "og:description", content: "Backend software and platform engineer. I build backend systems for payments, identity and safe deployments." },

@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  /* Inter for reading, Roboto Mono for labels and metadata. See docs/DESIGN.md. */
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Instrument Sans for reading, IBM Plex Mono for labels and metadata. See docs/DESIGN.md. */
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-bg: var(--color-bg);
   --color-bg-secondary: var(--color-bg-secondary);
@@ -30,14 +30,24 @@
    this started (a fire detector), and it marks only the "then": what the system does
    when things go wrong. See docs/DESIGN.md. */
 :root {
-  --color-bg: #fafaf9;
-  --color-bg-secondary: #f1f1ef;
-  --color-bg-tertiary: #e7e6e3;
-  --color-border: #e2e1dd;
-  --color-text: #111110;
-  --color-text-secondary: #4d4c48;
-  --color-text-muted: #6c6b66;
-  --color-ink: #111110;
+  --color-bg: #f8f8f9;
+  --color-bg-secondary: #eeeeef;
+  --color-bg-tertiary: #e4e4e7;
+  --color-surface: #ffffff;
+  --color-border: #d9d9de;
+  --color-text: #1c1c20;
+  --color-text-secondary: #4f5057;
+  --color-text-muted: #65666e;
+  --color-ink: #1c1c20;
+
+  /* One accent per kind of work, used on tile labels and artefacts. */
+  --accent-rixl: #285fbe;
+  --accent-venture: #8d4e00;
+  --accent-client: #6945c4;
+  --accent-independent: #096e59;
+  --accent-studio: #a92e59;
+  --accent-writing: #51409c;
+  --accent-ai: #4b4b9a;
 
   --color-accent: #d9480f;
   --color-accent-hover: #b53a0b;
@@ -66,14 +76,23 @@
 }
 
 .dark {
-  --color-bg: #0e0e0d;
-  --color-bg-secondary: #171716;
-  --color-bg-tertiary: #222220;
-  --color-border: #292927;
-  --color-text: #ededeb;
-  --color-text-secondary: #b3b2ad;
-  --color-text-muted: #8a8984;
-  --color-ink: #ededeb;
+  --color-bg: #121214;
+  --color-bg-secondary: #25252a;
+  --color-bg-tertiary: #2f2f35;
+  --color-surface: #1c1c20;
+  --color-border: #39393d;
+  --color-text: #f6f6f7;
+  --color-text-secondary: #b5b6bd;
+  --color-text-muted: #93949c;
+  --color-ink: #f6f6f7;
+
+  --accent-rixl: #8bb8ff;
+  --accent-venture: #ffd18b;
+  --accent-client: #c3b2ff;
+  --accent-independent: #7fe1c2;
+  --accent-studio: #ffadc4;
+  --accent-writing: #c0b5ff;
+  --accent-ai: #b3a3ff;
 
   --color-accent: #ff8a4c;
   --color-accent-hover: #ffa778;
@@ -108,7 +127,6 @@
     color: var(--color-text);
     font-size: 16px;
     line-height: 1.65;
-    font-feature-settings: "cv11", "ss01";
     transition: background-color 0.2s ease, color 0.2s ease;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -212,6 +230,10 @@
 @layer components {
   .page { width: 100%; max-width: 840px; margin-inline: auto; padding-inline: 1.25rem; }
   @media (min-width: 768px) { .page { padding-inline: 2rem; } }
+  /* The home page and header: wide enough for a six-column grid. */
+  .page-wide { width: 100%; max-width: 1184px; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 768px) { .page-wide { padding-inline: 2rem; } }
+  .section-title { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.03em; scroll-margin-top: 5.5rem; }
   /* The label rail: section names in a narrow left column, content on the right.
      People scan down the left edge first (F-pattern), so that is where the anchors go. */
   .rail { display: block; }
@@ -277,6 +299,9 @@
 @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
 @keyframes word-rise { from { transform: translateY(105%); } }
 
+.page-enter-active, .page-leave-active { transition: opacity 130ms ease; }
+.page-enter-from, .page-leave-to { opacity: 0; }
+
 .enter { animation: enter 800ms var(--ease-out) both; animation-delay: calc(120ms + var(--i, 0) * 80ms); }
 
 .rise-words .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
@@ -323,6 +348,7 @@
   html { scroll-behavior: auto; }
   .arrow-r, .arrow-ur, .arrow-l { transition: none; }
   .enter, .rise-words .w > span { animation: none; }
+  .page-enter-active, .page-leave-active { transition: none; }
   .read-progress { display: none; }
 }
 
