@@ -23,8 +23,9 @@
           system that runs on a Raspberry Pi 4.
         </p>
         <p>
-          I run <a href="https://foldlabs.pro" target="_blank" rel="noopener" class="quiet-link">FoldLabs</a>,
-          a small studio that designs and builds products for clients, and I'm currently learning
+          I founded <a href="https://foldlabs.pro" target="_blank" rel="noopener" class="quiet-link">FoldLabs</a>,
+          where I build products and work through their interface and design decisions. I'm an
+          engineer first, with an active interest in product and design. I'm also learning
           <a href="https://ziglang.org/learn/" target="_blank" rel="noopener" class="quiet-link">Zig</a>.
         </p>
       </div>

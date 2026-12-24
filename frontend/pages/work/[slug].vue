@@ -18,7 +18,7 @@
     </dl>
 
     <section v-if="(item.owned ?? item.contribution)?.length" class="rail mt-10" aria-labelledby="did">
-      <h2 id="did" class="rail-label enter" style="--i: 3">{{ item.owned ? 'What I owned' : 'What I did' }}</h2>
+      <h2 id="did" class="rail-label enter" style="--i: 3">{{ !item.owned ? 'What I did' : item.years.endsWith('now') ? 'What I own' : 'What I owned' }}</h2>
       <ul class="space-y-2 text-text-secondary">
         <li v-for="(c, i) in (item.owned ?? item.contribution)" :key="c" :style="{ '--i': Math.min(i, 5) + 3 }" class="enter grid grid-cols-[1rem_1fr]"><span class="text-text-muted" aria-hidden="true">–</span><span>{{ c }}</span></li>
       </ul>

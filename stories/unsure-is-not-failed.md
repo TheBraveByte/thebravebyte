@@ -1,6 +1,6 @@
 # "Unsure" is not "failed": handling unknown payout responses
 
-*Remittance platform, client project, September 2026. Go, PostgreSQL.*
+*Remittance ledger, independent private project, September 2026. Go, PostgreSQL.*
 
 ## Problem
 
@@ -10,10 +10,10 @@ The first version of the code treated anything unrecognised as a permanent decli
 
 ## Context
 
-The platform moves money from senders in the US and UK to recipients in Africa and
-Asia, over bank and mobile-money rails. A payout is the last irreversible step: once the
-vendor has paid a wallet, the money is gone. I was the sole engineer on the
-backend.
+The system is built to send money across borders, over bank and mobile-money rails. It
+has not launched. A payout is the last irreversible step: once the
+vendor has paid a wallet, the money is gone. I am its only
+engineer.
 
 ## Decision
 

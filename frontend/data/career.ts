@@ -3,9 +3,9 @@ export interface Role { from: number, to: number | null, title: string, org: str
 
 export const roles: Role[] = [
   { from: 2026, to: null, title: 'Founder', org: 'FoldLabs' },
-  { from: 2025, to: 2026, title: 'Software engineer, backend (contract)', org: 'Rixl' },
+  { from: 2025, to: null, title: 'Software engineer, backend (contract)', org: 'Rixl' },
   { from: 2025, to: 2026, title: 'Principal backend engineer', org: 'Eazyfit' },
-  { from: 2025, to: 2026, title: 'Backend engineer (contract)', org: 'Paymax' },
+  { from: 2025, to: 2026, title: 'Backend engineer (part-time)', org: 'Paymax' },
   { from: 2024, to: 2024, title: 'Backend engineer (contract)', org: 'Volomn' },
   { from: 2023, to: 2024, title: 'Senior software engineer (contract)', org: 'NHIA' },
   { from: 2023, to: 2024, title: 'Applied ML researcher (part-time)', org: 'SQE.io' },

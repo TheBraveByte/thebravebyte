@@ -8,7 +8,7 @@
         </span>
       </h1>
       <p class="enter lede" style="--i: 6">
-        I build backend systems for payments, identity and safe deployments. At Rixl, I worked on
+        I build backend systems for payments, identity and safe deployments. At Rixl, I work on
         uploads that resume after a disconnect and video jobs that recover after a crash.
       </p>
       <p class="enter mt-4 flex flex-wrap gap-x-7 font-medium" style="--i: 7">
@@ -50,8 +50,8 @@
 
         <BentoTile
           area="rixl" accent="rixl" layout="split" :kinds="['Production']" to="/work/rixl"
-          :kicker="`Rixl · ${rixl.duration}`" title="The parts other products build on"
-          text="I owned billing and client authentication, and was the largest contributor to the core API, auth, gateway and analytics services."
+          :kicker="`Rixl · ${rixl.years}`" title="The parts other products build on"
+          text="I own billing and client authentication, built the distributed video encoding, and am the largest contributor to the core API."
         >
           <template #more>
             <ul class="tags"><li v-for="t in ['Billing', 'Passkeys', 'Authorization', 'Video encoding', 'Tracing', 'gRPC']" :key="t">{{ t }}</li></ul>
@@ -89,7 +89,7 @@
 
         <BentoTile
           area="paymax" accent="venture" layout="split" :kinds="['Production']" to="/work/paymax"
-          :kicker="`Paymax · ${paymax.duration}`" title="Fewer services, simpler operations"
+          kicker="Paymax · part-time" title="Fewer services, simpler operations"
           text="The team chose to consolidate. I moved delivery into the main application in one change and dropped three dependencies."
         ><BentoMerge /></BentoTile>
 
@@ -102,7 +102,7 @@
         <BentoTile
           area="about" accent="studio" layout="stack" :kinds="[]" to="/about"
           kicker="About" title="It started with a fire detector"
-          text="A machine-learning one, on a Raspberry Pi 4. I now run FoldLabs, a small studio, and I'm learning Zig."
+          text="A machine-learning one, on a Raspberry Pi 4. I've since founded FoldLabs, and I'm learning Zig."
         >
           <div class="portrait"><Media name="yusuf-sq" alt="Yusuf Akinleye" :width="800" :height="800" :widths="[480, 800]" sizes="(min-width: 700px) 360px, 90vw" /></div>
         </BentoTile>
@@ -133,7 +133,6 @@ import { notes } from '~/utils/notes'
 const lines = ['Reliable backends.', 'AI that knows when to stop.']
 const babit = findWork('babit')!
 const rixl = findWork('rixl')!
-const paymax = findWork('paymax')!
 const filter = ref('Everything')
 const shotSizes = '(min-width: 1060px) 700px, 92vw'
 const zoom = ref<HTMLDialogElement>()

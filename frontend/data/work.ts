@@ -25,7 +25,7 @@ export interface WorkItem {
   diagram?: 'pipeline'
   note?: string
   featured?: boolean
-  kind: 'public' | 'experience'
+  kind: 'public' | 'experience' | 'private'
   what: string // one plain sentence: what it is
   myRole: string // one or two sentences: what I did
   owned?: string[] // selected ownership, one feature per line, no technology names
@@ -46,7 +46,7 @@ export interface WorkItem {
 // client or product name, and never given a project page.
 export interface ClientWork { what: string, role: string, years: string }
 export const clientWork: ClientWork[] = [
-  { what: 'Cross-border remittance platform', role: 'Sole backend engineer', years: '2026' },
+  { what: 'Parcel delivery platform', role: 'Sole backend engineer', years: '2026 to now' },
   { what: 'Anti-money-laundering and compliance platform', role: 'Sole engineer', years: '2025 to 2026' },
   { what: 'Crypto arbitrage and trading platform', role: 'Sole engineer', years: '2025 to 2026' },
   { what: 'WhatsApp commerce assistant with AI product matching', role: 'Lead engineer', years: '2026' },
@@ -57,8 +57,10 @@ export const work: WorkItem[] = [
   {
     slug: 'rixl',
     what: 'A video and media platform other products build on.',
-    myRole: 'I was a backend software engineer across its core API, auth, gateway and analytics services.',
+    myRole: 'I work on its backend: the core API, auth, gateway, analytics and video processing.',
     owned: [
+      'Distributed video encoding: splitting a video into short ranges, encoding them on many workers, and joining the result.',
+      'The queue behind it. Workers claim ranges from Postgres, and a crashed worker\'s range goes back for another to take.',
       'Billing: checkout and subscriptions, usage meters, invoices, webhooks and plan quotas.',
       'Passkey sign-in, across the auth service, API and gateway.',
       'Authorization policies.',
@@ -67,7 +69,6 @@ export const work: WorkItem[] = [
       'Subtitle and audio tracks: upload, authoring and processing.',
       'The authentication layer every service uses to call another.',
       'The move of the core services to gRPC, and the first version of all eight SDKs.',
-      'Video encoding split into short ranges that many workers share, so a failure repeats one range.',
     ],
     kind: 'experience',
     ownership: {
@@ -76,20 +77,20 @@ export const work: WorkItem[] = [
       evidence: 'I wrote most of the billing code and its tests.',
     },
     name: 'Rixl',
-    years: '2025 to 2026',
+    years: '2025 to now',
     context: 'Employer, contract',
     role: 'Software engineer, backend',
-    duration: '19 months',
     description: 'The largest contributor to the backend of a video and media platform, and owner of its billing and client authentication.',
-    about: 'Rixl handles the media side of other products: uploading and delivering images and video, feeds, engagement analytics, accounts and billing. I was the largest contributor to the core API, auth, gateway and analytics services, and started all eight SDKs.',
+    about: 'Rixl handles the media side of other products: uploading and delivering images and video, feeds, engagement analytics, accounts and billing. I am the largest contributor to the core API, auth, gateway and analytics services, and started all eight SDKs.',
     contribution: [
       'Owned billing in the core API: Stripe checkout and subscriptions, usage meters, invoices, webhooks and plan quotas.',
       'Wrote most of client-credentials auth and platform auth.',
       'Moved the core API, auth and analytics services to gRPC behind a REST gateway, and started all eight SDK repositories.',
     ],
-    impact: 'The billing and auth code I owned ships in Rixl\'s public API, documented at developers.rixl.com.',
+    impact: 'The billing and auth code I own ships in Rixl\'s public API, documented at developers.rixl.com.',
     risks: [
-      { when: 'a transcoding job fails or stalls', then: 'renditions are claimed with row locks and retried with backoff, and a reconciler recovers uploads that stall.' },
+      { when: 'a worker dies while encoding', then: 'only its short range of the video is encoded again, by another worker, after a growing delay.' },
+      { when: 'the process stops while handling a Stripe event', then: 'the event and its job were saved in one transaction, so neither exists without the other.' },
       { when: 'the SDKs could drift from the API', then: 'the spec is generated from the service definitions, and every change regenerates all eight SDKs.' },
       { when: 'one dashboard query gets expensive', then: 'analytics runs as its own ClickHouse service, and each dashboard query has a work limit and a deadline.' },
     ],
@@ -99,7 +100,7 @@ export const work: WorkItem[] = [
       { label: 'API docs', href: 'https://developers.rixl.com/home' },
     ],
     media: { name: 'rixl', alt: 'The Rixl documentation home page', width: 2000, height: 1344, widths: [800, 1400, 2000] },
-    note: 'explicit-work-not-polling',
+    note: 'one-range-one-retry',
     featured: true,
   },
   {
@@ -190,18 +191,19 @@ export const work: WorkItem[] = [
   {
     slug: 'paymax',
     what: 'One platform for delivery, transport, voting and health insurance.',
-    myRole: 'Backend engineer and one of its two largest contributors. I owned four of its domains.',
+    myRole: 'Part-time backend engineer and one of its two largest contributors. I owned four of its domains.',
     kind: 'experience',
     name: 'Paymax',
     years: '2025 to 2026',
-    context: 'Employer, contract',
-    role: 'Backend engineer',
-    duration: '14 months',
+    context: 'Employer, part-time',
+    role: 'Backend engineer, part-time',
+    duration: '14 months, then a return in late 2026',
     description: 'One of the two largest contributors to a multi-domain platform built by about 20 engineers, and moved its delivery service into the main application.',
     about: 'Delivery, transport, voting, elections, project management and health insurance on one platform. I was one of its two largest contributors.',
     contribution: [
       'Wrote the transport, medical, election and project-management domains, and most of delivery.',
       'Moved the delivery service into the main application in one change, dropping its Kafka, OPA and Elasticsearch dependencies.',
+      'Came back in late 2026 to work on payment safety in the platform that followed: duplicate-request protection, PIN checks and audited payout decisions.',
     ],
     impact: 'Owned four of the platform\'s domains outright and led two more.',
     risks: [
@@ -237,6 +239,33 @@ export const work: WorkItem[] = [
       { label: 'View source', href: 'https://github.com/TheBraveByte/bloom-parser' },
     ],
     diagram: 'pipeline',
+  },
+  {
+    slug: 'remittance-ledger',
+    what: 'A double-entry ledger, and the payout system on top of it, for sending money across borders.',
+    myRole: 'My own project, built privately. I am its only engineer.',
+    kind: 'private',
+    status: 'In development',
+    name: 'Remittance ledger',
+    years: '2026',
+    context: 'Independent, private',
+    role: 'Sole engineer',
+    description: 'Designed and built a double-entry ledger and payout system for cross-border money transfers.',
+    about: 'An independent project, not employment or client work. The code is private and it has not launched.',
+    contribution: [
+      'Designed the ledger, where every movement of money is a double entry.',
+      'Made each transfer hold its money first, then capture or release it when the outcome is known.',
+      'Tested the failures: a rejected entry, a failed copy, and a replay that fails too.',
+    ],
+    impact: 'Not launched yet. The ledger has unit, integration and fault-tolerance tests.',
+    risks: [
+      { when: 'the reporting copy of the ledger fails to update', then: 'the entry still stands and a replay is queued. Replaying it twice changes nothing.' },
+      { when: 'a transfer could close with money still on hold', then: 'it stays open until the hold is settled.' },
+      { when: 'a payout vendor gives an answer the system can\'t read', then: 'the payout is marked unsure, and never resent until its real state is known.' },
+    ],
+    stack: 'Go, gRPC, PostgreSQL',
+    links: [],
+    note: 'unsure-is-not-failed',
   },
 ]
 

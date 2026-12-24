@@ -3,8 +3,8 @@
     <div class="offset enter">
       <h1 class="text-[28px] font-semibold tracking-[-0.035em] md:text-[32px]">Work</h1>
       <p class="mt-4 text-text-secondary">
-        Public and live work first, then the companies I've built for. Private client systems are
-        listed on the home page by what they are, without links.
+        Public and live work first, then the companies I've built for, then a private project of my
+        own. Client systems are listed on the home page by what they are, without links.
       </p>
     </div>
     <section v-for="g in groups" :key="g.label" class="rail mt-12" :aria-label="g.label">
@@ -31,6 +31,7 @@ import { work } from '~/data/work'
 const groups = [
   { label: 'Public work', items: work.filter(w => w.kind === 'public') },
   { label: 'Experience', items: work.filter(w => w.kind === 'experience') },
+  { label: 'Independent, private', items: work.filter(w => w.kind === 'private') },
 ]
 
 useSeoMeta({
