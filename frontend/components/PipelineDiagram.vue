@@ -1,5 +1,5 @@
 <template>
-  <svg viewBox="0 0 640 400" role="img" aria-labelledby="pd-title pd-desc" class="h-full w-full">
+  <svg viewBox="0 0 400 362" role="img" aria-labelledby="pd-title pd-desc" class="h-full w-full">
     <title id="pd-title">bloom-parser pipeline</title>
     <desc id="pd-desc">
       A request is validated and its format detected, then routed to one adapter per format:
@@ -9,14 +9,13 @@
 
     <!-- edges -->
     <g fill="none" stroke="color-mix(in srgb, var(--color-text-muted) 55%, transparent)" stroke-width="1.5">
-      <path d="M150 60 H250" />
-      <path d="M320 82 V120 M110 120 H530 M110 120 V150 M250 120 V150 M390 120 V150 M530 120 V150" />
-      <path d="M110 194 V230 M250 194 V230 M390 194 V230 M530 194 V230 M110 230 H530 M320 230 V262" />
-      <path d="M320 306 V330 M200 330 H440 M200 330 V352 M440 330 V352" />
-      <path d="M60 172 H44 V258 H64" stroke-dasharray="3 4" />
+      <path d="M200 48 V74 M200 118 V136 M50 136 H350 M50 136 V154 M150 136 V154 M250 136 V154 M350 136 V154" />
+      <path d="M50 198 V216 M150 198 V216 M250 198 V216 M350 198 V216 M50 216 H350 M200 216 V234" />
+      <path d="M200 278 V296 M110 296 H290 M110 296 V314 M290 296 V314" />
+      <path d="M16 198 V228" stroke-dasharray="3 4" />
     </g>
     <!-- flow: a short dash travelling the main spine -->
-    <path class="flow" d="M150 60 H250 M320 82 V150 M320 194 V262 M320 306 V352" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" />
+    <path class="flow" d="M200 48 V74 M200 118 V136 H150 V154 M150 198 V216 H200 V234 M200 278 V296 H290 V314" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" />
 
     <!-- nodes -->
     <g font-family="var(--font-mono)" font-size="14" text-anchor="middle">
@@ -26,8 +25,9 @@
               :stroke="n.core ? 'color-mix(in srgb, var(--color-accent) 60%, transparent)' : 'color-mix(in srgb, var(--color-text-muted) 45%, transparent)'" />
         <text :x="n.x" :y="n.y + 4.5" :fill="n.core ? 'var(--color-text)' : 'var(--color-text)'">{{ n.label }}</text>
       </g>
-      <text x="64" y="262" text-anchor="start" font-size="11" fill="var(--color-text-muted)">OCR engine</text>
-      <text x="64" y="276" text-anchor="start" font-size="11" fill="var(--color-text-muted)">behind an interface</text>
+      <text x="2" y="243" text-anchor="start" font-size="12" fill="var(--color-text-muted)">OCR engine</text>
+      <text x="2" y="258" text-anchor="start" font-size="12" fill="var(--color-text-muted)">behind an</text>
+      <text x="2" y="273" text-anchor="start" font-size="12" fill="var(--color-text-muted)">interface</text>
     </g>
   </svg>
 </template>
@@ -35,27 +35,28 @@
 <script setup lang="ts">
 // Drawn from the architecture in TheBraveByte/bloom-parser's README, not invented.
 const nodes = [
-  { label: 'request', x: 95, y: 60, w: 110 },
-  { label: 'validate · detect', x: 320, y: 60, w: 150 },
-  { label: 'image', x: 110, y: 172, w: 100 },
-  { label: 'pdf', x: 250, y: 172, w: 100 },
-  { label: 'xlsx', x: 390, y: 172, w: 100 },
-  { label: 'text', x: 530, y: 172, w: 100 },
-  { label: 'Document', x: 320, y: 284, w: 150, core: true },
-  { label: 'CSV / XLSX', x: 200, y: 374, w: 130 },
-  { label: 'Power BI', x: 440, y: 374, w: 130 },
+  { label: 'request', x: 200, y: 26, w: 110 },
+  { label: 'validate · detect', x: 200, y: 96, w: 164 },
+  { label: 'image', x: 50, y: 176, w: 88 },
+  { label: 'pdf', x: 150, y: 176, w: 88 },
+  { label: 'xlsx', x: 250, y: 176, w: 88 },
+  { label: 'text', x: 350, y: 176, w: 88 },
+  { label: 'Document', x: 200, y: 256, w: 130, core: true },
+  { label: 'CSV / XLSX', x: 110, y: 336, w: 130 },
+  { label: 'Power BI', x: 290, y: 336, w: 130 },
 ]
 </script>
 
 <style scoped>
 .flow {
-  stroke-dasharray: 10 600;
-  stroke-dashoffset: 0;
+  stroke-dasharray: 10 200;
+  stroke-dashoffset: 10;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .flow { animation: flow 3.2s linear infinite; }
+  /* Three passes once it is on screen, then still. */
+  [data-in] .flow { animation: flow 2.4s linear 3; }
 }
 @keyframes flow {
-  to { stroke-dashoffset: -610; }
+  to { stroke-dashoffset: -80; }
 }
 </style>

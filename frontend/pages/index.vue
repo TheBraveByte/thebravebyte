@@ -13,7 +13,7 @@
       </p>
       <p class="enter mt-4 flex flex-wrap gap-x-7 font-medium" style="--i: 7">
         <a href="#gallery" class="act">Explore my work <Icon name="lucide:arrow-down" class="h-4 w-4" aria-hidden="true" /></a>
-        <a href="#how-i-use-ai" class="act">How I use AI <Icon name="lucide:arrow-down" class="h-4 w-4" aria-hidden="true" /></a>
+        <a href="#how-i-use-ai" class="act" @click="filter = 'Everything'">How I use AI <Icon name="lucide:arrow-down" class="h-4 w-4" aria-hidden="true" /></a>
         <a href="#contact" class="act">Get in touch <Icon name="lucide:arrow-down" class="h-4 w-4" aria-hidden="true" /></a>
       </p>
     </section>
@@ -24,7 +24,7 @@
       <h2 id="gallery" class="statement" data-reveal>
         Most of this work comes back to one question. <span>What should a system do when it isn't sure?</span>
       </h2>
-      <BentoGrid :filters="['Everything', 'Production', 'AI systems', 'Independent', 'Client work', 'Writing']" class="mt-6">
+      <BentoGrid v-model="filter" :filters="['Everything', 'Production', 'AI systems', 'Independent', 'Client work', 'Writing']" class="mt-6">
         <BentoTile
           area="babit" accent="ai" layout="stack" :kinds="['AI systems', 'Independent']" to="/work/babit"
           kicker="babit · live demo" title="Who authorized the agent?"
@@ -38,7 +38,7 @@
 
         <BentoTile
           area="eazyfit" accent="venture" :kinds="['Production']" to="/work/eazyfit"
-          kicker="Eazyfit · escrow" title="Paid once, even if asked twice"
+          kicker="Eazyfit · escrow" title="A repeated event, one payout record"
           text="A tailoring marketplace. The stylist is paid in two stages."
         ><BentoEscrow /></BentoTile>
 
@@ -50,11 +50,11 @@
 
         <BentoTile
           area="rixl" accent="rixl" layout="split" :kinds="['Production']" to="/work/rixl"
-          kicker="Rixl · 16 months" title="The parts other products build on"
+          :kicker="`Rixl · ${rixl.duration}`" title="The parts other products build on"
           text="I owned billing and client authentication, and was the largest contributor to the core API, auth, gateway and analytics services."
         >
           <template #more>
-            <ul class="tags"><li v-for="t in ['Billing', 'Passkeys', 'Authorization', 'Canary releases', 'Tracing', 'gRPC']" :key="t">{{ t }}</li></ul>
+            <ul class="tags"><li v-for="t in ['Billing', 'Passkeys', 'Authorization', 'Video encoding', 'Tracing', 'gRPC']" :key="t">{{ t }}</li></ul>
           </template>
           <BentoSdks />
         </BentoTile>
@@ -88,10 +88,16 @@
         </BentoTile>
 
         <BentoTile
-          area="paymax" accent="client" layout="split" :kinds="['Production']" to="/work/paymax"
-          kicker="Paymax · 14 months" title="Fewer services, simpler operations"
+          area="paymax" accent="venture" layout="split" :kinds="['Production']" to="/work/paymax"
+          :kicker="`Paymax · ${paymax.duration}`" title="Fewer services, simpler operations"
           text="The team chose to consolidate. I moved delivery into the main application in one change and dropped three dependencies."
         ><BentoMerge /></BentoTile>
+
+        <BentoTile area="clients" accent="client" :kinds="['Client work']" kicker="Private client systems" title="Built, and not mine to name">
+          <ul class="ledger">
+            <li v-for="c in clientWork" :key="c.what"><b>{{ c.what }}</b><span>{{ c.role }}</span><span class="tabular-nums">{{ c.years }}</span></li>
+          </ul>
+        </BentoTile>
 
         <BentoTile
           area="about" accent="studio" layout="stack" :kinds="[]" to="/about"
@@ -99,12 +105,6 @@
           text="A machine-learning one, on a Raspberry Pi 4. I now run FoldLabs, a small studio, and I'm learning Zig."
         >
           <div class="portrait"><Media name="yusuf-sq" alt="Yusuf Akinleye" :width="800" :height="800" :widths="[480, 800]" sizes="(min-width: 700px) 360px, 90vw" /></div>
-        </BentoTile>
-
-        <BentoTile area="clients" accent="client" :kinds="['Client work']" kicker="Private client systems" title="Built, and not mine to name">
-          <ul class="ledger">
-            <li v-for="c in clientWork" :key="c.what"><b>{{ c.what }}</b><span>{{ c.role }}</span><span class="tabular-nums">{{ c.years }}</span></li>
-          </ul>
         </BentoTile>
       </BentoGrid>
     </section>
@@ -132,6 +132,9 @@ import { notes } from '~/utils/notes'
 
 const lines = ['Reliable backends.', 'AI that knows when to stop.']
 const babit = findWork('babit')!
+const rixl = findWork('rixl')!
+const paymax = findWork('paymax')!
+const filter = ref('Everything')
 const shotSizes = '(min-width: 1060px) 700px, 92vw'
 const zoom = ref<HTMLDialogElement>()
 
@@ -143,12 +146,12 @@ useSeoMeta({
 
 <style scoped>
 .hero { padding: 3rem 0 2.5rem; }
-h1 { margin-top: 0.9rem; font-size: clamp(2.35rem, 7.4vw, 5rem); font-weight: 550; line-height: 1.03; letter-spacing: -0.05em; }
+h1 { margin-top: 0.9rem; font-size: clamp(2.35rem, 7.4vw, 5rem); font-weight: 600; line-height: 1.03; letter-spacing: -0.05em; }
 .line { display: block; text-wrap: balance; }
 .lede { max-width: 42rem; margin-top: 1.1rem; font-size: 1.125rem; line-height: 1.5; color: var(--color-text-secondary); }
 .block { margin-top: 5.5rem; }
 /* The bright half states it, the quiet half turns it. */
-.statement { max-width: 24ch; font-size: clamp(1.75rem, 3.6vw, 2.75rem); font-weight: 550; line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; scroll-margin-top: 5.5rem; }
+.statement { max-width: 24ch; font-size: clamp(1.75rem, 3.6vw, 2.75rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
 .statement span { color: var(--color-text-muted); }
 
 .shot { position: absolute !important; inset: 1.25rem 0 0 1.35rem; overflow: hidden; border-radius: 0.8rem 0 0 0; box-shadow: 0 0 0 1px var(--color-border); cursor: zoom-in; }
@@ -172,7 +175,7 @@ h1 { margin-top: 0.9rem; font-size: clamp(2.35rem, 7.4vw, 5rem); font-weight: 55
   .shot:hover :deep(img) { transform: scale(1.02); }
   .notes a:hover b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 }
-@media (max-width: 1059px) { .shot { position: relative !important; inset: auto; display: block; margin-right: -1.35rem; margin-bottom: -1.35rem; aspect-ratio: 1600 / 969; } }
+@media (max-width: 1059px) { .shot { position: relative !important; inset: auto; display: block; width: calc(100% + 1.35rem); margin-right: -1.35rem; margin-bottom: -1.35rem; aspect-ratio: 1600 / 969; } }
 @media (min-width: 700px) {
   .hero { padding: 4.5rem 0 3.5rem; }
   .block { margin-top: 8rem; }

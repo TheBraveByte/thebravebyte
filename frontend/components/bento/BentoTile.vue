@@ -36,7 +36,7 @@ const dim = computed(() => filter.value !== 'Everything' && !props.kinds.include
 </script>
 
 <style scoped>
-.cell { min-width: 0; scroll-margin-top: 5.5rem; }
+.cell { min-width: 0; }
 .tile {
   position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden;
   border: 1px solid var(--color-border); border-radius: 1.25rem;
@@ -54,7 +54,7 @@ h3 { margin-top: 0.45rem; font-size: 1.35rem; font-weight: 600; line-height: 1.1
 .cover::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .cover:focus-visible { outline: none; }
 .tile:has(.cover:focus-visible) { outline: 2px solid var(--tile); outline-offset: 3px; }
-.tile :deep(button), .tile :deep(.above) { position: relative; z-index: 2; }
+.tile :deep(button) { position: relative; z-index: 2; }
 .go { position: absolute; top: 1.3rem; right: 1.25rem; width: 1.1rem; height: 1.1rem; color: var(--color-text-muted); transition: transform 220ms var(--ease-out), color 200ms ease; }
 @media (hover: hover) and (pointer: fine) {
   .is-link:hover { border-color: color-mix(in srgb, var(--tile) 55%, var(--color-border)); }

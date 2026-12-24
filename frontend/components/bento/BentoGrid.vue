@@ -13,7 +13,7 @@ import { bentoFilter } from '~/utils/bento'
 // Filtering dims what doesn't match instead of removing it, so the composition holds. On a
 // phone, where the grid is one column, tiles that don't match are hidden.
 defineProps<{ filters: string[] }>()
-const active = ref('Everything')
+const active = defineModel<string>({ default: 'Everything' })
 provide(bentoFilter, active)
 </script>
 
@@ -35,11 +35,11 @@ provide(bentoFilter, active)
       'writing takeover'
       'writing ai'
       'paymax paymax'
-      'about clients';
+      'clients about';
   }
 }
-/* Wide: 2/3 + 1/3, flipped, then thirds around a tall column, then flipped again, closed by a
-   full-width strip. No two neighbouring rows share a split. */
+/* Wide: 2/3 + 1/3, flipped, then thirds beside a tall column, then flipped again. No two
+   neighbouring rows share a split. */
 @media (min-width: 1060px) {
   .bento {
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -48,7 +48,7 @@ provide(bentoFilter, active)
       'formats formats rixl rixl rixl rixl'
       'writing writing takeover takeover ai ai'
       'writing writing paymax paymax paymax paymax'
-      'about about clients clients clients clients';
+      'clients clients clients clients about about';
   }
 }
 </style>

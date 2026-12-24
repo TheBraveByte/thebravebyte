@@ -11,16 +11,16 @@
     </div>
 
     <dl class="enter mt-10" style="--i: 2">
-      <div v-for="row in facts" :key="row.k" class="rail py-1">
-        <dt class="rail-label">{{ row.k }}</dt>
+      <div v-for="row in facts" :key="row.k" class="rail py-1 max-md:grid max-md:grid-cols-[6.5rem_1fr]">
+        <dt class="rail-label max-md:mb-0 max-md:pt-[0.15rem]">{{ row.k }}</dt>
         <dd class="text-text">{{ row.v }}</dd>
       </div>
     </dl>
 
     <section v-if="(item.owned ?? item.contribution)?.length" class="rail mt-10" aria-labelledby="did">
-      <h2 id="did" class="rail-label" data-reveal>{{ item.owned ? 'What I owned' : 'What I did' }}</h2>
+      <h2 id="did" class="rail-label enter" style="--i: 3">{{ item.owned ? 'What I owned' : 'What I did' }}</h2>
       <ul class="space-y-2 text-text-secondary">
-        <li v-for="(c, i) in (item.owned ?? item.contribution)" :key="c" data-reveal :style="{ '--i': i }" class="grid grid-cols-[1rem_1fr]"><span class="text-text-muted" aria-hidden="true">–</span><span>{{ c }}</span></li>
+        <li v-for="(c, i) in (item.owned ?? item.contribution)" :key="c" :style="{ '--i': Math.min(i, 5) + 3 }" class="enter grid grid-cols-[1rem_1fr]"><span class="text-text-muted" aria-hidden="true">–</span><span>{{ c }}</span></li>
       </ul>
     </section>
 
@@ -44,7 +44,7 @@
     </section>
 
     <div v-if="item.media || item.diagram" class="offset mt-12">
-      <div v-if="item.diagram" data-reveal class="media flex aspect-[16/10] items-center justify-center p-6 md:p-10"><PipelineDiagram /></div>
+      <div v-if="item.diagram" data-reveal class="media flex items-center justify-center p-4 md:aspect-[16/10] md:p-6"><PipelineDiagram /></div>
       <div v-else-if="item.media" data-reveal="wipe">
         <div class="media aspect-[16/10]"><Media v-bind="item.media" sizes="(min-width: 840px) 600px, 100vw" /></div>
       </div>
