@@ -34,7 +34,7 @@
       <h2 id="experience" class="rail-label" data-reveal>Where I've worked</h2>
       <ul>
         <li v-for="(r, i) in roles" :key="r.org + r.title" data-reveal :style="{ '--i': Math.min(i, 8) }" class="grid grid-cols-[6.5rem_1fr] gap-4 py-1.5 text-[16px] sm:grid-cols-[7.5rem_1fr]">
-          <span class="pt-1 font-mono text-[14px] tabular-nums text-text-muted">{{ r.when }}</span>
+          <span class="pt-1 font-mono text-[14px] tabular-nums text-text-muted">{{ when(r) }}</span>
           <span class="text-text">{{ r.title }}, <span class="text-text-secondary">{{ r.org }}</span></span>
         </li>
       </ul>
@@ -51,20 +51,7 @@
 </template>
 
 <script setup lang="ts">
-// Roles and dates as the owner lists them. Facts beyond these come from the
-// engineering-contributions claim store only.
-const roles = [
-  { when: '2026 to now', title: 'Founder', org: 'FoldLabs' },
-  { when: '2025 to 2026', title: 'Software engineer, backend (contract)', org: 'Rixl' },
-  { when: '2025 to 2026', title: 'Principal backend engineer', org: 'Eazyfit' },
-  { when: '2025 to 2026', title: 'Backend engineer (contract)', org: 'Paymax' },
-  { when: '2024', title: 'Backend engineer (contract)', org: 'Volomn' },
-  { when: '2023 to 2024', title: 'Senior software engineer (contract)', org: 'NHIA' },
-  { when: '2023 to 2024', title: 'Applied ML researcher (part-time)', org: 'SQE.io' },
-  { when: '2023 to 2024', title: 'Technical writer', org: 'Earthly' },
-  { when: '2022 to 2024', title: 'Founding software engineer', org: '1go Technologies' },
-  { when: '2019 to 2021', title: 'Python freelancer', org: 'Fiverr' },
-]
+import { roles, when } from '~/data/career'
 
 useSeoMeta({
   title: 'About | Yusuf Akinleye',
