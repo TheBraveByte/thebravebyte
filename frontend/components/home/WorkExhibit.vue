@@ -39,7 +39,7 @@
           </div>
         </div>
 
-        <!-- Video: a crash between two writes -->
+        <!-- Billing: a crash between two writes -->
         <div v-else-if="mode === 1" class="demo">
           <div class="choice" role="group" aria-label="How the two writes are made">
             <button type="button" :aria-pressed="atomic" @click="setAtomic(true)">One transaction</button>
@@ -51,7 +51,7 @@
           <p class="verdict" aria-live="polite">{{ crashVerdict }}</p>
           <div class="actions">
             <button type="button" class="primary" @click="crash">{{ crashStep === 'done' ? 'Crash it again' : 'Crash between writes' }}</button>
-            <OutLink :href="modes[1]!.href" :label="modes[1]!.link" class="out" />
+            <NuxtLink :to="modes[1]!.href" class="out inline-flex items-center gap-1.5">{{ modes[1]!.link }}<Icon name="lucide:arrow-right" class="arrow-r h-4 w-4" aria-hidden="true" /></NuxtLink>
           </div>
         </div>
 
@@ -86,8 +86,8 @@ const modes = [
     note: 'Simulation. No file is uploaded. Server ingress was still pending when the PR merged.',
   },
   {
-    tab: 'Video', kicker: 'Rixl / media pipeline', link: 'Read article', href: 'https://ayaacodes.hashnode.dev/river-postgres-video-pipeline',
-    deck: 'I put each rendition record and its encode job in one Postgres transaction. Try crashing it between the writes.',
+    tab: 'Billing', kicker: 'Rixl / Stripe events', link: 'What I owned at Rixl', href: '/work/rixl',
+    deck: 'I save each Stripe event and the job that handles it in one Postgres transaction. Try crashing it between the writes.',
     note: 'Simulation. No Rixl system is contacted.',
   },
   {
@@ -146,7 +146,7 @@ function setMethod(on: boolean) {
 const uploadStatus = computed(() => sent.value === SIZE ? 'Complete' : sending.value ? 'Uploading' : sent.value === 0 ? 'Ready' : 'Interrupted')
 const uploadAction = computed(() => sent.value === SIZE ? 'Replay' : sending.value ? 'Interrupt' : sent.value === 0 ? 'Start upload' : resumable.value ? 'Resume upload' : 'Start over')
 
-// Video
+// Billing
 const atomic = ref(true)
 const crashStep = ref<'idle' | 'first' | 'done'>('idle')
 function setAtomic(on: boolean) {
@@ -160,15 +160,15 @@ function crash() {
   timers.push(setTimeout(() => { crashStep.value = 'done' }, reduced.value ? 0 : 800))
 }
 const crashRows = computed(() => {
-  if (crashStep.value === 'idle') return [{ name: 'rendition row', state: 'waiting', tone: '' }, { name: 'encode job', state: 'waiting', tone: '' }]
-  if (crashStep.value === 'first') return [{ name: 'rendition row', state: 'written', tone: '' }, { name: 'encode job', state: 'process stopped', tone: 'bad' }]
+  if (crashStep.value === 'idle') return [{ name: 'stripe event', state: 'waiting', tone: '' }, { name: 'job', state: 'waiting', tone: '' }]
+  if (crashStep.value === 'first') return [{ name: 'stripe event', state: 'written', tone: '' }, { name: 'job', state: 'process stopped', tone: 'bad' }]
   return atomic.value
-    ? [{ name: 'rendition row', state: 'rolled back', tone: 'good' }, { name: 'encode job', state: 'never written', tone: 'good' }]
-    : [{ name: 'rendition row', state: 'orphaned', tone: 'bad' }, { name: 'encode job', state: 'missing', tone: 'bad' }]
+    ? [{ name: 'stripe event', state: 'rolled back', tone: 'good' }, { name: 'job', state: 'never written', tone: 'good' }]
+    : [{ name: 'stripe event', state: 'orphaned', tone: 'bad' }, { name: 'job', state: 'missing', tone: 'bad' }]
 })
 const crashVerdict = computed(() => crashStep.value !== 'done'
   ? (atomic.value ? 'BEGIN, two writes, COMMIT.' : 'Two separate commits.')
-  : atomic.value ? 'Nothing half-done is left behind. The step can run again.' : 'The row says there is work. No job will ever do it.')
+  : atomic.value ? 'Nothing half-done is left behind. Stripe sends the event again.' : 'The event is saved. No job will ever handle it.')
 
 // Payout
 const answers = [

@@ -59,8 +59,9 @@ where readers may not be engineers.
 - Digits for every number. Every number must be traceable to the
   engineering-contributions claim store; if it isn't, leave it out.
 - Name employers that are already listed publicly (Rixl, Paymax, Eazyfit). Describe
-  client projects by domain ("a remittance platform, client project"). Scholnet is
-  under NDA and never appears. Busha stays off every surface for now.
+  client projects by domain ("a remittance platform, client project"). Some work is
+  confidential and never appears. This repository is public, so those names are not listed
+  here either: ask before naming any company not already on the site.
 
 ## Paired examples
 

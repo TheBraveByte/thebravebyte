@@ -1,6 +1,6 @@
-// Every statement here was checked against the project's main branch on 2026-10-03
-// (commit counts author-filtered, features read in the code, not only in commit messages).
-// Add nothing that can't be shown the same way. Scholnet is under NDA and never appears.
+// Every statement here was checked against the project's main branch on 2026-10-03, and again
+// on 2026-12-24 (docs/portfolio-audit.md). Work that never merged doesn't count.
+// Add nothing that can't be shown the same way. Confidential clients never appear.
 // See docs/voice.md.
 
 export interface WorkLink { label: string, href: string }
@@ -62,11 +62,12 @@ export const work: WorkItem[] = [
       'Billing: checkout and subscriptions, usage meters, invoices, webhooks and plan quotas.',
       'Passkey sign-in, across the auth service, API and gateway.',
       'Authorization policies.',
-      'Canary releases, with metrics labelled by cohort so a canary can be judged before rollout.',
+      'The shared canary library, with metrics labelled by cohort so a canary can be judged before rollout.',
       'Request tracing across the services.',
       'Subtitle and audio tracks: upload, authoring and processing.',
       'The authentication layer every service uses to call another.',
-      'The move of the core services to gRPC, and all eight SDKs.',
+      'The move of the core services to gRPC, and the first version of all eight SDKs.',
+      'Video encoding split into short ranges that many workers share, so a failure repeats one range.',
     ],
     kind: 'experience',
     ownership: {
@@ -78,7 +79,7 @@ export const work: WorkItem[] = [
     years: '2025 to 2026',
     context: 'Employer, contract',
     role: 'Software engineer, backend',
-    duration: '16 months',
+    duration: '19 months',
     description: 'The largest contributor to the backend of a video and media platform, and owner of its billing and client authentication.',
     about: 'Rixl handles the media side of other products: uploading and delivering images and video, feeds, engagement analytics, accounts and billing. I was the largest contributor to the core API, auth, gateway and analytics services, and started all eight SDKs.',
     contribution: [
@@ -86,7 +87,7 @@ export const work: WorkItem[] = [
       'Wrote most of client-credentials auth and platform auth.',
       'Moved the core API, auth and analytics services to gRPC behind a REST gateway, and started all eight SDK repositories.',
     ],
-    impact: 'The billing and auth code I owned ships in Rixl\'s public API, 210 operations documented at docs.rixl.com.',
+    impact: 'The billing and auth code I owned ships in Rixl\'s public API, documented at developers.rixl.com.',
     risks: [
       { when: 'a transcoding job fails or stalls', then: 'renditions are claimed with row locks and retried with backoff, and a reconciler recovers uploads that stall.' },
       { when: 'the SDKs could drift from the API', then: 'the spec is generated from the service definitions, and every change regenerates all eight SDKs.' },
@@ -95,7 +96,7 @@ export const work: WorkItem[] = [
     stack: 'Go, gRPC, PostgreSQL, River, ClickHouse, FFmpeg',
     links: [
       { label: 'Go SDK', href: 'https://github.com/rixlhq/rixl-go' },
-      { label: 'API docs', href: 'https://docs.rixl.com' },
+      { label: 'API docs', href: 'https://developers.rixl.com/home' },
     ],
     media: { name: 'rixl', alt: 'The Rixl documentation home page', width: 2000, height: 1344, widths: [800, 1400, 2000] },
     note: 'explicit-work-not-polling',
@@ -111,7 +112,7 @@ export const work: WorkItem[] = [
       'The measurement engine that turns front, side and back photos into measurements.',
     ],
     kind: 'public',
-    status: 'Live',
+    status: 'On Google Play',
     ownership: {
       feature: 'Two-stage escrow payouts',
       chain: ['Design runbook', 'Data model and indexes', 'Release service', 'Paystack transfers', 'Tests', 'CI deploy', 'Structured logging'],
@@ -137,7 +138,6 @@ export const work: WorkItem[] = [
     ],
     stack: 'Go, chi, Python, MongoDB, Paystack, WebSockets',
     links: [
-      { label: 'Visit the website', href: 'https://www.eazyfitfashion.com' },
       { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.anonymous.eazyfit' },
     ],
     media: { name: 'eazyfit-site', alt: 'The Eazyfit website: custom outfits from verified stylists, with the app on three phones', width: 1400, height: 875, widths: [800, 1400] },

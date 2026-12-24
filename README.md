@@ -4,7 +4,7 @@ Backend software and platform engineer. I build reliable systems. Founder of [Fo
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="stats/card-dark.svg">
-  <img alt="Contributions and streaks over the last 12 months, and languages across all repositories: Go 69%, TypeScript 14%, Vue 7%, Python 3%." src="stats/card-light.svg" width="800">
+  <img alt="Contributions and streaks over the last 12 months, and languages across all repositories: mostly Go, then TypeScript, Vue and Python." src="stats/card-light.svg" width="800">
 </picture>
 
 [Website](https://yusuf.foldlabs.pro) · [LinkedIn](https://www.linkedin.com/in/yusuf-akinleye-bb35981b4/) · [Hashnode](https://ayaacodes.hashnode.dev) · [Email](mailto:ayaaakinleye@gmail.com)
