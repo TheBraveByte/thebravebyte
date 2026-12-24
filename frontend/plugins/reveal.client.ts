@@ -53,5 +53,5 @@ export default defineNuxtPlugin((nuxtApp) => {
     }
   })
   // Scroll restoration on back/forward can land after the new page renders.
-  nuxtApp.hook('page:finish', () => requestAnimationFrame(() => scan(document)))
+  nuxtApp.hook('page:finish', () => { requestAnimationFrame(() => scan(document)) })
 })

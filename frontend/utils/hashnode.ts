@@ -18,14 +18,14 @@ function excerpt(text: string, max = 170) {
   // The feed's brief starts with the article's first heading when it has one: a short
   // first line with no closing punctuation. Skip it.
   const lines = text.replace(/<[^>]+>/g, ' ').trim().split('\n')
-  if (lines.length > 1 && lines[0].length < 60 && !/[.!?:"]$/.test(lines[0].trim())) lines.shift()
+  if (lines.length > 1 && lines[0]!.length < 60 && !/[.!?:"]$/.test(lines[0]!.trim())) lines.shift()
   const plain = lines.join(' ').replace(/\s+/g, ' ').trim()
   if (plain.length <= max) return plain
   return `${plain.slice(0, plain.lastIndexOf(' ', max)).replace(/[,.;:]$/, '')}…`
 }
 
 export function parseFeed(xml: string): Article[] {
-  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item]) => ({
+  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item = '']) => ({
     title: tag(item, 'title'),
     excerpt: excerpt(tag(item, 'description')),
     date: new Date(tag(item, 'pubDate')).toISOString(),

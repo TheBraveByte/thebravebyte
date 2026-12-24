@@ -80,7 +80,7 @@ const route = useRoute()
 const item = findWork(String(route.params.slug))
 if (!item) throw createError({ statusCode: 404, statusMessage: 'Not found', fatal: true })
 
-const next = work[(work.findIndex(w => w.slug === item.slug) + 1) % work.length]
+const next = work[(work.findIndex(w => w.slug === item.slug) + 1) % work.length]!
 const noteTitle = item.note ? findNote(item.note)?.title : ''
 
 const facts = [

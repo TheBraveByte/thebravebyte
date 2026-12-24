@@ -26,7 +26,7 @@ function parse(slug: string, raw: string): Note {
   const titleLine = lines.findIndex(l => l.startsWith('# '))
   const title = lines[titleLine]?.slice(2).trim() ?? slug
   const contextLine = lines.findIndex((l, i) => i > titleLine && /^\*[^*].*\*$/.test(l.trim()))
-  const context = contextLine >= 0 ? lines[contextLine].trim().slice(1, -1) : ''
+  const context = contextLine >= 0 ? lines[contextLine]!.trim().slice(1, -1) : ''
   // Drop the title and the italic context line; the page renders them itself.
   // Keep the rest, including the "Longer write-up" link where a note has one.
   const body = lines
@@ -36,7 +36,7 @@ function parse(slug: string, raw: string): Note {
     .trim()
   const learned = raw.split(/^### What I learned\s*$/m)[1]?.trim().replace(/\s+/g, ' ') ?? ''
   const lesson = learned.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? learned
-  return { slug, title, context, body, lesson, short: title.split(':')[0], date: published[slug] ?? '2026-10-03' }
+  return { slug, title, context, body, lesson, short: title.split(':')[0]!, date: published[slug] ?? '2026-10-03' }
 }
 
 export const notes: Note[] = Object.entries(files)
