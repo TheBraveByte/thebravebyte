@@ -36,5 +36,7 @@ const groups = [
 useSeoMeta({
   title: 'Work | Yusuf Akinleye',
   description: 'Backend systems built for the moment things go wrong: payments, ledgers, media pipelines and compliance.',
+  ogTitle: 'Work | Yusuf Akinleye',
+  ogDescription: 'Backend systems built for the moment things go wrong: payments, ledgers, media pipelines and compliance.',
 })
 </script>

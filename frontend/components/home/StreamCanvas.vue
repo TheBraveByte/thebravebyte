@@ -134,7 +134,7 @@ let io: IntersectionObserver | undefined
 let ro: ResizeObserver | undefined
 onMounted(() => {
   ctx = canvas.value!.getContext('2d')
-  io = new IntersectionObserver(([e]) => { onScreen = !!e?.isIntersecting; restart() })
+  io = new IntersectionObserver((es) => { onScreen = !!es.at(-1)?.isIntersecting; restart() })
   io.observe(canvas.value!)
   ro = new ResizeObserver(() => { if (!frame) restart() })
   ro.observe(canvas.value!)

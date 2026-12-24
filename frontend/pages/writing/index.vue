@@ -30,9 +30,9 @@
               <span class="mt-1 block text-text group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{{ a.title }}</span>
               <span class="mt-1 block text-[16px] leading-snug text-text-secondary">{{ a.excerpt }}</span>
               <span class="mt-2 inline-flex items-center gap-1.5 font-mono text-[14px] text-text-muted group-hover:text-text">
-                <Icon name="simple-icons:hashnode" class="h-3 w-3" aria-hidden="true" />
+                <Icon name="simple-icons:hashnode" class="h-3.5 w-3.5" aria-hidden="true" />
                 Read on Hashnode
-                <Icon name="lucide:arrow-up-right" class="arrow-ur h-3 w-3" aria-hidden="true" />
+                <Icon name="lucide:arrow-up-right" class="arrow-ur h-3.5 w-3.5" aria-hidden="true" />
               </span>
             </a>
           </li>
@@ -54,17 +54,19 @@ import { HASHNODE_BLOG, parseFeed, type Article } from '~/utils/hashnode'
 // Hashnode post shows up here without a redeploy.
 const { data } = await useAsyncData<Article[]>('hashnode', async () => {
   try {
-    return parseFeed(await $fetch<string>(`${HASHNODE_BLOG}/rss.xml`, { responseType: 'text' }))
+    return parseFeed(await $fetch<string>(`${HASHNODE_BLOG}/rss.xml`, { responseType: 'text', timeout: 8000, retry: 3, retryDelay: 500 }))
   } catch {
     return []
   }
 }, { default: () => [] })
 const articles = computed(() => data.value ?? [])
 
-const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 
 useSeoMeta({
   title: 'Writing | Yusuf Akinleye',
   description: 'Engineering notes and articles on Go and backend systems.',
+  ogTitle: 'Writing | Yusuf Akinleye',
+  ogDescription: 'Engineering notes and articles on Go and backend systems.',
 })
 </script>

@@ -46,6 +46,17 @@ export default defineNuxtPlugin((nuxtApp) => {
     scan(document)
     mo.observe(document.body, { childList: true, subtree: true })
   })
+  // Smooth scrolling is for anchors within a page. A new page starts at its top at once.
+  let settle: ReturnType<typeof setTimeout> | undefined
+  useRouter().beforeEach((to, from) => {
+    if (to.path === from.path) return
+    clearTimeout(settle)
+    root.classList.add('is-changing')
+  })
+  nuxtApp.hook('page:finish', () => {
+    clearTimeout(settle)
+    settle = setTimeout(() => root.classList.remove('is-changing'), 600)
+  })
   nuxtApp.hook('page:start', () => {
     if (!navigated) {
       navigated = true

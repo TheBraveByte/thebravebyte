@@ -2,7 +2,7 @@
   <div>
     <div class="head">
       <h2 id="path" class="section-title">The path so far</h2>
-      <button v-if="!reduced" type="button" class="play" :aria-pressed="playing" @click="toggle">
+      <button v-if="!reduced" type="button" class="play" @click="toggle">
         <Icon :name="playing ? 'lucide:pause' : 'lucide:play'" class="h-4 w-4" aria-hidden="true" />{{ playing ? 'Pause' : 'Play the years' }}
       </button>
     </div>
@@ -56,6 +56,7 @@ function toggle() {
     } else year.value = (year.value ?? first) + 1
   }, 1300)
 }
+watch(reduced, on => { if (on) stop() })
 onBeforeUnmount(stop)
 </script>
 

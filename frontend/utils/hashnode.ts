@@ -24,11 +24,14 @@ function excerpt(text: string, max = 170) {
   return `${plain.slice(0, plain.lastIndexOf(' ', max)).replace(/[,.;:]$/, '')}…`
 }
 
+// An item with an unreadable date is skipped; it must not take the whole list down.
+const isoDate = (s: string) => Number.isNaN(Date.parse(s)) ? '' : new Date(s).toISOString()
+
 export function parseFeed(xml: string): Article[] {
   return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item = '']) => ({
     title: tag(item, 'title'),
     excerpt: excerpt(tag(item, 'description')),
-    date: new Date(tag(item, 'pubDate')).toISOString(),
+    date: isoDate(tag(item, 'pubDate')),
     href: tag(item, 'link'),
-  })).filter(a => a.title && a.href.startsWith(HASHNODE_BLOG))
+  })).filter(a => a.title && a.date && a.href.startsWith(HASHNODE_BLOG))
 }

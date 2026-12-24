@@ -17,6 +17,6 @@
 
 <script setup lang="ts">
 import type { NuxtError } from '#app'
-defineProps<{ error: NuxtError }>()
-useSeoMeta({ title: 'Not found | Yusuf Akinleye', robots: 'noindex' })
+const props = defineProps<{ error: NuxtError }>()
+useSeoMeta({ title: `${props.error?.statusCode === 404 ? 'Not found' : 'Something went wrong'} | Yusuf Akinleye`, robots: 'noindex' })
 </script>

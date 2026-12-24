@@ -5,7 +5,7 @@
       <span class="hidden font-sans text-[15px] font-semibold sm:inline" aria-hidden="true">Yusuf Akinleye</span>
     </NuxtLink>
     <nav aria-label="Main" class="flex items-center gap-3 font-mono text-[13px] text-text-secondary min-[380px]:gap-4 min-[380px]:text-[14px] md:gap-5">
-      <NuxtLink v-for="item in navItems" :key="item.to" :to="item.to" class="nav-link py-3 hover:text-text">{{ item.label }}</NuxtLink>
+      <NuxtLink v-for="item in navItems" :key="item.to" :to="item.to" :class="{ 'is-active': route.path.startsWith(item.to) }" class="py-3 hover:text-text">{{ item.label }}</NuxtLink>
       <!-- A plain anchor: a router link to a hash on "/" would read as active on the home page. -->
       <a href="/#contact" class="py-3 hover:text-text">Contact</a>
       <button
@@ -21,6 +21,7 @@
 </template>
 
 <script setup lang="ts">
+const route = useRoute()
 const colorMode = useColorMode()
 const mounted = ref(false)
 onMounted(() => { mounted.value = true })
@@ -37,5 +38,5 @@ const navItems = [
 
 <style scoped>
 .site-header { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--color-border); background: color-mix(in srgb, var(--color-bg) 86%, transparent); backdrop-filter: blur(14px); }
-.nav-link.router-link-active { color: var(--color-text); }
+.is-active { color: var(--color-text); }
 </style>

@@ -56,6 +56,8 @@ import { roles, when } from '~/data/career'
 useSeoMeta({
   title: 'About | Yusuf Akinleye',
   description: 'For startups and businesses, I build the part of a product people never see, and I build it to hold up when things go wrong.',
+  ogTitle: 'About | Yusuf Akinleye',
+  ogDescription: 'For startups and businesses, I build the part of a product people never see, and I build it to hold up when things go wrong.',
 })
 </script>
 
