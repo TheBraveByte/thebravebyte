@@ -2,13 +2,16 @@
   <div class="markdown-body" v-html="html" />
 </template>
 
-<script setup lang="ts">
+<script lang="ts">
 import { marked } from 'marked'
 import { gfmHeadingId } from 'marked-gfm-heading-id'
 
 // Renders the engineering notes in stories/, which are plain prose: no code, no diagrams.
+// Registered once, not once per note.
 marked.use(gfmHeadingId())
+</script>
 
+<script setup lang="ts">
 const props = defineProps<{ content: string }>()
 const html = computed(() => marked.parse(props.content) as string)
 </script>

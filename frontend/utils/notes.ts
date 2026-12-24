@@ -32,9 +32,8 @@ function parse(slug: string, raw: string): Note {
   const body = lines
     .filter((_, i) => i !== titleLine && i !== contextLine)
     .join('\n')
-    .replace(/\(https:\/\/thebravebyte\.pages\.dev(\/[^)]*)\)/g, '($1)')
     .trim()
-  const learned = raw.split(/^### What I learned\s*$/m)[1]?.trim().replace(/\s+/g, ' ') ?? ''
+  const learned = raw.split(/^## What I learned\s*$/m)[1]?.trim().replace(/\s+/g, ' ') ?? ''
   const lesson = learned.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? learned
   return { slug, title, context, body, lesson, short: title.split(':')[0]!, date: published[slug] ?? '2026-10-03' }
 }

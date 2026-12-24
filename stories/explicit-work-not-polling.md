@@ -2,30 +2,30 @@
 
 *Rixl, video platform, December 2025 to July 2026. Go, PostgreSQL, River.*
 
-### Problem
+## Problem
 
 Uploaded videos waited for a timer-driven job to find them, and failed renditions
 had no structured way back into the pipeline. Work that went wrong tended to stay
 wrong until someone noticed.
 
-### Context
+## Context
 
 Each upload is preprocessed, encoded into several renditions and packaged for
 streaming. The platform ran on one Postgres database with a small team.
 
-### Decision
+## Decision
 
 Treat each step as explicit work with a home in the database: queue it when the
 event happens, record failures on the row, and give stalled work a way back.
 
-### Trade-offs
+## Trade-offs
 
 A dedicated message broker scales workers further, but it is another system to run.
 River keeps its queue in the same Postgres the application already uses, so jobs
 survive restarts and there is nothing new to operate. The cost is that Postgres
 carries both application data and job orchestration.
 
-### Implementation
+## Implementation
 
 - Failed renditions retry with exponential backoff, and the retry count and next
   attempt time are stored on the row, where they can be queried.
@@ -37,12 +37,12 @@ carries both application data and job orchestration.
 - Renditions are claimed with `FOR UPDATE SKIP LOCKED`, so two workers never take
   the same one.
 
-### Result
+## Result
 
 Work starts when an upload finishes, failures carry their own retry schedule, and
 stalled uploads recover without anyone stepping in.
 
-### What I learned
+## What I learned
 
 Model a pipeline as explicit work, not periodic discovery: a job that exists as a
 row can be retried, inspected and recovered; a job that only exists when a timer
