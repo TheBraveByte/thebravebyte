@@ -85,15 +85,13 @@ pull requests and code, not with a CV alone.
 
 Verified in code, commits or merged pull requests: largest contributor to four Rixl services by
 commits, billing and client authentication, resumable uploads in the Go SDK, 70/30 escrow, babit,
-bloom-parser's 11 formats, the Paymax consolidation, sole engineer on the remittance platform.
+bloom-parser's 11 formats, the Paymax consolidation, sole engineer on the remittance ledger.
 
 Unverified, and left as they were:
 
-- Paymax: team size, "one of the two largest contributors", domains owned.
-- Four of the five private client systems, and the browser agent.
+- Four of the five private client systems, and the browser agent. The parcel platform is verified.
 - Dates and titles for FoldLabs, Volomn, NHIA, SQE.io, 1go Technologies and Fiverr; the degree dates.
 - "Principal backend engineer" as a title at Eazyfit, and its award.
-- The note "Explicit work, not polling": the API queues the job, but the worker that picks it up was not found.
 - The linked Hashnode article on Rixl's video pipeline describes the unmerged design from item 2. It lives on Hashnode and only its author can edit it.
 
 ## Type and fonts
@@ -113,3 +111,27 @@ weights are used now. Page titles are 32px on every inner page. Rendering was ch
 
 "Rekizel UI" was read as Rixl UI, `@rixl/ui`. The assessment and the comparison with the Rixl
 dashboard's Bento library are in [DESIGN.md](DESIGN.md). ClickUp itself could not be opened.
+
+## Second pass: experience and ownership
+
+The owner confirmed each relationship on 24 December 2026. The work itself was checked against
+commits, `git blame` on main branches, and merged pull requests.
+
+| Entry | Relationship | What the evidence shows | Change |
+|---|---|---|---|
+| Rixl | Current | Wrote the chunk planner, splitter, encoder and assembler, and the queue queries behind them, all merged in December 2026. The wider pipeline is shared with a teammate | Present tense, video work listed first |
+| Paymax | Part-time | Largest author in the first codebase, out of 23 author emails. All commits in transport and project management, nearly all in delivery, medical and elections. Returned in September 2026 | Marked part-time, return added |
+| FoldLabs | Founder | Its own brief says every project shown is a concept project | "For clients" removed |
+| Remittance ledger | Independent, private | Sole author. Holds, replay and failure cases have tests | Moved out of client work, given its own page |
+| Parcel delivery platform | Client | Sole author, ongoing | One line, no detail |
+
+**Corrected:** the note "Explicit work, not polling" described a queue design that never merged. The
+merged video workers do ask for work on a timer. "One range, one retry" replaces it, and the old
+address redirects. The Video demo is back, on the merged design, and the Billing demo's claim moved
+to the Rixl page.
+
+**Still open**
+
+- FoldLabs' brand sheet says the name is "foldlab", lowercase. The site keeps "FoldLabs", which matches the domain and the owner's usage.
+- Whether Rixl is a contract or a permanent role. The site says contract, as before.
+- ClickUp was not read. Nothing here relies on it.

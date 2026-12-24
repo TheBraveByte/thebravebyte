@@ -26,7 +26,7 @@ Flat. Everything is one click from home.
 
 ```
 /                     Home: intro, selected work, bento grid, career path, contact
-/work                 Public work, then experience
+/work                 Public work, experience, then independent private work
 /work/[slug]          One case study
 /writing              Engineering notes, plus articles listed from Hashnode
 /writing/[slug]       One note (articles open on Hashnode)
