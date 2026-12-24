@@ -42,13 +42,24 @@ on a phone.
 - Three layouts only: copy above, artefact above, side by side.
 - Filtering dims; it never reflows the wide layout.
 
-References: Stripe (split rhythm, a working piece of product in each tile) and Linear (a bright
-statement turned by a quiet second half).
+- Reading order and visual order match, and a tile reserves its space before its image loads.
+
+References: Stripe (split rhythm, a working piece of product in each tile), Linear (a bright
+statement turned by a quiet second half) and the Bento media library in Rixl's dashboard (rows
+keep their order, a pair stacks beside a taller tile, nothing jumps when media arrives).
+
+## Rixl UI
+
+Assessed on 24 December 2026 and not installed. `@rixl/ui` 0.12 is a React library built on
+Base UI, and this site is Vue: using it would add React for a handful of buttons. Its Tailwind
+preset would also replace the site's radii, shadows and easing with Rixl's product branding.
+What carries over is already the practice here: tokens instead of hard-coded values, a `.dark`
+class, and `color-scheme` set with the theme.
 
 ## Motion
 
 A state change moves; nothing moves to decorate, except the exhibit artwork, which can be paused
-and stops off screen. Tiles rise in once. Pages cross-fade in 130ms. Everything is off under
+and stops off screen. Diagram flows run three times, then stop. Tiles rise in once. Pages cross-fade in 130ms. Everything is off under
 `prefers-reduced-motion`.
 
 ## Mark and motion (2026-10-03)

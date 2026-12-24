@@ -25,16 +25,17 @@ inside work and writing.
 Flat. Everything is one click from home.
 
 ```
-/                     Home: intro, selected work, recent writing, contact
-/work                 All projects, grouped: products I own · client and employer work
+/                     Home: intro, selected work, bento grid, career path, contact
+/work                 Public work, then experience
+/work/[slug]          One case study
 /writing              Engineering notes, plus articles listed from Hashnode
 /writing/[slug]       One note (articles open on Hashnode)
-/about                Short bio, timeline, CV download
+/about                Short bio, roles, education
 ```
 
 Removed: `/process` (its useful content moves into `/work` entries and notes),
 `/blog` and `/article/[slug]` (renamed, see redirects), `/cv` (merged into
-`/about` with a PDF link).
+`/about`; there is no CV download).
 
 Articles live on Hashnode (ayaacodes.hashnode.dev), the only article CMS. The site
 reads the blog's RSS feed and links straight to each post; the old Go/Mongo CMS and
@@ -51,22 +52,22 @@ its admin were removed on 2026-10-03.
 
 ## Navigation
 
-- **Primary:** Work · Writing · About. Three items; the name links home.
+- **Primary:** Work · Writing · About · Contact. Contact goes to the home page's last section; the name links home.
 - **Utility:** theme toggle. Search is dropped: with about ten pages, it adds
   chrome without helping anyone find anything.
 - **Footer:** email, GitHub, LinkedIn, Hashnode, with brand icons. One line.
-- **FoldLabs:** one quiet link under the home intro, "Building with FoldLabs".
+- **FoldLabs:** one link, on About.
 - No breadcrumbs; the hierarchy is never more than two levels deep.
 
 ## Content types and metadata
 
 | Type | Source | Fields |
 |---|---|---|
-| Project | `data/projects.ts` in the repo | name, year, one-line summary, what I did, stack, links (repo/demo), visibility (public / private / client), group |
-| Engineering note | `stories/*.md` in the repo | title, context line, the seven-part body |
-| Article | CMS (Mongo via the Go API) | existing fields |
+| Project | `data/work.ts` in the repo | see the `WorkItem` type; private client work is a separate list with no names |
+| Engineering note | `stories/*.md` in the repo | title, context line, seven sections |
+| Article | Hashnode RSS feed, refreshed hourly | title, date, excerpt, link |
 
-Writing merges notes and CMS articles into one list sorted by date. No
+Writing lists notes first, then articles by date. No
 categories or tags: with fewer than twenty pieces, they would be empty
 scaffolding. Revisit at around twenty.
 
@@ -83,17 +84,15 @@ scaffolding. Revisit at around twenty.
 
 - **GitHub profile:** same selected work, same notes. The README links here for
   the longer write-ups.
-- **foldlabs.pro:** linked from the intro and the footer as "where I take on
-  client work". The site does not sell services.
-- **Hashnode:** not linked until it is confirmed reachable; its posts can be
-  re-published under `/writing`.
+- **foldlabs.pro:** linked from About. The site does not sell services.
+- **Hashnode:** where articles live. Linked from Writing and the footer.
 
 ## Content rules
 
 Every fact and figure must exist in the engineering-contributions claim store.
 Not supported, so removed: "2,100+ concurrent users", "ten-feature model",
-"nightly reconciliation against Stripe". Status lines follow LinkedIn: no "Open
-to work". Copy follows [voice.md](voice.md).
+"nightly reconciliation against Stripe". The home page says "available for
+roles and contract work"; keep LinkedIn in step with it. Copy follows [voice.md](voice.md).
 
 ## Gaps
 

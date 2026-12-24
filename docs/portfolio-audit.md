@@ -1,7 +1,7 @@
 # Portfolio audit, 24 December 2026
 
-Findings recorded before anything was changed, on commit `68ef79c`. The result of each one is in
-the last column. **Fixed** means corrected and retested. **Open** means verified but not fixed.
+Findings were committed before anything was changed (against `68ef79c`); the last column was
+filled in afterwards. **Fixed** means corrected and retested. **Open** means verified but not fixed.
 **Unverified** means it could not be checked from here.
 
 How it was checked: every tracked file read; 13 routes, 5 redirects and every link requested; 8 pages
@@ -13,52 +13,52 @@ pull requests and code, not with a CV alone.
 | # | Finding | Where | Result |
 |---|---|---|---|
 | 1 | The site's own address does not load. Cloudflare reaches Vercel over plain HTTP, Vercel answers "use HTTPS", and Cloudflare returns that to the visitor forever. Vercel itself answers 200 over HTTPS. Every `foldlabs.pro` host tested is affected | Cloudflare SSL/TLS mode for `foldlabs.pro` | Open: owner's Cloudflare account. Set the mode to Full (strict) |
-| 2 | The Video exhibit said "I put each rendition record and its encode job in one Postgres transaction". That pull request was closed without merging | `WorkExhibit.vue` | Pending |
-| 3 | Public files name a client in the same sentence that says it is confidential | `docs/voice.md`, `data/work.ts` | Pending |
+| 2 | The Video exhibit said "I put each rendition record and its encode job in one Postgres transaction". That pull request was closed without merging | `WorkExhibit.vue` | **Fixed.** Replaced with the Stripe event inbox: same idea, his commits, merged |
+| 3 | Public files name a client in the same sentence that says it is confidential | `docs/voice.md`, `data/work.ts` | **Fixed** in the current files. Open: `main` and git history still have them |
 
 ## High
 
 | # | Finding | Where | Result |
 |---|---|---|---|
-| 4 | "Paid once, even if asked twice" promises more than the code does. The guard stops a second payout being recorded; a crash between transfer and record could still pay twice | `index.vue`, `BentoEscrow.vue` | Pending |
-| 5 | "Owned" canary releases and all eight SDKs. Commits show the shared canary library and the start of all eight; colleagues did the rollout setup and now lead several SDKs | `data/work.ts` | Pending |
-| 6 | "16 months" at Rixl and "210 operations" were right in October. Commits now span 19 months and the spec has 238 operations | `data/work.ts`, `index.vue` | Pending |
-| 7 | The Eazyfit website link is dead: the domain has no DNS records. Google Play works | `data/work.ts` | Pending |
-| 8 | One failed Hashnode request, or one bad date, empties the article list for up to an hour | `writing/index.vue`, `utils/hashnode.ts` | Pending |
-| 9 | The babit tile reserves no space on tablets, so the page jumps when its screenshot loads | `index.vue` | Pending |
-| 10 | Going to another page from partway down animates the scroll to the top | `tailwind.css`, no router options | Pending |
-| 11 | Two diagrams animate forever with no way to stop them (WCAG 2.2.2) | `BentoSdks.vue`, `PipelineDiagram.vue` | Pending |
-| 12 | 39 packages in the install tree have published security advisories, 8 critical, mostly in build tools | `package-lock.json` | Pending |
+| 4 | "Paid once, even if asked twice" promises more than the code does. The guard stops a second payout being recorded; a crash between transfer and record could still pay twice | `index.vue`, `BentoEscrow.vue` | **Fixed.** Now "A repeated event, one payout record" |
+| 5 | "Owned" canary releases and all eight SDKs. Commits show the shared canary library and the start of all eight; colleagues did the rollout setup and now lead several SDKs | `data/work.ts` | **Fixed.** Narrowed to what the commits show |
+| 6 | "16 months" at Rixl and "210 operations" were right in October. Commits now span 19 months and the spec has 238 operations | `data/work.ts`, `index.vue` | **Fixed.** 19 months; the operation count is gone so it cannot go stale |
+| 7 | The Eazyfit website link is dead: the domain has no DNS records. Google Play works | `data/work.ts` | **Fixed.** Link removed, badge now "On Google Play". Open: the domain itself |
+| 8 | One failed Hashnode request, or one bad date, empties the article list for up to an hour | `writing/index.vue`, `utils/hashnode.ts` | **Fixed** in part. Retries three times and skips a bad item. Open: a longer outage still shows the fallback message |
+| 9 | The babit tile reserves no space on tablets, so the page jumps when its screenshot loads | `index.vue` | **Fixed.** Same height before and after the image loads |
+| 10 | Going to another page from partway down animates the scroll to the top | `tailwind.css`, no router options | **Fixed.** A new page starts at the top at once |
+| 11 | Two diagrams animate forever with no way to stop them (WCAG 2.2.2) | `BentoSdks.vue`, `PipelineDiagram.vue` | **Fixed.** Three passes once on screen, then still |
+| 12 | 39 packages in the install tree have published security advisories, 8 critical, mostly in build tools | `package-lock.json` | **Fixed** in part. 39 down to 10 (none critical), within existing version ranges |
 
 ## Medium
 
 | # | Finding | Where | Result |
 |---|---|---|---|
-| 13 | On phones, each case-study label sits closer to the value above than to its own | `work/[slug].vue` | Pending |
-| 14 | Diagram labels shrink to about 5 to 8px on phones | `BentoSdks.vue`, `PipelineDiagram.vue` | Pending |
-| 15 | Article dates depend on the reader's time zone, so server and browser can disagree | `writing/index.vue` | Pending |
-| 16 | The menu does not mark its section on case-study and note pages | `TheHeader.vue` | Pending |
-| 17 | Anchors on inner pages land under the sticky header | `tailwind.css` | Pending |
-| 18 | After filtering on a phone, "How I use AI" links to a hidden tile | `index.vue` | Pending |
-| 19 | Notes jump from h1 to h3 | `stories/*.md` | Pending |
-| 20 | Page changes are not announced to screen readers; the play button reads "Pause, pressed" | `app.vue`, `CareerPath.vue` | Pending |
-| 21 | Dark theme never sets `color-scheme`, so scrollbars stay light | `tailwind.css` | Pending |
-| 22 | Work, Writing and About share the home page's social title; server errors are titled "Not found" | pages, `error.vue` | Pending |
-| 23 | Weight 550 is requested but not declared, so browsers use 600 | `index.vue` | Pending |
-| 24 | `tailwind.config.ts` is never loaded; unused classes, tokens, data fields and 8 image files | several | Pending |
-| 25 | `information-architecture.md` describes groups, a CV and a CMS that no longer exist | docs | Pending |
+| 13 | On phones, each case-study label sits closer to the value above than to its own | `work/[slug].vue` | **Fixed** |
+| 14 | Diagram labels shrink to about 5 to 8px on phones | `BentoSdks.vue`, `PipelineDiagram.vue` | **Fixed.** Redrawn for narrow screens: 9px or more at 375px wide |
+| 15 | Article dates depend on the reader's time zone, so server and browser can disagree | `writing/index.vue` | **Fixed** |
+| 16 | The menu does not mark its section on case-study and note pages | `TheHeader.vue` | **Fixed** |
+| 17 | Anchors on inner pages land under the sticky header | `tailwind.css` | **Fixed** |
+| 18 | After filtering on a phone, "How I use AI" links to a hidden tile | `index.vue` | **Fixed** |
+| 19 | Notes jump from h1 to h3 | `stories/*.md` | **Fixed** |
+| 20 | Page changes are not announced to screen readers; the play button reads "Pause, pressed" | `app.vue`, `CareerPath.vue` | **Fixed** |
+| 21 | Dark theme never sets `color-scheme`, so scrollbars stay light | `tailwind.css` | **Fixed** |
+| 22 | Work, Writing and About share the home page's social title; server errors are titled "Not found" | pages, `error.vue` | **Fixed** |
+| 23 | Weight 550 is requested but not declared, so browsers use 600 | `index.vue` | **Fixed** |
+| 24 | `tailwind.config.ts` is never loaded; unused classes, tokens, data fields and 8 image files | several | **Fixed**, except unused text fields in `data/work.ts`, kept as a record of checked claims |
+| 25 | `information-architecture.md` describes groups, a CV and a CMS that no longer exist | docs | **Fixed** |
 
 ## Low
 
 | # | Finding | Result |
 |---|---|---|
-| 26 | Button and segmented-control styles are copied between components | Pending |
-| 27 | The Telegram note links to the old `pages.dev` site, still live | Pending |
-| 28 | Manifest and favicon use the previous colours | Pending |
-| 29 | "API docs" goes through two redirects | Pending |
-| 30 | No type-check script; no linter or tests | Pending |
-| 31 | Career playback can stay on if reduced motion is switched on midway | Pending |
-| 32 | `og.png` has the previous type and colours | Pending |
+| 26 | Button and segmented-control styles are copied between components | **Fixed** for buttons. The two segmented controls stay separate: one is a tab list, one a toggle |
+| 27 | The Telegram note links to the old `pages.dev` site, still live | **Fixed.** Links to Hashnode. Open: the old site is still online |
+| 28 | Manifest and favicon use the previous colours | **Fixed** for the manifest and SVG icon. Open: PNG icons |
+| 29 | "API docs" goes through two redirects | **Fixed** |
+| 30 | No type-check script; no linter or tests | **Fixed** for types (`npm run typecheck`). Open: no linter or tests |
+| 31 | Career playback can stay on if reduced motion is switched on midway | **Fixed** |
+| 32 | `og.png` has the previous type and colours | **Fixed** |
 
 ## Already correct
 
@@ -68,3 +68,48 @@ pull requests and code, not with a CV alone.
 - Fonts are self-hosted variable files with `swap`; layout shift from loading is 0.016 or less.
 - axe reported no violations on the pages tested.
 - Home is 1184px wide and reading pages 840px, on purpose.
+
+## Routes and links
+
+| Address | Result |
+|---|---|
+| `/`, `/work`, `/writing`, `/about`, 5 case studies, 4 notes | 200, directly and on refresh |
+| `/blog`, `/cv`, `/process`, `/article/*`, two old `/writing/*` | Redirect as intended, checked on the live Vercel address |
+| Unknown addresses | 404 with links back |
+| `/work/` with a trailing slash | 200, with the canonical link pointing to the version without it |
+| GitHub, Hashnode, Earthly, Rixl, babit, bloom-parser, Google Play, Zig | 200 |
+| LinkedIn | Unverified: it refuses automated requests |
+| `foldlabs.pro`, `yusuf.foldlabs.pro` | Broken, item 1 |
+
+## Claims
+
+Verified in code, commits or merged pull requests: largest contributor to four Rixl services by
+commits, billing and client authentication, resumable uploads in the Go SDK, 70/30 escrow, babit,
+bloom-parser's 11 formats, the Paymax consolidation, sole engineer on the remittance platform.
+
+Unverified, and left as they were:
+
+- Paymax: team size, "one of the two largest contributors", domains owned.
+- Four of the five private client systems, and the browser agent.
+- Dates and titles for FoldLabs, Volomn, NHIA, SQE.io, 1go Technologies and Fiverr; the degree dates.
+- "Principal backend engineer" as a title at Eazyfit, and its award.
+- The note "Explicit work, not polling": the API queues the job, but the worker that picks it up was not found.
+- The linked Hashnode article on Rixl's video pipeline describes the unmerged design from item 2. It lives on Hashnode and only its author can edit it.
+
+## Type and fonts
+
+Instrument Sans and IBM Plex Mono are kept. Both are self-hosted with system fallbacks. Only declared
+weights are used now. Page titles are 32px on every inner page. Rendering was checked in Chrome only.
+
+## Responsive, accessibility and performance
+
+- 8 pages at 12 sizes (320, 360, 390, 430, 768, 844 landscape, 1024, 1180, 1280, 1440, 1920, 2560): no overflow or spill. Home at 9 widths: no overlapping tiles.
+- axe: no violations on home (dark, light, phone), work, a case study, writing and about. Tabs work by keyboard, content shows without JavaScript, and motion stops under reduced motion.
+- On a throttled connection (1.6 Mbps, 150 ms): largest paint 0.9 to 1.5s, down from 3.4s on case studies. Layout shift 0.016 or less.
+- Build and type check pass.
+- Not tested: Safari, Firefox, real phones or a screen reader.
+
+## Rixl UI and the Bento reference
+
+"Rekizel UI" was read as Rixl UI, `@rixl/ui`. The assessment and the comparison with the Rixl
+dashboard's Bento library are in [DESIGN.md](DESIGN.md). ClickUp itself could not be opened.

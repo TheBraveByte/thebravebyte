@@ -15,7 +15,7 @@ build in `frontend/` did about each gap.
 
 | Gap in the prototype | Done |
 |---|---|
-| Two near-equal columns of cards, each with a decorative line drawing | A composed grid: 2/3 + 1/3, flipped, thirds beside a tall column, flipped again. Every tile shows the thing itself: a real receipt, a working escrow, a before and after |
+| Two near-equal columns of cards, each with a decorative line drawing | A composed grid: 2/3 + 1/3, flipped, thirds beside a tall column, then flipped again. Every tile shows the thing itself: a real receipt, a working escrow, a before and after |
 | Choosing a filter rebuilt the grid, so the layout fell apart | Filters dim what doesn't match and the composition holds. On a phone, tiles that don't match are hidden |
 | Project detail lived in pop-ups with no URL | Tiles with a case study link to its page, so work can be shared and indexed |
 | No portrait, developer stories, availability, GitHub or Hashnode links | All present, from `main` |
@@ -33,11 +33,6 @@ build in `frontend/` did about each gap.
 - FoldLabs concept pages: their links don't load while the domain redirects to itself.
 - Claims that disagree with `frontend/data/work.ts`. The site's checked data wins, so Eazyfit is "principal backend engineer".
 
-## Not done
+## Still open
 
-- **ClickUp.** The brief asks for the grid to follow references there. They could not be reached
-  when this was built, so the grid follows Stripe and Linear instead and still needs checking
-  against those references.
-- **Social image.** `og.png` still has the previous type and colours.
-- **Domains.** `yusuf.foldlabs.pro`, the canonical URL, and `foldlabs.pro` redirect to themselves.
-  `eazyfitfashion.com` has no DNS records. Existing links to them stay until that is fixed.
+Tracked in [portfolio-audit.md](portfolio-audit.md), which replaces the list that was here.
