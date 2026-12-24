@@ -14,30 +14,42 @@ moment things stop going to plan"), one-line pitches that encode it ("Cross-bord
 that can't go out twice"), and a compact "When things go wrong" list on each system page.
 About tells the fire-alarm story in three short paragraphs.
 
-## Length budget
+## Length
 
-People scan: they read 20 to 28 percent of a page's words (NN/g), and recruiters give a
-first pass about 7 seconds (Ladders eye-tracking, 2018). Measured on 2026-10-03, the home
-pages of leerob, paco.me, brandur and rauchg run 1.1 to 2.2 screens and 74 to 208 words.
-Budget here: home about one screen and under 150 words; any other page under two screens
-on a phone. Measure with the scratch `measure.mjs` before adding anything.
+People scan: they read 20 to 28 percent of a page's words (NN/g). The home page is now longer
+than the one-screen budget it had, so it has to work at three depths: the headline, the tile
+titles, and the demos. Tile text stays under about 25 words. Other pages stay under two screens
+on a phone.
 
 ## System
 
-- **Column:** one 680px column, left aligned, generous space. Header and footer share it.
-- **Type:** Inter for reading, Roboto Mono for labels and metadata (the owner chose the type of hammedarowosegbe.com). Body 16px, lists 15px, page titles 28 to 32px, home headline 56px at -0.045em.
-  Mono appears only inside code and the simulation's timestamps.
-- **Colour:** ink on paper-white, inverted in dark mode. One signal orange, an alarm
-  colour, used only for the "then" arrows and the diagram's flow.
-- **Separators:** space, not rules. Links are underlined text, not buttons.
-- **Media:** only on system pages, only real: screenshots of babit, Rixl's docs, Eazyfit
-  and BiTraq; the bloom-parser pipeline drawn from its README; the payout simulation on the
-  remittance page, which is its "when the vendor never answers" made interactive.
+- **Width:** 1184px for the header and home page, 840px for reading pages.
+- **Type:** Instrument Sans for reading, IBM Plex Mono for labels and metadata. The home headline
+  runs from 38px to 80px at -0.05em. Mono never carries a sentence.
+- **Colour:** near-black and off-white. Signal orange still means "what the system, or a person,
+  does about it". Each kind of work has one accent (`--accent-*`), used for its label and artefact.
+- **Media:** real screenshots, or a drawing of something the work does. No decoration.
+- **Simulations** say they are simulations and use example values.
+
+## The grid
+
+`components/bento/`. Six columns from 1060px, two from 700px, one below that, placed with
+`grid-template-areas` in `BentoGrid.vue`.
+
+- No two neighbouring rows share a split. Size follows importance, not text length.
+- Each tile has one job and one artefact. If it needs two, it is two tiles.
+- A tile with a page is one link. Controls inside it sit above that link.
+- Three layouts only: copy above, artefact above, side by side.
+- Filtering dims; it never reflows the wide layout.
+
+References: Stripe (split rhythm, a working piece of product in each tile) and Linear (a bright
+statement turned by a quiet second half).
 
 ## Motion
 
-Almost none: the simulation steps in at 240ms and the diagram's dash flows. Both stop
-under reduced motion.
+A state change moves; nothing moves to decorate, except the exhibit artwork, which can be paused
+and stops off screen. Tiles rise in once. Pages cross-fade in 130ms. Everything is off under
+`prefers-reduced-motion`.
 
 ## Mark and motion (2026-10-03)
 
