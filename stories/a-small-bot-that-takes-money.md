@@ -1,11 +1,11 @@
 # A small bot that takes money
 
 *Telegram subscription bot, personal project, November 2025. Go, PostgreSQL.*
-Longer write-up: [How a "simple" Telegram bot turned into a payment system](https://ayaacodes.hashnode.dev/simple-telegram-bot).
+Longer write-up: [How a “simple” Telegram bot turned into a payment system](https://ayaacodes.hashnode.dev/simple-telegram-bot).
 
 ## Problem
 
-A friend asked for a "simple" Telegram bot that sells subscriptions. I built it in
+A friend asked for a “simple” Telegram bot that sells subscriptions. I built it in
 three days, and it ended up with three payment providers, whose webhooks could
 arrive twice, late, or not at all, and one of which returned inconsistent JSON.
 
@@ -22,8 +22,8 @@ provider, with each provider verifying its own webhooks.
 ## Trade-offs
 
 A single hard-coded provider would have been quicker. A manager in front of all
-three takes more code up front, but each rail checks payments its own way while the
-subscription logic stays in one place.
+three takes more code up front, but each provider checks payments its own way while
+the subscription logic stays in one place.
 
 ## Implementation
 

@@ -16,7 +16,7 @@ export interface Note {
   lesson: string
   // Opening sentences of "Problem", up to about 160 characters: what the note is about.
   summary: string
-  // Title before the colon: "Unsure" is not "failed", for short lists.
+  // Title before the colon: “Unsure” is not “failed”, for short lists.
   short: string
   date: string
 }

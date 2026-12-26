@@ -13,12 +13,17 @@ const decode = (s: string) => s
 
 const tag = (item: string, name: string) => decode(item.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`))?.[1] ?? '')
 
+// Hashnode sends straight quotes; the rest of the site has typographic ones.
+const curl = (s: string) => s
+  .replace(/(^|[\s(])"/g, '$1“').replace(/"/g, '”')
+  .replace(/(^|[\s(])'/g, '$1‘').replace(/'/g, '’')
+
 // An item with an unreadable date is skipped; it must not take the whole list down.
 const isoDate = (s: string) => Number.isNaN(Date.parse(s)) ? '' : new Date(s).toISOString()
 
 export function parseFeed(xml: string): Article[] {
   return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item = '']) => ({
-    title: tag(item, 'title'),
+    title: curl(tag(item, 'title')),
     date: isoDate(tag(item, 'pubDate')),
     href: tag(item, 'link'),
   })).filter(a => a.title && a.date && a.href.startsWith(HASHNODE_BLOG))

@@ -72,7 +72,7 @@ export default async function WritingPage() {
           </ul>
         ) : (
           <p className="text-text-secondary">
-            The article list couldn't be loaded just now. Everything is on{' '}
+            The article list couldn’t be loaded just now. Everything is on{' '}
             <a href={HASHNODE_BLOG} target="_blank" rel="noopener" className="quiet-link">Hashnode</a>.
           </p>
         )}

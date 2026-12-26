@@ -5,5 +5,5 @@ import { ErrorPage } from '@/components/ErrorPage'
 export const metadata: Metadata = { title: 'Not found | Yusuf Akinleye' }
 
 export default function NotFound() {
-  return <ErrorPage code={404} title="This page isn't here." />
+  return <ErrorPage code={404} title="This page isn’t here." />
 }

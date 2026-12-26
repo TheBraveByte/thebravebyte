@@ -1,4 +1,4 @@
-# One range, one retry: splitting Rixl's video encoding across workers
+# One range, one retry: splitting Rixl’s video encoding across workers
 
 *Rixl, video platform, December 2026. Go, PostgreSQL, gRPC, FFmpeg.*
 
@@ -41,7 +41,7 @@ be queried and repaired. Splitting also adds a join step that can fail on its ow
 ## Result
 
 A crash now costs one range instead of the whole encode, and every video goes through
-the same path. I haven't published speed figures, because I don't have production
+the same path. I haven’t published speed figures, because I don’t have production
 numbers I can show.
 
 ## What I learned
