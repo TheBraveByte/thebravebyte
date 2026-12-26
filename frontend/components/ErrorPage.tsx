@@ -13,7 +13,7 @@ export function ErrorPage({ code, title }: { code: number, title: string }) {
       </p>
       {code === 404 && (
         <div className="mt-8 max-w-[40rem]" data-reveal>
-          <Track path={['your link', 'look it up', 'the page']} way="nothing at this address" ends name="looking up this page" />
+          <Track path={['your link', 'look it up', 'the page']} way="nothing at this address" end="stop" name="looking up this page" />
         </div>
       )}
     </div>

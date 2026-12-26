@@ -4,8 +4,9 @@
 
 export interface WorkLink { label: string, href: string }
 export interface WorkMedia { name: string, alt: string, width: number, height: number, widths: number[] }
-/** The failure as a line of three stops. It goes wrong at the second; `way` is what happens then, and `ends` means it goes no further. */
-export interface Track { path: [string, string, string], way: string, ends?: boolean }
+/** The failure as a line of three stops. It goes wrong at the second, and `way` is what happens then:
+ *  it goes round, tries the same stop again, stops for good, or holds until more is known. */
+export interface Track { path: [string, string, string], way: string, end: 'round' | 'retry' | 'stop' | 'hold' }
 export interface Risk { when: string, then: string, track?: Track }
 
 export interface WorkItem {
@@ -59,8 +60,8 @@ export const work: WorkItem[] = [
       'Review notes where staff can tag and notify each other.',
     ],
     risks: [
-      { when: 'the email about a review decision fails to send', then: 'it is tried again, because the notice was saved with the decision.', track: { path: ['decision saved', 'send email', 'delivered'], way: 'try again' } },
-      { when: 'old records have to be converted while people are still using them', then: 'the conversion can run again safely, and leaves alone anything a person has changed since.', track: { path: ['read a record', 'convert it', 'next record'], way: 'changed by a person: leave it' } },
+      { when: 'the email about a review decision fails to send', then: 'it is tried again, because the notice was saved with the decision.', track: { path: ['decision saved', 'send email', 'delivered'], way: 'try again', end: 'retry' } },
+      { when: 'old records have to be converted while people are still using them', then: 'the conversion can run again safely, and leaves alone anything a person has changed since.', track: { path: ['read a record', 'convert it', 'next record'], way: 'changed by a person: leave it', end: 'round' } },
     ],
     stack: 'Go, PostgreSQL',
     links: [{ label: 'busha.io', href: 'https://busha.io' }],
@@ -86,9 +87,9 @@ export const work: WorkItem[] = [
       'Resumable uploads in the Go SDK.',
     ],
     risks: [
-      { when: 'a worker dies while encoding', then: 'only its short range is encoded again, by another worker.', track: { path: ['split', 'encode', 'join'], way: 'another worker' } },
-      { when: 'the process stops while handling a Stripe event', then: 'the event and its job were saved in one transaction, so neither exists without the other.', track: { path: ['event arrives', 'save event and job', 'run job'], way: 'neither is saved', ends: true } },
-      { when: 'one dashboard query gets expensive', then: 'it hits a work limit and a deadline, in a service separate from the core API.', track: { path: ['query', 'run it', 'result'], way: 'stopped at its limit', ends: true } },
+      { when: 'a worker dies while encoding', then: 'only its short range is encoded again, by another worker.', track: { path: ['split', 'encode', 'join'], way: 'another worker', end: 'round' } },
+      { when: 'the process stops while handling a Stripe event', then: 'the event and its job were saved in one transaction, so neither exists without the other.', track: { path: ['event arrives', 'save event and job', 'run job'], way: 'neither is saved', end: 'stop' } },
+      { when: 'one dashboard query gets expensive', then: 'it hits a work limit and a deadline, in a service separate from the core API.', track: { path: ['query', 'run it', 'result'], way: 'stopped at its limit', end: 'stop' } },
     ],
     stack: 'Go, gRPC, PostgreSQL, River, ClickHouse, FFmpeg',
     links: [
@@ -116,8 +117,8 @@ export const work: WorkItem[] = [
       'A measurement engine that takes front, side and back photos in place of a tape measure.',
     ],
     risks: [
-      { when: 'a payout event arrives twice', then: 'a check for an earlier payout and a unique index stop a second one being recorded.', track: { path: ['same event', 'check', 'second payout'], way: 'already recorded', ends: true } },
-      { when: 'the measurement engine crashes', then: 'the API returns an error and keeps running, because each measurement is a separate process with a timeout.', track: { path: ['photos', 'measure', 'sizes'], way: 'error returned, API still up', ends: true } },
+      { when: 'a payout event arrives twice', then: 'a check for an earlier payout and a unique index stop a second one being recorded.', track: { path: ['same event', 'check', 'second payout'], way: 'already recorded', end: 'stop' } },
+      { when: 'the measurement engine crashes', then: 'the API returns an error and keeps running, because each measurement is a separate process with a timeout.', track: { path: ['photos', 'measure', 'sizes'], way: 'error returned, API still up', end: 'stop' } },
     ],
     stack: 'Go, Python, MongoDB, Paystack, WebSockets',
     links: [
@@ -143,8 +144,8 @@ export const work: WorkItem[] = [
       'On the payments app: PIN checks on transfers, protection against repeated payouts, and a record of each payout decision.',
     ],
     risks: [
-      { when: 'the same transfer request arrives twice', then: 'the second gets the first one’s result, and no more money moves.', track: { path: ['same request', 'check', 'move money'], way: 'first result again', ends: true } },
-      { when: 'a transfer arrives with a missing or wrong PIN', then: 'it stops before any money moves.', track: { path: ['transfer', 'check PIN', 'move money'], way: 'stopped', ends: true } },
+      { when: 'the same transfer request arrives twice', then: 'the second gets the first one’s result, and no more money moves.', track: { path: ['same request', 'check', 'move money'], way: 'first result again', end: 'stop' } },
+      { when: 'a transfer arrives with a missing or wrong PIN', then: 'it stops before any money moves.', track: { path: ['transfer', 'check PIN', 'move money'], way: 'stopped', end: 'stop' } },
     ],
     stack: 'Go, Gin, MongoDB, PostgreSQL, Redis',
     links: [],
@@ -169,7 +170,7 @@ export const work: WorkItem[] = [
       'gRPC services with a REST gateway, and a React console.',
     ],
     risks: [
-      { when: 'someone edits a receipt', then: 'it no longer verifies, even offline. An end-to-end test edits one and expects that failure.', track: { path: ['edited receipt', 'verify', 'accepted'], way: 'fails', ends: true } },
+      { when: 'someone edits a receipt', then: 'it no longer verifies, even offline. An end-to-end test edits one and expects that failure.', track: { path: ['edited receipt', 'verify', 'accepted'], way: 'fails', end: 'stop' } },
       { when: 'a receipt is shared outside the company', then: 'its identifiers are random, so one receipt can’t be used to guess others.' },
     ],
     stack: 'Go, gRPC, PostgreSQL, React, TypeScript',
@@ -196,7 +197,7 @@ export const work: WorkItem[] = [
       'Table extraction, backed by a Python pipeline.',
     ],
     risks: [
-      { when: 'the OCR engine isn’t installed', then: 'OCR requests get a clear error for each page, and everything else keeps working.', track: { path: ['page', 'OCR', 'text'], way: 'clear error', ends: true } },
+      { when: 'the OCR engine isn’t installed', then: 'OCR requests get a clear error for each page, and everything else keeps working.', track: { path: ['page', 'OCR', 'text'], way: 'clear error', end: 'stop' } },
     ],
     stack: 'Go, gRPC, Python, Tesseract, Vue',
     links: [
@@ -222,8 +223,8 @@ export const work: WorkItem[] = [
       'Tests for the failures: a rejected entry, a failed copy, and a replay that fails too.',
     ],
     risks: [
-      { when: 'the reporting copy of the ledger fails to update', then: 'the entry still stands and a replay is queued. Replaying it twice changes nothing.', track: { path: ['entry', 'copy it', 'up to date'], way: 'replay' } },
-      { when: 'a payment provider gives an answer the system can’t read', then: 'the payout is marked unsure, and never resent until its real state is known.', track: { path: ['send payout', 'read answer', 'send again'], way: 'marked unsure', ends: true } },
+      { when: 'the reporting copy of the ledger fails to update', then: 'the entry still stands and a replay is queued. Replaying it twice changes nothing.', track: { path: ['entry', 'copy it', 'up to date'], way: 'replay', end: 'retry' } },
+      { when: 'a payment provider gives an answer the system can’t read', then: 'the payout is marked unsure, and never resent until its real state is known.', track: { path: ['send payout', 'read answer', 'send again'], way: 'marked unsure', end: 'hold' } },
     ],
     stack: 'Go, gRPC, PostgreSQL',
     links: [],

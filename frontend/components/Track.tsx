@@ -5,13 +5,13 @@ import type { Risk } from '@/data/work'
 import { Action } from './ui'
 import css from './Track.module.css'
 
-// A failure drawn as a line. The dot sets off, meets the fault at the second stop, then either
-// takes the way round and arrives, or stops there for good. The sentence beside it says the
-// same thing, so the drawing is hidden from screen readers.
-export function Track({ path, way, ends = false, name }: NonNullable<Risk['track']> & { name: string }) {
+// A failure drawn as a line. The dot sets off, meets the fault at the second stop, then
+// ends one of four ways: it goes round, loops back to try again, stops at a bar, or holds as a half
+// dot. The sentence beside it says the same thing, so the drawing is hidden from screen readers.
+export function Track({ path, way, end, name }: NonNullable<Risk['track']> & { name: string }) {
   const [run, setRun] = useState(0)
   return (
-    <div className={css.track} data-ends={ends || undefined}>
+    <div className={css.track} data-end={end}>
       <div className={css.drawing} aria-hidden="true">
         <div className={css.stops}>{path.map(p => <span key={p}>{p}</span>)}</div>
         <div className={css.rail}>

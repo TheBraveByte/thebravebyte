@@ -9,7 +9,7 @@ export function WhenThen({ risk, index = 0 }: { risk: Risk, index?: number }) {
     <li data-reveal style={{ '--i': index } as CSSProperties}>
       <p className="font-semibold leading-snug text-text">When {risk.when},</p>
       <p className="mt-1 grid grid-cols-[1.25rem_1fr] leading-relaxed">
-        <ArrowRight className="when-arrow mt-1.5 h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
+        <ArrowRight className="when-arrow mt-1.5 h-3.5 w-3.5 text-text-muted" aria-hidden="true" />
         <span>{risk.then}</span>
       </p>
       {risk.track && <Track {...risk.track} name={`when ${risk.when}`} />}
