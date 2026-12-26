@@ -1,0 +1,12 @@
+.statement { width: 100%; border-collapse: collapse; font-size: var(--fs-rows); line-height: 1.4; font-variant-numeric: lining-nums; }
+.statement :is(th, td) { padding: 0.6rem 0 0.65rem 1rem; border-top: 1px solid var(--color-border); text-align: right; vertical-align: top; }
+.statement :is(th, td):first-child { padding-left: 0; text-align: left; }
+.statement :is(th, td):nth-child(2) { text-align: left; }
+.statement thead th { padding-top: 0; border-top: 0; font-weight: 400; }
+.statement :is(thead th, td:first-child) { font-family: var(--face-label); font-size: var(--fs-draw); color: var(--color-text-secondary); }
+.statement tbody th { font-weight: 500; }
+.statement tbody th > span { display: block; font-size: var(--fs-draw); font-weight: 400; color: var(--color-text-secondary); }
+.statement [data-refused] th > span { width: fit-content; margin-top: 0.3em; color: var(--fail-ink); padding: var(--fail-pad); background: var(--fail-ground); }
+/* A line that moved nothing steps back. */
+.statement tr:nth-child(even) td:nth-child(3) { color: var(--color-text-secondary); }
+@media (max-width: 420px) { .statement :is(th, td) { padding-left: 0.65rem; } .statement { font-size: var(--fs-draw); } }

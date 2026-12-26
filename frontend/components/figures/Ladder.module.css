@@ -1,0 +1,23 @@
+/* Names on the left, pieces in the middle, and one bracket on the right where the sizes are packaged. */
+.ladder { --name: 3.6rem; --out: 5.4rem; --cell: 1.9rem; position: relative; display: grid; gap: 0.7rem; font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.2; color: var(--color-text-secondary); }
+.row { display: grid; grid-template-columns: var(--name) minmax(0, 1fr) var(--out); align-items: center; height: var(--cell); }
+.row[data-source] { height: 2.4rem; margin-bottom: 0.35rem; }
+.cells, .source { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); align-items: center; height: 100%; }
+.cells { column-gap: 3px; }
+/* The source is one piece with the cuts marked on it. */
+.source { height: 100%; background: var(--fig-live); border-radius: min(var(--fig-round), 4px); box-shadow: var(--fig-edge); }
+.source i + i { height: 100%; border-left: 1px dashed var(--color-text-muted); }
+.cells i { display: block; height: calc(var(--h) * 100%); border-radius: min(var(--fig-round), 3px); background: var(--fig-done); box-shadow: var(--fig-edge); }
+.cells i[data-again] { background: var(--fig-again); box-shadow: var(--fig-again-edge); }
+/* Each finished size runs out to the bracket. */
+.out { height: 0; margin: 0 calc(var(--out) - 1.1rem) 0 0.45rem; border-top: var(--fig-w) solid var(--fig-line); }
+.pack { position: absolute; right: 0; bottom: calc(var(--cell) / 2 - var(--fig-w) / 2); display: grid; align-items: center; width: calc(var(--out) - 1.1rem); height: calc(var(--cell) * 3 + 2.1rem + var(--fig-w)); padding-left: 0.7rem; border-left: var(--fig-w) solid var(--fig-line); }
+.pack b { font-weight: 500; color: var(--color-text); }
+@media (max-width: 480px) { .ladder { --name: 3.5rem; --out: 4.1rem; --cell: 1.6rem; } .out { margin-right: calc(var(--out) - 0.8rem); margin-left: 0.3rem; } .pack { width: calc(var(--out) - 0.8rem); padding-left: 0.45rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* The pieces finish in their own order, once, when the drawing comes on screen. */
+  [data-in] .cells i { animation: finish 320ms calc(250ms + var(--at)) var(--ease) backwards; }
+  [data-in] .cells i[data-again] { animation: finish 420ms calc(1100ms + var(--at)) var(--ease) backwards; }
+}
+@keyframes finish { from { opacity: 0.12; } }
+@media (forced-colors: active) { .cells i, .source { forced-color-adjust: none; background: CanvasText; } .cells i[data-again] { background: Highlight; } }

@@ -1,0 +1,9 @@
+.history { font-size: var(--fs-rows); line-height: 1.45; }
+.history li { position: relative; display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 2rem; padding-bottom: 1.15rem; color: var(--color-text-secondary); }
+.history li:last-child { padding-bottom: 0; }
+.history time { padding-top: 1px; font-family: var(--face-label); font-size: var(--fs-draw); font-variant-numeric: lining-nums tabular-nums; }
+.history b { font-weight: 500; color: var(--color-text); }
+.history li::after { content: ''; position: absolute; top: 5px; left: calc(4rem - 5px); width: 11px; height: 11px; border-radius: var(--ball-round); background: var(--color-text-muted); }
+.history li:last-child::after { background: var(--color-accent); }
+.history li:not(:last-child)::before { content: ''; position: absolute; top: 16px; bottom: -5px; left: calc(4rem - var(--fig-w) / 2 + 0.5px); border-left: var(--fig-w) solid var(--fig-line); }
+@media (forced-colors: active) { .history li::after { forced-color-adjust: none; background: CanvasText; } .history li:last-child::after { background: Highlight; } }

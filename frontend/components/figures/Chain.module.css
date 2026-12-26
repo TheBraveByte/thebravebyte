@@ -1,0 +1,14 @@
+/* An event is a block. The link after it carries two hashes: the one it has now, over the one the next event kept. */
+.chain { display: grid; grid-template-columns: 1fr minmax(4.2rem, 1.1fr) 1fr minmax(4.2rem, 1.1fr) 1fr; align-items: center; width: 100%; max-width: 38rem; margin-inline: var(--fig-margin); font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.3; }
+.event { position: relative; display: grid; place-content: center; justify-items: center; height: 4.75rem; border-radius: min(var(--fig-round), 8px); background: var(--fig-live); box-shadow: var(--fig-edge), inset 0 0 0 1px var(--fig-line); }
+.event b { font-weight: 500; font-size: var(--fs-small); }
+.event[data-edited] { background: var(--panel-bg); box-shadow: inset 0 0 0 2px var(--color-fail); }
+.event span { margin-top: 0.2em; color: var(--fail-ink); padding: var(--fail-pad); background: var(--fail-ground); }
+.link { position: relative; display: grid; gap: 0.9rem; justify-items: center; color: var(--color-text-secondary); }
+.link::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; border-top: max(1.5px, var(--fig-w)) solid var(--color-text); translate: 0 -50%; }
+/* The two hashes differ, so the link doesn't hold. */
+.link[data-broken]::before { border: 0; height: 12px; background: linear-gradient(var(--color-fail), var(--color-fail)) 0 50% / 34% 2px no-repeat, linear-gradient(var(--color-fail), var(--color-fail)) 100% 50% / 34% 2px no-repeat, linear-gradient(var(--color-fail), var(--color-fail)) 34% 50% / 2px 100% no-repeat, linear-gradient(var(--color-fail), var(--color-fail)) 66% 50% / 2px 100% no-repeat; }
+.link[data-broken] { color: var(--color-fail); }
+@media (max-width: 420px) { .chain { grid-template-columns: 1fr 3.4rem 1fr 3.4rem 1fr; } }
+@media (max-width: 359px) { .chain { grid-template-columns: 1fr 2.6rem 1fr 2.6rem 1fr; font-size: 0.75rem; } }
+@media (forced-colors: active) { .event { border: 1px solid CanvasText; } }

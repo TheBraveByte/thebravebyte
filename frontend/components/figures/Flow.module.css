@@ -1,0 +1,26 @@
+.wrap { container-type: inline-size; }
+.flow { display: grid; font-size: var(--fs-rows); line-height: 1.4; }
+.flow li { position: relative; padding: 0 0 1.35rem 1.75rem; }
+.flow li:last-child { padding-bottom: 0; }
+/* The line to the next stop, and the stop itself. The last one is where it was going. */
+.flow li:not(:last-child)::before { content: ''; position: absolute; top: 9px; bottom: -9px; left: 6px; border-left: var(--fig-w) solid var(--fig-line); }
+.flow li::after { content: ''; position: absolute; top: 3px; left: 0; width: 13px; height: 13px; border: max(1.5px, var(--fig-w)) solid var(--color-text-muted); border-radius: var(--ball-round); background: var(--panel-bg); }
+.flow li:last-child::after { border-color: var(--color-text); background: var(--color-text); }
+.who { display: block; font-family: var(--face-label); font-size: var(--fs-draw); color: var(--color-text-secondary); }
+.step { display: block; font-weight: 500; text-wrap: balance; }
+/* What happens instead, and when. */
+.exit { display: block; margin-top: 0.3rem; font-size: var(--fs-draw); line-height: 1.5; color: var(--color-text-secondary); text-wrap: pretty; }
+.exit b { font-weight: 500; white-space: nowrap; color: var(--fail-ink); padding: var(--fail-pad); background: var(--fail-ground); }
+@container (width >= 46rem) {
+  .flow { grid-template-rows: auto auto auto; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 1.25rem; }
+  .flow li { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; padding: 2rem 0 0; }
+  .flow li > * { align-self: start; }
+  .flow li:not(:last-child)::before { top: 6px; right: -1.25rem; bottom: auto; left: 6px; border-top: var(--fig-w) solid var(--fig-line); border-left: 0; }
+  .flow li::after { top: 0; }
+  .step { grid-row: 2; }
+  .who { grid-row: 1; }
+  .exit { grid-row: 3; }
+}
+@media (prefers-reduced-motion: no-preference) { [data-in] .flow li { animation: arrive 420ms calc(150ms + var(--n) * 130ms) var(--ease) backwards; } }
+@keyframes arrive { from { opacity: 0; } }
+@media (forced-colors: active) { .flow li::after { background: Canvas; } .flow li:last-child::after { forced-color-adjust: none; background: CanvasText; } }

@@ -1,0 +1,32 @@
+.wrap { container-type: inline-size; }
+.measure { --tall: 17rem; display: grid; grid-template-columns: auto auto; justify-content: start; gap: 1.5rem 1.75rem; font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.25; color: var(--color-text-secondary); }
+.measure svg { display: block; width: auto; height: var(--tall); overflow: visible; }
+.measure svg * { vector-effect: non-scaling-stroke; }
+.front { grid-column: 1 / -1; display: grid; grid-template-columns: auto auto; justify-content: start; }
+.photo { stroke: var(--color-text-muted); stroke-width: 1.25; }
+.photo[data-optional] { stroke-dasharray: 4 4; }
+.body { fill: color-mix(in srgb, var(--color-text) 6%, var(--panel-bg)); stroke: var(--color-text-muted); stroke-width: 1.25; stroke-linejoin: round; }
+.leader { stroke: var(--fig-line); stroke-width: 1; }
+.line { stroke: var(--color-accent); stroke-width: 2; }
+/* Each name sits level with its line. */
+.names { position: relative; width: 5.5rem; color: var(--color-text); }
+.names > span { position: absolute; top: calc(var(--y) * var(--tall)); left: 0.5rem; white-space: nowrap; translate: 0 -50%; }
+.title { grid-column: 1; display: block; margin-top: 0.5rem; }
+.measure > :not(.front) { --tall: 9rem; }
+@container (23rem <= width < 31rem) {
+  .measure { --tall: 13rem; grid-template-columns: max-content min-content min-content; align-items: end; justify-content: space-between; gap: 0.75rem; }
+  .front { grid-column: auto; }
+  .measure > :not(.front) { --tall: 8.5rem; }
+}
+@container (width >= 31rem) {
+  .measure { grid-template-columns: auto auto auto; align-items: end; justify-content: space-between; gap: 1rem; }
+  .front { grid-column: auto; }
+  .measure > :not(.front) { --tall: 12.5rem; }
+}
+@container (width >= 40rem) { .measure { width: fit-content; margin-inline: var(--fig-margin); gap: clamp(2rem, 7cqw, 5rem); } .measure > :not(.front) { --tall: 17rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-in] .line { animation: draw 900ms 250ms var(--ease) backwards; }
+}
+/* The tape goes on after the photo. */
+@keyframes draw { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@media (forced-colors: active) { .line { stroke: Highlight; } }

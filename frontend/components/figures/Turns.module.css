@@ -1,0 +1,27 @@
+/* Three columns: who acts on the left, the record's versions down the middle, who acts on the right. */
+.turns { --node: 1.75rem; --side: minmax(0, 1fr); width: 100%; max-width: 34rem; margin-inline: var(--fig-margin); font-size: var(--fs-rows); line-height: 1.35; }
+.head, .turns li { display: grid; grid-template-columns: var(--side) var(--node) var(--side); column-gap: 1.75rem; align-items: center; }
+.head { margin-bottom: 0.9rem; font-family: var(--face-label); font-size: var(--fs-draw); color: var(--color-text-secondary); }
+.head > :nth-child(1), .left { text-align: right; }
+.head > :nth-child(2) { grid-column: 3; }
+.turns li { position: relative; min-height: 3.6rem; }
+.left, .right { text-wrap: balance; }
+.left em { display: block; width: fit-content; margin: 0.35em 0 0 auto; font-style: normal; color: var(--fail-ink); padding: var(--fail-pad); background: var(--fail-ground); }
+.version { position: relative; z-index: 1; display: grid; place-items: center; width: var(--node); height: var(--node); border: max(1.5px, var(--fig-w)) solid var(--color-text); border-radius: var(--ball-round); background: var(--panel-bg); font-family: var(--face-label); font-size: var(--fs-draw); font-variant-numeric: lining-nums tabular-nums; }
+/* The record goes on from one version to the next. */
+.turns li:not(:last-child) .version::after { content: ''; position: absolute; z-index: -1; top: 100%; left: 50%; height: calc(3.6rem - var(--node)); border-left: var(--fig-w) solid var(--fig-line); translate: -50% 0; }
+/* A save reaches the record. A refused one stops short of it. */
+.turns li[data-left]::before, .turns li[data-right]::after { content: ''; position: absolute; top: 50%; width: 1.25rem; border-top: var(--fig-w) solid var(--color-text); }
+.turns li[data-left]::before { right: calc(50% + var(--node) / 2); }
+.turns li[data-right]::after { left: calc(50% + var(--node) / 2); }
+.turns li[data-refused]::before { right: calc(50% + var(--node) / 2 + 0.45rem); width: 0.8rem; height: 0.8rem; border-top: 0; border-right: 2px solid var(--color-fail); translate: 0 -50%; background: linear-gradient(var(--color-fail), var(--color-fail)) 0 50% / 100% max(1.5px, var(--fig-w)) no-repeat; }
+.turns li[data-refused] .version { border-style: dashed; border-color: var(--fig-line); color: var(--color-text-secondary); }
+.turns li:last-child .version { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); }
+@media (max-width: 420px) { .head, .turns li { column-gap: 1.6rem; } .turns { font-size: var(--fs-draw); } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-in] .turns li { animation: arrive 380ms var(--ease) backwards; }
+  [data-in] .turns li:nth-child(2) { animation-delay: 220ms; }
+  [data-in] .turns li:nth-child(3) { animation-delay: 440ms; }
+  [data-in] .turns li:nth-child(4) { animation-delay: 660ms; }
+}
+@keyframes arrive { from { opacity: 0; } }
