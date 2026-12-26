@@ -1,0 +1,25 @@
+/* Placed on the card's top edge, at the headline dot's centre. --from is how far up the dot is. */
+.signal { display: none; }
+.signal > i { position: absolute; display: block; }
+@media (min-width: 1184px) { .signal:not([hidden]) { position: absolute; z-index: 1; top: 0; left: var(--x); display: block; width: 0; height: 0; pointer-events: none; } }
+/* The box leaves a gap under the full stop; the line inside it runs centre to centre, so its tip stays under the dot. */
+.line { left: -1px; bottom: 11px; width: 2px; height: calc(var(--from) - 11px - 12px); overflow: hidden; }
+.line::before { content: ''; position: absolute; left: 0; bottom: -11px; width: 100%; height: calc(var(--from) + var(--dot) / 2); background: color-mix(in srgb, var(--color-text-muted) 40%, transparent); transform-origin: top; }
+.ring { top: -11px; left: -11px; width: 22px; height: 22px; border: 2px solid var(--color-text-muted); border-radius: 50%; background: var(--color-surface); }
+.dot { top: calc(var(--dot) / -2); left: calc(var(--dot) / -2); width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--color-accent); scale: 0.8; }
+/* Nothing shows until the headline is finished. Then the dot runs, the line follows it, and the ring opens to meet it. */
+[data-phase='waiting'] > .line::before { transform: scaleY(0); }
+[data-phase='waiting'] > .ring { opacity: 0; scale: 0.4; }
+[data-phase='waiting'] > .dot { opacity: 0; scale: 1; transform: translateY(calc((var(--from) + var(--dot) / 2) * -1)); }
+[data-phase='inside'] > .dot { opacity: 0; scale: 0.2; translate: 0 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .signal:not([data-phase='waiting']) > .line::before { transition: transform 600ms cubic-bezier(0.55, 0, 0.25, 1); }
+  [data-phase='running'] > .dot, [data-phase='arrived'] > .dot { transition: transform 600ms cubic-bezier(0.55, 0, 0.25, 1), scale 200ms 400ms var(--ease-out); }
+  .signal:not([data-phase='waiting']) > .ring { transition: opacity 150ms 300ms linear, scale 300ms 300ms var(--ease-out); }
+  [data-phase='inside'] > .dot { transition: opacity 160ms 120ms linear, scale 280ms cubic-bezier(0.5, 0, 0.8, 0.4), translate 280ms cubic-bezier(0.5, 0, 0.8, 0.4); }
+}
+@media (forced-colors: active) {
+  .dot, .line::before { forced-color-adjust: none; background: Highlight; }
+  .line::before { background: CanvasText; }
+}
+@media print { .signal { display: none !important; } }

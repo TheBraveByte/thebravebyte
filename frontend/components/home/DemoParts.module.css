@@ -1,28 +1,37 @@
-.kicker { font-family: var(--font-mono); font-size: 13px; color: var(--glow); }
-.title { margin: 0.6rem 0; color: inherit; font-size: clamp(1.9rem, 3.4vw, 2.75rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
-.deck { color: #c9ccd4; line-height: 1.5; }
-.demo { margin-top: 1.25rem; }
+.demo { display: grid; grid-row: 1 / -1; grid-template: subgrid / minmax(0, 1fr); }
+.kicker { font-family: var(--font-mono); font-size: 13px; color: var(--color-text-secondary); }
+.title { margin: 0.4rem 0 0.6rem; font-size: var(--text-title); font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; }
+.deck { max-width: 34rem; line-height: 1.5; color: var(--color-text-secondary); text-wrap: pretty; }
+.controls { display: grid; align-content: start; gap: 1rem; }
 .choice { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.choice .option { border-color: rgb(255 255 255 / 0.18); background: transparent; font-weight: 400; color: #c9ccd4; }
-.choice .option[aria-pressed='true'] { border-color: var(--glow); color: #fff; background: color-mix(in srgb, var(--glow) 16%, transparent); }
-.readout, .rows li { display: flex; justify-content: space-between; gap: 0.5rem; font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
-.readout { margin-top: 1rem; }
-/* Rixl's track is 20px high to a finger; this makes it 44. */
-.slider [data-slot='slider-control'] { height: 44px; }
-.slider [data-slot='slider-indicator'] { background: var(--glow); }
-.slider [data-slot='slider-thumb'] { background: #f8f8f8; }
-.rows { margin-top: 0.9rem; border-top: 1px solid rgb(255 255 255 / 0.14); }
-.rows li { padding: 0.6rem 0; border-bottom: 1px solid rgb(255 255 255 / 0.14); }
-.rows li span:first-child { color: #a9adb8; }
-.rows [data-tone='good'] span:last-child { color: #7fe1a8; }
-.rows [data-tone='bad'] span:last-child { color: #ff9a8c; }
-.rows [data-tone='warn'] span:last-child { color: #ffc27d; }
+.choice .option { font-weight: 400; color: var(--color-text-secondary); }
+.choice .option[aria-pressed='true'] { border-color: var(--color-text); color: var(--color-text); }
+.rows { border-top: 1px solid var(--color-border); }
+.rows li { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; padding: 0.6rem 0; border-bottom: 1px solid var(--color-border); font-family: var(--font-mono); font-size: 13px; }
+.rows li span:first-child { color: var(--color-text-secondary); }
+.rows [data-tone='bad'] span:last-child, .rows [data-tone='warn'] span:last-child { color: var(--color-accent-text); }
 /* Room for the longest verdict: three lines on narrow phones, two elsewhere. */
-.verdict { min-height: 3em; margin-top: 0.75rem; font-size: 15px; line-height: 1.5; color: #e4e6eb; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-top: 0.75rem; }
+.verdict { min-height: 3em; margin-top: 0.75rem; font-size: 15px; line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
 /* As wide as its longest label, so the link beside it stays put. */
 .primary { min-width: 10.75rem; }
 .out { min-height: 44px; font-size: 15px; font-weight: 500; }
-.note { margin-top: 1rem; font-size: 13px; line-height: 1.45; color: #a9adb8; }
-@media (hover: hover) { .choice .option:hover { color: #fff; } }
-@media (max-width: 389px) { .verdict { min-height: 4.5em; } }
+.note { font-size: 13px; line-height: 1.45; color: var(--color-text-secondary); }
+@media (forced-colors: active) {
+  .choice .option, .primary { border: 1px solid ButtonBorder; }
+  .choice .option[aria-pressed='true'] { border: 2px solid Highlight; color: Highlight; }
+}
+@media (hover: hover) { .choice .option:hover { color: var(--color-text); } }
+@media (max-width: 389px) {
+  .title { min-height: 2.3em; }
+  .verdict { min-height: 4.5em; }
+}
+@media (min-width: 768px) {
+  .head { display: grid; grid-template-columns: 1fr 1fr; align-content: start; column-gap: 3rem; }
+  .kicker { grid-column: 1 / -1; }
+  .title { margin-bottom: 0; }
+  .controls { grid-template: 'choice result' auto 'actions result' 1fr / 1fr 1fr; column-gap: 3rem; }
+  .choice { grid-area: choice; }
+  .actions { grid-area: actions; align-self: start; }
+  .result { grid-area: result; }
+}

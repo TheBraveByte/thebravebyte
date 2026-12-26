@@ -1,67 +1,82 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Pause, Play, RotateCcw } from 'lucide-react'
 import { OutLink } from '@/components/OutLink'
 import { Action, Slider } from '@/components/ui'
-import { Actions, Choice, Demo } from './DemoParts'
+import { useReducedMotion } from '@/lib/useReducedMotion'
+import { Actions, Choice, Demo, Result, Rows, Verdict } from './DemoParts'
 import css from './DemoParts.module.css'
+import { useFrames, useOnScreen } from './SignalStage'
+import stage from './SignalStage.module.css'
+import { SignalUpload } from './SignalUpload'
 
-export const UPLOAD_SIZE = 420
+const SIZE = 420
 const DROPPED_AT = 300
+const SPEED = 75
 const methods = [{ id: 'resumable', label: 'Resumable' }, { id: 'single', label: 'Single request' }] as const
 
 // What survives a dropped connection.
-export function UploadDemo({ active, sent, onSent }: { active: boolean, sent: number, onSent: (sent: number) => void }) {
+export function UploadDemo({ active }: { active: boolean }) {
+  const reduced = useReducedMotion()
+  const [stageRef, onScreen] = useOnScreen()
   const [method, setMethod] = useState<(typeof methods)[number]['id']>('resumable')
   const [sending, setSending] = useState(false)
-  if (!active && sending) setSending(false)
+  // How far the file has got, and where each try started and stopped.
+  const [at, setAt] = useState(DROPPED_AT)
+  const [past, setPast] = useState<{ from: number, to: number }[]>([])
+  const [from, setFrom] = useState(0)
 
-  useEffect(() => {
-    if (!sending) return
-    const timer = setTimeout(() => {
-      const next = Math.min(sent + 10, UPLOAD_SIZE)
-      onSent(next)
-      if (next === UPLOAD_SIZE) setSending(false)
-    }, 140)
-    return () => clearTimeout(timer)
-  }, [sending, sent, onSent])
+  if (sending && (!active || at === SIZE)) setSending(false)
+  useFrames(sending && onScreen, seconds => setAt(Math.min(at + seconds * SPEED, SIZE)))
 
-  const complete = sent === UPLOAD_SIZE
-  const percent = Math.round((sent / UPLOAD_SIZE) * 100)
+  const sent = Math.round(at / 10) * 10
+  const complete = at === SIZE
+  const percent = Math.round((sent / SIZE) * 100)
 
+  function start(at: number, past: { from: number, to: number }[]) {
+    setPast(past)
+    setFrom(at)
+    setAt(reduced ? SIZE : at)
+    setSending(!reduced)
+  }
   function toggle() {
+    if (sending) {
+      setSending(false)
+      setAt(sent)
+    } else if (complete || sent === 0) start(0, [])
     // A single request has nothing to resume from: it starts again from zero.
-    if (!sending && (complete || method === 'single')) onSent(0)
-    setSending(!sending)
+    else start(method === 'single' ? 0 : sent, [...past, { from, to: sent }])
   }
-  function choose(id: typeof method) {
+  function rest(at: number) {
     setSending(false)
-    setMethod(id)
-    if (sent === 0 || complete) onSent(DROPPED_AT)
-  }
-  function seek(value: number) {
-    setSending(false)
-    onSent(value)
+    setPast([])
+    setFrom(0)
+    setAt(at)
   }
 
-  const [title, status, action, Icon] = complete ? ['Upload complete', 'Complete', 'Replay', RotateCcw] as const
-    : sending ? [`Sending, ${percent}%`, 'Uploading', 'Interrupt', Pause] as const
-    : sent === 0 ? ['Ready to send', 'Ready', 'Start upload', Play] as const
-    : [`Dropped at ${percent}%`, 'Interrupted', method === 'resumable' ? 'Resume upload' : 'Start over', Play] as const
+  const [title, status, action, Icon] = complete ? ['Upload complete', 'complete', 'Replay', RotateCcw] as const
+    : sending ? [`Sending, ${percent}%`, 'uploading', 'Interrupt', Pause] as const
+    : sent === 0 ? ['Ready to send', 'ready', 'Start upload', Play] as const
+    : [`Dropped at ${percent}%`, 'interrupted', method === 'resumable' ? 'Resume upload' : 'Start over', Play] as const
 
   return (
     <Demo
       kicker="Rixl / Go SDK"
       title={title}
-      deck="I added resumable uploads to the Go SDK. After a dropped connection, the upload continues from the last byte the server confirmed."
+      deck="When the connection drops, the upload carries on from the last byte the server confirmed, not from zero. I added this to Rixl’s Go SDK."
       note="Simulation. No file is uploaded. The server side was not live yet when this merged."
+      stageRef={stageRef}
+      drawing={<SignalUpload tries={[...past, { from, to: at }].map(t => ({ from: t.from / SIZE, to: t.to / SIZE }))} keeps={method === 'resumable'} sending={sending} />}
+      under={<Slider className={stage.handle} value={Math.round(at)} onValueChange={rest} min={0} max={SIZE} step={10} getAriaLabel={() => 'Simulated server offset in MiB'} />}
     >
-      <Choice label="Upload method" options={methods} value={method} onChange={choose} />
-      <div className={css.readout}><span aria-live="polite">{status}</span><span>{sent} / {UPLOAD_SIZE} MiB</span></div>
-      <Slider className={css.slider} value={sent} onValueChange={seek} min={0} max={UPLOAD_SIZE} step={10} getAriaLabel={() => 'Simulated server offset in MiB'} />
+      <Choice label="Upload method" options={methods} value={method} onChange={(id) => { setMethod(id); rest(sent === 0 || complete ? DROPPED_AT : sent) }} />
       <Actions>
         <Action className={css.primary} onClick={toggle}><Icon aria-hidden="true" />{action}</Action>
         <OutLink href="https://github.com/rixlhq/rixl-go/pull/37" label="View the code" className={css.out} />
       </Actions>
+      <Result>
+        <Rows rows={[{ name: 'upload', state: status, live: true }, { name: 'sent', state: `${sent} / ${SIZE} MiB` }]} />
+        <Verdict live>{complete ? `All ${SIZE} MiB sent.` : method === 'resumable' ? 'The next try starts where the last one dropped.' : 'A single request starts again from zero.'}</Verdict>
+      </Result>
     </Demo>
   )
 }

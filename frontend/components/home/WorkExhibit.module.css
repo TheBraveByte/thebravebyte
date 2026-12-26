@@ -1,29 +1,16 @@
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; }
-
-/* Dark in both themes: the artwork is light on black. */
-.exhibit {
-  --halo: oklch(0.32 0.135 260 / 0.7); --glow: #7cc4ff;
-  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden;
-  border: 1px solid var(--color-border); border-radius: var(--radius-panel); color: #f8f8f8;
-  background: radial-gradient(ellipse at 80% 55%, var(--halo), transparent 53%), #080a0f;
-}
-.exhibit[data-mode='video'] { --halo: oklch(0.36 0.18 300 / 0.6); --glow: #c9a6ff; }
-.exhibit[data-mode='payout'] { --halo: oklch(0.39 0.14 48 / 0.55); --glow: #ffb169; }
-.exhibit :focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
-.art { position: relative; height: 13rem; }
-.exhibit .freeze { position: absolute; right: 1rem; bottom: 0.5rem; width: 44px; padding: 0; border-color: rgb(255 255 255 / 0.2); background: rgb(20 22 28 / 0.7); }
-.legend { position: relative; display: grid; min-width: 0; padding: 1.25rem 1.25rem 1.5rem; }
-.panel { grid-area: 1 / 1; }
+.tabs [data-slot='tabs-indicator'] { box-shadow: none; }
+@media (forced-colors: active) { .tabs [data-slot='tabs-indicator'] { border: 2px solid Highlight; } }
+.frame { position: relative; }
+/* Three demos in one cell, sharing four rows (words, drawing, controls, note), so a tab changes
+   what is drawn and never where it is. */
+.exhibit { display: grid; grid-template: auto auto auto 1fr / minmax(0, 1fr); row-gap: 1.25rem; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-panel); background: var(--color-surface); }
+.panel { display: grid; grid-area: 1 / 1 / -1; grid-template-rows: subgrid; min-width: 0; padding: 1.25rem; }
+.panel:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -4px; box-shadow: none; border-radius: var(--radius-panel); }
 .panel[inert] { visibility: hidden; animation: none; }
-@media (min-width: 900px) {
-  .exhibit { grid-template-columns: minmax(0, 41%) minmax(0, 59%); min-height: 37rem; }
-  .art { grid-area: 1 / 2; height: auto; mask-image: linear-gradient(90deg, transparent, black 12%); }
-  .exhibit .freeze { right: 1.25rem; bottom: 1.25rem; }
-  .legend { grid-area: 1 / 1; align-self: center; padding: 2.5rem 0 2.5rem 2.5rem; }
-  .panel { align-self: center; }
-}
+@media (min-width: 900px) { .panel { padding: 2.25rem; } }
 @media (max-width: 420px) {
-  .bar > :last-child, .tabs { width: 100%; }
-  .tabs > button { flex: 1; }
+  .bar > [data-slot='tabs-list-wrapper'], .tabs { width: 100%; }
+  .tabs > button { flex: 1 1 0; min-width: 0; padding-inline: 0; }
 }
-@media (max-width: 359px) { .legend { padding-inline: 1rem; } }
+@media (max-width: 359px) { .panel { padding-inline: 1rem; } }
