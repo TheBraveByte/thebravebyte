@@ -1,0 +1,143 @@
+/* The contract. A design fills these in and may lay the parts out differently, and nothing else about
+   it lives anywhere else. The values here are the starting point; each file in app/designs/ says only
+   what differs.
+
+   Colour is 12 names for each theme, set by the design:
+     --p-bg  --p-surface  --p-muted      page, panel, quiet fill
+     --p-line  --p-strong                hairline, and the edge of a control (3:1 or more)
+     --p-ink  --p-ink-2  --p-ink-3       text, secondary text, small print (4.5:1 or more on every fill)
+     --p-accent  --p-accent-text         the signal, and the signal as text
+     --p-on-accent                       text on the signal
+     --p-fail                            what went wrong, in drawings and as text. Never used for anything else
+   A design may also set --p-button and --p-on-button, for a button that isn't ink.
+
+   <html data-design> is the mode the site is in. The miniatures on the opening screen carry the
+   attribute too, so each one is drawn from its own mode's tokens, inside a page set in another. */
+[data-design] {
+  --p-bg: #ffffff; --p-surface: #ffffff; --p-muted: #f4f4f4; --p-line: #e3e3e3; --p-strong: #858585;
+  --p-ink: #0a0a0a; --p-ink-2: #4a4a4a; --p-ink-3: #696969; --p-accent: #0a0a0a; --p-accent-text: #0a0a0a; --p-on-accent: #ffffff;
+  --p-fail: #b3261e;
+  --p-button: initial; --p-on-button: initial; /* unset, so a mode inside another doesn't take its buttons */
+
+  --strip-h: 44px;
+
+  /* Typefaces: running text, headings, controls and menus, and the small labels on dates, roles and drawings. */
+  --face-text: ui-sans-serif, system-ui, sans-serif;
+  --face-head: var(--face-text);
+  --face-ui: var(--face-text);
+  --face-label: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --face-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Every design's faces, as document.fonts.load() takes them, to fetch ahead of a switch. */
+  --all-faces: 400 1em var(--font-schibsted) | 400 1em var(--font-plex-mono) | 400 1em var(--font-piazzolla) | italic 400 1em var(--font-piazzolla) | 400 1em var(--font-franklin) | 400 1em var(--font-instrument) | 400 1em var(--font-commissioner);
+
+  /* Sizes, from the headline down. */
+  --fs-hero: clamp(1.75rem, 7.4vw, 3.25rem);
+  --fs-page: clamp(1.75rem, 4vw, 2.5rem);
+  --fs-title: clamp(1.5rem, 2.4vw, 1.75rem);
+  --fs-name: clamp(1.375rem, 2vw, 1.5rem);
+  --fs-sec: 1.1875rem;
+  --fs-item: 1.0625rem;
+  --fs-body: 1rem;
+  --fs-small: 0.9375rem;
+  --fs-label: 0.8125rem;
+  --fs-draw: 0.8125rem; /* words inside a drawing, and its caption */
+  --fs-rows: 0.875rem; /* a drawing made of words: steps, a table, a history */
+  --fw-head: 600;
+  --fw-strong: 600;
+  --lh-head: 1.12;
+  --lh-body: 1.55;
+  --ls-head: -0.03em;
+  --ls-name: -0.02em;
+  --ls-label: 0;
+  --ws-head: 0; /* extra space between the words of a heading */
+  --measure: 40rem;
+  --roles: 8rem 12rem; /* the dates and the company, in a list of roles */
+
+  /* Space. */
+  --page-max: 1184px;
+  --gutter: 1.25rem;
+  --gap-sec: 4.5rem;
+  --gap-body: 1.5rem;
+
+  /* Shape. A panel is anything with an edge: demos, drawings, cards. */
+  --radius-panel: 0px;
+  --radius-inner: 0px;
+  --radius-control: 0px;
+  --panel-bg: var(--color-surface);
+  --panel-line: 0 solid transparent;
+  --panel-shadow: none;
+  --panel-pad: 1.25rem;
+  --here: var(--color-bg); /* what is behind a drawing that has no panel */
+
+  /* Drawings. Every figure on the site reads these. */
+  --fig-line: color-mix(in srgb, var(--color-text-muted) 75%, transparent); /* a line, 3:1 or more */
+  --fig-w: 2px;
+  --fig-done: var(--color-text); /* finished work */
+  --fig-on: var(--color-bg); /* words on finished work, and what is behind them where it is patterned */
+  --fig-edge: 0 0 #0000;
+  --fig-live: color-mix(in srgb, var(--color-text) 32%, var(--panel-bg)); /* work in progress */
+  --fig-again: var(--color-accent); /* work that was done again */
+  --fig-again-edge: 0 0 #0000;
+  --fig-round: 999px;
+  --fig-thin: 0; /* how much of a trail's height to take off each side, from 0 to 0.45 */
+  --fig-ball: 20px;
+  --fig-margin: auto; /* where a drawing stands in a panel that is wider: in the middle */
+  --ball-round: 50%;
+  /* What went wrong, in words. A design without a colour for it sets a solid label instead. */
+  --fail-ink: var(--color-fail);
+  --fail-ground: transparent;
+  --fail-pad: 0;
+  --career-past: color-mix(in srgb, var(--color-text-muted) 60%, var(--color-bg)); /* a role that has ended */
+
+  /* Motion. */
+  --ease: var(--rixl-ease-out);
+  --enter-time: 500ms;
+  --enter-y: 12px;
+  --enter-step: 45ms;
+  --reveal-time: 450ms;
+  --reveal-y: 10px;
+  --reveal-step: 70ms;
+  --hover-time: 150ms;
+  --page-fade: 130; /* how long a new page takes to fade in. 0 is a plain cut */
+  --line-run: 0; /* how long the dot takes from the headline down to the demo, where a design draws that line */
+}
+@media (min-width: 768px) { [data-design] { --gutter: 2rem; --gap-sec: 6rem; --panel-pad: 2rem; } }
+
+/* The colours, handed to Rixl UI's tokens so its buttons, tabs, sliders and dialogs change with the page,
+   and to the names the site uses. .opposite is a panel in the opposite theme: a custom property is worked
+   out where it is declared, so anything with its own colours needs its own copy of these. */
+[data-design], .opposite {
+  --rixl-bg: var(--p-bg);
+  --rixl-surface: var(--p-surface);
+  --rixl-surface-muted: var(--p-muted);
+  --rixl-surface-raised: var(--p-surface);
+  --rixl-border: var(--p-line);
+  --rixl-border-strong: var(--p-strong);
+  --rixl-control-border: var(--p-strong);
+  --rixl-fg: var(--p-ink);
+  --rixl-fg-muted: var(--p-ink-2);
+  --rixl-fg-subtle: var(--p-ink-3);
+  --rixl-primary: var(--p-button, var(--p-ink));
+  --rixl-primary-fg: var(--p-on-button, var(--p-bg));
+  --rixl-primary-hover: color-mix(in srgb, var(--rixl-primary) 86%, var(--p-bg));
+  --rixl-primary-active: color-mix(in srgb, var(--rixl-primary) 76%, var(--p-bg));
+  --rixl-secondary: var(--p-muted);
+  --rixl-secondary-fg: var(--p-ink);
+  --rixl-focus-ring: var(--p-accent);
+  --rixl-ring: var(--p-accent);
+  --rixl-radius-md: var(--radius-control);
+
+  --color-bg: var(--p-bg);
+  --color-bg-secondary: var(--p-muted);
+  --color-surface: var(--p-surface);
+  --color-border: var(--p-line);
+  --color-line: var(--p-strong);
+  --color-text: var(--p-ink);
+  --color-text-secondary: var(--p-ink-2);
+  --color-text-muted: var(--p-ink-3);
+  --color-accent: var(--p-accent);
+  --color-accent-text: var(--p-accent-text);
+  --color-on-accent: var(--p-on-accent);
+  --color-fail: var(--p-fail);
+}
+.opposite { color: var(--color-text); }

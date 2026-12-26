@@ -1,0 +1,349 @@
+/* The parts every page is made of, phone first and with no point of view. A design moves and restyles
+   them from its own file. Names here are the ones the pages use. */
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--strip-h) + 2.75rem); }
+  body {
+    font-family: var(--face-text);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 { font-family: var(--face-head); font-weight: var(--fw-head); letter-spacing: var(--ls-name); }
+  b, strong { font-weight: var(--fw-strong); }
+  figure, dl, dd { margin: 0; }
+  /* No double-tap zoom delay, and every press gets an answer straight away. */
+  a, button, input, label { touch-action: manipulation; }
+  button { -webkit-tap-highlight-color: transparent; }
+  :is(a, button):active { opacity: 0.7; }
+  a { color: inherit; }
+  ::selection { background: var(--color-text); color: var(--color-bg); }
+}
+
+@layer utilities {
+  /* A link that covers its card leaves the ring to the card. */
+  :focus-visible:not(.cover) { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+}
+
+@layer components {
+  /* ── Frame of the site ── */
+  .shell { display: flex; flex-direction: column; min-height: 100dvh; }
+  .shell > main { flex: 1; min-width: 0; outline: none; }
+  /* The opening screen takes the place of the page. Both show while one turns into the other (lib/intro.ts). */
+  [data-intro] .shell { display: none; }
+  [data-moving] .shell { position: relative; z-index: 1; display: flex; background: var(--color-bg); }
+  /* The header has no box of its own, so the strip can stay at the top for the length of the page. */
+  .top { display: contents; }
+  .page { width: 100%; max-width: var(--page-max); margin-inline: auto; padding-inline: var(--gutter); }
+
+  /* The design switcher. Fixed measurements, whatever the design. */
+  .strip { position: sticky; top: 0; z-index: 40; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.35rem; align-items: center; height: var(--strip-h); padding-inline: 0.35rem; border-bottom: 1px solid var(--color-border); background: var(--color-bg); font-family: var(--face-ui); font-size: 12px; line-height: 1; }
+  .strip-about { display: none; color: var(--color-text-secondary); }
+  /* Four sheets: the way back to the opening screen. */
+  .strip-open { display: inline-flex; align-items: center; gap: 0.45rem; justify-self: start; height: 100%; padding-inline: 0.4rem; color: var(--color-text-secondary); white-space: nowrap; }
+  .strip-open > svg { flex: none; }
+  .strip-open > :nth-child(2) { display: none; }
+  .switch { display: grid; grid-auto-flow: column; justify-content: space-between; }
+  .switch label { position: relative; display: grid; place-items: center; height: calc(var(--strip-h) - 1px); cursor: pointer; }
+  .switch input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .switch label > span { padding: 0.5rem 0.2rem; border-radius: var(--radius-control); color: var(--color-text-secondary); white-space: nowrap; }
+  .switch input:focus-visible + span { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .strip-about > span { display: none; }
+  :is([data-design='mono'] .strip [data-for='mono'], [data-design='minimal'] .strip [data-for='minimal'], [data-design='product'] .strip [data-for='product'], [data-design='editorial'] .strip [data-for='editorial']) {
+    display: grid;
+    & > span { background: var(--color-text); color: var(--color-bg); }
+  }
+  @media (hover: hover) { :is(.switch label:hover > span, .strip-open:hover) { color: var(--color-text); } }
+  @media (min-width: 360px) { .switch label > span { padding-inline: 0.35rem; } }
+  @media (min-width: 390px) { .strip-open > :nth-child(2) { display: inline; } }
+  @media (min-width: 480px) { .switch { justify-content: start; grid-auto-columns: 5.25rem; } .switch label > span { padding-inline: 0.5rem; } }
+  @media (min-width: 900px) {
+    .strip { grid-template-columns: 1fr auto 1fr; padding-inline: 1.25rem; font-size: 13px; }
+    .strip-open { padding: 0; }
+    .strip-about { display: block; text-align: right; }
+    .switch { grid-auto-columns: 5.75rem; }
+  }
+  /* Without JavaScript there is one design. */
+  @media (scripting: none) { .strip { display: none; } }
+
+  /* ── Header ── */
+  /* reading-flow keeps Tab in the order the eye sees, where a design moves things around. */
+  .bar-in { reading-flow: flex-visual; display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.75rem; max-width: var(--page-max); margin-inline: auto; padding: 0.5rem var(--gutter); }
+  .brand { display: flex; align-items: center; gap: 0.65rem; min-height: 44px; margin-right: auto; font-weight: var(--fw-strong); white-space: nowrap; }
+  .site-nav, .act, .foot { font-family: var(--face-ui); }
+  .site-nav { order: 1; display: flex; flex-basis: 100%; gap: 1.5rem; }
+  .site-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-text-secondary); transition: color var(--hover-time) ease; }
+  /* Never by colour alone. A design with a stronger mark can take the line away. */
+  .site-nav a[aria-current] { color: var(--color-text); }
+  .site-nav a[aria-current] > span { box-shadow: 0 1.5px 0 currentColor; }
+  .email-slot { display: inline-flex; }
+  @media (hover: hover) { .site-nav a:hover { color: var(--color-text); } }
+  @media (min-width: 640px) { .site-nav { order: 0; flex-basis: auto; margin-right: 0.5rem; } }
+
+  /* ── Words ── */
+  .page-head, .project-head, .note-head { padding-top: 2.25rem; }
+  .page-title { font-size: var(--fs-page); line-height: var(--lh-head); letter-spacing: var(--ls-head); text-wrap: balance; }
+  .intro { max-width: var(--measure); margin-top: 0.9rem; color: var(--color-text-secondary); text-wrap: pretty; }
+  .label { font-family: var(--face-label); font-size: var(--fs-label); font-weight: 400; line-height: 1.45; letter-spacing: var(--ls-label); color: var(--color-text-secondary); }
+  .muted { color: var(--color-text-secondary); }
+  .item-title { font-size: var(--fs-item); font-weight: var(--fw-strong); line-height: 1.35; }
+  .tag { margin-left: 0.4rem; font-family: var(--face-label); font-size: var(--fs-label); font-weight: 400; color: var(--color-text-secondary); }
+  .glyph { width: 100%; color: var(--color-text-muted); }
+
+  /* A section: a title, then its content. */
+  .sec { margin-top: var(--gap-sec); }
+  .sec-title { font-size: var(--fs-sec); line-height: 1.25; text-wrap: balance; }
+  .sec > .sec-title + * { margin-top: var(--gap-body); }
+  .sec-body > p, .sec-note { max-width: var(--measure); color: var(--color-text-secondary); text-wrap: pretty; }
+  .sec-body > p + p { margin-top: 0.8rem; }
+  .sec-body > :not(p, :is(h2, h3, h4)) + p { margin-top: 1.6rem; }
+  /* The first row in a list has nothing above it to be kept apart from. */
+  :is(.contrib, .decision, .risk, .problem-list > li, .rows > li, .roles li, .entries > li, .company-did li):first-child { border-top: 0; }
+
+  /* A drawing or a demo, and its caption. */
+  .fig { min-width: 0; }
+  .fig-body { min-width: 0; padding: var(--panel-pad); border: var(--panel-line); border-radius: var(--radius-panel); background: var(--panel-bg); box-shadow: var(--panel-shadow); }
+  .fig-cap { margin-top: 0.65rem; font-size: var(--fs-draw); line-height: 1.45; color: var(--color-text-secondary); text-wrap: pretty; }
+
+  /* Role, type and dates. The names show only where a design draws them as a table. */
+  .meta { font-family: var(--face-label); font-size: var(--fs-label); line-height: 1.5; letter-spacing: var(--ls-label); color: var(--color-text-secondary); }
+  .meta dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .meta > div, .meta dd { display: inline; }
+  .meta > :first-child dd::after { content: '\A'; white-space: pre; }
+  .meta > :not(:first-child, :last-child) dd::after { content: ', '; }
+
+  /* ── Links ── */
+  .quiet-link { text-decoration: underline; text-decoration-color: var(--color-line); text-decoration-thickness: 1px; text-underline-offset: 0.25em; transition: text-decoration-color var(--hover-time) ease; }
+  .quiet-link:hover { text-decoration-color: currentColor; }
+  /* An action: a link a visitor is meant to take. */
+  .act { display: inline-flex; align-items: center; gap: 0.4rem; width: fit-content; min-height: 44px; font-weight: 500; color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-line); text-decoration-thickness: 1px; text-underline-offset: 0.3em; transition: color var(--hover-time) ease, text-decoration-color var(--hover-time) ease; }
+  .act:hover { color: var(--color-accent-text); text-decoration-color: currentColor; }
+  /* The arrow at the end of a row or a card. */
+  .go { position: absolute; right: 0; width: 1.05rem; height: 1.05rem; color: var(--color-text-muted); transition: transform 220ms var(--ease), color var(--hover-time) ease; }
+  /* A link whose target is the card around it. */
+  .cover::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .cover:focus-visible { outline: none; }
+  :has(> * > .cover:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+  /* ── Home ── */
+  .hero { padding: 2rem 0 2.5rem; }
+  .hero-who { display: flex; align-items: center; gap: 0.85rem; line-height: 1.35; }
+  .hero-who b { display: block; }
+  .hero-who span { font-size: clamp(13px, 4vw, 15px); color: var(--color-text-secondary); }
+  .hero-photo { flex: none; width: 48px; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-inner); }
+  .hero-title { margin-top: 1.4rem; font-size: var(--fs-hero); line-height: var(--lh-head); letter-spacing: var(--ls-head); }
+  .hero-lede { max-width: 36rem; margin-top: 1.1rem; color: var(--color-text-secondary); text-wrap: pretty; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-top: 1.5rem; }
+  .hero-also { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.6rem; margin-top: 0.4rem; font-size: var(--fs-small); color: var(--color-text-secondary); }
+  .br-2 { display: none; }
+  @media (min-width: 900px) { .br-3 { display: none; } .br-2 { display: inline; } }
+
+  .demos-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; }
+  @media (max-width: 420px) { .demos-bar > [data-slot='tabs-list-wrapper'] { width: 100%; } }
+
+  .leads { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
+  .lead { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .lead-name { font-size: var(--fs-name); line-height: 1.15; }
+  .lead-meta { margin-top: 0.35rem; }
+  .lead-headline { max-width: 34ch; margin-top: 0.9rem; font-size: var(--fs-item); font-weight: var(--fw-strong); line-height: 1.35; text-wrap: balance; }
+  .lead-part { max-width: 46ch; margin-top: 0.5rem; color: var(--color-text-secondary); text-wrap: pretty; }
+  .lead-what { max-width: 46ch; margin-top: 0.8rem; font-size: var(--fs-small); line-height: 1.5; color: var(--color-text-secondary); text-wrap: pretty; }
+  .lead-more { margin-top: 0.35rem; }
+  .lead-figure { margin-top: 1.25rem; }
+
+  .problem-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+  .problem-kind { margin-bottom: 0.5rem; font-size: var(--fs-item); line-height: 1.3; }
+  .problem-list > li { border-top: 1px solid var(--color-border); }
+  .problem { position: relative; display: grid; gap: 0.15rem; padding: 0.85rem 2rem 0.9rem 0; line-height: 1.45; }
+  .problem-where { font-family: var(--face-label); font-size: var(--fs-label); letter-spacing: var(--ls-label); color: var(--color-text-secondary); }
+  .problem b { text-wrap: balance; }
+  .problem-did { color: var(--color-text-secondary); text-wrap: pretty; }
+  .problem .go { top: 1rem; }
+
+  /* One line for each thing: name, what it is, and the small print. */
+  .rows > li { border-top: 1px solid var(--color-border); }
+  .row { position: relative; display: grid; gap: 0.25rem; padding: 0.95rem 2rem 1rem 0; line-height: 1.45; }
+  .row-name { font-size: var(--fs-item); line-height: 1.35; }
+  .row-text { color: var(--color-text-secondary); text-wrap: pretty; }
+  .row-meta { font-family: var(--face-label); font-size: var(--fs-label); line-height: 1.5; letter-spacing: var(--ls-label); color: var(--color-text-muted); text-wrap: balance; }
+  .row-meta > span { display: block; }
+  .row .go { top: 1.15rem; }
+  @media (hover: hover) { :is(.row, .problem):hover .go { color: var(--color-text); } }
+
+  .note-list { display: grid; }
+  .note-link { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: center; column-gap: 1.1rem; min-height: 44px; padding: 0.55rem 0; line-height: 1.4; }
+  .note-link b { font-size: var(--fs-small); font-weight: 500; text-wrap: balance; }
+  .note-link .label { display: inline-block; width: 100%; }
+  /* A title with no arrow beside it has a line under it, so it looks like the link it is. */
+  :is(.note-link, .entries-notes .entry) b { text-decoration: underline 1px var(--color-line); text-underline-offset: 0.25em; }
+
+  .routes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .route h3 { font-size: var(--fs-item); line-height: 1.35; }
+  .route-first h3 { font-size: var(--fs-name); line-height: 1.2; text-wrap: balance; }
+  .route p { max-width: 48ch; margin-top: 0.5rem; color: var(--color-text-secondary); text-wrap: pretty; }
+  .route-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; margin-top: 1.1rem; }
+  .route-more { display: flex; gap: inherit; }
+  .routes-social { font-size: var(--fs-small); color: var(--color-text-secondary); }
+
+  /* ── Work index ── */
+  .companies { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .company { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; padding: var(--panel-pad); border: var(--panel-line); border-radius: var(--radius-panel); background: var(--panel-bg); box-shadow: var(--panel-shadow); }
+  .company-name { padding-right: 2rem; font-size: var(--fs-name); line-height: 1.15; }
+  .company-meta { margin-top: 0.35rem; }
+  .company-headline { margin-top: 0.9rem; font-size: var(--fs-item); font-weight: var(--fw-strong); line-height: 1.35; text-wrap: balance; }
+  .company-what { margin-top: 0.35rem; font-size: var(--fs-small); color: var(--color-text-secondary); text-wrap: pretty; }
+  .company-did { margin-top: 1rem; font-size: var(--fs-small); line-height: 1.45; }
+  .company-did li { border-top: 1px solid var(--color-border); }
+  /* Each opens the project at that piece of work. These and the drawing lie above the link that covers the
+     card, so a near miss on Replay doesn't open the page. */
+  .company-did a { position: relative; z-index: 1; display: block; padding: 0.42rem 0; }
+  .company-fault { position: relative; z-index: 1; margin-top: 0.6rem; padding-top: 0.9rem; border-top: 1px solid var(--color-border); font-size: var(--fs-small); line-height: 1.5; color: var(--color-text-secondary); }
+  .company .go { top: calc(var(--panel-pad) + 0.15rem); right: var(--panel-pad); }
+  @media (hover: hover) and (pointer: fine) { .company:hover .go { transform: translateX(3px); color: var(--color-text); } }
+
+  .clients { display: grid; gap: 0 2.5rem; margin-top: 1rem; }
+  .clients li { padding: 0.85rem 0; border-top: 1px solid var(--color-border); line-height: 1.5; }
+  .clients .item-title { display: block; }
+  .clients p { margin-top: 0.25rem; font-size: var(--fs-small); color: var(--color-text-secondary); }
+
+  /* ── A project ── */
+  .crumbs ol { align-items: center; }
+  .crumb-back { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--color-line); text-underline-offset: 0.3em; }
+  .crumb-back:hover { color: var(--color-text); }
+  .project .page-title, .note-page .page-title { margin-top: 0.35rem; }
+  .project-headline { max-width: 34ch; margin-top: 0.5rem; font-size: var(--fs-item); font-weight: var(--fw-strong); line-height: 1.35; text-wrap: balance; }
+  .project-about { display: grid; gap: 1.1rem; margin-top: 1.5rem; }
+  .project-about dd { max-width: var(--measure); margin-top: 0.2rem; text-wrap: pretty; }
+  .about-it dd { color: var(--color-text-secondary); }
+  .project-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.75rem; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.5em, 40%)), 1fr)); gap: 1rem 1.5rem; margin-top: 1.5rem; }
+  .facts dd { margin-top: 0.1rem; font-size: var(--fs-small); line-height: 1.45; }
+  @media (max-width: 479px) { .facts > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+  .project-exhibit { margin-top: 2.5rem; }
+  .exhibit-title { margin-bottom: 0.9rem; font-size: var(--fs-title); line-height: 1.2; }
+
+  .contrib-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .contrib { padding: 1.1rem 0 1.25rem; border-top: 1px solid var(--color-border); }
+  .contrib-title { font-size: var(--fs-item); line-height: 1.3; text-wrap: balance; }
+  .contrib-kind { margin-top: 0.15rem; }
+  .contrib-text { max-width: var(--measure); margin-top: 0.5rem; color: var(--color-text-secondary); text-wrap: pretty; }
+  .contrib-figure { margin-top: 1.1rem; }
+  .contrib-see { white-space: nowrap; }
+  /* The one a link led to ends in the dot. */
+  .contrib[data-led] > .contrib-title::after { content: ''; display: inline-block; width: 0.42em; height: 0.42em; margin-left: 0.4em; border-radius: var(--ball-round); background: var(--color-accent); }
+
+  /* Smaller pieces of work, one line each. */
+  .also { padding-top: 1.1rem; border-top: 1px solid var(--color-border); }
+  .also ul { margin-top: 0.5rem; }
+  .also li { padding: 0.3rem 0; font-size: var(--fs-small); color: var(--color-text-secondary); }
+
+  .decision { padding: 1rem 0 1.1rem; border-top: 1px solid var(--color-border); }
+  .decision p { max-width: var(--measure); margin-top: 0.35rem; color: var(--color-text-secondary); text-wrap: pretty; }
+
+  .risk { padding: 1.1rem 0 1.25rem; border-top: 1px solid var(--color-border); }
+  .risk-when { max-width: var(--measure); font-weight: var(--fw-strong); line-height: 1.4; }
+  .risk-then { display: grid; grid-template-columns: 1.35rem minmax(0, 1fr); max-width: var(--measure); margin-top: 0.25rem; color: var(--color-text-secondary); }
+  .when-arrow { width: 0.9rem; height: 0.9rem; margin-top: 0.35em; color: var(--color-text-muted); }
+
+  .project-ask { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.5rem; margin-top: 3.5rem; color: var(--color-text-secondary); }
+  .end-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; margin-top: 1rem; }
+  .end-next { margin-left: auto; text-align: right; }
+
+  /* ── About ── */
+  .about > .page-title { padding-top: 2.25rem; }
+  .about-intro { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+  .about-photo { width: 9rem; aspect-ratio: 1; align-self: start; overflow: hidden; border-radius: var(--radius-panel); }
+  .about-words > p + p { margin-top: 0.9rem; }
+  .about-words > p { max-width: var(--measure); color: var(--color-text-secondary); text-wrap: pretty; }
+  .about-words > .message { max-width: 24ch; font-family: var(--face-head); font-size: var(--fs-name); font-weight: var(--fw-head); line-height: 1.2; letter-spacing: var(--ls-name); color: var(--color-text); text-wrap: balance; }
+  .roles li { position: relative; display: grid; grid-template-columns: min(7rem, 40%) minmax(0, 1fr); column-gap: 1rem; align-items: baseline; padding: 0.75rem 0; border-top: 1px solid var(--color-border); line-height: 1.45; }
+  .roles li > :last-child { grid-column: 2; color: var(--color-text-secondary); }
+  @media (min-width: 700px) { .roles li { grid-template-columns: var(--roles) minmax(0, 1fr); } .roles li > :last-child { grid-column: auto; } }
+  .role-when { font-variant-numeric: lining-nums tabular-nums; }
+  .role-when[data-now] { color: var(--color-text); }
+  /* A role with a project page: the whole row opens it. */
+  .roles a::after { content: ''; position: absolute; inset: 0; }
+
+  /* One line through both halves: dashed while AI is only suggesting, solid from the dot on, where I
+     take over. It runs down the side on a phone, and under the two headings from 768px. */
+  .handover { --line: var(--fig-w) dashed var(--fig-line); container-type: inline-size; }
+  .half { position: relative; padding: 0 0 1.75rem 1.5rem; border-left: var(--line); }
+  .half h3 { font-size: var(--fs-body); line-height: 1.35; }
+  .half ul { margin-top: 0.5rem; color: var(--color-text-secondary); }
+  .half li { padding: 0.2rem 0; line-height: 1.45; }
+  .mine { --line: var(--fig-w) solid var(--color-text); padding-bottom: 0; }
+  .mine ul { color: var(--color-text); }
+  .signal { --from: 0, -7rem; position: absolute; top: 3px; left: calc(-9px - var(--fig-w) / 2); width: 18px; height: 18px; border-radius: var(--ball-round); background: var(--color-accent); forced-color-adjust: none; }
+  @media (min-width: 768px), print {
+    .handover { display: grid; grid-template: auto auto / 1fr 1fr; }
+    .half { display: grid; grid-row: span 2; grid-template-rows: subgrid; padding: 0; border: 0; }
+    .half h3 { position: relative; padding: 0 1rem 1.1rem 0; border-bottom: var(--line); }
+    .half ul { margin-top: 1.1rem; padding-right: 1rem; }
+    .mine :is(h3, ul) { padding-left: 1.5rem; }
+    .signal { --from: -50cqw, 0; top: auto; bottom: calc(-9px - var(--fig-w) / 2); left: -9px; }
+  }
+  .contact .sec-body > p:has(.btn) { margin-top: 1.25rem; }
+
+  /* ── Writing ── */
+  .entries > li { border-top: 1px solid var(--color-border); }
+  .entry { display: grid; gap: 0.2rem; padding: 0.95rem 0 1rem; line-height: 1.45; }
+  .entry b { font-size: var(--fs-item); line-height: 1.35; text-wrap: balance; }
+  .entry-text { color: var(--color-text-secondary); text-wrap: pretty; }
+  .entries-notes .entry { grid-template-columns: 4rem minmax(0, 1fr); column-gap: 1.25rem; align-items: center; }
+  .entries-notes .glyph { grid-row: 1 / span 2; }
+  @media (hover: hover) { :is(.entry, .note-link, .row, .problem):hover b { text-decoration: underline 1px; text-underline-offset: 0.25em; } }
+  .note-page .page-title { max-width: 24ch; }
+  .note-body { margin-top: 2rem; }
+  .note-side { margin-bottom: 1.75rem; font-size: var(--fs-small); color: var(--color-text-secondary); }
+  .note-side .glyph { width: 5rem; margin-bottom: 0.75rem; }
+  /* Notes are plain prose and lists (stories/*.md). */
+  .prose { max-width: 44rem; font-size: 1.0625rem; line-height: 1.65; color: var(--color-text-secondary); overflow-wrap: break-word; }
+  .prose p { margin-bottom: 1.15em; }
+  .prose h2 { margin: 2em 0 0.4em; font-size: var(--fs-sec); line-height: 1.3; color: var(--color-text); }
+  .prose h2:first-child { margin-top: 0; }
+  .prose :is(ul, ol) { margin-bottom: 1.15em; padding-left: 1.3em; }
+  .prose ul { list-style: disc; }
+  .prose ol { list-style: decimal; }
+  .prose li { margin-bottom: 0.4em; }
+  .prose li::marker { color: var(--color-text-muted); }
+  .prose strong { color: var(--color-text); }
+  .prose a { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-line); text-underline-offset: 0.25em; }
+  .prose a:hover { text-decoration-color: currentColor; }
+  .prose code { padding: 0.12em 0.35em; border-radius: 4px; background: var(--color-bg-secondary); font-family: var(--face-code); font-size: 0.88em; color: var(--color-text); }
+
+  /* ── Footer ── */
+  .foot { margin-top: var(--gap-sec); font-size: var(--fs-small); color: var(--color-text-secondary); }
+  .foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2.5rem; padding-block: 1.25rem; }
+  .foot nav ul { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+  .foot nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .foot a:hover { color: var(--color-text); }
+
+  /* ── Shared small things ── */
+  /* A screenshot with a dark twin: each shows only in its own theme. */
+  .shot-dark, .dark .shot-light { display: none; }
+  .dark .shot-dark { display: inline; }
+  /* The enlarged screenshot. Narrow screens scroll it sideways rather than shrink it back down. */
+  .zoom-frame { overflow: auto; max-height: calc(94dvh - 3rem); border-radius: var(--radius-inner); box-shadow: 0 0 0 1px var(--color-border); background: var(--color-bg-secondary); }
+  .zoom-frame img { min-width: 900px; height: auto; }
+  .zoom-close { display: block; min-height: 44px; margin: 0 0 0.5rem auto; padding: 0 1rem; border-radius: 999px; color: #fff; background: rgb(0 0 0 / 0.5); cursor: pointer; }
+}
+
+/* ── Controls ──
+   Outside the layers, because these change what Rixl UI's own classes set. */
+.btn, .tab { font-family: var(--face-ui); }
+.btn { border-radius: var(--radius-control); box-shadow: none; }
+.btn-line { border-color: var(--color-line); background: transparent; }
+.theme { position: relative; display: inline-grid; width: 44px; height: 44px; padding: 0; }
+.theme > span { display: inline-flex; grid-area: 1 / 1; align-items: center; justify-content: center; }
+.when-dark, .dark .when-light { visibility: hidden; }
+.dark .when-dark { visibility: visible; }
+.header-email { height: 44px; padding: 0 1rem; font-size: var(--fs-small); }
+@media (max-width: 639px) { .header-email { width: 44px; padding: 0; } .header-email > span { display: none; } }
+[data-slot='tabs-list'], [data-slot='tabs-indicator'], [data-slot='tabs-trigger'] { border-radius: var(--radius-control); }
+[data-slot='tabs-indicator'] { background: var(--rixl-surface-raised); box-shadow: none; }
+[data-slot='slider-track'] { background: var(--color-line); }
+[data-slot='slider-thumb'] { box-shadow: none; }
+:is([data-slot='tabs-indicator'], [data-slot='slider-track'], [data-slot='slider-thumb'], [data-slot='tabs-list'])::after { content: none; }
+[data-slot='tabs-trigger'].tab { min-height: 44px; padding-inline: 1rem; font-size: var(--fs-small); }

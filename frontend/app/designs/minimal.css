@@ -1,0 +1,186 @@
+/* ── Minimalistic ─────────────────────────────────────────────────────────────
+   As little as possible. A light grey page, black words, and one orange, kept for the thing to press and
+   the thing that moves. Everything starts at one edge and there is one thing on a line. No rules and no
+   cards: a subject is told from the next by the space between them, and a name from what follows it by
+   its tone. A humanist face with a slight flare. Under the pointer the thing you are reading stays, and
+   its neighbours step back. */
+[data-design='minimal'] {
+  --p-bg: #eaeae8; --p-surface: #f4f4f3; --p-muted: #dcdcd9; --p-line: #cdcdc9; --p-strong: #787873;
+  --p-ink: #191918; --p-ink-2: #464643; --p-ink-3: #565652; --p-accent: #cc4409; --p-accent-text: #a33606; --p-on-accent: #ffffff;
+  --p-fail: #8c1638;
+  --p-button: #c23f07; --p-on-button: #ffffff;
+}
+[data-design='minimal'].dark, .dark [data-design='minimal'] {
+  --p-bg: #171716; --p-surface: #20201f; --p-muted: #2b2b29; --p-line: #3a3a37; --p-strong: #80807a;
+  --p-ink: #ededea; --p-ink-2: #bdbdb8; --p-ink-3: #a0a09a; --p-accent: #ff8a4c; --p-accent-text: #ff9a63; --p-on-accent: #171716;
+  --p-fail: #ff9fb4;
+  --p-button: #ff8a4c; --p-on-button: #171716;
+}
+[data-design='minimal'] {
+  --face-text: var(--font-commissioner), ui-sans-serif, system-ui, sans-serif;
+  --face-label: var(--face-text);
+  font-variation-settings: 'FLAR' 100;
+  --fs-hero: clamp(1.875rem, 6.6vw, 2.75rem);
+  --fs-page: clamp(1.75rem, 4.6vw, 2.375rem);
+  --fs-title: clamp(1.25rem, 2.4vw, 1.4375rem);
+  --fs-name: clamp(1.25rem, 2.4vw, 1.4375rem);
+  --fs-sec: clamp(1.5rem, 3vw, 1.8125rem);
+  --fs-item: 1.0625rem;
+  --fs-body: 1.0625rem;
+  --fs-small: 1rem;
+  --fs-label: 0.9375rem;
+  --fw-head: 500;
+  --fw-strong: 500;
+  --lh-head: 1.16;
+  --lh-body: 1.55;
+  --ls-head: -0.022em;
+  --ls-name: -0.012em;
+  --measure: 38rem;
+  --roles: 9rem 12rem;
+  --page-max: calc(60rem + 2 * var(--gutter));
+  --gap-sec: clamp(4rem, 9vw, 6rem);
+  --gap-body: 1.25rem;
+  --radius-inner: 8px;
+  --radius-control: 8px;
+  --panel-bg: var(--p-bg);
+  --panel-pad: 0rem;
+  --here: var(--p-bg);
+  --fig-w: 1px;
+  --fig-ball: 14px;
+  --fig-thin: 0.24;
+  --fig-margin: 0 auto;
+  --fig-done: color-mix(in srgb, var(--color-text) 86%, var(--p-bg));
+  /* Nothing travels. What is on the first screen is there from the start, and the rest fades in as it is reached. */
+  --enter-time: 0ms;
+  --enter-step: 0ms;
+  --enter-y: 0px;
+  --reveal-time: 280ms;
+  --reveal-y: 0px;
+  --reveal-step: 0ms;
+  --hover-time: 260ms;
+  --page-fade: 260;
+  @media (min-width: 768px) { --panel-pad: 0rem; }
+
+  & h1 .dot { width: 0.15em; height: 0.15em; animation: enter 900ms 300ms ease both; }
+
+  /* A name and four words. */
+  & .bar-in { column-gap: 1.25rem; padding-block: 1rem; }
+  & .brand svg { display: none; }
+  & .header-email { width: auto; padding: 0; border: 0; background: none; box-shadow: none; font-weight: 500; font-size: 1rem; color: var(--color-accent-text); }
+  & .header-email svg { display: none; }
+  & .header-email > span { display: inline; }
+  @media (hover: hover) { & .header-email:hover { background: none; text-decoration: underline; text-underline-offset: 0.3em; } }
+  & .btn { font-weight: 500; }
+
+  /* The subject, then what is said of it: one size, two tones. */
+  & :is(.lead-headline, .company-headline, .project-headline) { max-width: none; margin-top: 0; font-size: var(--fs-name); font-weight: 400; line-height: 1.3; letter-spacing: var(--ls-name); color: var(--color-text-secondary); }
+  & :is(.lead-name, .company-name) { line-height: 1.3; }
+  & :is(.lead, .company) { display: flex; flex-direction: column; }
+  & :is(.lead-meta, .company-meta) { order: 1; margin-top: 0.5rem; }
+  & .lead > :not(.lead-name, .lead-headline, .lead-meta) { order: 2; }
+
+  & .problem-kind { color: var(--color-text-secondary); font-weight: 400; }
+  & .act { font-weight: 500; color: var(--color-accent-text); }
+  & .fig-cap { margin-top: 0.9rem; font-size: 0.9375rem; }
+  & .tag { color: var(--color-accent-text); }
+  & :is(.contrib, .decision, .risk, .problem-list > li, .rows > li, .roles li, .entries > li, .also, .clients li, .company-did li, .company-fault) { border: 0; }
+
+  /* The neighbours step back. */
+  & :is(.problem, .row, .entry, .note-link) :is(b, span, time) { transition: color var(--hover-time) ease; }
+  @media (hover: hover) and (pointer: fine) {
+    & :is(.problem-groups, .rows, .entries, .note-list):has(a:hover) a:not(:hover) :is(b, span, time) { color: var(--color-text-muted); }
+    & :is(.row, .problem):hover b { text-decoration: none; }
+  }
+
+  /* ── Home ── */
+  & .hero { padding: clamp(1.75rem, 6vw, 3.75rem) 0 clamp(2.75rem, 7vw, 4.25rem); }
+  & .hero-photo { width: 52px; border-radius: 50%; }
+  & .hero-title { margin-top: 1.75rem; }
+  & .hero-lede { max-width: 37rem; margin-top: 1.25rem; font-size: clamp(1.0625rem, 2.2vw, 1.1875rem); line-height: 1.5; }
+  & .hero-actions { margin-top: 1.75rem; }
+  & .demos-frame > [data-phase] { display: none; }
+  & [data-slot='tabs-list'] { gap: 1.25rem; padding: 0; border: 0; background: none; }
+  & [data-slot='tabs-indicator'] { top: auto; bottom: 6px; height: 1.5px; background: var(--color-accent); }
+  & .tab { padding-inline: 0 !important; font-weight: 500; }
+
+  & .leads { gap: clamp(4rem, 8vw, 5.5rem); }
+  & .lead-part { max-width: var(--measure); margin-top: 0.8rem; font-size: 1.0625rem; color: var(--color-text); }
+  & .lead-what { max-width: var(--measure); margin-top: 0.5rem; }
+  & .lead-figure { margin-top: 1.5rem; }
+
+  & .problem-groups { gap: 2.25rem; }
+  & .problem-kind { margin-bottom: 0.35rem; }
+  & .problem { padding: 0.55rem 2rem 0.55rem 0; }
+  & .problem .go { top: 0.8rem; }
+  & .row { padding: 0.65rem 2rem 0.65rem 0; }
+  & .row .go { top: 0.85rem; }
+  & .row-meta { color: var(--color-text-secondary); }
+  & .note-link { width: fit-content; padding: 0.5rem 0; column-gap: 1.25rem; }
+  & .routes { gap: 2.5rem; }
+  & .route-first h3 { font-size: var(--fs-name); }
+  & .route p { max-width: var(--measure); }
+
+  /* ── The other pages ── */
+  & :is(.page-head, .project-head, .note-head, .about > .page-title) { padding-top: clamp(1.75rem, 5vw, 3rem); }
+  & .companies { gap: clamp(3.5rem, 7vw, 4.75rem); }
+  & .company { padding: 0; background: none; }
+  & .company .go { display: none; }
+  & .company-name a { text-decoration: underline; text-decoration-color: var(--color-line); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  & :is(.company-what, .company-did, .company-fault) { order: 2; }
+  & .company-what { max-width: var(--measure); margin-top: 0.7rem; font-size: 1.0625rem; }
+  & .company-did { margin-top: 0.9rem; font-size: var(--fs-body); }
+  & .company-did a { width: fit-content; padding: 0.22rem 0; text-decoration: underline; text-decoration-color: var(--color-line); text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+  & .company-fault { margin-top: 1rem; padding: 0; }
+  @media (hover: hover) { & :is(.company-name, .company-did) a:hover { text-decoration-color: currentColor; } }
+  & .clients li { max-width: var(--measure); padding: 0.75rem 0; }
+
+  & .project-headline { margin-top: 0.25rem; font-size: clamp(1.375rem, 3vw, 1.75rem); line-height: 1.2; letter-spacing: var(--ls-head); }
+  & .project-about { gap: 1.25rem; margin-top: 1.75rem; }
+  & .project-exhibit { margin-top: 3rem; }
+  & .contrib-list { gap: 2.25rem; }
+  & :is(.contrib, .risk, .decision) { padding: 0; }
+  & .contrib-text { color: var(--color-text-secondary); }
+  & .also { margin-top: 2.25rem; padding: 0; }
+  & .decision-list { display: grid; gap: 1.5rem 3rem; }
+  & .risk-list { display: grid; gap: 2rem; }
+  & .about-intro { gap: 1.75rem; }
+  & .about-photo { width: 8.5rem; border-radius: 50%; }
+  & .about-words > .message { max-width: none; }
+  & .roles li { padding: 0.45rem 0; }
+  & .entry { padding: 0.7rem 0; }
+  & .prose { max-width: 42rem; line-height: 1.65; }
+  & .prose h2 { font-size: var(--fs-name); }
+
+  @media (min-width: 640px) {
+    & .problem { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; align-items: baseline; }
+    & .problem > .problem-ask { grid-column: 1; grid-row: 1; }
+    & .problem > .problem-where { grid-column: 2; grid-row: 1; }
+    & .problem > .problem-did { grid-column: 1 / -1; }
+    & .row { grid-template-columns: 12rem minmax(0, 1fr); column-gap: 1.5rem; align-items: baseline; }
+    & .row-meta { grid-column: 2; }
+    & .company-did { columns: 2; column-gap: 3rem; max-width: 46rem; }
+    & .company-did li { break-inside: avoid; }
+    & .decision-list { grid-template-columns: 1fr 1fr; }
+    & .also ul { columns: 2; column-gap: 3rem; }
+    & .also li { break-inside: avoid; }
+  }
+  @media (min-width: 900px) {
+    /* The title on the left, and its words and drawing on the right, all the way down. */
+    & .contrib { display: grid; grid-template-columns: 16rem minmax(0, 1fr); column-gap: 3rem; grid-template-rows: auto 1fr; }
+    & .contrib > * { grid-column: 2; }
+    & .contrib > :is(.contrib-title, .contrib-kind) { grid-column: 1; }
+    & .contrib > .contrib-kind { grid-row: 2; align-self: start; }
+    & .contrib > .contrib-text { grid-row: 1 / span 2; margin-top: 0; }
+    & .contrib > .contrib-figure { margin-top: 1.25rem; }
+    & .also { display: grid; grid-template-columns: 16rem minmax(0, 1fr); column-gap: 3rem; }
+    & .also ul { columns: auto; margin-top: -0.3rem; }
+    & .project-about { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    & .facts { grid-template-columns: repeat(5, auto); justify-content: space-between; }
+    & .clients { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+    & .routes { grid-template-columns: 1fr 1fr; gap: 2.5rem 3rem; }
+    & :is(.route-first, .routes-social) { grid-column: 1 / -1; }
+    & .about-intro { grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: 3rem; }
+    & .note-side { display: flex; align-items: center; gap: 1.5rem; }
+    & .note-side .glyph { margin: 0; }
+  }
+}

@@ -1,0 +1,147 @@
+/* ── Mono ─────────────────────────────────────────────────────────────────────
+   Refined monochrome: a specification sheet. Black, white, two greys and hairlines. With no colour to
+   lean on, a drawing says "done again" with hatching and "went wrong" with an outline. One panel on a
+   page is black, and it is always the drawing that matters most. Titles stay in the margin while you
+   read, companies are compared side by side, and under the pointer a row turns black at once. */
+[data-design='mono'].dark, .dark [data-design='mono'], [data-design='mono'] .opposite {
+  --p-bg: #0a0a0a; --p-surface: #0a0a0a; --p-muted: #1a1a1a; --p-line: #2c2c2c; --p-strong: #7a7a7a;
+  --p-ink: #fafafa; --p-ink-2: #b8b8b8; --p-ink-3: #959595; --p-accent: #fafafa; --p-accent-text: #fafafa; --p-on-accent: #0a0a0a;
+  --p-fail: #fafafa;
+}
+/* On a black page the panel is raised, not turned white. */
+[data-design='mono'].dark .opposite, .dark [data-design='mono'] .opposite { --p-bg: #1d1d1d; --p-surface: #1d1d1d; --p-muted: #2a2a2a; --p-line: #414141; --p-ink-3: #a3a3a3; }
+[data-design='mono'], [data-design='mono'] .opposite {
+  --panel-line: 1px solid var(--color-border);
+  --panel-bg: var(--color-surface);
+  --fig-line: color-mix(in srgb, var(--color-text-muted) 75%, transparent);
+  --fig-done: var(--color-text);
+  --fig-on: var(--color-bg);
+  --fig-live: color-mix(in srgb, var(--color-text) 24%, var(--panel-bg));
+  --hatch: repeating-linear-gradient(-45deg, var(--color-text) 0 1.414px, var(--panel-bg) 1.414px 4.243px);
+  --fig-again: var(--hatch);
+  --fig-again-edge: inset 0 0 0 1.5px var(--color-text);
+  --fail-ink: var(--color-bg);
+  --fail-ground: var(--color-text);
+  --fail-pad: 0.06em 0.4em 0.1em;
+}
+[data-design='mono'] {
+  --p-fail: #0a0a0a;
+  --face-text: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --face-label: var(--font-plex-mono), ui-monospace, monospace;
+  --face-code: var(--face-label);
+  --fs-page: clamp(1.9rem, 4.4vw, 2.75rem);
+  --fs-title: clamp(1.4rem, 2.2vw, 1.625rem);
+  --fs-sec: 1.3125rem;
+  --fs-label: 0.84375rem;
+  --ls-head: -0.035em;
+  --ls-name: -0.02em;
+  --ls-label: -0.01em;
+  --measure: 38rem;
+  --roles: 7.5rem 11rem;
+  --page-max: 1216px;
+  --radius-control: 4px;
+  --fig-round: 2px;
+  /* Nothing travels. Things are there, then they respond. Only the line to the first demo runs. */
+  --reveal-time: 160ms;
+  --reveal-y: 0px;
+  --reveal-step: 0ms;
+  --hover-time: 60ms;
+  --page-fade: 0;
+  --line-run: 600;
+
+  & .enter, & h1 .dot { animation: none; }
+  & :is(.hero-photo, .about-photo) img { filter: grayscale(1) contrast(1.06); }
+
+  /* Header: one line, one rule. */
+  & .bar { padding-inline: var(--gutter); }
+  & .bar-in { max-width: calc(var(--page-max) - 2 * var(--gutter)); padding-inline: 0; border-bottom: 1px solid var(--color-border); }
+  & .site-nav a { font-weight: 500; }
+
+  /* A section opens with a black rule. */
+  & .sec { padding-top: 1rem; border-top: 1px solid var(--color-text); }
+  & .sec-title { letter-spacing: -0.022em; }
+  & .problem-kind { font-family: var(--face-label); font-size: 0.875rem; font-weight: 500; letter-spacing: var(--ls-label); }
+  & .route-first h3 { font-size: var(--fs-title); }
+  & [data-slot='tabs-indicator'] { background: var(--color-text); }
+  & .tab[data-active] { color: var(--color-bg); }
+
+  /* Rows invert. */
+  & :is(.row, .problem, .entry, .note-link) { margin-inline: -0.75rem; padding-inline: 0.75rem 2.5rem; }
+  & :is(.row, .problem) .go { right: 0.75rem; }
+  @media (hover: hover) and (pointer: fine) {
+    & :is(.row, .problem, .entry, .note-link):hover { background: var(--color-text); color: var(--color-bg); }
+    & :is(.row, .problem, .entry, .note-link):hover :is(b, span, time, .go, .glyph) { color: inherit; text-decoration: none; }
+    & :is(.note-link, .entry):hover .glyph { --color-accent: currentColor; }
+    & .company:hover .cover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+    & .company-did a:hover { background: var(--color-text); color: var(--color-bg); }
+  }
+
+  @media (min-width: 900px) {
+    & .hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; padding: 3.25rem 0 2.75rem; }
+    & .hero > * { grid-column: 1 / -1; }
+    & .hero-title { margin-top: 1.5rem; }
+    & .hero-lede { grid-column: 1 / span 6; max-width: none; margin-top: 2.25rem; padding-top: 1rem; border-top: 1px solid var(--color-border); }
+    & .hero-actions { grid-column: 9 / span 4; align-content: start; margin-top: 2.25rem; padding-top: 1rem; border-top: 1px solid var(--color-border); }
+    & .hero-also { grid-column: 9 / span 4; margin-top: 0; }
+
+    /* The title stays in the margin while its section goes by. */
+    & .sec { display: grid; grid-template-columns: 3fr 9fr; column-gap: 2rem; }
+    & .sec > * { grid-column: 2; }
+    & .sec > .sec-title { grid-column: 1; grid-row: 1; position: sticky; top: calc(var(--strip-h) + 1rem); align-self: start; padding-right: 1rem; }
+    & .sec > .sec-title + * { margin-top: 0; }
+    & .path { display: block; }
+
+    & .leads { gap: 3rem; }
+    & .lead { grid-template-columns: 4fr 5fr; column-gap: 2rem; }
+    & .lead > * { grid-column: 1; }
+    & .lead > .lead-figure { grid-column: 2; grid-row: 1 / span 7; margin-top: 0; }
+    & .lead + .lead { padding-top: 3rem; border-top: 1px solid var(--color-border); }
+
+    & .problem-group + .problem-group { padding-top: 1.25rem; border-top: 1px solid var(--color-border); }
+    & .problem-groups { gap: 1.25rem; }
+    & .problem-kind { margin-bottom: 0.25rem; }
+    & .problem { grid-template-columns: minmax(0, 8fr) minmax(0, 9fr) 7.5rem; column-gap: 2rem; align-items: baseline; padding-block: 0.7rem; }
+    & .problem .go { top: 0.8rem; }
+    & .problem-where { order: 3; }
+    & .row { grid-template-columns: 2fr 4fr 3fr; column-gap: 2rem; }
+    & .note-list { grid-template-columns: 1fr 1fr; column-gap: 2rem; margin-top: -0.4rem !important; }
+    & .routes { grid-template-columns: 1fr 1fr; gap: 2.5rem 2rem; }
+    & :is(.route-first, .routes-social) { grid-column: 1 / -1; }
+    & .route-first { padding-bottom: 2rem; border-bottom: 1px solid var(--color-border); }
+    & .clients { grid-template-columns: 1fr 1fr; }
+
+    & .project-head { display: grid; grid-template-columns: 3fr 9fr; column-gap: 2rem; }
+    & .project-head > * { grid-column: 2; }
+    & .project-head > .crumbs { grid-column: 1; grid-row: 1; }
+    & .project-head > .facts { grid-column: 1; grid-row: 2 / span 5; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.75rem; margin-top: 1rem; }
+    & .project-about { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    /* Everything on a project's page starts at one edge. What kind of work it was stands at the end of the line. */
+    & .contrib { display: grid; grid-template-columns: 6.6fr 2.4fr; column-gap: 2rem; }
+    & .contrib > * { grid-column: 1; }
+    & .contrib > .contrib-kind { grid-column: 2; grid-row: 1; margin-top: 0.15rem; text-align: right; }
+    & .risk[data-drawn] > :last-child { max-width: 38rem; }
+    & :is(.contrib, .decision, .risk, .roles li):first-child { padding-top: 0; }
+
+    & .about-intro { grid-template-columns: 3fr 9fr; column-gap: 2rem; }
+    & .about-photo { width: min(100%, 13rem); }
+    & .note-body { display: grid; grid-template-columns: 3fr 9fr; column-gap: 2rem; padding-top: 1rem; border-top: 1px solid var(--color-text); }
+  }
+
+  /* The companies two by two, with every row on the same line. */
+  @media (min-width: 700px) {
+    & .companies { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+    & .company { grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; padding: 0 1.5rem 2.25rem; border: 0; border-left: 1px solid var(--color-border); background: none; }
+    & .company:nth-child(odd) { padding-left: 0; border-left: 0; }
+    & .company:nth-child(even) { padding-right: 0; }
+    & .company:nth-child(n + 3) { padding-top: 1.5rem; border-top: 1px solid var(--color-text); }
+    & .company > :not(.go) { margin: 0; padding: 0.8rem 0; }
+    & .company > :not(.company-name, .company-meta, .go) { border-top: 1px solid var(--color-border); }
+    & .company > .company-name { padding: 0 2rem 0 0; }
+    & .company > .company-meta { padding-top: 0.3rem; }
+    & .company-did li { border: 0; }
+    & .company-did a { width: fit-content; padding: 0.16rem 0; text-decoration: underline; text-decoration-color: var(--color-line); text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+    & .company .go { top: 0.1rem; right: 1.5rem; }
+    & .company:nth-child(even) .go { right: 0; }
+    & .company:nth-child(n + 3) .go { top: 1.6rem; }
+  }
+}

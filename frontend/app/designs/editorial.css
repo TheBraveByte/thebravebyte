@@ -1,0 +1,267 @@
+/* ── Editorial ────────────────────────────────────────────────────────────────
+   Set like a newspaper. A masthead, stories in ruled columns of different widths, a press
+   typeface made to stay clear at small sizes, and one ink colour besides black. Drawings are numbered,
+   and the text says which one it means. Nothing slides or fades, because a printed page is simply
+   there. Links look like links. */
+
+/* Times, sized to run as wide as Piazzolla does on these pages, so lines break in the same places before
+   the typeface arrives. One factor for every weight left the headlines 7% too wide and moved the page. */
+@font-face { font-family: 'Piazzolla Stand-in'; font-weight: 100 500; src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'); size-adjust: 107.3%; ascent-override: 103.4%; descent-override: 28.9%; line-gap-override: 0%; }
+@font-face { font-family: 'Piazzolla Stand-in'; font-weight: 501 900; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'); size-adjust: 102%; ascent-override: 108.8%; descent-override: 30.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Piazzolla Stand-in'; font-style: italic; font-weight: 100 500; src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), local('Liberation Serif Italic'); size-adjust: 102.8%; ascent-override: 108%; descent-override: 30.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Piazzolla Stand-in'; font-style: italic; font-weight: 501 900; src: local('Times New Roman Bold Italic'), local('TimesNewRomanPS-BoldItalicMT'), local('Liberation Serif Bold Italic'); size-adjust: 99.7%; ascent-override: 111.3%; descent-override: 31.1%; line-gap-override: 0%; }
+
+[data-design='editorial'] {
+  --p-bg: #f3f0ea; --p-surface: #f3f0ea; --p-muted: #e8e3da; --p-line: #d3ccbf; --p-strong: #837a6b;
+  --p-ink: #1e1b17; --p-ink-2: #4b453d; --p-ink-3: #5f574d; --p-accent: #0b575b; --p-accent-text: #0b575b; --p-on-accent: #f7f4ee;
+  --p-fail: #941c40;
+  --face-text: var(--font-piazzolla), 'Piazzolla Stand-in', Georgia, serif;
+  --face-ui: var(--font-franklin), ui-sans-serif, system-ui, sans-serif;
+  --face-label: var(--face-ui);
+  --fs-hero: clamp(2rem, 7.6vw, 3.25rem);
+  --fs-page: clamp(2.1rem, 5vw, 3.125rem);
+  --fs-title: clamp(1.375rem, 2.2vw, 1.5rem);
+  --fs-name: clamp(1.625rem, 2.4vw, 1.75rem);
+  --fs-sec: 1.3125rem;
+  --fs-item: 1.1875rem;
+  --fs-body: 1.0625rem;
+  --fs-small: 1rem;
+  --fw-head: 650;
+  --fw-strong: 650;
+  --lh-head: 1.05;
+  --lh-body: 1.45;
+  --ls-head: -0.024em;
+  --ls-name: -0.014em;
+  --ws-head: 0.07em; /* this face has narrow spaces, and tight tracking closes them further */
+  --measure: 38rem;
+  --page-max: 1200px;
+  --panel-bg: var(--p-bg);
+  --fig-line: var(--color-text-muted);
+  --fig-w: 1px;
+  --fig-round: 0px;
+  --fig-thin: 0.24;
+  --fig-ball: 16px;
+  --page-fade: 0;
+  --rule: 1px solid var(--color-line);
+  /* A thick rule over a thin one. */
+  --double: linear-gradient(var(--color-text) 0 3px, transparent 3px 5px, var(--color-text) 5px 6px) top / 100% 6px no-repeat;
+  counter-reset: figure;
+  font-variant-numeric: lining-nums;
+
+  & .enter, & h1 .dot { animation: none; }
+  &.js-reveal [data-reveal], &.js-reveal [data-reveal] .when-arrow { opacity: 1; transform: none; transition: none; }
+  & h1 .dot { width: 0.16em; height: 0.16em; }
+  & :is(h1, h2, h3, .brand-name, .row-name, .message) { word-spacing: var(--ws-head); }
+
+  /* The masthead: the name across the top, the contents under it. */
+  & .bar { padding-inline: var(--gutter); }
+  & .bar-in { reading-flow: grid-rows; display: grid; grid-template-columns: 1fr auto 1fr; max-width: calc(var(--page-max) - 2 * var(--gutter)); padding: 0.75rem 0 0; }
+  & .theme { grid-column: 1; grid-row: 1; margin-left: -0.75rem; }
+  & .brand { grid-column: 2; grid-row: 1; margin: 0; }
+  & .brand svg { display: none; }
+  & .brand-name { font-family: var(--face-head); font-size: clamp(1.5rem, 5vw, 2.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+  & .email-slot { grid-column: 3; grid-row: 1; justify-self: end; }
+  & .site-nav { grid-column: 1 / -1; justify-content: center; gap: 2.25rem; margin: 0.6rem 0 0; border-block: 1px solid var(--color-text); box-shadow: 0 2px 0 0 var(--color-bg), 0 3px 0 0 var(--color-text); }
+  & .site-nav a { min-height: 44px; font-size: 0.875rem; font-weight: 600; color: var(--color-text); }
+  & .site-nav a[aria-current] { color: var(--color-accent-text); }
+  @media (hover: hover) { & .site-nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; } }
+
+  /* Sections. */
+  & .sec { padding-top: 1.1rem; background: var(--double); }
+  & .sec-title { font-family: var(--face-ui); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; word-spacing: 0; }
+  & .sec > .sec-title + * { margin-top: 1rem; }
+  & .sec-body > p { color: var(--color-text); }
+
+  /* Links. */
+  & .go { display: none; }
+  & .act { font-size: 0.9375rem; font-weight: 600; color: var(--color-accent-text); text-decoration-color: currentColor; }
+  & .act svg { width: 0.85rem; }
+  & .btn { font-size: 0.9375rem; font-weight: 600; }
+  @media (hover: hover) { & .btn-solid:hover { background: var(--color-accent); color: var(--color-on-accent); } & .act:hover { text-decoration-thickness: 2px; } & :is(.row, .problem, .entry, .note-link):hover b { color: var(--color-accent-text); } }
+  & [data-slot='tabs-list'] { gap: 1.25rem; padding: 0; border: 0; background: none; box-shadow: none; }
+  & [data-slot='tabs-indicator'] { height: 3px; top: auto; bottom: 0; background: var(--color-accent); border: 0; }
+  & .tab { padding-inline: 0.1rem !important; font-weight: 600; }
+
+  /* Figures are numbered down the page, held by two rules, and named by the words they belong to. */
+  & .demos-frame > [data-phase] { display: none; }
+  & :is(.demos-panel, .lead, .project-exhibit:has(> .fig), .contrib[data-drawn], .about .fig) { counter-increment: figure; }
+  & :is(.fig-body, .demos-panel) { padding: 1.25rem 0; border-top: 1px solid var(--color-text); border-bottom: var(--rule); }
+  & .demos-panel > * { padding: 0; }
+  /* The words beside these drawings already have a rule above them. */
+  & :is(.lead-figure, .contrib-figure) > .fig-body { padding-top: 0.4rem; border-top: 0; }
+  & .fig-cap { font-size: 0.9375rem; font-style: italic; line-height: 1.35; }
+  & .fig-cap::before { content: 'Figure ' counter(figure) '. '; font-family: var(--face-ui); font-size: 0.8125rem; font-style: normal; font-weight: 600; color: var(--color-accent-text); }
+  & .contrib-see::after { content: ' (Fig. 1)'; }
+  & :is(.lead-part, .contrib[data-drawn] > .contrib-text > span)::after { content: ' (Fig. ' counter(figure) ')'; font-family: var(--face-ui); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; color: var(--color-text-secondary); }
+
+  /* The company is the headline and the work is its standfirst, in a list as on a page of its own. */
+  & :is(.lead, .company) { display: flex; flex-direction: column; }
+  & :is(.lead-name, .company-name, .row-name) { font-weight: 700; line-height: 1.05; letter-spacing: var(--ls-head); }
+  & .row-name { font-size: 1.3125rem; }
+  & :is(.lead-headline, .company-headline) { order: 1; max-width: 30ch; margin-top: 0.3rem; font-size: 1.3125rem; font-style: italic; font-weight: 450; line-height: 1.2; letter-spacing: -0.01em; }
+  & .problem-kind { font-family: var(--face-ui); font-size: 0.9375rem; font-weight: 700; letter-spacing: 0; word-spacing: 0; line-height: 1.4; }
+  & :is(.lead-meta, .company-meta) { order: 2; margin-top: 0.5rem; }
+  & :is(.lead-part, .lead-what, .lead-more, .lead-figure, .company-what, .company-did, .company-fault) { order: 3; }
+  & :is(.lead-part, .company-what, .contrib-text, .decision p, .risk-then, .about-words > p, .hero-lede, .prose) { color: var(--color-text); }
+  @media (hover: hover) { & .company:has(.cover:hover) .company-name { color: var(--color-accent-text); } }
+  & .company { padding: 0; }
+  & :is(.company + .company, .lead + .lead) { padding-top: 1.35rem; border-top: 1px solid var(--color-text); }
+  & .leads { gap: 2.25rem; }
+  & .company-what { margin-top: 0.6rem; }
+  & .company-did li { border: 0; }
+  & .company-did a { width: fit-content; padding: 0.28rem 0; }
+
+  & .problem-list > li { border-color: var(--color-line); }
+  & .problem { padding: 0.7rem 0 0.8rem; }
+  & .problem-ask { font-size: var(--fs-item); font-style: italic; font-weight: 550; line-height: 1.25; word-spacing: 0.05em; }
+  /* A headline that opens a page has a line under it, as a link in the text does. */
+  & :is(.problem-ask, .row-name, .company-name a, .company-did a, .entry b, .note-link b) { text-decoration: underline 1px var(--color-line); text-underline-offset: 0.2em; }
+  & .row { gap: 0.15rem; padding-right: 0; }
+  & .row-text { margin-top: 0.2rem; font-size: 1.125rem; font-style: italic; line-height: 1.25; color: var(--color-text); }
+  & .row-meta { margin-top: 0.35rem; color: var(--color-text-secondary); }
+  @media (hover: hover) { & a:hover b, & :is(.company-name, .company-did) a:hover { text-decoration-color: currentColor; } & .company-did a:hover { color: var(--color-accent-text); } }
+  & .note-link b { font-size: 1.0625rem; font-weight: 600; line-height: 1.2; }
+  & .hero-lede { max-width: 36rem; font-size: clamp(1.125rem, 2vw, 1.25rem); line-height: 1.38; }
+  & .foot-in { width: calc(100% - 2 * var(--gutter)); max-width: calc(var(--page-max) - 2 * var(--gutter)); padding-inline: 0; border-top: 1px solid var(--color-text); }
+  & .about-words > .message { max-width: 14.5em; }
+  & .routes-social { font-family: var(--face-ui); font-size: 0.9375rem; }
+
+  /* An article: headline, standfirst, the facts in a strip, then the story in columns. */
+  & .project-headline { max-width: 40ch; margin-top: 0.4rem; font-size: clamp(1.25rem, 2.5vw, 1.5625rem); font-style: italic; font-weight: 450; line-height: 1.2; letter-spacing: -0.01em; }
+  & .facts { gap: 0.75rem 1.5rem; padding-block: 0.85rem 0.9rem; border-block: 1px solid var(--color-text); }
+  & .contrib-title { line-height: 1.2; }
+  /* The facts end in a rule, so a demo that follows them doesn't start with another. */
+  & .project-exhibit > .demos-panel { padding-top: 0; border-top: 0; }
+  & :is(.contrib, .decision, .risk, .also) { border-color: var(--color-line); }
+  & .decision .item-title { font-size: 1.1875rem; font-style: italic; font-weight: 550; line-height: 1.18; word-spacing: 0.05em; }
+  & .risk-when { font-size: 1.125rem; line-height: 1.25; }
+  & .prose { max-width: 38rem; font-size: 1.1875rem; line-height: 1.5; }
+  & .prose h2 { font-size: 1.375rem; }
+  & .prose > p:first-of-type::first-letter { float: left; padding: 0.05em 0.08em 0 0; font-size: 3.2em; line-height: 0.76; font-weight: 700; }
+
+  @media (max-width: 639px) { & .header-email { width: 44px; height: 44px; border-color: transparent; background: none; color: var(--color-text); } & .email-slot { margin-right: -0.75rem; } }
+  @media (min-width: 640px) { & .site-nav { flex-basis: auto; } & .header-email { height: 40px; } }
+
+  @media (min-width: 700px) {
+    & .entries:not(.entries-notes) { columns: 2; column-gap: 3.5rem; column-rule: var(--rule); }
+    & .entries:not(.entries-notes) > li { break-inside: avoid; }
+    & .also ul { columns: 2; column-gap: 3.5rem; column-rule: var(--rule); }
+    & .also li { break-inside: avoid; }
+    & .contrib-list { grid-template-columns: 1fr 1fr; column-gap: 3.5rem; }
+    & .contrib { position: relative; padding: 1rem 0 1.4rem; }
+    /* One without a neighbour is set across both columns. */
+    & .contrib[data-alone] { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: 3.5rem; }
+    & .contrib[data-alone] > .contrib-text { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+    /* Two stories side by side have a rule between them. */
+    & .contrib:not([data-drawn], [data-alone])::before { content: ''; position: absolute; top: 1rem; bottom: 1.4rem; right: -1.75rem; border-right: var(--rule); }
+    & .contrib-list { overflow: clip; }
+    & .contrib[data-drawn] { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 3.5rem; }
+    & .contrib[data-drawn] > * { grid-column: 1; }
+    & .contrib[data-drawn] > .contrib-figure { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+    & .contrib:not([data-drawn]):first-child + .contrib:not([data-drawn]) { border-top: 0; }
+    /* Decisions are columns too, as many as fit. */
+    & .decision-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.75rem 3.5rem; overflow: clip; }
+    & .decision-list:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; }
+    & .decision { position: relative; padding: 0; border: 0; }
+    & .decision::before { content: ''; position: absolute; inset: 0 auto 0 -1.75rem; border-left: var(--rule); }
+    /* What went wrong on the left. On the right a drawing of the way back, or the words for it. */
+    & .risk { display: grid; grid-template: auto 1fr / 1fr 1fr; column-gap: 3.5rem; }
+    & .risk > * { grid-column: 1; }
+    & .risk[data-drawn] > :last-child { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+    & .risk:not([data-drawn]) > .risk-then { grid-column: 2; margin-top: 0; }
+    & :is(.risk, .contrib):first-child { padding-top: 0; }
+    & .project-about { grid-template-columns: 1fr 1fr; gap: 0; }
+    & .project-about > div { padding-right: 1.75rem; }
+    & .project-about > div + div { padding: 0 0 0 1.75rem; border-left: var(--rule); }
+    & .facts { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0; }
+    & .facts > div { padding-inline: 1.25rem; border-left: var(--rule); }
+    & .facts > div:first-child { padding-left: 0; border-left: 0; }
+    @media (max-width: 899px) {
+      & .facts:has(> :nth-child(5)) { grid-template-columns: repeat(3, 1fr); row-gap: 0.75rem; }
+      & .facts:has(> :nth-child(5)) > :nth-child(3n + 1) { padding-left: 0; border-left: 0; }
+    }
+  }
+
+  @media (min-width: 900px) and (max-width: 1199px) { & .hero-title .br-3 { display: inline; } & .hero-title .br-2 { display: none; } }
+  @media (min-width: 900px) {
+    /* The front page: the headline and its byline on the left, the portrait on the right. */
+    & .hero { display: grid; grid-template-columns: minmax(0, 8.6fr) minmax(0, 3.4fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: 4rem; padding: 2rem 0 2.5rem; }
+    & .hero > * { grid-column: 1; }
+    & .hero-title { grid-row: 1; margin-top: 0; }
+    & .hero-who { display: contents; }
+    & .hero-who > p { grid-column: 1; grid-row: 2; margin-top: 1rem; font-family: var(--face-ui); font-size: 1rem; }
+    & .hero-who b { display: inline; margin-right: 0.4rem; font-weight: 700; }
+    & .hero-who span { font-size: inherit; }
+    & .hero-photo { position: relative; grid-column: 2; grid-row: 1 / -1; width: 100%; overflow: visible; }
+    & .hero-photo::before { content: ''; position: absolute; inset: 0 auto 0 -2rem; border-left: var(--rule); }
+
+    /* The lead story runs the full width. The next two share the page below it. */
+    & .leads { grid-template-columns: 1fr 1fr; gap: 0; }
+    & .lead:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 5fr 7fr; grid-template-rows: repeat(6, auto) 1fr; column-gap: 2.5rem; padding-bottom: 2.25rem; }
+    & .lead:first-child > * { grid-column: 1; }
+    & .lead:first-child > .lead-name { font-size: 2.375rem; }
+    & .lead:first-child > .lead-headline { max-width: 24ch; font-size: 1.5rem; }
+    & .lead:first-child > .lead-figure { grid-column: 2; grid-row: 1 / -1; margin-top: 0.25rem; }
+    & .lead:nth-child(n + 2) { display: grid; grid-row: span 7; grid-template-rows: subgrid; }
+    & .lead:nth-child(2) { padding-right: 2rem; border-right: var(--rule); }
+    & .lead:nth-child(3) { padding-left: 2rem; }
+
+    & .problem-groups { grid-template-columns: 1fr 1fr; gap: 2rem 0; }
+    & .problem-group:nth-child(odd) { padding-right: 2rem; border-right: var(--rule); }
+    & .problem-group:nth-child(even) { padding-left: 2rem; }
+    & .problem { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; }
+    & .problem-ask { grid-column: 1; grid-row: 1; }
+    & .problem-where { grid-column: 2; grid-row: 1; padding-top: 0.25rem; }
+    & .problem-did { grid-column: 1; }
+
+    /* News in brief: two longer items, then three short ones. */
+    & .rows { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 1.5rem; }
+    & .rows > li { grid-column: span 2; border: 0; border-left: var(--rule); }
+    & .rows > li:is(:first-child, .more :nth-child(3)) { border-left: 0; }
+    & .row { height: 100%; align-content: start; padding: 0 1.5rem; }
+    & .rows > li:is(:first-child, .more :nth-child(3)) > .row { padding-left: 0; }
+    & .more .rows > li:nth-child(-n + 2) { grid-column: span 3; }
+    & .more .rows > li:nth-child(-n + 2) .row-name { font-size: var(--fs-name); }
+    & .note-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    & .note-link { grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: 0.6rem; height: 100%; padding: 0.25rem 1.25rem; border-left: var(--rule); }
+    & .note-link .glyph { width: 4rem; }
+    & li:first-child > .note-link { padding-left: 0; border-left: 0; }
+
+    & .routes { grid-template-columns: 5.2fr 3.7fr 3.1fr; gap: 1.5rem 0; }
+    & .route { padding-inline: 1.75rem; border-left: var(--rule); }
+    & .route-first { padding-left: 0; border-left: 0; }
+    & .route-first h3 { font-size: var(--fs-item); line-height: 1.35; }
+    & .route-links { column-gap: 1.1rem; }
+    & .routes > .routes-social { grid-column: 1 / -1; padding-top: 0.75rem; border-top: var(--rule); }
+
+    /* The work page is a front page: the current work takes the wider columns, first left and then right. */
+    & .companies { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem 0; }
+    & .company { grid-column: span 5; padding: 0 0 0 2rem; }
+    & .company:nth-child(-n + 2) { padding-top: 0; border-top: 0; }
+    & .company:nth-child(n + 3) { padding-top: 1.35rem; border-top: 1px solid var(--color-text); }
+    & .company:is(:nth-child(1), :nth-child(4)) { grid-column: span 7; }
+    & .company:nth-child(odd) { padding-left: 0; padding-right: 2rem; border-right: var(--rule); }
+    & .company:is(:nth-child(1), :nth-child(4)) > .company-did { columns: 2; column-gap: 2rem; }
+    & .company-did li { break-inside: avoid; }
+    & .clients { grid-template-columns: 1fr 1fr 1fr; }
+
+    & .problem-sec .sec-body:has(> p + p) { columns: 2; column-gap: 3.5rem; column-rule: var(--rule); }
+    & .problem-sec .sec-body > p { margin: 0; break-inside: avoid; font-size: 1.25rem; line-height: 1.38; }
+
+    & .about-intro { grid-template-columns: 3fr 9fr; column-gap: 2.5rem; }
+    & .about-photo { width: 100%; }
+    & :is(.about, .work-index) .sec:not(:has(.companies, .rows)) { display: grid; grid-template-columns: 3fr 9fr; column-gap: 2.5rem; }
+    & :is(.about, .work-index) .sec:not(:has(.companies, .rows)) > * { grid-column: 2; margin-top: 0; }
+    & :is(.about, .work-index) .sec:not(:has(.companies, .rows)) > .sec-title { grid-column: 1; grid-row: 1; }
+    & .roles li:first-child { padding-top: 0; }
+    /* A note's title starts where its text does. */
+    & :is(.note-head, .note-body) { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: 2.5rem; align-items: start; }
+    & .note-page .page-title { max-width: 12em; margin-top: 0; } /* not ch: a digit is narrower in the stand-in, and the title would break again */
+    & .note-body { padding-top: 1.35rem; background: var(--double); }
+  }
+}
+[data-design='editorial'].dark, .dark [data-design='editorial'] {
+  --p-bg: #191714; --p-surface: #191714; --p-muted: #26231f; --p-line: #403b34; --p-strong: #8b8275;
+  --p-ink: #f2eee7; --p-ink-2: #c9c2b7; --p-ink-3: #a59c90; --p-accent: #7cc7c3; --p-accent-text: #8bd2ce; --p-on-accent: #191714;
+  --p-fail: #f492a8;
+}

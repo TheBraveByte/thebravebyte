@@ -1,0 +1,283 @@
+/* ── Product ──────────────────────────────────────────────────────────────────
+   A product site: the thing itself first, working, beside a sentence about it. One sans throughout, white
+   cards on a cool grey, depth from light and shadow, and controls that answer when they are pressed. The site itself is neutral, because colour has a job:
+   each project has its own, and it follows the project everywhere, from its name in a list to the
+   drawings and buttons on its page. Red is kept for what went wrong. */
+[data-design='product'] {
+  --p-bg: #f2f3f6; --p-surface: #ffffff; --p-muted: #e8eaef; --p-line: #dde0e7; --p-strong: #838b9b;
+  --p-ink: #10131c; --p-ink-2: #4a5263; --p-ink-3: #5d6575; --p-accent: #10131c; --p-accent-text: #10131c; --p-on-accent: #ffffff;
+  --p-fail: #bb2430;
+  --shade: 15 19 32;
+  --lift: 0 0 0 1px rgb(var(--shade) / 0.06), 0 1px 2px rgb(var(--shade) / 0.05), 0 8px 24px -10px rgb(var(--shade) / 0.12);
+  --lift-more: 0 0 0 1px rgb(var(--shade) / 0.08), 0 2px 4px rgb(var(--shade) / 0.05), 0 22px 44px -16px rgb(var(--shade) / 0.24);
+  & [data-project='busha'] { --tint: #0a7647; }
+  & [data-project='rixl'] { --tint: #2458d3; }
+  & [data-project='eazyfit'] { --tint: #a62c70; }
+  & [data-project='paymax'] { --tint: #855600; }
+  & [data-project='babit'] { --tint: #0c6d87; }
+  & [data-project='bloom-parser'] { --tint: #6a3fd1; }
+  & [data-project='remittance-ledger'] { --tint: #475773; }
+}
+[data-design='product'].dark, .dark [data-design='product'] {
+  --p-bg: #0b0d12; --p-surface: #161922; --p-muted: #20242f; --p-line: #2a2f3c; --p-strong: #6f798d;
+  --p-ink: #f3f5f9; --p-ink-2: #b1b9c8; --p-ink-3: #959eb0; --p-accent: #f3f5f9; --p-accent-text: #f3f5f9; --p-on-accent: #0b0d12;
+  --p-fail: #ff9189;
+  --shade: 0 0 0;
+  --lift: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 0 0 1px rgb(255 255 255 / 0.06), 0 8px 24px -10px rgb(0 0 0 / 0.6);
+  --lift-more: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px rgb(255 255 255 / 0.12), 0 22px 44px -16px rgb(0 0 0 / 0.8);
+  & [data-project='busha'] { --tint: #4cc38a; }
+  & [data-project='rixl'] { --tint: #82aaff; }
+  & [data-project='eazyfit'] { --tint: #f08cc0; }
+  & [data-project='paymax'] { --tint: #e9b44c; }
+  & [data-project='babit'] { --tint: #5cc8de; }
+  & [data-project='bloom-parser'] { --tint: #b79fff; }
+  & [data-project='remittance-ledger'] { --tint: #a9b8d4; }
+}
+/* Everything a project's colour changes. Finished work is pale with an edge, so the piece that matters
+   can be the full colour. */
+[data-design='product'], [data-design='product'] :is([data-project], [data-project] .opposite) {
+  --tinted: color-mix(in srgb, var(--tint) 8%, var(--p-surface));
+  --color-accent: var(--tint);
+  --color-accent-text: var(--tint);
+  --rixl-primary: var(--tint);
+  --rixl-primary-fg: var(--p-surface);
+  --rixl-primary-hover: color-mix(in srgb, var(--tint) 88%, var(--p-ink));
+  --rixl-primary-active: color-mix(in srgb, var(--tint) 78%, var(--p-ink));
+  --rixl-focus-ring: var(--tint);
+  --fig-done: color-mix(in srgb, var(--tint) 24%, var(--p-surface));
+  --fig-on: var(--p-ink);
+  --fig-live: color-mix(in srgb, var(--tint) 10%, var(--p-surface));
+  --fig-edge: inset 0 0 0 1.5px color-mix(in srgb, var(--tint) 78%, var(--p-surface));
+  --fig-again: var(--tint);
+  --career-past: color-mix(in srgb, var(--tint) 46%, var(--p-surface));
+}
+[data-design='product'] {
+  --tint: var(--p-ink);
+  --face-text: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --face-label: var(--face-text);
+  --fs-hero: clamp(2rem, 8.4vw, 2.75rem);
+  --fs-page: clamp(2rem, 5vw, 2.875rem);
+  --fs-title: clamp(1.4rem, 2.2vw, 1.625rem);
+  --fs-sec: clamp(1.375rem, 3vw, 1.625rem);
+  --fs-item: 1.125rem;
+  --fs-label: 0.875rem;
+  --ls-head: -0.035em;
+  --lh-head: 1.08;
+  --gap-sec: clamp(3.75rem, 8vw, 5.5rem);
+  --roles: 9rem 13rem;
+  --radius-panel: 20px;
+  --radius-inner: 12px;
+  --radius-control: 10px;
+  --panel-shadow: var(--lift);
+  --card-edge: 0 solid;
+  @media (forced-colors: active) { --card-edge: 1px solid; --panel-line: 1px solid; } /* forced colours take the shadows away */
+  --panel-bg: var(--p-surface);
+  --panel-pad: 1.25rem;
+  --here: var(--panel-bg);
+  --gap: 1rem;
+  --ws-head: 0.07em; /* this face has narrow spaces, and "I build" has to stay two words */
+  --enter-time: 420ms;
+  --enter-y: 10px;
+  --enter-step: 35ms;
+  --reveal-time: 420ms;
+  --reveal-y: 16px;
+  --hover-time: 180ms;
+  --page-fade: 180;
+  @media (min-width: 768px) { --panel-pad: 1.75rem; }
+
+  & :is(h1, h2, h3, .brand-name) { word-spacing: var(--ws-head); }
+  /* The headline is there from the first moment. What stands around it comes up after. */
+  & :is(h1.enter, h1 .dot) { animation: none; }
+
+  /* A card. */
+  & :where(.path-chart, .clients li), & :is(.lead, .problem-group, .row, .note-list, .route, .company, .project-head, .contrib, .risk, .about-intro, .roles, .handover, .entry, .note-body) { border: var(--card-edge); border-radius: var(--radius-panel); background: var(--panel-bg); box-shadow: var(--lift); }
+  & :where(.path-chart), & :is(.route, .company, .contrib, .decision, .risk, .also, .about-intro, .handover, .note-body) { padding: var(--panel-pad); }
+  @media (max-width: 639px) { & :is(.demos-panel > *, .path-chart) { padding: 1.1rem; } }
+  /* A path that turns a corner is one shape, so its pieces have no edges of their own. */
+  & [data-turns] { --fig-edge: 0 0 #0000; --fig-done: var(--tint); --fig-live: color-mix(in srgb, var(--tint) 66%, var(--p-surface)); }
+  /* A card that opens rises a little, and gives when it is pressed. */
+  & :is(.row, .entry, .company) { height: 100%; transition: transform 260ms var(--ease), box-shadow 260ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) { & :is(.row, .entry, .company):hover { transform: translateY(-3px); box-shadow: var(--lift-more); } }
+  & :is(.row, .entry):active { transform: scale(0.99); }
+  & :is(.rows, .entries) > li { border: 0; }
+
+  /* Controls. */
+  & .btn { transition: transform 160ms var(--ease), background-color 160ms ease, border-color 160ms ease; }
+  & .btn:active { transform: scale(0.97); }
+  & .btn-line { background: var(--p-surface); }
+  & [data-slot='tabs-list'] { padding: 4px; border-radius: 13px; background: color-mix(in srgb, var(--p-ink) 7%, transparent); }
+  & [data-slot='tabs-indicator'] { border-radius: 9px; background: var(--p-ink); }
+  & .tab[data-active] { color: var(--p-bg); }
+  & .act { text-decoration: none; color: var(--color-accent-text); font-weight: 600; }
+  & .act:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+
+  /* Header: on wider screens it is a card too, as wide as the page, and it stays. */
+  & .site-nav { gap: 0.15rem; }
+  & .site-nav a { padding-inline: 0.95rem; border-radius: var(--radius-control); font-size: 0.9375rem; font-weight: 500; }
+  & .site-nav a[aria-current] { background: color-mix(in srgb, var(--p-ink) 9%, transparent); }
+  & .site-nav a > span { box-shadow: none !important; }
+  @media (max-width: 639px) {
+    & .site-nav a { padding-inline: 0; margin-right: 1.35rem; }
+    & .site-nav a[aria-current] { background: none; font-weight: 600; }
+    & .site-nav a[aria-current] > span { box-shadow: 0 2px 0 currentColor !important; }
+  }
+  @media (min-width: 640px) {
+    scroll-padding-top: calc(var(--strip-h) + 7rem);
+    & .bar { position: sticky; top: calc(var(--strip-h) + 0.7rem); z-index: 30; margin-top: 0.7rem; padding-inline: var(--gutter); pointer-events: none; }
+    /* What scrolls under the bar fades out before it gets there. */
+    & .bar::before { content: ''; position: absolute; inset: -0.7rem 0 -1.4rem; z-index: -1; background: linear-gradient(var(--p-bg) 66%, color-mix(in srgb, var(--p-bg) 0%, transparent)); }
+    & .bar-in { flex-wrap: nowrap; column-gap: 0.35rem; max-width: calc(var(--page-max) - 2 * var(--gutter)); padding: 0.35rem 0.4rem 0.35rem 1rem; border: var(--card-edge); border-radius: 16px; background: color-mix(in srgb, var(--p-surface) 86%, transparent); box-shadow: var(--lift); backdrop-filter: blur(16px) saturate(1.5); pointer-events: auto; }
+  }
+
+  /* ── Home ── */
+  & .demos-frame > [data-phase] { display: none; }
+  & .hero { padding: clamp(1.5rem, 5vw, 2.75rem) 0 2.75rem; }
+  & .hero-photo { border-radius: 50%; }
+  & .demos-bar .sec-title { font-size: 1.125rem; }
+
+  & .leads { gap: var(--gap); }
+  & .lead { overflow: hidden; }
+  & .lead > :not(.lead-figure) { margin-inline: var(--panel-pad); }
+  & .lead-name { padding-top: var(--panel-pad); }
+  & :is(.lead-name, .company-name, .row-name, .contrib-kind) { color: var(--tint); }
+  & :is(.lead-name, .company-name) { font-size: 1.625rem; }
+  & :is(.lead-headline, .company-headline) { font-size: 1.1875rem; line-height: 1.3; letter-spacing: -0.015em; }
+  & .lead-more { margin-bottom: 0.9rem; }
+  /* A drawing sits on a tint of the project's colour, up to the edge of its card. */
+  & :is(.lead-figure, .contrib-figure) { display: grid; align-content: start; margin-top: 0; padding: var(--panel-pad); background: var(--tinted); }
+  & :is(.lead-figure, .contrib-figure) .fig-body { --panel-bg: var(--tinted); padding: 0; background: none; box-shadow: none; }
+  & :is(.lead-figure, .contrib-figure) .fig-cap { margin-top: 1.1rem; }
+
+  & .problem-groups { gap: var(--gap); }
+  & .problem-group { padding: calc(var(--panel-pad) - 0.35rem) calc(var(--panel-pad) - 0.75rem); }
+  & .problem-kind { padding-inline: 0.75rem; }
+  & .problem-list > li { border: 0; }
+  & .problem { padding: 0.7rem 2.5rem 0.75rem 0.75rem; border-radius: var(--radius-inner); transition: background-color var(--hover-time) ease; }
+  & .problem-where { justify-self: start; margin-bottom: 0.2rem; padding: 0.05rem 0.55rem; border-radius: 999px; background: var(--tinted); font-size: 0.8125rem; font-weight: 600; color: var(--tint); }
+  & .problem .go { top: 50%; right: 0.75rem; translate: 0 -50%; }
+  @media (hover: hover) { & .problem:hover { background: var(--tinted); } & .problem:hover .go { color: var(--tint); } & :is(.row, .problem, .entry):hover b { text-decoration: none; } }
+
+  & .rows { display: grid; gap: var(--gap); }
+  & .row { align-content: start; padding: 1.25rem 3rem 1.3rem 1.35rem; }
+  & .row .go { top: 1.4rem; right: 1.25rem; color: var(--tint); }
+  & .row-text { color: var(--color-text); }
+  & .row-meta { margin-top: 0.35rem; color: var(--color-text-secondary); }
+  & .tag { padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--tinted); font-size: 0.8125rem; font-weight: 600; color: var(--tint); }
+  & .note-list { padding: 0.5rem; }
+  & .note-link { padding: 0.65rem 0.85rem; border-radius: var(--radius-inner); transition: background-color var(--hover-time) ease; }
+  @media (hover: hover) { & .note-link:hover { background: var(--p-muted); } }
+
+  /* The card for the reader I most want to hear from is the dark one. */
+  & .routes { gap: var(--gap); }
+  & .route-first { --color-text: #f3f5f9; --color-text-secondary: #b9c0ce; --color-accent: #f3f5f9; --color-accent-text: #f3f5f9; color: var(--color-text); background: #161a25; }
+  & .route-first .btn-solid { background: #ffffff; color: #10131c; }
+
+  /* ── Work index ── */
+  & .companies { gap: var(--gap); }
+  & .company-did { align-content: start; }
+  & .company-did li { border: 0; }
+  & .company-did a { width: fit-content; padding: 0.3rem 0; font-weight: 500; color: var(--tint); }
+  @media (hover: hover) { & .company-did a:hover { text-decoration: underline; text-underline-offset: 0.2em; } }
+  @media (min-width: 480px) { & .company-did { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; } }
+  & .company-fault { --here: var(--tinted); margin: 1.1rem calc(var(--panel-pad) * -1) calc(var(--panel-pad) * -1); padding: 1.1rem var(--panel-pad) 1.25rem; border: 0; border-radius: 0 0 var(--radius-panel) var(--radius-panel); background: var(--tinted); }
+  & .clients { gap: var(--gap); }
+  & .clients li { padding: 1.1rem 1.35rem; }
+
+  /* ── A project: a header in its colour, then cards that fill their row ── */
+  & .project-head { margin-top: 1.5rem; padding: 0; overflow: hidden; background: var(--tinted); }
+  & .project-head > :not(.facts) { margin-inline: var(--panel-pad); }
+  & .project-head > .crumbs { padding-top: 0.6rem; }
+  & .project-headline { font-size: clamp(1.25rem, 2.6vw, 1.5rem); line-height: 1.22; letter-spacing: -0.02em; color: var(--tint); }
+  & .project-links { margin-bottom: 0.75rem; }
+  & .project-head > :nth-last-child(2) { margin-bottom: 1.25rem; }
+  & .facts { margin-top: 0; padding: 1.1rem var(--panel-pad) 1.25rem; background: var(--panel-bg); }
+  & .project-exhibit { margin-top: var(--gap); }
+  & .exhibit-title { margin: 2rem 0 1rem; }
+  & :is(.contrib-list, .decision-list) { display: flex; flex-wrap: wrap; gap: var(--gap); }
+  & :is(.contrib, .decision) { flex: 1 1 min(100%, 21rem); min-width: 0; }
+  & .risk-list { display: grid; gap: var(--gap); }
+  & .risk { --here: var(--tinted); overflow: hidden; }
+  & .risk[data-drawn] > :last-child { margin: 1.25rem calc(var(--panel-pad) * -1) calc(var(--panel-pad) * -1); padding: 1.1rem var(--panel-pad) 1.25rem; background: var(--tinted); }
+  & .contrib-list:has([data-drawn]) > .contrib { flex-basis: min(100%, 26rem); }
+  & .contrib-list > .contrib[data-drawn] { flex-basis: 100%; overflow: hidden; }
+  & .contrib-kind { margin-top: 0.25rem; font-weight: 600; }
+  & .contrib-figure { margin: 1.25rem calc(var(--panel-pad) * -1) calc(var(--panel-pad) * -1); }
+  & .decision { border: 0; border-radius: var(--radius-panel); background: color-mix(in srgb, var(--tint) 15%, var(--p-surface)); }
+  & .also { margin-top: var(--gap); border: 1px solid var(--color-border); border-radius: var(--radius-panel); }
+
+  & .about-photo { border-radius: var(--radius-inner); }
+  & .roles { padding: 0.35rem var(--panel-pad); }
+  & .entries { display: grid; gap: var(--gap); }
+  & .entry { align-content: start; padding: 1.1rem 1.35rem; }
+  & .entries-notes .entry { align-content: center; }
+  & .foot-in { width: calc(100% - 2 * var(--gutter)); max-width: calc(var(--page-max) - 2 * var(--gutter)); padding-inline: 0; border-top: 1px solid var(--color-border); }
+
+  @media (min-width: 900px) {
+    /* One wide card, then two whose rows line up. */
+    & .leads { grid-template-columns: 1fr 1fr; }
+    & .lead:first-child { grid-column: 1 / -1; grid-template: repeat(6, auto) 1fr / 5fr 7fr; }
+    & .lead:first-child > * { grid-column: 1; }
+    & .lead:first-child > .lead-figure { grid-column: 2; grid-row: 1 / -1; padding-inline: 2.5rem; }
+    & .lead:nth-child(n + 2) { grid-row: span 7; grid-template-rows: subgrid; row-gap: 0; }
+    & .lead:nth-child(n + 2) > .lead-headline { max-width: 17em; }
+    & .lead:nth-child(n + 2) > .lead-figure { align-content: center; }
+
+    & :is(.problem-groups, .entries) { grid-template-columns: 1fr 1fr; }
+    & .rows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    & .more .rows > :last-child { grid-column: span 2; }
+    & .note-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    & .note-link { grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: 0.75rem; height: 100%; padding: 1rem; }
+    & .note-link .glyph { width: 4.25rem; }
+    & .routes { grid-template-columns: 1fr 1fr; }
+    & .route { display: flex; flex-direction: column; align-items: flex-start; }
+    & .route > :last-child { margin-top: auto; padding-top: 1.1rem; }
+    & .route-first { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; align-items: center; }
+    & .route-first > :not(.route-links) { grid-column: 1; }
+    & .route-first > .route-links { grid-column: 2; grid-row: 1 / span 2; margin: 0; padding: 0; }
+    & .routes-social { grid-column: 1 / -1; }
+
+    & .companies { grid-template-columns: 1fr 1fr; }
+    & .company { grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
+    & .clients { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    & .clients li { grid-column: span 2; }
+    & .clients li:nth-child(n + 4) { grid-column: span 3; }
+    /* What stands on the right of a project's page starts at one line, 36px past the middle, in a card or out of one. */
+    & :is(.project-exhibit, .problem-sec, .project-about, .also) { --col-gap: 4.5rem; }
+    & .project-about { grid-template-columns: 1fr 1fr; gap: var(--col-gap); }
+    & .facts { grid-template-columns: repeat(5, auto); justify-content: space-between; }
+    & .problem-sec .sec-body:has(> p + p) { columns: 2; column-gap: var(--col-gap); }
+    & .problem-sec .sec-body > p { margin-top: 0; break-inside: avoid; font-size: 1.125rem; color: var(--color-text); }
+    /* Words on the left, and on the right the drawing. With nothing to draw, the title stands on the left and
+       the words on the right, so no card is half empty. */
+    & :is(.contrib:is([data-drawn], [data-alone]), .risk) { display: grid; grid-template: auto auto 1fr / calc((100% + var(--panel-pad)) / 2 + var(--gap) / 2 - var(--panel-pad)) minmax(0, 1fr); }
+    & :is(.contrib:is([data-drawn], [data-alone]), .risk) > * { grid-column: 1; margin-right: 2rem; }
+    & :is(.contrib[data-alone], .risk) { padding-right: 0; }
+    & .contrib[data-alone] > .contrib-text, & .risk:not([data-drawn]) > .risk-then { grid-column: 2; grid-row: 1 / -1; margin: 0; padding-inline: var(--panel-pad); }
+    & :is(.contrib, .risk)[data-drawn] { padding-block: 0; padding-right: 0; }
+    & :is(.contrib, .risk)[data-drawn] > :first-child { margin-top: var(--panel-pad); }
+    & :is(.contrib-text, .risk-then):nth-last-child(2) { margin-bottom: var(--panel-pad); }
+    & :is(.contrib, .risk)[data-drawn] > :last-child { grid-column: 2; grid-row: 1 / -1; margin: 0; padding: var(--panel-pad); }
+    & .also ul { columns: 2; column-gap: var(--col-gap); }
+    & .also li { break-inside: avoid; }
+    & .about-intro { grid-template-columns: 18rem minmax(0, 1fr); column-gap: 2.5rem; align-items: center; }
+    & .about-photo { width: 100%; }
+    /* A note's title starts where its text does. */
+    & .note-head > * { width: 100%; max-width: 44rem; margin-inline: auto; }
+    & .note-body { padding: 3rem; }
+    & .note-side { display: flex; gap: 1.5rem; max-width: 44rem; margin: 0 auto 2.5rem; }
+    & .prose { margin-inline: auto; }
+  }
+
+  /* Home opens with the demo beside the headline, so the first thing that moves is the work. */
+  @media (min-width: 1100px) {
+    & .home { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 3rem; }
+    & .home > * { grid-column: 1 / -1; }
+    /* Not centred against the demo: the headline is painted first, and would jump down when the demo arrives. */
+    & .home > .hero { grid-column: 1; align-self: start; padding: clamp(4rem, 8vw, 7rem) 0 0; }
+    & .home > .demos { grid-column: 2; padding-top: 1.75rem; }
+    & .hero-title { font-size: clamp(2.125rem, 2.85vw, 2.5rem); }
+    & .hero-title .br-3 { display: inline; }
+    & .hero-title .br-2 { display: none; }
+    & .hero-lede { font-size: 1.0625rem; }
+  }
+}
