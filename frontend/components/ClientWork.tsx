@@ -1,13 +1,12 @@
 import { clientWork } from '@/data/work'
-import css from './ClientWork.module.css'
 
 export function ClientWork() {
   return (
-    <ul className={css.clients}>
+    <ul className="clients">
       {clientWork.map(c => (
         <li key={c.what}>
-          <b>{c.what}</b>
-          <span className={css.meta}>{c.role}, {c.years}</span>
+          <b className="item-title">{c.what}</b>
+          <span className="label">{c.role}, {c.years}</span>
           <p>{c.text}</p>
         </li>
       ))}

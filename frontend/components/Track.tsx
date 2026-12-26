@@ -5,9 +5,9 @@ import type { Risk } from '@/data/work'
 import { Action } from './ui'
 import css from './Track.module.css'
 
-// A failure drawn as a line. The dot sets off, meets the fault at the second stop, then
-// ends one of four ways: it goes round, loops back to try again, stops at a bar, or holds as a half
-// dot. The sentence beside it says the same thing, so the drawing is hidden from screen readers.
+// A recovery drawn as a line. The dot sets off, meets the fault at the second stop, then goes round it,
+// or back to the first stop to try again. On the 404 page it only stops. The sentence beside it says the
+// same thing, so the drawing is hidden from screen readers.
 export function Track({ path, way, end, name }: NonNullable<Risk['track']> & { name: string }) {
   const [run, setRun] = useState(0)
   return (

@@ -1,47 +1,49 @@
-.track { --drop: 2.75rem; container-type: inline-size; font-size: 13px; display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; column-gap: 1.25rem; margin-top: 1.1rem; }
-.stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; column-gap: 0.5rem; font-family: var(--font-mono); font-size: 13px; line-height: 1.35; color: var(--color-text-secondary); }
+.track { --drop: 2.75rem; --bend: min(var(--fig-round), 12px); container-type: inline-size; font-size: var(--fs-draw); display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; column-gap: 1.25rem; margin-top: 1.1rem; }
+.stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; column-gap: 0.5rem; font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.35; color: var(--color-text-secondary); }
 .stops > :nth-child(2) { text-align: center; color: var(--color-text); }
 .stops > :nth-child(3) { text-align: right; }
-.track:is([data-end='stop'], [data-end='hold']) .stops > :nth-child(3) { color: var(--color-text-muted); text-decoration: line-through; }
+.track[data-end='stop'] .stops > :nth-child(3) { color: var(--color-text-muted); text-decoration: line-through; }
 
 /* Its width is the unit (cqw), so the dot can cross it with transform alone. */
 .rail { position: relative; container-type: inline-size; height: calc(var(--drop) + 1rem); margin: 0.5rem 6px 0; }
 .rail i { position: absolute; }
-.done, .rest { top: 5px; width: 50%; height: 0; border-top: 2px solid color-mix(in srgb, var(--color-text-muted) 60%, transparent); }
-.rest { left: 50%; border-top-style: dashed; border-color: var(--color-border); }
-.way { top: 6px; left: 50%; width: 50%; height: var(--drop); border: 2px solid var(--color-accent); border-top: 0; border-radius: 0 0 var(--radius-inner) var(--radius-inner); translate: -1px 0; }
-/* Try again: the loop goes back and rejoins the line before the same stop, so the rest of the line is used. */
-.track[data-end='retry'] .way { left: 25%; width: 25%; }
-.track[data-end='retry'] .rest { border-top-style: solid; border-color: color-mix(in srgb, var(--color-text-muted) 60%, transparent); }
-.track:is([data-end='stop'], [data-end='hold']) .way { width: 0; border-width: 0 0 0 2px; border-radius: 0; }
-/* The bar the dot stops against. */
-.track[data-end='stop'] .way::after { content: ''; position: absolute; top: calc(100% + 7px); left: -9px; width: 16px; border-top: 2px solid var(--color-accent); }
-.stop { top: 0; width: 12px; height: 12px; margin-left: -6px; border: 2px solid var(--color-text-muted); border-radius: 50%; background: var(--color-bg); }
-.stop:nth-of-type(5) { left: 50%; border-color: var(--color-accent); }
+.done, .rest { top: 5px; width: 50%; height: 0; border-top: var(--fig-w) solid var(--fig-line); }
+.rest { left: 50%; border-top-style: dashed; }
+/* The way round the fault, with an arrow where it joins the line again. */
+.way { top: 6px; left: 50%; width: 50%; height: var(--drop); border: max(1.5px, var(--fig-w)) solid var(--color-accent); border-top: 0; border-radius: 0 0 var(--bend) var(--bend); }
+.way::after { content: ''; position: absolute; top: 10px; right: -5px; width: 8px; height: 8px; border: solid var(--color-accent); border-width: max(1.5px, var(--fig-w)) 0 0 max(1.5px, var(--fig-w)); rotate: 45deg; }
+/* Trying again starts from the first stop. */
+.track[data-end='retry'] .way { left: 0; }
+.track[data-end='retry'] .way::after { right: auto; left: -5px; }
+.track[data-end='retry'] .rest { border-top-style: solid; }
+/* The 404 page: the way stops at a bar. */
+.track[data-end='stop'] .way { width: 0; border-width: 0 0 0 var(--fig-w); border-color: var(--color-fail); border-radius: 0; }
+.track[data-end='stop'] .way::after { top: calc(100% + 7px); right: auto; left: -9px; width: 16px; height: 0; border: 0; border-top: 2px solid var(--color-fail); rotate: none; }
+.stop { top: 0; width: 12px; height: 12px; margin-left: -6px; border: var(--fig-w) solid var(--color-text-muted); border-radius: var(--ball-round); background: var(--here); }
+/* The fault. */
+.stop:nth-of-type(5) { left: 50%; border: 2px solid var(--color-fail); }
 .stop:nth-of-type(6) { left: 100%; }
-.label { position: absolute; top: 6px; left: 50%; display: grid; align-content: center; width: 50%; height: var(--drop); padding: 0 0.9rem; font-family: var(--font-mono); font-size: 13px; line-height: 1.3; color: var(--color-accent-text); }
+.label { position: absolute; top: 6px; left: 50%; display: grid; align-content: center; width: 50%; height: var(--drop); padding: 0 0.9rem; font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.3; color: var(--color-accent-text); }
+.track[data-end='retry'] .label { left: 0; }
+.track[data-end='stop'] .label { color: var(--color-fail); }
 
 /* A phone wraps the label to three lines, so the way down is longer. */
 @media (max-width: 479px) {
   .track { --drop: 3.5rem; column-gap: 8px; }
-  .label { padding: 0 0 0 0.9em; }
+  .label { padding: 0 0.6em 0 0.9em; }
   .stops { grid-template-columns: repeat(3, minmax(min-content, 1fr)); column-gap: 0.3rem; }
-  .track[data-end='round'] .label { padding-right: 0.6em; }
 }
 /* With enlarged text on a phone the labels no longer fit. The sentence above says the same thing. */
 @container (width < 17em) { .drawing, .again { display: none; } }
 
 /* Drawn where it ends up. The run plays when the row scrolls into view, and on Replay. */
-.signal { top: -1px; left: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--color-accent); transform: translate(100cqw, 0); }
-.track:is([data-end='stop'], [data-end='hold']) .signal { transform: translate(50cqw, var(--drop)); }
-/* Half full: not known yet. */
-.track[data-end='hold'] .signal { border: 2px solid var(--color-accent); background: linear-gradient(90deg, var(--color-accent) 50%, var(--color-bg) 50%); }
+.signal { top: -1px; left: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: var(--ball-round); background: var(--color-accent); transform: translate(100cqw, 0); }
+.track[data-end='stop'] .signal { transform: translate(50cqw, var(--drop)); }
 .again { width: 44px; padding: 0; }
 @media (prefers-reduced-motion: no-preference) {
   [data-in] .signal { animation: round 2800ms 250ms cubic-bezier(0.45, 0, 0.3, 1) backwards; }
-  [data-in] [data-end='retry'] .signal { animation-name: retry; }
+  [data-in] [data-end='retry'] .signal { animation-name: retry; animation-duration: 3400ms; }
   [data-in] [data-end='stop'] .signal { animation-name: halt; animation-duration: 2200ms; }
-  [data-in] [data-end='hold'] .signal { animation-name: halt, fill; animation-duration: 2200ms; }
 }
 @media (prefers-reduced-motion: reduce) {
   .track { grid-template-columns: minmax(0, 1fr); }
@@ -57,13 +59,12 @@
 }
 @keyframes retry {
   0% { transform: translate(0, 0); }
-  28%, 42% { transform: translate(50cqw, 0); }
-  50% { transform: translate(50cqw, var(--drop)); }
-  62% { transform: translate(25cqw, var(--drop)); }
-  70% { transform: translate(25cqw, 0); }
+  22%, 32% { transform: translate(50cqw, 0); }
+  39% { transform: translate(50cqw, var(--drop)); }
+  56% { transform: translate(0, var(--drop)); }
+  63% { transform: translate(0, 0); }
   100% { transform: translate(100cqw, 0); }
 }
-@keyframes fill { 0%, 68% { box-shadow: inset 0 0 0 7px var(--color-accent); } }
 @keyframes halt {
   0% { transform: translate(0, 0); }
   45%, 68% { transform: translate(50cqw, 0); }
