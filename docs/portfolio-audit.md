@@ -185,7 +185,7 @@ Fixed:
 
 - Printing left most sections blank, because they are hidden until scrolled to. Every page now prints in
   full and in light colours, and About prints as a one page CV on A4 and Letter.
-- Busha, the current employer, was in a plain list. The lead projects are now Busha, Rixl and Eazyfit.
+- Busha was in a plain list. The lead projects are now Busha, Rixl and Eazyfit.
 - The site said the first version of all 8 Rixl SDKs was written by the owner. The public commits show the
   owner started all 8 repositories, and the Go client is generated from one spec. The site now says that.
 - About opened with the home headline word for word. It now opens with name, role and country.
@@ -213,3 +213,45 @@ Fixed:
 
 Checked in Chrome: 15 pages at 7 widths, light and dark, every control pressed. axe found nothing once the
 animations had ended. Not tested: Safari, Firefox, a real phone, a screen reader.
+
+## Seventh pass (26 December 2026): four presentation modes
+
+The site now has 4 modes, with the same words, pages and demos in each. A first visit opens with the choice,
+and a strip above the header changes it afterwards. How it works, and why Mono is the default, is in
+[DESIGN.md](DESIGN.md).
+
+Also changed:
+
+- A project page keeps what the company does apart from what the owner did. Each contribution has a title,
+  the kind of engineering it is, and an address of its own.
+- Home lists 14 problems as questions. Each one opens the contribution that answers it.
+- Rixl links to rixl.com instead of its API docs, and Paymax to paymax.ng.
+- The site can also be built as plain files for Cloudflare Pages
+  ([information-architecture.md](information-architecture.md)).
+
+**Claims corrected.** Every contribution was compared again with merged code. These were wrong or too broad:
+
+| Where | It said | It says now |
+|---|---|---|
+| Eazyfit | Front, side and back photos in place of a tape measure | Measurements are estimated from a front photo. Side and back are optional |
+| Eazyfit | Verified stylists | Approved stylists |
+| Eazyfit | The last 30 percent is paid on delivery | It is paid when the order is completed |
+| Paymax | Built by about 20 engineers | Built by a team |
+| Remittance ledger | Every movement of money is a double entry | Each payment in is. Payouts aren't in it yet, and refunds aren't built |
+| Rixl | Distributed encoding, without saying who did what | Most of the encoder settings are a teammate's |
+| Rixl | Resumable uploads in the Go SDK | The same, and that the server side isn't live yet |
+| Rixl note | The joined video has the same segments as one encoded in a single pass | Removed |
+| Busha | Stocks in the staff platform: the catalogue, holdings and transactions | The staff view of a customer's holdings and transactions |
+| Busha | Staff audit logs for each business | Most of the history that shows who did what |
+
+Checked in Chrome on the final build: 15 pages in 4 modes at 7 widths, light and dark, with no overflow,
+clipped text or script errors. axe found nothing at the 2 widths it ran on. The opening screen passed 64
+checks, among them blocked storage, no JavaScript and reduced motion. Links inside a page land on their
+title, and Back returns to the same place. Choosing and switching also work in WebKit, the engine Safari
+uses. Not tested: Safari itself, Firefox, a real phone, a screen reader.
+
+Still open:
+
+- The default opens after 5 seconds, and a visitor can't turn that off in advance. Pointing at a preview or
+  reaching it with the keyboard stops the clock, and a scroll or a touch starts it again.
+- The reviewers who scored the modes were AI. What people choose will say more.

@@ -30,8 +30,9 @@ inside work and writing.
 Flat. Everything is one click from home.
 
 ```
-/                     Home: hero, one main demo, 3 lead projects (Busha, Rixl, Eazyfit), more work, notes,
-                      experience by year, work with me
+/                     Home: hero, one main demo, 3 lead projects (Busha, Rixl, Eazyfit), problems I've worked
+                      on, more work, notes, experience by year, work with me. On a first visit the
+                      opening screen comes first
 /work                 Companies, independent projects, client systems, my studio
 /work/[slug]          One company or project, opened by its demo where it has one
 /writing              Engineering notes, plus articles listed from Hashnode
@@ -52,15 +53,20 @@ its admin were removed on 2026-10-03.
 - One pattern per type: `/writing/[slug]`, lowercase, hyphenated, no dates.
 - Note slugs match the filenames in the repo's `stories/` folder, so GitHub and
   the site point to the same piece by the same name.
-- Redirects (301, in next.config.ts): `/blog` → `/writing`, `/process` → `/work`,
+- Redirects (301, in `data/moved.ts`): `/blog` → `/writing`, `/process` → `/work`,
   `/cv` → `/about`; the two articles that lived here (`/article/` and `/writing/`
   slugs) → their Hashnode posts; any other `/article/*` → `/writing`.
+- Each contribution has an address of its own, made from its title: `/work/busha#document-history`. The
+  work page and the problems on Home link straight to it.
 - Companies live under `/work`. `/company` → `/work`, and `/company/[slug]` → `/work/[slug]`.
 
 ## Navigation
 
 - **Primary:** Work · Writing · About, then the theme and Email buttons. The name links home.
   Email is an outline button on Home, where the hero has the primary one, and solid elsewhere.
+- **Design:** a strip above the header changes the presentation mode of the whole site, and "Design" at
+  its left opens the choice again (see [DESIGN.md](DESIGN.md)). It is not in the menu, because it changes
+  the page and not the place. A mode may draw the header its own way. The items stay the same.
 - **Utility:** theme toggle. Search is dropped: with about ten pages, it adds
   chrome without helping anyone find anything.
 - **Footer:** the same menu, plus email, GitHub, LinkedIn and Hashnode. Home and About end
@@ -97,6 +103,21 @@ scaffolding. Revisit at around twenty.
 - **foldlabs.pro:** where studio customers go. This site points there and does not sell
   the studio's services.
 - **Hashnode:** where articles live. Linked from Writing and the footer.
+
+## Where it runs
+
+- **yusuf.foldlabs.pro** is the site. Vercel builds it from `main` at every push, and Cloudflare holds the
+  domain.
+- **thebravebyte.pages.dev** is a Cloudflare Pages project. It changes only when someone puts a copy of the
+  site there by hand. In `frontend/`:
+
+  ```
+  npm run build:pages
+  npx wrangler pages deploy out --project-name thebravebyte --branch main
+  ```
+
+  It is made of files only, so its article list is the one from the day it was built. Its pages name
+  yusuf.foldlabs.pro as their address, so search engines treat it as a copy.
 
 ## Content rules
 

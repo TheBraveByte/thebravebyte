@@ -31,6 +31,7 @@ more than the rules.
 | Engineering notes | Calm and specific. Name the trade-off I rejected and why. End on one principle. |
 | Site home page | Same as the README intro, slightly warmer. Points to work and writing. |
 | Archived repos | One line saying it is archived and why it is kept. No apology. |
+| Captions | What the drawing shows. If it is an example or a simulation, say so. |
 | Contact | Plain. An email address and what to write about. |
 
 ## Vocabulary
@@ -116,7 +117,7 @@ Taken from the copy this replaced.
 
 **Selected-work entry**
 - Off: "Proof for autonomous action; binds agent actions to their permitting authority as verifiable evidence"
-- On: "Records what an AI agent did, ties it to the permission that allowed it, and issues a receipt anyone can verify without the server."
+- On: "Records what an AI agent did, ties it to the permission that allowed it, and issues a receipt that can be checked offline."
 - *Same idea, everyday words.*
 
 **Role statement**
