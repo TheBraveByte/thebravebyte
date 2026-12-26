@@ -31,8 +31,7 @@ Flat. Everything is one click from home.
 
 ```
 /                     Home: hero, one main demo, 3 lead projects (Busha, Rixl, Eazyfit), problems I've worked
-                      on, more work, notes, experience by year, work with me. On a first visit the
-                      opening screen comes first
+                      on, more work, notes, experience by year, work with me
 /work                 Companies, independent projects, client systems, my studio
 /work/[slug]          One company or project, opened by its demo where it has one
 /writing              Engineering notes, plus articles listed from Hashnode
@@ -64,9 +63,6 @@ its admin were removed on 2026-10-03.
 
 - **Primary:** Work · Writing · About, then the theme and Email buttons. The name links home.
   Email is an outline button on Home, where the hero has the primary one, and solid elsewhere.
-- **Design:** a strip above the header changes the presentation mode of the whole site, and "Design" at
-  its left opens the choice again (see [DESIGN.md](DESIGN.md)). It is not in the menu, because it changes
-  the page and not the place. A mode may draw the header its own way. The items stay the same.
 - **Utility:** theme toggle. Search is dropped: with about ten pages, it adds
   chrome without helping anyone find anything.
 - **Footer:** the same menu, plus email, GitHub, LinkedIn and Hashnode. Home and About end

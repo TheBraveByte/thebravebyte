@@ -96,7 +96,7 @@ Unverified, and left as they were:
 
 ## Type and fonts
 
-Instrument Sans was replaced by Schibsted Grotesk on 26 December (docs/DESIGN.md). IBM Plex Mono is kept. Both are self-hosted with system fallbacks. Only declared
+Instrument Sans was replaced by Schibsted Grotesk on 26 December, and is back since the eighth pass (docs/DESIGN.md). IBM Plex Mono is kept. Both are self-hosted with system fallbacks. Only declared
 weights are used now. Every inner page shares one title style, `.page-title`. Rendering was checked in Chrome only.
 
 ## Responsive, accessibility and performance
@@ -195,7 +195,8 @@ Fixed:
 
 For the owner to decide:
 
-- What NHIA stands for on the site. Nothing in the repository spells it out, so the pages don't.
+- What NHIA stands for on the site. Nothing in the repository spells it out, so the pages don't. (Answered
+  in the eighth pass.)
 
 ## Sixth pass (26 December 2026): size, colour and drawings
 
@@ -216,9 +217,9 @@ animations had ended. Not tested: Safari, Firefox, a real phone, a screen reader
 
 ## Seventh pass (26 December 2026): four presentation modes
 
-The site now has 4 modes, with the same words, pages and demos in each. A first visit opens with the choice,
-and a strip above the header changes it afterwards. How it works, and why Mono is the default, is in
-[DESIGN.md](DESIGN.md).
+The site had 4 modes, with the same words, pages and demos in each. A first visit opened with the choice, and
+a strip above the header changed it afterwards. Mono was the default. The eighth pass replaced this with one
+design.
 
 Also changed:
 
@@ -250,8 +251,46 @@ checks, among them blocked storage, no JavaScript and reduced motion. Links insi
 title, and Back returns to the same place. Choosing and switching also work in WebKit, the engine Safari
 uses. Not tested: Safari itself, Firefox, a real phone, a screen reader.
 
+Still open: the reviewers who scored the modes were AI.
+
+## Eighth pass (26 December 2026): one design
+
+The owner saw the 4 modes live and asked for one design, with no choice for a visitor to make. Product stays. The
+other 3, the opening screen and the switcher are commented out and not deleted. Why Product, and how to bring one
+back, is in [DESIGN.md](DESIGN.md). Both sets of steps there were followed on a copy. With all 4 back on, the
+opening screen and the switcher passed the same 64 checks as before. Mono by itself builds and works too.
+
+Also changed:
+
+- On a wide screen the headline, the demo and my recent roles fill the first screen and share their edges. The
+  line beside the portrait gives the role, where it repeated the name above it.
+- The failures on a project page share one card. A problem on Home names its project in that project's colour,
+  without a pill.
+- The babit receipt was shown larger than the picture is sharp. The portrait on Home came as a file of up to
+  800px for a circle of 48px. Both are fixed.
+- The icons and the share picture still had an orange dot and a typeface the site no longer uses. They match it
+  now.
+- Printing no longer changes to Mono. Cards print as a thin line on white paper, and About still fits one page.
+
+**Answers from the owner:**
+
+| Question | Answer | On the site |
+|---|---|---|
+| Available for a new role? | Yes, remote | It says so in 4 places, listed in [DESIGN.md](DESIGN.md) |
+| Is usage billing on for Rixl's customers? | Yes | The billing section says what customers are billed for |
+| What does NHIA stand for? | Nigeria's national health insurance body | About gives its official name, the National Health Insurance Authority |
+
+**Missing work.** The owner's GitHub organizations were checked for work the site left out. Two things are added to
+About: the ride-booking API at 1go Technologies, and recent work in Rust at Rixl.
+
+Checked in Chrome on the final build: 15 pages at 14 widths, light and dark, with no overflow, clipped text or
+script errors. axe found nothing at the 3 widths it ran on. Nothing moved while loading, on 64 loads. On slow 4G
+the headline shows after 0.9 seconds on a phone. A browser that remembers another mode, or a link with
+`?design=`, gets the page as it is. The pages were also looked at in WebKit. Not tested: Safari itself, Firefox,
+a real phone, a screen reader.
+
 Still open:
 
-- The default opens after 5 seconds, and a visitor can't turn that off in advance. Pointing at a preview or
-  reaching it with the keyboard stops the clock, and a scroll or a touch starts it again.
-- The reviewers who scored the modes were AI. What people choose will say more.
+- Home is long on a phone, close to 12 screens.
+- The design hasn't been scored again since the fixes.
+- `thebravebyte.pages.dev` still serves the first version of the site.
