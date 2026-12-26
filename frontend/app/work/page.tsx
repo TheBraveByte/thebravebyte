@@ -1,5 +1,6 @@
 import { BentoTile } from '@/components/bento/BentoTile'
 import { ClientWork } from '@/components/ClientWork'
+import { Dot } from '@/components/Dot'
 import { JsonLd } from '@/components/JsonLd'
 import { OutLink } from '@/components/OutLink'
 import { FOLDLABS } from '@/data/site'
@@ -26,7 +27,7 @@ export default function WorkPage() {
         about: personId(),
         mainEntity: { '@type': 'ItemList', itemListElement: [...companies, ...independent].map((w, i) => ({ '@type': 'ListItem', position: i + 1, name: w.name, url: `${SITE}/work/${w.slug}` })) },
       }]} />
-      <h1 className="page-title enter">Work</h1>
+      <h1 className="page-title enter">Work<Dot /></h1>
       <p className="lead enter mt-4 [--i:1]">
         The companies I've worked for, the studio I founded, my own projects, and client systems.
       </p>
@@ -36,7 +37,7 @@ export default function WorkPage() {
         <ul className={`${css.tiles} ${css.two}`}>
           {companies.map((w, i) => (
             <BentoTile
-              key={w.slug} to={`/work/${w.slug}`} accent={w.slug === 'busha' || w.slug === 'rixl' ? w.slug : 'venture'}
+              key={w.slug} to={`/work/${w.slug}`} accent={w.accent}
               kicker={`${w.role} · ${w.years}`} title={w.name} text={w.what}
             >
               {/* Current roles carry the detail; earlier ones stay short. */}
@@ -64,7 +65,7 @@ export default function WorkPage() {
         <ul className={`${css.tiles} ${css.three}`}>
           {independent.map(w => (
             <BentoTile
-              key={w.slug} to={`/work/${w.slug}`} accent={w.slug === 'babit' ? 'ai' : 'independent'}
+              key={w.slug} to={`/work/${w.slug}`} accent={w.accent}
               kicker={`${w.status} · ${w.years}`} title={w.name} text={w.what}
             >
               <p className={css.stack}>{w.stack}</p>

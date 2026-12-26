@@ -203,6 +203,17 @@
 .js-reveal [data-reveal="wipe"] img { transform: scale(1.06); transition: transform 1400ms var(--ease-out); }
 .js-reveal [data-reveal="wipe"][data-in] img { transform: none; }
 
+/* The logo's dot as a title's full stop: it rolls in under the last word and stops. */
+:is(h1, h2):has(> .dot, > * > .dot) { isolation: isolate; }
+.dot { position: relative; z-index: -1; display: inline-block; width: 0.18em; height: 0.18em; margin-left: 0.07em; border-radius: 50%; background: var(--color-accent); }
+h1 .dot { animation: roll 1200ms 500ms cubic-bezier(0.3, 0, 0.2, 1) both; }
+.is-nav h1 .dot { animation-duration: 700ms; animation-delay: 60ms; }
+@keyframes roll {
+  0% { opacity: 0; transform: translate(-3em, 0.28em); }
+  15% { opacity: 1; }
+  82% { transform: translate(0, 0.28em); }
+}
+
 /* Arrows lean toward where they go. */
 .arrow-r, .arrow-ur, .arrow-l { transition: transform 220ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
@@ -222,7 +233,7 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .arrow-r, .arrow-ur, .arrow-l { transition: none; }
-  .enter, .rise-words .w > span { animation: none; }
+  .enter, .rise-words .w > span, h1 .dot { animation: none; }
   .read-progress { display: none; }
 }
 

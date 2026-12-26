@@ -12,6 +12,7 @@ import { ClientWork } from '@/components/ClientWork'
 import { CareerPath } from '@/components/home/CareerPath'
 import { ReceiptZoom } from '@/components/home/ReceiptZoom'
 import { WorkExhibit } from '@/components/home/WorkExhibit'
+import { Dot } from '@/components/Dot'
 import { JsonLd } from '@/components/JsonLd'
 import { Media } from '@/components/Media'
 import { SocialLinks } from '@/components/SocialLinks'
@@ -28,7 +29,8 @@ const graph = [
   ...personGraph(),
 ]
 
-const lines = ['Reliable backends.', 'AI that knows when to stop.']
+// The dot is the last full stop.
+const lines = ['Reliable backends.', 'AI that knows when to stop']
 const jumps = [['#gallery', 'Explore my work'], ['#how-i-use-ai', 'How I use AI'], ['#contact', 'Get in touch']] as const
 const filters = ['Everything', 'Companies', 'AI systems', 'Independent', 'Client work', 'Writing']
 const aiSteps = ['Matches the pull request to its task', 'Lists the gaps', 'Suggests failure cases']
@@ -47,10 +49,10 @@ export default function Home() {
       <JsonLd graph={graph} />
       <section className={css.hero} aria-labelledby="hero">
         <p className="enter font-mono text-[13px] text-text-muted md:text-[14px]">Yusuf Akinleye · backend engineer · Go</p>
-        <h1 id="hero" className="rise-words" aria-label={lines.join(' ')}>
+        <h1 id="hero" className="rise-words" aria-label={`${lines.join(' ')}.`}>
           {lines.map((line, l) => (
             <span key={line} className={css.line} aria-hidden="true">
-              {line.split(' ').map((word, i) => [<span key={word} className="w"><span style={nth(l * 2 + i)}>{word}</span></span>, ' '])}
+              {line.split(' ').map((word, i) => [<span key={word} className="w"><span style={nth(l * 2 + i)}>{word}</span></span>, i < line.split(' ').length - 1 ? ' ' : l === lines.length - 1 && <Dot key="dot" />])}
             </span>
           ))}
         </h1>
@@ -144,7 +146,7 @@ export default function Home() {
       <section className={css.block} aria-labelledby="path" data-reveal><CareerPath /></section>
 
       <section className={css.block} aria-labelledby="contact" data-reveal>
-        <h2 id="contact" className={css.statement}>Get in touch</h2>
+        <h2 id="contact" className={css.statement}>Get in touch<Dot /></h2>
         <SocialLinks className="mt-4 text-[15px] text-text-secondary" />
       </section>
     </div>

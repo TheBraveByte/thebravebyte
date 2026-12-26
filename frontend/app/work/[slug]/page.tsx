@@ -1,7 +1,9 @@
+import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Crumbs } from '@/components/Crumbs'
+import { Dot } from '@/components/Dot'
 import { EndNav } from '@/components/EndNav'
 import { JsonLd } from '@/components/JsonLd'
 import { Media, ThemedMedia } from '@/components/Media'
@@ -54,7 +56,7 @@ export default async function ProjectPage({ params }: Props) {
           : { '@type': 'WebPage', ...about },
       ]} />
       <Crumbs to="/work" label="Work" current={item.name} />
-      <h1 className="page-title enter mt-3 [--i:1]">{item.name}</h1>
+      <h1 className="page-title enter mt-3 [--i:1]">{item.name}<Dot /></h1>
       <p className="enter mt-4 max-w-[42rem] text-[1.25rem] leading-snug text-text [--i:2]">{item.what}</p>
       <p className="lead enter mt-3 [--i:3]">{item.myRole}</p>
       {item.links.length > 0 && (
@@ -63,7 +65,7 @@ export default async function ProjectPage({ params }: Props) {
         </p>
       )}
 
-      <dl className={`${css.facts} enter mt-12 [--i:5]`}>
+      <dl className={`${css.facts} enter mt-12 [--i:5]`} style={{ '--tile': `var(--accent-${item.accent})` } as CSSProperties}>
         {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>
 
