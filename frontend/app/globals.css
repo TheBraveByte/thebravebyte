@@ -23,9 +23,11 @@
 @import "./styles/tokens.css";
 @import "./styles/parts.css";
 @import "./styles/motion.css";
-/* One stylesheet for each design, scoped to html[data-design]. */
-@import "./designs/mono.css";
-@import "./designs/minimal.css";
+/* One stylesheet for each mode, scoped to html[data-design]. Three are switched off, and so is the
+   switcher (data/designs.ts). */
+/* @import "./styles/switcher.css"; */
+/* @import "./designs/mono.css"; */
+/* @import "./designs/minimal.css"; */
 @import "./designs/product.css";
-@import "./designs/editorial.css";
+/* @import "./designs/editorial.css"; */
 @import "./styles/print.css";

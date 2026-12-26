@@ -1,8 +1,7 @@
 'use client'
 import { useEffect } from 'react'
-import { usePathname } from 'next/navigation'
 import { DEFAULT_DESIGN, designs, type Design } from '@/data/designs'
-import { matchBrowserBars, setDesign, useDesign, warmFonts } from '@/lib/design'
+import { setDesign, useDesign, warmFonts } from '@/lib/design'
 import { askIntro } from '@/lib/intro'
 
 // A strip above the header that changes the design of the whole site. It keeps its place and size in
@@ -10,16 +9,11 @@ import { askIntro } from '@/lib/intro'
 // styled from <html data-design>, so it is right before this code runs.
 export function DesignSwitch() {
   const current = useDesign()
-  const path = usePathname()
-  useEffect(matchBrowserBars, [path])
   useEffect(() => {
-    const system = matchMedia('(prefers-color-scheme: dark)')
-    system.addEventListener('change', matchBrowserBars)
     // An option pressed before React started: the browser has checked it, but nobody heard. The page
     // arrives with the default checked, so anything else was pressed.
     const early = document.querySelector<HTMLInputElement>('.switch input:checked')?.value as Design | undefined
     if (early && early !== DEFAULT_DESIGN) setDesign(early)
-    return () => system.removeEventListener('change', matchBrowserBars)
   }, [])
   return (
     <div className="strip">

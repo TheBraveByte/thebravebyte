@@ -1,13 +1,15 @@
 'use client'
+import { useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { buttonVariants } from '@rixl/ui/button'
 import { Moon, Sun } from 'lucide-react'
 import { address, nav } from '@/data/site'
 import { atOnce, matchBrowserBars } from '@/lib/design'
-import { DesignSwitch } from './DesignSwitch'
 import { LogoMark } from './LogoMark'
 import { Action } from './ui'
+// Switched off with the other modes (data/designs.ts).
+// import { DesignSwitch } from './DesignSwitch'
 
 // Raw HTML for the same reason as in SocialLinks: Cloudflare rewrites email links it can see.
 // So this is a link with Rixl's button classes rather than an Action.
@@ -27,9 +29,15 @@ function toggleTheme() {
 export function Header() {
   const path = usePathname()
   const current = (to: string) => path === to ? 'page' : path.startsWith(`${to}/`) ? 'true' : undefined
+  useEffect(matchBrowserBars, [path])
+  useEffect(() => {
+    const system = matchMedia('(prefers-color-scheme: dark)')
+    system.addEventListener('change', matchBrowserBars)
+    return () => system.removeEventListener('change', matchBrowserBars)
+  }, [])
   return (
     <header className="top">
-      <DesignSwitch />
+      {/* Switched off: <DesignSwitch /> */}
       <div className="bar">
         <div className="bar-in">
           <Link href="/" className="brand" aria-label="Yusuf Akinleye, home"><LogoMark /><span className="brand-name">Yusuf Akinleye</span></Link>

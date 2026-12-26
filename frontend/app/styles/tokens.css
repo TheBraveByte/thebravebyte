@@ -19,7 +19,7 @@
   --p-fail: #b3261e;
   --p-button: initial; --p-on-button: initial; /* unset, so a mode inside another doesn't take its buttons */
 
-  --strip-h: 44px;
+  --strip-h: 0px; /* the height of the switcher above the header, where there is one (switcher.css) */
 
   /* Typefaces: running text, headings, controls and menus, and the small labels on dates, roles and drawings. */
   --face-text: ui-sans-serif, system-ui, sans-serif;

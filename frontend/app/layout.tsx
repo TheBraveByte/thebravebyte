@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
-import { Intro } from '@/components/intro/Intro'
+// Switched off with the other modes (data/designs.ts).
+// import { Intro } from '@/components/intro/Intro'
 import { Reveal } from '@/components/Reveal'
 import { DEFAULT_DESIGN } from '@/data/designs'
 import { boot } from '@/lib/boot'
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
 }
 export const viewport: Viewport = {
-  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ffffff' }, { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' }],
+  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f2f3f6' }, { media: '(prefers-color-scheme: dark)', color: '#0b0d12' }],
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -34,7 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main id="main" tabIndex={-1}>{children}</main>
           <Footer />
         </div>
-        <Intro />
+        {/* The opening screen, switched off: <Intro /> */}
         <Reveal />
       </body>
     </html>
