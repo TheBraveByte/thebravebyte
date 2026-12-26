@@ -4,7 +4,7 @@
   background: linear-gradient(180deg, color-mix(in srgb, var(--tile) 7%, var(--color-surface)), var(--color-surface) 65%);
 }
 .copy { padding: 1.35rem 1.35rem 0; }
-.kicker { font-family: var(--font-mono); font-size: 13px; line-height: 1.4; color: var(--tile); }
+.kicker { font-family: var(--font-mono); font-size: 13px; line-height: 1.4; color: var(--tile); text-wrap: balance; }
 .tile[data-link] .kicker { padding-right: 2rem; }
 .title { margin-top: 0.45rem; font-size: 1.35rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
 .text { margin-top: 0.55rem; font-size: 16px; line-height: 1.5; color: var(--color-text-secondary); max-width: 46ch; }

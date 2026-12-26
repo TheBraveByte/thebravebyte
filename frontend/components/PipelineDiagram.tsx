@@ -41,7 +41,7 @@ export function PipelineDiagram({ className = '' }: { className?: string }) {
             <text x={n.x} y={n.y + 4.5} fill="var(--color-text)">{n.label}</text>
           </g>
         ))}
-        <g textAnchor="start" fontSize="12" fill="var(--color-text-muted)">
+        <g textAnchor="start" fontSize="12" fill="var(--color-text-secondary)">
           <text x="2" y="243">OCR engine</text>
           <text x="2" y="258">behind an</text>
           <text x="2" y="273">interface</text>

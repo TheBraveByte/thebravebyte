@@ -1,15 +1,23 @@
-.filters { position: sticky; top: 0; z-index: 20; display: flex; gap: 0.35rem; overflow-x: auto; margin: 0 -1.25rem 0.75rem; padding: 0.6rem 1.25rem; background: color-mix(in srgb, var(--color-bg) 92%, transparent); backdrop-filter: blur(14px); }
+.filters { position: sticky; top: 0; z-index: 20; display: flex; gap: 0.35rem; overflow-x: auto; margin: 0 -1.25rem 0.75rem; padding: 0.6rem 1.25rem; background: var(--color-bg); }
 .filter { flex: none; border: 1px solid transparent; font-weight: 400; color: var(--color-text-secondary); }
 .filter:focus-visible { border-radius: 999px; }
 .filter[aria-pressed='true'] { background: var(--color-bg-secondary); border-color: var(--color-border); color: var(--color-text); }
 
 .bento { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
 .cell { min-width: 0; }
-.cell > * { transition: opacity 300ms ease, filter 300ms ease, border-color 200ms ease; }
+.cell > * { transition: filter 300ms ease, border-color 200ms ease; }
+.cell img { transition: opacity 300ms ease; }
 @media (max-width: 699px) { .cell[data-dim] { display: none; } }
 @media (min-width: 700px) {
   .cell { grid-area: var(--area); }
-  .cell[data-dim] > * { opacity: 0.45; filter: grayscale(1); }
+  /* Dimmed, not faded: the tile loses its colour and surface, and its text stays readable. */
+  .cell[data-dim] > * {
+    --tile: var(--rixl-fg-subtle) !important; /* over the tile's inline accent */
+    --color-text: var(--rixl-fg-muted); --color-text-secondary: var(--rixl-fg-subtle); --color-accent-text: var(--rixl-fg-subtle);
+    --rixl-primary: var(--rixl-surface-muted); --rixl-primary-hover: var(--rixl-secondary-hover); --rixl-primary-fg: var(--rixl-fg-muted);
+    color: var(--rixl-fg-muted); background: none; filter: grayscale(1);
+  }
+  .cell[data-dim] img { opacity: 0.35; }
   .bento {
     gap: 1rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -37,4 +45,4 @@
       'clients clients clients clients clients clients';
   }
 }
-@media (prefers-reduced-motion: reduce) { .cell > * { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cell > *, .cell img { transition: none; } }
