@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { Alarm } from '@/components/Alarm'
+import { Dot } from '@/components/Dot'
 import { JsonLd } from '@/components/JsonLd'
 import { Media } from '@/components/Media'
 import { roles, when } from '@/data/career'
@@ -20,7 +22,7 @@ export default function AboutPage() {
         { '@type': 'ProfilePage', url: `${SITE}/about`, name: 'About Yusuf Akinleye', mainEntity: personId() },
         ...personGraph(),
       ]} />
-      <h1 className="page-title enter">About</h1>
+      <h1 className="page-title enter">About<Dot /></h1>
       <section className="mt-8 grid gap-8 md:grid-cols-[13rem_minmax(0,46rem)] md:gap-10 min-[1060px]:grid-cols-[19rem_minmax(0,46rem)]" aria-label="Introduction">
         <div className={`${css.portrait} enter w-40 self-start [--i:1] md:w-full md:max-w-[15rem]`}>
           <Media name="yusuf-sq" alt="Yusuf Akinleye" width={800} height={800} widths={[480, 800]} sizes="240px" eager />
@@ -41,9 +43,14 @@ export default function AboutPage() {
           <p>
             I also research AI, robotics and automation. I built a machine-learning fire detector
             that runs on a Raspberry Pi 4, and I'm learning{' '}
-            <a href="https://ziglang.org/learn/" target="_blank" rel="noopener" className="quiet-link">Zig</a>.
+            <a href="https://rust-lang.org/learn/" target="_blank" rel="noopener" className="quiet-link">Rust</a>.
           </p>
         </div>
+      </section>
+
+      <section className="rail mt-12" aria-labelledby="alarm" data-reveal>
+        <h2 id="alarm" className="section-title">When to sound the alarm</h2>
+        <Alarm />
       </section>
 
       <section className="rail mt-12" aria-labelledby="experience" data-reveal>
