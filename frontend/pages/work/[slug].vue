@@ -14,7 +14,7 @@
 
     <section class="rail mt-12" aria-labelledby="did" data-reveal>
       <h2 id="did" class="section-title">{{ item.years.endsWith('now') ? 'What I work on' : 'What I built' }}</h2>
-      <ul class="lines"><li v-for="d in item.did" :key="d">{{ d }}</li></ul>
+      <ul class="rows"><li v-for="d in item.did" :key="d">{{ d }}</li></ul>
     </section>
 
     <section class="rail mt-10" aria-labelledby="wrong">
@@ -76,11 +76,9 @@ usePageSeo({
 </script>
 
 <style scoped>
-.facts { display: grid; gap: 1rem 2rem; padding: 1.35rem; border: 1px solid var(--color-border); border-radius: 1.25rem; background: var(--color-surface); }
+.facts { display: grid; gap: 1rem 2rem; padding: 1.35rem; border: 1px solid var(--color-border); border-radius: var(--radius-panel); background: var(--color-surface); }
 .facts dt { font-family: var(--font-mono); font-size: 13px; color: var(--color-text-muted); }
 .facts dd { margin-top: 0.15rem; line-height: 1.45; }
-.lines li { padding: 0.75rem 0; border-top: 1px solid var(--color-border); line-height: 1.55; color: var(--color-text-secondary); }
-.lines li:first-child { padding-top: 0; border-top: 0; }
 @media (min-width: 560px) { .facts { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1060px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 </style>

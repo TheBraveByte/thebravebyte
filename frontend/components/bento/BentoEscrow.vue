@@ -30,12 +30,12 @@ function next() {
 <style scoped>
 .escrow { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
 .total { font-size: 15px; color: var(--color-text-secondary); }
-.total span { display: block; font-size: 3.5rem; font-weight: 500; line-height: 1; letter-spacing: -0.05em; color: var(--color-text); }
+.total span { display: block; font-size: 3.5rem; font-weight: 500; line-height: 1; letter-spacing: -0.04em; color: var(--color-text); }
 .track { display: flex; gap: 4px; margin-top: 1rem; }
 .track i { position: relative; height: 14px; overflow: hidden; border-radius: 4px; background: color-mix(in srgb, var(--tile) 16%, transparent); }
 .track i::after { content: ''; position: absolute; inset: 0; background: var(--tile); transform: scaleX(0); transform-origin: 0 50%; transition: transform 600ms var(--ease-out); }
 .track i[data-on='true']::after { transform: none; }
-.marks { display: flex; gap: 4px; margin-top: 0.4rem; font-family: var(--font-mono); font-size: 12px; line-height: 1.35; color: var(--color-text-muted); }
+.marks { display: flex; gap: 4px; margin-top: 0.4rem; font-family: var(--font-mono); font-size: 13px; line-height: 1.35; color: var(--color-text-muted); }
 .says { min-height: 3em; margin: 0.9rem 0; font-size: 15px; line-height: 1.5; }
 .pill { align-self: flex-start; }
 @media (prefers-reduced-motion: reduce) { .track i::after, .pill { transition: none; } }

@@ -55,16 +55,16 @@
         ><BentoEscrow /></BentoTile>
 
         <BentoTile
+          area="paymax" accent="venture" :kinds="['Companies']" to="/work/paymax"
+          kicker="Paymax · part-time" title="Delivery, transport and voting on one platform"
+          text="I was its largest contributor. An early job was moving delivery back into the main app."
+        ><BentoMerge /></BentoTile>
+
+        <BentoTile
           area="formats" accent="independent" layout="rise" :kinds="['Independent']" to="/work/bloom-parser"
           kicker="bloom-parser · open source" title="One document model for 11 formats"
           text="Images, PDFs and spreadsheets in, one structured document out."
         ><BentoFormats /></BentoTile>
-
-        <BentoTile
-          area="paymax" accent="venture" layout="split" :kinds="['Companies']" to="/work/paymax"
-          kicker="Paymax · part-time" title="Moving a service back into the main app"
-          text="The team chose to consolidate. I moved delivery in one change and dropped three dependencies."
-        ><BentoMerge /></BentoTile>
 
         <BentoTile area="writing" accent="writing" :kinds="['Writing']" kicker="Writing" title="Engineering notes">
           <ul class="notes">
@@ -75,18 +75,12 @@
         </BentoTile>
 
         <BentoTile
-          area="takeover" accent="ai" :kinds="['AI systems', 'Independent']"
-          kicker="Browser agent · private build" title="Taking over from a browser agent"
-          text="A person watches live and can step in. Personal data is redacted before a screenshot leaves."
-        ><BentoTakeover /></BentoTile>
-
-        <BentoTile
-          id="how-i-use-ai" area="ai" accent="ai" :kinds="['AI systems']"
+          id="how-i-use-ai" area="ai" accent="ai" layout="split" :kinds="['AI systems']"
           kicker="Working practice" title="How I review code with AI"
           text="AI suggests what to check. I read the code and decide."
         >
           <ol class="split-list">
-            <li><b>AI</b><span>Maps the pull request to its task</span></li>
+            <li><b>AI</b><span>Matches the pull request to its task</span></li>
             <li><b>AI</b><span>Lists the gaps</span></li>
             <li><b>AI</b><span>Suggests failure cases</span></li>
             <li class="me"><b>Me</b><span>Read the diff</span></li>
@@ -97,7 +91,7 @@
         <BentoTile
           area="about" accent="studio" layout="split" to="/about"
           kicker="About" title="Founder of FoldLabs"
-          text="I build products there and work on their design as well as the code. I studied electrical and electronics engineering at the University of Ilorin."
+          text="My own studio, where I design products and write the code. I studied electrical and electronics engineering at the University of Ilorin."
         >
           <div class="portrait"><Media name="yusuf-sq" alt="Yusuf Akinleye" :width="800" :height="800" :widths="[480, 800]" sizes="(min-width: 700px) 420px, 90vw" /></div>
         </BentoTile>
@@ -119,7 +113,7 @@
     <section class="block" aria-labelledby="path" data-reveal><HomeCareerPath /></section>
 
     <section class="block" aria-labelledby="contact" data-reveal>
-      <h2 id="contact" class="statement">Want to talk about a system? <span>Email is the best way to reach me.</span></h2>
+      <h2 id="contact" class="statement">Want to talk? <span>Email is the best way to reach me.</span></h2>
       <SocialLinks class="mt-4 text-[15px] text-text-secondary" />
     </section>
   </div>
@@ -150,15 +144,15 @@ usePageSeo({
 
 <style scoped>
 .hero { padding: 3rem 0 2.5rem; }
-h1 { margin-top: 0.9rem; font-size: clamp(2.35rem, 7.4vw, 5rem); font-weight: 600; line-height: 1.03; letter-spacing: -0.05em; }
+h1 { margin-top: 0.9rem; font-size: clamp(2.35rem, 7.4vw, 5rem); font-weight: 600; line-height: 1.03; letter-spacing: -0.04em; }
 .line { display: block; text-wrap: balance; }
 .lede { max-width: 42rem; margin-top: 1.1rem; font-size: 1.125rem; line-height: 1.5; color: var(--color-text-secondary); }
 .block { margin-top: 5.5rem; }
 /* The bright half states it, the quiet half turns it. */
-.statement { max-width: 24ch; font-size: clamp(1.75rem, 3.6vw, 2.75rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
+.statement { max-width: 24ch; font-size: clamp(1.75rem, 3.6vw, 2.75rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
 .statement span { color: var(--color-text-muted); }
 
-.shot { position: absolute !important; inset: 1.25rem 0 0 1.35rem; overflow: hidden; border-radius: 0.8rem 0 0 0; box-shadow: 0 0 0 1px var(--color-border); cursor: zoom-in; }
+.shot { position: absolute !important; inset: 1.25rem 0 0 1.35rem; overflow: hidden; border-radius: var(--radius-inner) 0 0 0; box-shadow: 0 0 0 1px var(--color-border); cursor: zoom-in; }
 .shot :deep(img) { object-position: left top; transition: transform 700ms var(--ease-out); }
 .notes li { border-top: 1px solid var(--color-border); }
 .notes a { display: block; padding: 0.85rem 0; }
@@ -168,7 +162,7 @@ h1 { margin-top: 0.9rem; font-size: clamp(2.35rem, 7.4vw, 5rem); font-weight: 60
 .split-list b { font-family: var(--font-mono); font-size: 13px; font-weight: 500; line-height: 1.6; color: var(--accent-ai); }
 .split-list .me, .split-list .me b { color: var(--color-text); }
 .split-list .me b { color: var(--color-accent-text); }
-.portrait { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 0.8rem; }
+.portrait { aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-inner); }
 .portrait :deep(img) { object-position: 50% 25%; }
 @media (hover: hover) {
   .shot:hover :deep(img) { transform: scale(1.02); }
@@ -178,8 +172,6 @@ h1 { margin-top: 0.9rem; font-size: clamp(2.35rem, 7.4vw, 5rem); font-weight: 60
 @media (min-width: 700px) {
   .hero { padding: 4.5rem 0 3.5rem; }
   .block { margin-top: 8rem; }
-  .ledger li { grid-template-columns: minmax(0, 1fr) 11rem 7rem; }
 }
-@media (min-width: 700px) and (max-width: 1059px) { .ledger li { grid-template-columns: 1fr auto; } .ledger b { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { .shot :deep(img) { transition: none; } }
 </style>

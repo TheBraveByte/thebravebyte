@@ -39,7 +39,7 @@ const dim = computed(() => filter.value !== 'Everything' && !props.kinds.include
 .cell { min-width: 0; }
 .tile {
   position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden;
-  border: 1px solid var(--color-border); border-radius: 1.25rem;
+  border: 1px solid var(--color-border); border-radius: var(--radius-panel);
   background: linear-gradient(180deg, color-mix(in srgb, var(--tile) 7%, var(--color-surface)), var(--color-surface) 65%);
   transition: opacity 300ms ease, border-color 200ms ease;
 }
@@ -47,10 +47,12 @@ const dim = computed(() => filter.value !== 'Everything' && !props.kinds.include
 .copy { padding: 1.35rem 1.35rem 0; }
 .kicker { font-family: var(--font-mono); font-size: 13px; line-height: 1.4; color: var(--tile); }
 .is-link .kicker { padding-right: 2rem; }
-h3 { margin-top: 0.45rem; font-size: 1.35rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+h3 { margin-top: 0.45rem; font-size: 1.35rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
 .text { margin-top: 0.55rem; font-size: 16px; line-height: 1.5; color: var(--color-text-secondary); max-width: 46ch; }
 .visual { position: relative; flex: 1; min-width: 0; padding: 1.25rem 1.35rem 1.35rem; }
-/* The whole tile is the link's target; controls inside sit above it. */
+/* The whole tile is the link's target, except a visual with controls: there a near miss
+   on a button must not open another page. */
+.visual:has(button) { z-index: 2; }
 .cover::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .cover:focus-visible { outline: none; }
 .tile:has(.cover:focus-visible) { outline: 2px solid var(--tile); outline-offset: 3px; }

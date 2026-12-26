@@ -51,7 +51,7 @@ export default defineNuxtConfig({
 
   googleFonts: {
     families: {
-      "Instrument Sans": [400, 500, 600],
+      "Schibsted Grotesk": [400, 500, 600],
       "IBM Plex Mono": [400, 500],
     },
     display: "swap",
@@ -98,7 +98,7 @@ export default defineNuxtConfig({
         { property: "og:image", content: "https://yusuf.foldlabs.pro/og.png" },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
-        { property: "og:image:alt", content: "Yusuf Akinleye, backend and platform engineer" },
+        { property: "og:image:alt", content: "Yusuf Akinleye, backend engineer" },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:image", content: "https://yusuf.foldlabs.pro/og.png" },
       ],

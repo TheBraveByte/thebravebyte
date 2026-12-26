@@ -10,7 +10,7 @@ run and coordinate than the traffic needed.
 
 ## Context
 
-One platform covering delivery, transport, voting, elections, project management
+One platform covering delivery, transport, voting, elections, group management
 and health insurance, worked on by about 20 engineers. The team chose to
 consolidate, and I carried out the move early in my time on the codebase.
 

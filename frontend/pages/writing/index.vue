@@ -8,12 +8,9 @@
 
     <section class="rail mt-12" aria-labelledby="w-notes">
       <h2 id="w-notes" class="section-title" data-reveal>Notes</h2>
-      <ul class="space-y-4">
-        <li v-for="(note, i) in notes" :key="note.slug" data-reveal :style="{ '--i': i + 1 }">
-          <NuxtLink :to="`/writing/${note.slug}`" class="group block">
-            <span class="quiet-link text-text">{{ note.title }}</span>
-            <span class="mt-0.5 block text-[16px] leading-snug text-text-secondary">{{ note.lesson }}</span>
-          </NuxtLink>
+      <ul class="rows">
+        <li v-for="note in notes" :key="note.slug" data-reveal>
+          <NuxtLink :to="`/writing/${note.slug}`" class="entry"><b>{{ note.title }}</b>{{ note.lesson }}</NuxtLink>
         </li>
       </ul>
     </section>
@@ -21,17 +18,11 @@
     <section class="rail mt-12" aria-labelledby="w-articles">
       <h2 id="w-articles" class="section-title" data-reveal>Articles</h2>
       <div>
-        <ul v-if="articles.length" class="space-y-7">
-          <li v-for="(a, i) in articles" :key="a.href" data-reveal :style="{ '--i': Math.min(i, 3) + 1 }">
-            <a :href="a.href" target="_blank" rel="noopener" class="group block">
-              <time class="font-mono text-[14px] tabular-nums text-text-muted" :datetime="a.date">{{ fmt(a.date) }}</time>
-              <span class="mt-1 block text-text group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{{ a.title }}</span>
-              <span class="mt-1 block text-[16px] leading-snug text-text-secondary">{{ a.excerpt }}</span>
-              <span class="mt-2 inline-flex items-center gap-1.5 font-mono text-[14px] text-text-muted group-hover:text-text">
-                <Icon name="simple-icons:hashnode" class="h-3.5 w-3.5" aria-hidden="true" />
-                Read on Hashnode
-                <Icon name="lucide:arrow-up-right" class="arrow-ur h-3.5 w-3.5" aria-hidden="true" />
-              </span>
+        <ul v-if="articles.length" class="rows">
+          <li v-for="a in articles" :key="a.href" data-reveal>
+            <a :href="a.href" target="_blank" rel="noopener" class="entry">
+              <b>{{ a.title }} <Icon name="lucide:arrow-up-right" class="arrow-ur inline h-4 w-4" aria-hidden="true" /></b>{{ a.excerpt }}
+              <time class="mt-1 block font-mono text-[14px] text-text-muted" :datetime="a.date">{{ fmt(a.date) }}</time>
             </a>
           </li>
         </ul>
@@ -66,3 +57,8 @@ usePageSeo({
   description: 'Engineering notes and articles by Yusuf Akinleye on Go, Postgres, payments, video encoding and moving a service back into the main application.',
 })
 </script>
+
+<style scoped>
+.entry { display: block; }
+@media (hover: hover) { .entry:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } }
+</style>

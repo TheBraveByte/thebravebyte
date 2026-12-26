@@ -81,9 +81,9 @@ import { useReducedMotion } from '~/composables/useReducedMotion'
 type Mode = 0 | 1 | 2
 const modes = [
   {
-    tab: 'Upload', kicker: 'Rixl / Go SDK', link: 'View PR', href: 'https://github.com/rixlhq/rixl-go/pull/37',
-    deck: 'I added opt-in resumable uploads to the Go SDK, so a dropped connection continues from the offset the server confirmed.',
-    note: 'Simulation. No file is uploaded. Server ingress was still pending when the PR merged.',
+    tab: 'Upload', kicker: 'Rixl / Go SDK', link: 'View the code', href: 'https://github.com/rixlhq/rixl-go/pull/37',
+    deck: 'I added resumable uploads to the Go SDK. After a dropped connection, the upload continues from the last byte the server confirmed.',
+    note: 'Simulation. No file is uploaded. The server side was not live yet when this merged.',
   },
   {
     tab: 'Video', kicker: 'Rixl / video encoding', link: 'Read the decision', href: '/writing/one-range-one-retry',
@@ -196,14 +196,14 @@ onBeforeUnmount(() => {
 <style scoped>
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; }
 .seg { display: flex; padding: 0.2rem; border-radius: 999px; background: var(--color-bg-secondary); }
-.seg button { min-height: 44px; padding: 0 1.1rem; border-radius: 999px; font-size: 15px; color: var(--color-text-secondary); transition: background-color 200ms ease, color 200ms ease; }
+.seg button { min-height: 44px; padding: 0 1rem; border-radius: 999px; font-size: 15px; color: var(--color-text-secondary); transition: background-color 200ms ease, color 200ms ease; }
 .seg button[aria-selected='true'] { background: var(--color-text); color: var(--color-bg); }
 
 /* Dark in both themes: the artwork is light on black. */
 .exhibit {
   --halo: oklch(0.32 0.135 260 / 0.7); --glow: #7cc4ff;
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 1rem; overflow: hidden;
-  border: 1px solid var(--color-border); border-radius: 1.5rem; color: #f8f8f8;
+  border: 1px solid var(--color-border); border-radius: var(--radius-panel); color: #f8f8f8;
   background: radial-gradient(ellipse at 80% 55%, var(--halo), transparent 53%), #080a0f;
 }
 .exhibit[data-mode='1'] { --halo: oklch(0.36 0.18 300 / 0.6); --glow: #c9a6ff; }
@@ -212,11 +212,11 @@ onBeforeUnmount(() => {
 .freeze { position: absolute; right: 1rem; bottom: 0.5rem; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.2); background: rgb(20 22 28 / 0.7); }
 .legend { position: relative; padding: 1.25rem 1.25rem 1.5rem; }
 .kicker { font-family: var(--font-mono); font-size: 13px; color: var(--glow); }
-.legend h3 { margin: 0.6rem 0; color: inherit; font-size: clamp(1.9rem, 3.4vw, 2.75rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.04em; text-wrap: balance; }
+.legend h3 { margin: 0.6rem 0; color: inherit; font-size: clamp(1.9rem, 3.4vw, 2.75rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
 .deck { color: #c9ccd4; line-height: 1.5; }
 .demo { margin-top: 1.25rem; }
 .choice { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.choice button { min-height: 44px; padding: 0 0.95rem; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.18); font-size: 14px; color: #c9ccd4; transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease; }
+.choice button { min-height: 44px; padding: 0 1rem; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.18); font-size: 15px; color: #c9ccd4; transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease; }
 .choice button[aria-pressed='true'] { border-color: var(--glow); color: #fff; background: color-mix(in srgb, var(--glow) 16%, transparent); }
 .readout, .rows li { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--font-mono); font-size: 13px; }
 .readout { margin-top: 1rem; }
@@ -229,7 +229,7 @@ input[type='range'] { display: block; width: 100%; height: 44px; accent-color: v
 .rows [data-tone='warn'] span:last-child { color: #ffc27d; }
 .verdict { min-height: 3em; margin-top: 0.75rem; font-size: 15px; line-height: 1.5; color: #e4e6eb; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-top: 0.75rem; }
-.primary { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; background: #f8f8f8; color: #0b0c10; font-size: 15px; font-weight: 600; transition: transform 120ms var(--ease-out), background-color 160ms ease; }
+.primary { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; border-radius: 999px; background: #f8f8f8; color: #0b0c10; font-size: 15px; font-weight: 600; transition: transform 120ms var(--ease-out), background-color 160ms ease; }
 .primary:active { transform: scale(0.97); }
 .out { min-height: 44px; font-size: 15px; font-weight: 500; }
 .note { margin-top: 1rem; font-size: 13px; line-height: 1.45; color: #a9adb8; }

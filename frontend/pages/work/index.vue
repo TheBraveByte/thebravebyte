@@ -22,10 +22,9 @@
     <section class="rail mt-14" aria-labelledby="founder" data-reveal>
       <h2 id="founder" class="section-title">Founder</h2>
       <div>
-        <h3 class="text-[1.5rem] leading-tight tracking-[-0.025em]">FoldLabs</h3>
+        <h3 class="text-[1.5rem] leading-tight">FoldLabs</h3>
         <p class="mt-2 text-text-secondary">
-          Since 2026. I build products there and work through their interface and design as well as
-          the code. I'm an engineer first.
+          My own studio, since 2026. I design products there and write the code.
         </p>
         <OutLink :href="FOLDLABS" label="foldlabs.pro" class="act font-medium" />
       </div>

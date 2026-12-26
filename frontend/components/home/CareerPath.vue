@@ -1,8 +1,8 @@
 <template>
   <div>
     <div class="head">
-      <h2 id="path" class="section-title">The path so far</h2>
-      <button v-if="!reduced" type="button" class="play" @click="toggle">
+      <h2 id="path" class="section-title">Experience by year</h2>
+      <button v-if="!reduced" type="button" class="pill-line" @click="toggle">
         <Icon :name="playing ? 'lucide:pause' : 'lucide:play'" class="h-4 w-4" aria-hidden="true" />{{ playing ? 'Pause' : 'Play the years' }}
       </button>
     </div>
@@ -62,7 +62,6 @@ onBeforeUnmount(stop)
 
 <style scoped>
 .head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.play { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; border: 1px solid var(--color-border); border-radius: 999px; font-size: 15px; }
 .chart { margin-top: 1.25rem; }
 .years, .lane { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
 .years button { min-height: 44px; text-align: left; font-family: var(--font-mono); font-size: 14px; color: var(--color-text-muted); border-left: 1px solid var(--color-border); padding-left: 0.5rem; transition: color 160ms ease; }

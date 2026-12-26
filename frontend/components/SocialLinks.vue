@@ -12,8 +12,7 @@
 </template>
 
 <script setup lang="ts">
-import { profiles } from '~/data/site'
+import { address, profiles } from '~/data/site'
 
-const address = 'ayaaakinleye@gmail.com'
 const email = `<!--email_off--><a href="mailto:${address}" class="inline-flex min-h-11 items-center text-text underline decoration-text-muted underline-offset-[5px] hover:decoration-current">${address}</a><!--/email_off-->`
 </script>

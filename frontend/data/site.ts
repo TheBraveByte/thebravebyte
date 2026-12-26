@@ -12,6 +12,8 @@ export const profiles = [
   { label: 'Hashnode', href: 'https://ayaacodes.hashnode.dev' },
 ]
 
+export const address = 'ayaaakinleye@gmail.com'
+
 export const FOLDLABS = 'https://foldlabs.pro'
 
 export const summary = 'Backend engineer working in Go on business verification, payments, billing and video processing. Currently at Busha and Rixl. Founder of FoldLabs.'

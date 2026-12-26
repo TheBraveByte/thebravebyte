@@ -43,11 +43,8 @@ usePageSeo({
 /* Notes are plain prose and lists (stories/*.md). */
 .prose-content { font-size: 18px; line-height: 1.7; color: var(--color-text-secondary); }
 .prose-content p { margin-bottom: 1.2em; }
-/* Problem, Context, Decision...: rendered as record labels. */
-.prose-content h2 {
-  margin: 2.2em 0 0.5em; font-family: var(--font-mono); font-size: 14px; font-weight: 400;
-  letter-spacing: 0; color: var(--color-text-muted);
-}
+/* The same size as section titles on the other pages. */
+.prose-content h2 { margin: 2em 0 0.4em; font-size: 1.25rem; line-height: 1.35; }
 .prose-content h2:first-child { margin-top: 0; }
 .prose-content ul, .prose-content ol { margin-bottom: 1.2em; padding-left: 1.3em; }
 .prose-content ul { list-style: disc; }
