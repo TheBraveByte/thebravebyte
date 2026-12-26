@@ -1,0 +1,16 @@
+.routes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 1.75rem; }
+.first { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 1.25rem; padding: 1.5rem 1.35rem; border: 1px solid var(--color-border); border-radius: var(--radius-panel); background: var(--color-surface); }
+.first h3 { font-size: var(--text-name); line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+.first p { max-width: 42ch; margin-top: 0.75rem; line-height: 1.5; color: var(--color-text-secondary); text-wrap: pretty; }
+.links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.5rem; font-weight: 500; }
+.other h3 { font-size: 1.0625rem; line-height: 1.35; }
+.other p { max-width: 48ch; margin: 0.5rem 0 0.25rem; line-height: 1.5; color: var(--color-text-secondary); text-wrap: pretty; }
+/* The panel splits where the routes under it do. */
+@media (min-width: 700px) {
+  .routes { grid-template-columns: 1fr 1fr; gap: 2.5rem 2rem; }
+  .first { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 2rem; }
+}
+@media (min-width: 900px) {
+  .routes { gap: 2.5rem 3rem; margin-top: 2.25rem; }
+  .first { gap: 3rem; padding: 2.25rem; }
+}
