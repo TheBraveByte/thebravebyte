@@ -32,7 +32,7 @@ export default function AboutPage() {
       <h1 className="page-title enter print:hidden">About<Dot /></h1>
       <section className="about-intro" aria-label="Introduction">
         <div className="about-photo enter [--i:1]">
-          <Media name="yusuf-sq" alt="Yusuf Akinleye" width={800} height={800} widths={[480, 800]} sizes="(min-width: 768px) 256px, 144px" eager />
+          <Media name="yusuf-sq" alt="Yusuf Akinleye" width={800} height={800} widths={[480, 800]} sizes="(min-width: 900px) 288px, 144px" eager />
         </div>
         <div className="about-words enter [--i:2]">
           <p className="message">I’m Yusuf, a backend engineer in Nigeria. I mostly write Go.</p>

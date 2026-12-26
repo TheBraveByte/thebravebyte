@@ -316,6 +316,8 @@ export const work: WorkItem[] = [
 ]
 
 export const findWork = (slug: string) => work.find(w => w.slug === slug)
+/** The project page of a company in data/career.ts, where it has one. */
+export const pageOf = (org: string) => work.find(w => w.name === org)?.slug
 
 /** The anchor of a contribution on its project page, from its title. */
 export const anchor = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')

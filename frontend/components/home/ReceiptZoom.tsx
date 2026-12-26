@@ -19,7 +19,7 @@ export function ReceiptZoom() {
       <DialogTrigger className={css.shot}>
         <span className="sr-only">Enlarge the babit receipt. </span>
         {/* The rows would be too small to read on a phone, so it gets the top of the receipt. */}
-        <span className={css.wide}><ThemedMedia {...action} sizes="(min-width: 1060px) 742px, 90vw" /></span>
+        <span className={css.wide}><ThemedMedia {...action} sizes="(min-width: 860px) 736px, 90vw" /></span>
         <span className={css.phone}><ThemedMedia {...id} sizes="90vw" /></span>
       </DialogTrigger>
       <DialogContent placement="centered" className={css.zoom} onClick={() => setOpen(false)}>

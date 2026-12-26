@@ -1,5 +1,5 @@
 .wrap { container-type: inline-size; }
-.measure { --tall: 17rem; display: grid; grid-template-columns: auto auto; justify-content: start; gap: 1.5rem 1.75rem; font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.25; color: var(--color-text-secondary); }
+.measure { --tall: var(--measure-tall, 17rem); display: grid; grid-template-columns: auto auto; justify-content: start; gap: 1.5rem 1.75rem; font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.25; color: var(--color-text-secondary); }
 .measure svg { display: block; width: auto; height: var(--tall); overflow: visible; }
 .measure svg * { vector-effect: non-scaling-stroke; }
 .front { grid-column: 1 / -1; display: grid; grid-template-columns: auto auto; justify-content: start; }
@@ -21,7 +21,7 @@
 @container (width >= 31rem) {
   .measure { grid-template-columns: auto auto auto; align-items: end; justify-content: space-between; gap: 1rem; }
   .front { grid-column: auto; }
-  .measure > :not(.front) { --tall: 12.5rem; }
+  .measure > :not(.front) { --tall: calc(var(--measure-tall, 17rem) * 0.735); }
 }
 @container (width >= 40rem) { .measure { width: fit-content; margin-inline: var(--fig-margin); gap: clamp(2rem, 7cqw, 5rem); } .measure > :not(.front) { --tall: 17rem; } }
 @media (prefers-reduced-motion: no-preference) {

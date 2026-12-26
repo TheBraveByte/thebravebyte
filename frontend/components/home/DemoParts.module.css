@@ -33,6 +33,8 @@
   .actions { grid-area: actions; align-self: start; }
   .result { grid-area: result; }
 }
+/* The two choices stay on one line in the narrowest pair of columns. */
+@container exhibit (33rem <= width < 40rem) { .choice .option { padding-inline: 0.75rem; } }
 @container exhibit (min-width: 42rem) {
   .head { display: grid; grid-template-columns: 1fr 1fr; align-content: start; column-gap: var(--col-gap, 3rem); }
   .kicker { grid-column: 1 / -1; }

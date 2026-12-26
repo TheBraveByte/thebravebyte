@@ -1,5 +1,5 @@
 /* Names on the left, pieces in the middle, and one bracket on the right where the sizes are packaged. */
-.ladder { --name: 3.6rem; --out: 5.4rem; --cell: 1.9rem; position: relative; display: grid; gap: 0.7rem; font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.2; color: var(--color-text-secondary); }
+.ladder { --name: 3.6rem; --out: 5.4rem; --cell: var(--ladder-cell, 1.9rem); position: relative; display: grid; gap: 0.7rem; font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.2; color: var(--color-text-secondary); }
 .row { display: grid; grid-template-columns: var(--name) minmax(0, 1fr) var(--out); align-items: center; height: var(--cell); }
 .row[data-source] { height: 2.4rem; margin-bottom: 0.35rem; }
 .cells, .source { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); align-items: center; height: 100%; }

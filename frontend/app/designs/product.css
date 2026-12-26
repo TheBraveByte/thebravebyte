@@ -1,8 +1,9 @@
 /* ── Product ──────────────────────────────────────────────────────────────────
-   A product site: the thing itself first, working, beside a sentence about it. One sans throughout, white
-   cards on a cool grey, depth from light and shadow, and controls that answer when they are pressed. The site itself is neutral, because colour has a job:
-   each project has its own, and it follows the project everywhere, from its name in a list to the
-   drawings and buttons on its page. Red is kept for what went wrong. */
+   The design the site shows (data/designs.ts). A product site: the thing itself first, working, beside a
+   sentence about it. One sans throughout, white cards on a cool grey, depth from light and shadow, and
+   controls that answer when they are pressed. The site itself is neutral, because colour has a job: each
+   project has its own, and it follows the project everywhere, from its name in a list to the drawings
+   and buttons on its page. Red is kept for what went wrong. */
 [data-design='product'] {
   --p-bg: #f2f3f6; --p-surface: #ffffff; --p-muted: #e8eaef; --p-line: #dde0e7; --p-strong: #838b9b;
   --p-ink: #10131c; --p-ink-2: #4a5263; --p-ink-3: #5d6575; --p-accent: #10131c; --p-accent-text: #10131c; --p-on-accent: #ffffff;
@@ -55,7 +56,7 @@
   --tint: var(--p-ink);
   --face-text: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --face-label: var(--face-text);
-  --fs-hero: clamp(2rem, 8.4vw, 2.75rem);
+  --fs-hero: clamp(2rem, 8.4vw, 2.5rem);
   --fs-page: clamp(2rem, 5vw, 2.875rem);
   --fs-title: clamp(1.4rem, 2.2vw, 1.625rem);
   --fs-sec: clamp(1.375rem, 3vw, 1.625rem);
@@ -76,11 +77,11 @@
   --here: var(--panel-bg);
   --gap: 1rem;
   --ws-head: 0.07em; /* this face has narrow spaces, and "I build" has to stay two words */
-  --enter-time: 420ms;
-  --enter-y: 10px;
-  --enter-step: 35ms;
-  --reveal-time: 420ms;
-  --reveal-y: 16px;
+  --enter-time: 380ms;
+  --enter-y: 8px;
+  --enter-step: 30ms;
+  --reveal-time: 340ms;
+  --reveal-y: 12px;
   --hover-time: 180ms;
   --page-fade: 180;
   @media (min-width: 768px) { --panel-pad: 1.75rem; }
@@ -90,7 +91,7 @@
   & :is(h1.enter, h1 .dot) { animation: none; }
 
   /* A card. */
-  & :where(.path-chart, .clients li), & :is(.lead, .problem-group, .row, .note-list, .route, .company, .project-head, .contrib, .risk, .about-intro, .roles, .handover, .entry, .note-body) { border: var(--card-edge); border-radius: var(--radius-panel); background: var(--panel-bg); box-shadow: var(--lift); }
+  & :where(.path-chart, .clients li), & :is(.lead, .problem-group, .row, .note-list, .route, .company, .project-head, .contrib, .risk-list, .about-intro, .roles, .handover, .entry, .note-body) { border: var(--card-edge); border-radius: var(--radius-panel); background: var(--panel-bg); box-shadow: var(--lift); }
   & :where(.path-chart), & :is(.route, .company, .contrib, .decision, .risk, .also, .about-intro, .handover, .note-body) { padding: var(--panel-pad); }
   @media (max-width: 639px) { & :is(.demos-panel > *, .path-chart) { padding: 1.1rem; } }
   /* A path that turns a corner is one shape, so its pieces have no edges of their own. */
@@ -152,9 +153,10 @@
   & .problem-group { padding: calc(var(--panel-pad) - 0.35rem) calc(var(--panel-pad) - 0.75rem); }
   & .problem-kind { padding-inline: 0.75rem; }
   & .problem-list > li { border: 0; }
-  & .problem { padding: 0.7rem 2.5rem 0.75rem 0.75rem; border-radius: var(--radius-inner); transition: background-color var(--hover-time) ease; }
-  & .problem-where { justify-self: start; margin-bottom: 0.2rem; padding: 0.05rem 0.55rem; border-radius: 999px; background: var(--tinted); font-size: 0.8125rem; font-weight: 600; color: var(--tint); }
-  & .problem .go { top: 50%; right: 0.75rem; translate: 0 -50%; }
+  & .problem { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; padding: 0.7rem 2.4rem 0.75rem 0.75rem; border-radius: var(--radius-inner); transition: background-color var(--hover-time) ease; }
+  & .problem-where { grid-area: 1 / 2; font-size: 0.875rem; line-height: 1.65; font-weight: 600; color: var(--tint); }
+  & .problem-did { grid-column: 1 / -1; }
+  & .problem .go { top: 0.95rem; right: 0.75rem; }
   @media (hover: hover) { & .problem:hover { background: var(--tinted); } & .problem:hover .go { color: var(--tint); } & :is(.row, .problem, .entry):hover b { text-decoration: none; } }
 
   & .rows { display: grid; gap: var(--gap); }
@@ -195,8 +197,10 @@
   & .exhibit-title { margin: 2rem 0 1rem; }
   & :is(.contrib-list, .decision-list) { display: flex; flex-wrap: wrap; gap: var(--gap); }
   & :is(.contrib, .decision) { flex: 1 1 min(100%, 21rem); min-width: 0; }
-  & .risk-list { display: grid; gap: var(--gap); }
-  & .risk { --here: var(--tinted); overflow: hidden; }
+  /* The failures are one card, with a row for each. */
+  & .risk-list { overflow: hidden; }
+  & .risk { --here: var(--tinted); }
+  & .risk[data-reveal] { opacity: 1; transform: none; }
   & .risk[data-drawn] > :last-child { margin: 1.25rem calc(var(--panel-pad) * -1) calc(var(--panel-pad) * -1); padding: 1.1rem var(--panel-pad) 1.25rem; background: var(--tinted); }
   & .contrib-list:has([data-drawn]) > .contrib { flex-basis: min(100%, 26rem); }
   & .contrib-list > .contrib[data-drawn] { flex-basis: 100%; overflow: hidden; }
@@ -220,7 +224,7 @@
     & .lead:first-child > .lead-figure { grid-column: 2; grid-row: 1 / -1; padding-inline: 2.5rem; }
     & .lead:nth-child(n + 2) { grid-row: span 7; grid-template-rows: subgrid; row-gap: 0; }
     & .lead:nth-child(n + 2) > .lead-headline { max-width: 17em; }
-    & .lead:nth-child(n + 2) > .lead-figure { align-content: center; }
+    & .lead:nth-child(n + 2) > .lead-figure { --ladder-cell: 2.6rem; --measure-tall: 13.9rem; align-content: center; }
 
     & :is(.problem-groups, .entries) { grid-template-columns: 1fr 1fr; }
     & .rows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -268,16 +272,24 @@
     & .prose { margin-inline: auto; }
   }
 
-  /* Home opens with the demo beside the headline, so the first thing that moves is the work. */
+  /* Home opens with the demo beside the headline, so the first thing that moves is the work. The two
+     columns share their lines: the portrait is level with the tabs, the headline starts where the card
+     does, and the roles end where it ends. The height is the demo's, given here as well, so the roles
+     don't move when the demo arrives. */
   @media (min-width: 1100px) {
     & .home { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 3rem; }
     & .home > * { grid-column: 1 / -1; }
-    /* Not centred against the demo: the headline is painted first, and would jump down when the demo arrives. */
-    & .home > .hero { grid-column: 1; align-self: start; padding: clamp(4rem, 8vw, 7rem) 0 0; }
-    & .home > .demos { grid-column: 2; padding-top: 1.75rem; }
-    & .hero-title { font-size: clamp(2.125rem, 2.85vw, 2.5rem); }
+    & .home > :is(.hero, .demos) { padding: 1.75rem 0 0; }
+    & .home > .hero { grid-column: 1; display: flex; flex-direction: column; min-height: 52rem; }
+    & .home > .demos { grid-column: 2; }
+    & .hero-who { min-height: 52px; }
+    & .hero-title { margin-top: 1.4rem; font-size: clamp(2.25rem, 3.4vw, 2.5rem); }
     & .hero-title .br-3 { display: inline; }
     & .hero-title .br-2 { display: none; }
     & .hero-lede { font-size: 1.0625rem; }
+    & .hero-roles { display: grid; margin-top: auto; padding-top: 1.5rem; font-size: var(--fs-small); }
+    & .hero-roles a { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; column-gap: 0.75rem; padding: 0.65rem 0; border-top: 1px solid var(--color-border); color: var(--color-text-secondary); }
+    & .hero-roles b { color: var(--tint); }
+    @media (hover: hover) { & .hero-roles a:hover b { text-decoration: underline 1px; text-underline-offset: 0.25em; } }
   }
 }

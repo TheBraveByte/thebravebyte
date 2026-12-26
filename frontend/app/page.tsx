@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import Link from 'next/link'
 import { ArrowDown } from 'lucide-react'
 import { CareerPath } from '@/components/home/CareerPath'
 import { LeadProjects } from '@/components/home/LeadProjects'
@@ -10,7 +11,9 @@ import { WorkWithMeEmail } from '@/components/home/WorkWithMeEmail'
 import { Dot } from '@/components/Dot'
 import { JsonLd } from '@/components/JsonLd'
 import { Media } from '@/components/Media'
+import { roles, when } from '@/data/career'
 import { summary } from '@/data/site'
+import { pageOf } from '@/data/work'
 import { pageMeta, personGraph, personId, SITE } from '@/lib/seo'
 
 export const metadata = pageMeta({ title: 'Yusuf Akinleye | Backend engineer: Go, payments, video', description: summary, path: '/' })
@@ -29,8 +32,9 @@ export default function Home() {
       <JsonLd graph={graph} />
       <section className="hero" aria-labelledby="hero">
         <div className="hero-who enter">
-          <div className="hero-photo"><Media name="yusuf-sq" alt="" width={800} height={800} widths={[240, 480, 800]} sizes="(min-width: 900px) 360px, 120px" eager /></div>
-          <p><b>Yusuf Akinleye</b> <span>Backend engineer · Go · Nigeria</span></p>
+          {/* Editorial draws it larger: sizes="(min-width: 900px) 360px, 120px". */}
+          <div className="hero-photo"><Media name="yusuf-sq" alt="" width={800} height={800} widths={[240, 480, 800]} sizes="48px" eager /></div>
+          <p><b>Backend engineer</b> <span>Mostly Go · Nigeria, UTC+1</span></p>
         </div>
         {/* Broken by phrase, so no width leaves a word alone. .br-3 makes three lines and .br-2 makes two, and
             each design shows the one that fits. The dot is the full stop. */}
@@ -47,6 +51,13 @@ export default function Home() {
           <a href="#work-list" className="act">See the work <ArrowDown className="h-4 w-4" aria-hidden="true" /></a>
         </div>
         <p className="hero-also enter" style={nth(4)}>Need someone on contract? <a href="#contract" className="act">Contract work <ArrowDown className="h-4 w-4" aria-hidden="true" /></a></p>
+        {/* The same roles as in the cards below, for a screen with room beside the demo. */}
+        <ul className="hero-roles enter" style={nth(5)} aria-label="Recent roles">
+          {roles.map((r) => {
+            const slug = pageOf(r.org)
+            return slug && <li key={slug} data-project={slug}><Link href={`/work/${slug}`}><b>{r.org}</b><span>{r.title}</span><span>{when(r)}</span></Link></li>
+          })}
+        </ul>
       </section>
 
       <section className="demos enter" style={nth(3)} aria-labelledby="work"><WorkExhibit /></section>

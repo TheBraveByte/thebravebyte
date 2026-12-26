@@ -1,5 +1,6 @@
-/* The crops stop inside the receipt's own edges, so the panel around them is the only frame. */
-.shot { display: block; width: 100%; overflow: hidden; border-radius: var(--radius-inner); cursor: zoom-in; }
+/* The crops stop inside the receipt's own edges, so the panel around them is the only frame. No wider
+   than the picture is sharp. */
+.shot { display: block; width: 100%; max-width: 46rem; margin-inline: auto; overflow: hidden; border-radius: var(--radius-inner); cursor: zoom-in; }
 .shot:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 .shot img { height: auto; }
 .wide { display: none; }
