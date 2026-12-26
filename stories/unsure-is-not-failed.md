@@ -5,8 +5,8 @@
 ## Problem
 
 A payout to a mobile-money wallet is sent to a vendor, and the vendor answers
-asynchronously. Sometimes the answer is a response the system does not recognise.
-The first version of the code treated anything unrecognised as a permanent decline.
+asynchronously. Sometimes the answer is a response the system does not recognize.
+The first version of the code treated anything unrecognized as a permanent decline.
 
 ## Context
 
@@ -17,7 +17,7 @@ engineer.
 
 ## Decision
 
-Model an unrecognised response as its own state, `unsure`, instead of folding it
+Model an unrecognized response as its own state, `unsure`, instead of folding it
 into `declined`. An unsure payout is never resent until its real state is known.
 
 ## Trade-offs
@@ -26,12 +26,12 @@ Mapping unknowns to "declined" is simple and keeps the state machine small, but 
 invites a retry or a reroute to another rail. If the first send actually
 succeeded, the recipient is paid twice. Mapping unknowns to "succeeded" is worse:
 the sender is charged and nobody is paid. A third state costs more code and an
-operations queue for payouts that stay unsure, but it is the only option that is
-wrong in neither direction.
+operations queue for payouts that stay unsure, but it avoids
+both mistakes.
 
 ## Implementation
 
-- Unrecognised vendor responses become `unsure`, not a permanent decline.
+- Unrecognized vendor responses become `unsure`, not a permanent decline.
 - Before any resend, the system polls the vendor for the payout's status. A payout
   that might still be live is never rerouted to another rail.
 - The payout provider interface gained a way to confirm state before a retry, so
@@ -41,7 +41,7 @@ wrong in neither direction.
 
 ## Result
 
-Ambiguity now shows up as a visible state that someone can resolve, instead of a
+An unclear answer now has its own state, which someone can look into, instead of a
 silent decline that could trigger a duplicate payment.
 
 ## What I learned

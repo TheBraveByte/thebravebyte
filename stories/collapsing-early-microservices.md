@@ -1,6 +1,6 @@
 # Folding a service back in: moving delivery into the main process
 
-*Multi-domain platform, team project, February 2025. Go, Gin, MongoDB, Redis.*
+*Paymax, team project, February 2025. Go, Gin, MongoDB, Redis.*
 
 ## Problem
 
@@ -21,8 +21,8 @@ the code so it could be split out again.
 
 ## Trade-offs
 
-A separate service can scale and deploy on its own. Giving that up bought one
-deploy unit, in-process calls, and one fewer set of infrastructure to keep alive.
+A separate service can scale and deploy on its own. Giving that up meant
+one thing to deploy, in-process calls, and less infrastructure to run.
 
 ## Implementation
 
