@@ -4,8 +4,10 @@ import { notFound } from 'next/navigation'
 import { Marked } from 'marked'
 import { gfmHeadingId } from 'marked-gfm-heading-id'
 import { Crumbs } from '@/components/Crumbs'
+import { Dot } from '@/components/Dot'
 import { EndNav } from '@/components/EndNav'
 import { JsonLd } from '@/components/JsonLd'
+import { NoteGlyph } from '@/components/NoteGlyph'
 import { findNote, notes } from '@/lib/notes'
 import { crumbs, pageMeta, personId, SITE } from '@/lib/seo'
 import css from './page.module.css'
@@ -36,13 +38,15 @@ export default async function NotePage({ params }: Props) {
       ]} />
       <div className="read-progress" aria-hidden="true" />
       <Crumbs to="/writing" label="Writing" current={note.short} />
-      <h1 className="page-title enter mt-3 max-w-[22ch] [--i:1]">{note.title}</h1>
+      <h1 className="page-title enter mt-3 max-w-[22ch] [--i:1]">{note.title}<Dot /></h1>
       <div className="rail mt-12">
-        <p className="enter mb-6 text-[15px] leading-relaxed text-text-muted [--i:2] md:mb-0">
+        <div className="enter mb-6 text-[15px] leading-relaxed text-text-muted [--i:2] md:mb-0">
+          <NoteGlyph slug={note.slug} className="mb-4 w-24" />
+          <p>
           By <Link href="/about" className="quiet-link">Yusuf Akinleye</Link><br />
           <time dateTime={note.date}>{fmt(note.date)}</time><br />
-          {note.context}
-        </p>
+          {note.context}</p>
+        </div>
         {/* Trusted markdown from this repo's stories/ folder. */}
         <div className={`${css.prose} enter [--i:3]`} dangerouslySetInnerHTML={{ __html: marked.parse(note.body, { async: false }) }} />
       </div>

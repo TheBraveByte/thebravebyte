@@ -1,2 +1,3 @@
 .entry { display: block; }
+.note { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; column-gap: 1.25rem; padding: 0.35rem 0; }
 @media (hover: hover) { .entry:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } }

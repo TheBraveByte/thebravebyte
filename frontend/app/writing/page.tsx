@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
+import { Dot } from '@/components/Dot'
 import { JsonLd } from '@/components/JsonLd'
+import { NoteGlyph } from '@/components/NoteGlyph'
 import { HASHNODE_BLOG, parseFeed, type Article } from '@/lib/hashnode'
 import { notes } from '@/lib/notes'
 import { pageMeta, personId, SITE } from '@/lib/seo'
@@ -40,7 +42,7 @@ export default async function WritingPage() {
         about: personId(),
         mainEntity: { '@type': 'ItemList', itemListElement: notes.map((n, i) => ({ '@type': 'ListItem', position: i + 1, name: n.title, url: `${SITE}/writing/${n.slug}` })) },
       }]} />
-      <h1 className="page-title enter">Writing</h1>
+      <h1 className="page-title enter">Writing<Dot /></h1>
       <p className="lead enter mt-4 [--i:1]">
         Notes are short write-ups of one engineering decision. Articles are longer pieces on Go
         and backend systems, published on Hashnode.
@@ -50,7 +52,7 @@ export default async function WritingPage() {
         <h2 id="w-notes" className="section-title" data-reveal>Notes</h2>
         <ul className="rows">
           {notes.map(n => (
-            <li key={n.slug} data-reveal><Link href={`/writing/${n.slug}`} className={css.entry}><b>{n.title}</b>{n.lesson}</Link></li>
+            <li key={n.slug} data-reveal><Link href={`/writing/${n.slug}`} className={`${css.entry} ${css.note}`}><NoteGlyph slug={n.slug} /><span><b>{n.title}</b>{n.lesson}</span></Link></li>
           ))}
         </ul>
       </section>
