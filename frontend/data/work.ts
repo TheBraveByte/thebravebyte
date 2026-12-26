@@ -4,12 +4,15 @@
 
 export interface WorkLink { label: string, href: string }
 export interface WorkMedia { name: string, alt: string, width: number, height: number, widths: number[] }
-export interface Risk { when: string, then: string }
+/** The failure as a line of three stops. It goes wrong at the second; `way` is what happens then, and `ends` means it goes no further. */
+export interface Track { path: [string, string, string], way: string, ends?: boolean }
+export interface Risk { when: string, then: string, track?: Track }
 
 export interface WorkItem {
   slug: string
   name: string
   kind: 'company' | 'independent'
+  accent: 'busha' | 'rixl' | 'venture' | 'independent' | 'ai'
   headline: string // what I worked on, in a few words: tile text and page title
   what: string // one sentence: what it is
   myRole: string // one or two sentences: my part in it
@@ -47,6 +50,7 @@ export const work: WorkItem[] = [
     slug: 'busha',
     name: 'Busha',
     kind: 'company',
+    accent: 'busha',
     headline: 'Business verification, stocks and staff tools',
     what: 'A Nigerian exchange for digital assets, with stocks, savings and payments in the same app.',
     myRole: 'I work on the systems behind it: business verification, stocks, and the tools staff use for both.',
@@ -61,8 +65,8 @@ export const work: WorkItem[] = [
       'Review notes where staff can tag and notify each other.',
     ],
     risks: [
-      { when: 'the email about a review decision fails to send', then: 'it is tried again, because the notice was saved with the decision.' },
-      { when: 'old records have to be converted while people are still using them', then: 'the conversion can run again safely, and leaves alone anything a person has changed since.' },
+      { when: 'the email about a review decision fails to send', then: 'it is tried again, because the notice was saved with the decision.', track: { path: ['decision saved', 'send email', 'delivered'], way: 'try again' } },
+      { when: 'old records have to be converted while people are still using them', then: 'the conversion can run again safely, and leaves alone anything a person has changed since.', track: { path: ['read a record', 'convert it', 'next record'], way: 'changed by a person: leave it' } },
     ],
     stack: 'Go, PostgreSQL',
     links: [{ label: 'busha.io', href: 'https://busha.io' }],
@@ -71,6 +75,7 @@ export const work: WorkItem[] = [
     slug: 'rixl',
     name: 'Rixl',
     kind: 'company',
+    accent: 'rixl',
     headline: 'Video encoding, billing and authentication',
     what: 'A video and media platform that other products build on.',
     myRole: 'I work across its backend and am the largest contributor to the core API, auth, gateway and analytics services.',
@@ -86,9 +91,9 @@ export const work: WorkItem[] = [
       'Resumable uploads in the Go SDK.',
     ],
     risks: [
-      { when: 'a worker dies while encoding', then: 'only its short range is encoded again, by another worker.' },
-      { when: 'the process stops while handling a Stripe event', then: 'the event and its job were saved in one transaction, so neither exists without the other.' },
-      { when: 'one dashboard query gets expensive', then: 'it hits a work limit and a deadline, in a service separate from the core API.' },
+      { when: 'a worker dies while encoding', then: 'only its short range is encoded again, by another worker.', track: { path: ['split', 'encode', 'join'], way: 'another worker' } },
+      { when: 'the process stops while handling a Stripe event', then: 'the event and its job were saved in one transaction, so neither exists without the other.', track: { path: ['event arrives', 'save event and job', 'run job'], way: 'neither is saved', ends: true } },
+      { when: 'one dashboard query gets expensive', then: 'it hits a work limit and a deadline, in a service separate from the core API.', track: { path: ['query', 'run it', 'result'], way: 'stopped at its limit', ends: true } },
     ],
     stack: 'Go, gRPC, PostgreSQL, River, ClickHouse, FFmpeg',
     links: [
@@ -102,6 +107,7 @@ export const work: WorkItem[] = [
     slug: 'eazyfit',
     name: 'Eazyfit',
     kind: 'company',
+    accent: 'venture',
     headline: 'Escrow payouts and body measurement from photos',
     what: 'A marketplace where people in Nigeria order custom outfits from verified stylists.',
     myRole: 'I wrote most of the main API, almost all of the payment code, and the measurement engine.',
@@ -116,8 +122,8 @@ export const work: WorkItem[] = [
       'A measurement engine that takes front, side and back photos in place of a tape measure.',
     ],
     risks: [
-      { when: 'a payout event arrives twice', then: 'a check for an earlier payout and a unique index stop a second one being recorded.' },
-      { when: 'the measurement engine crashes', then: 'the API returns an error and keeps running, because each measurement is a separate process with a timeout.' },
+      { when: 'a payout event arrives twice', then: 'a check for an earlier payout and a unique index stop a second one being recorded.', track: { path: ['same event', 'check', 'second payout'], way: 'already recorded', ends: true } },
+      { when: 'the measurement engine crashes', then: 'the API returns an error and keeps running, because each measurement is a separate process with a timeout.', track: { path: ['photos', 'measure', 'sizes'], way: 'error returned, API still up', ends: true } },
     ],
     stack: 'Go, Python, MongoDB, Paystack, WebSockets',
     links: [
@@ -128,6 +134,7 @@ export const work: WorkItem[] = [
     slug: 'paymax',
     name: 'Paymax',
     kind: 'company',
+    accent: 'venture',
     headline: 'Delivery, transport, voting and health insurance',
     what: 'One platform for delivery, transport, voting, group management and health insurance, built by about 20 engineers.',
     myRole: 'I worked on it part-time and was its largest contributor. In September 2026 I came back to help get its successor, a payments app, ready to launch.',
@@ -142,8 +149,8 @@ export const work: WorkItem[] = [
       'On the payments app: PIN checks on transfers, protection against repeated payouts, and a record of each payout decision.',
     ],
     risks: [
-      { when: 'the same transfer request arrives twice', then: 'the second gets the first one\'s result, and no more money moves.' },
-      { when: 'a transfer arrives with a missing or wrong PIN', then: 'it stops before any money moves.' },
+      { when: 'the same transfer request arrives twice', then: 'the second gets the first one\'s result, and no more money moves.', track: { path: ['same request', 'check', 'move money'], way: 'first result again', ends: true } },
+      { when: 'a transfer arrives with a missing or wrong PIN', then: 'it stops before any money moves.', track: { path: ['transfer', 'check PIN', 'move money'], way: 'stopped', ends: true } },
     ],
     stack: 'Go, Gin, MongoDB, PostgreSQL, Redis',
     links: [],
@@ -153,6 +160,7 @@ export const work: WorkItem[] = [
     slug: 'babit',
     name: 'babit',
     kind: 'independent',
+    accent: 'ai',
     headline: 'An audit trail for AI agents',
     what: 'Records what an AI agent did and the signed permission that allowed it.',
     myRole: 'I designed and built all of it. Anyone can check a receipt offline, without my server.',
@@ -168,7 +176,7 @@ export const work: WorkItem[] = [
       'An end-to-end test that tampers with a receipt and expects verification to fail.',
     ],
     risks: [
-      { when: 'someone changes a receipt', then: 'verification fails.' },
+      { when: 'someone changes a receipt', then: 'verification fails.', track: { path: ['edited receipt', 'verify', 'accepted'], way: 'fails', ends: true } },
       { when: 'a receipt is shared outside the company', then: 'its identifiers are random, so one receipt can\'t be used to guess others.' },
     ],
     stack: 'Go, gRPC, PostgreSQL, React, TypeScript',
@@ -185,6 +193,7 @@ export const work: WorkItem[] = [
     slug: 'bloom-parser',
     name: 'bloom-parser',
     kind: 'independent',
+    accent: 'independent',
     headline: 'One document model for 11 file formats',
     what: 'Turns images, PDFs and spreadsheets into one structured document, over gRPC or REST.',
     myRole: 'I built it and published it under the MIT license.',
@@ -198,7 +207,7 @@ export const work: WorkItem[] = [
       'Table extraction, backed by a Python pipeline.',
     ],
     risks: [
-      { when: 'the OCR engine isn\'t installed', then: 'OCR requests get a clear error for each page, and everything else keeps working.' },
+      { when: 'the OCR engine isn\'t installed', then: 'OCR requests get a clear error for each page, and everything else keeps working.', track: { path: ['page', 'OCR', 'text'], way: 'clear error', ends: true } },
     ],
     stack: 'Go, gRPC, Python, Tesseract, Vue',
     links: [
@@ -211,6 +220,7 @@ export const work: WorkItem[] = [
     slug: 'remittance-ledger',
     name: 'Remittance ledger',
     kind: 'independent',
+    accent: 'independent',
     headline: 'Cross-border transfers and payouts',
     what: 'A double-entry ledger for cross-border transfers, with a payout system on top.',
     myRole: 'An independent project, and I am its only engineer. The code is private and it has not launched.',
@@ -224,8 +234,8 @@ export const work: WorkItem[] = [
       'Tests for the failures: a rejected entry, a failed copy, and a replay that fails too.',
     ],
     risks: [
-      { when: 'the reporting copy of the ledger fails to update', then: 'the entry still stands and a replay is queued. Replaying it twice changes nothing.' },
-      { when: 'a payout vendor gives an answer the system can\'t read', then: 'the payout is marked unsure, and never resent until its real state is known.' },
+      { when: 'the reporting copy of the ledger fails to update', then: 'the entry still stands and a replay is queued. Replaying it twice changes nothing.', track: { path: ['entry', 'copy it', 'up to date'], way: 'replay' } },
+      { when: 'a payout vendor gives an answer the system can\'t read', then: 'the payout is marked unsure, and never resent until its real state is known.', track: { path: ['send payout', 'read answer', 'send again'], way: 'marked unsure', ends: true } },
     ],
     stack: 'Go, gRPC, PostgreSQL',
     links: [],
