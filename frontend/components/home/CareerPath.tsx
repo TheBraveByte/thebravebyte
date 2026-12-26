@@ -39,21 +39,21 @@ export function CareerPath() {
     setYear(year === y ? null : y)
   }
   function toggle() {
-    if (!playing) setYear(first)
+    if (!playing && (year === null || year === last)) setYear(first)
     setPlaying(!playing)
   }
 
   return (
     <div>
       <div className={css.head}>
-        <h2 id="path" className="section-title">Experience by year</h2>
+        <h2 id="path-title" className="sec-title">Experience by year</h2>
         {!reduced && (
           <Action variant="outline" className={css.play} aria-label={playing ? 'Pause the years' : 'Play the years'} onClick={toggle}>
             {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}{playing ? 'Pause' : 'Play'}
           </Action>
         )}
       </div>
-      <div className={css.chart} style={{ '--n': years.length } as CSSProperties}>
+      <div className={`path-chart ${css.chart}`} style={{ '--n': years.length } as CSSProperties}>
         <div className={css.years} role="group" aria-label="Highlight a year">
           {years.map(y => (
             <button key={y} type="button" aria-pressed={year === y} onClick={() => pick(y)}>
@@ -66,7 +66,7 @@ export function CareerPath() {
           {roles.map((r) => {
             const [title, terms] = split(r.title)
             return (
-            <li key={r.org + r.title} className={year !== null && (year < r.from || year > (r.to ?? last)) ? css.off : undefined}>
+            <li key={r.org + r.title} data-project={r.org.toLowerCase()} className={year !== null && (year < r.from || year > (r.to ?? last)) ? css.off : undefined}>
               <p><b>{r.org}</b> <span>{title}</span>{terms && <> <span className={css.terms}>{terms}</span></>}<span className="sr-only">, {when(r)}</span></p>
               <div className={css.lane} aria-hidden="true">
                 {bars(r).map(b => (

@@ -3,38 +3,39 @@ import { useEffect, useState } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui'
 import { useReducedMotion } from '@/lib/useReducedMotion'
 import { PayoutDemo } from './PayoutDemo'
-import { RUN, SignalLine, type Phase } from './SignalLine'
+import { SignalLine, type Phase } from './SignalLine'
 import { UploadDemo } from './UploadDemo'
 import { VideoDemo } from './VideoDemo'
 import css from './WorkExhibit.module.css'
 
 const tabs = [['video', 'Video'], ['payout', 'Payout'], ['upload', 'Upload']] as const
 
-// The opening plays once a visit. Coming back to the page finds it finished.
+// The opening plays once a visit. Coming back to the page finds it finished, on the tab that was open.
 let played = false
+let last = 'video'
 
 export function WorkExhibit() {
   const reduced = useReducedMotion()
   const [seen] = useState(played)
-  const [mode, setMode] = useState<string>('video')
+  const [mode, setMode] = useState(last)
   const [phase, setPhase] = useState<Phase>(seen ? 'inside' : 'waiting')
 
-  // The headline's dot lands, a second one runs down to this card, and the Video demo starts when
-  // it is on screen. Someone who scrolls first, or comes from another page, doesn't wait for it.
+  // Where a design draws a line from the headline to this card, a dot runs down it and the Video demo
+  // starts when it lands. Anywhere else the demo just starts. Someone who scrolls first, or comes from
+  // another page, doesn't wait either.
   useEffect(() => {
     if (seen) return
-    let timer: ReturnType<typeof setTimeout> | undefined
     let gone = false
-    const arrive = () => setPhase(now => now === 'inside' ? now : 'arrived')
-    const landed = document.querySelector('h1 .dot')?.getAnimations()[0]?.finished ?? Promise.resolve()
-    const run = () => {
-      if (gone) return
-      if (!matchMedia('(min-width: 1184px)').matches) return arrive()
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const arrive = () => { if (!gone) setPhase(now => now === 'inside' ? now : 'arrived') }
+    const root = document.documentElement
+    const run = root.classList.contains('is-nav') ? 0 : Number(getComputedStyle(root).getPropertyValue('--line-run'))
+    const landed = run ? document.querySelector('h1 .dot')?.getAnimations()[0]?.finished : undefined
+    Promise.resolve(landed).then(() => {
+      if (gone || !run) return arrive()
       setPhase(now => now === 'waiting' ? 'running' : now)
-      timer = setTimeout(arrive, RUN)
-    }
-    if (document.documentElement.classList.contains('is-nav')) timer = setTimeout(arrive)
-    else landed.then(run, arrive)
+      timer = setTimeout(arrive, run)
+    }, arrive)
     addEventListener('scroll', arrive, { once: true, passive: true })
     return () => {
       gone = true
@@ -47,22 +48,26 @@ export function WorkExhibit() {
     played = true
     setPhase('inside')
   }
+  function choose(tab: string) {
+    last = tab
+    setMode(tab)
+  }
 
-  const panel = (value: string) => ({ value, keepMounted: true, hidden: false, className: css.panel })
+  const panel = (value: string, project: string) => ({ value, 'data-project': project, keepMounted: true, hidden: false, className: css.panel })
   return (
-    <Tabs value={mode} onValueChange={setMode} className="gap-4">
-      <div className={css.bar}>
-        <h2 id="work" className="section-title">Demos from my work</h2>
+    <Tabs value={mode} onValueChange={choose} className="gap-4">
+      <div className="demos-bar">
+        <h2 id="work" className="sec-title">Demos from my work</h2>
         <TabsList activateOnFocus scrollable={false} aria-label="Demos from my work" className={css.tabs}>
-          {tabs.map(([value, label]) => <TabsTrigger key={value} value={value} className="min-h-11 px-4 text-[15px]">{label}</TabsTrigger>)}
+          {tabs.map(([value, label]) => <TabsTrigger key={value} value={value} className="tab">{label}</TabsTrigger>)}
         </TabsList>
       </div>
-      <div className={css.frame}>
+      <div className={`demos-frame ${css.frame}`}>
         {/* All three stay mounted, so the exhibit is always as tall as the tallest. The CSS hides the inert ones. */}
-        <div className={css.exhibit}>
-          <TabsContent {...panel('video')}><VideoDemo active={mode === 'video'} go={phase === 'arrived' || phase === 'inside'} seen={seen} onStart={start} /></TabsContent>
-          <TabsContent {...panel('payout')}><PayoutDemo active={mode === 'payout'} /></TabsContent>
-          <TabsContent {...panel('upload')}><UploadDemo active={mode === 'upload'} /></TabsContent>
+        <div className={`demos-panel opposite ${css.exhibit}`}>
+          <TabsContent {...panel('video', 'rixl')}><VideoDemo active={mode === 'video'} go={phase === 'arrived' || phase === 'inside'} seen={seen} onStart={start} /></TabsContent>
+          <TabsContent {...panel('payout', 'remittance-ledger')}><PayoutDemo active={mode === 'payout'} /></TabsContent>
+          <TabsContent {...panel('upload', 'rixl')}><UploadDemo active={mode === 'upload'} /></TabsContent>
         </div>
         <SignalLine phase={reduced ? 'inside' : phase} />
       </div>

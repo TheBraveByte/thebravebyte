@@ -1,16 +1,13 @@
-.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; }
-.tabs [data-slot='tabs-indicator'] { box-shadow: none; }
 @media (forced-colors: active) { .tabs [data-slot='tabs-indicator'] { border: 2px solid Highlight; } }
 .frame { position: relative; }
 /* Three demos in one cell, sharing four rows (words, drawing, controls, note), so a tab changes
    what is drawn and never where it is. */
-.exhibit { display: grid; grid-template: auto auto auto 1fr / minmax(0, 1fr); row-gap: 1.25rem; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-panel); background: var(--color-surface); }
-.panel { display: grid; grid-area: 1 / 1 / -1; grid-template-rows: subgrid; min-width: 0; padding: 1.25rem; }
+.exhibit { container: exhibit / inline-size; display: grid; grid-template: auto auto auto 1fr / minmax(0, 1fr); row-gap: 1.25rem; border: var(--panel-line); border-radius: var(--radius-panel); background: var(--panel-bg); box-shadow: var(--panel-shadow); }
+.panel { display: grid; grid-area: 1 / 1 / -1; grid-template-rows: subgrid; min-width: 0; padding: var(--panel-pad); }
 .panel:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -4px; box-shadow: none; border-radius: var(--radius-panel); }
 .panel[inert] { visibility: hidden; animation: none; }
-@media (min-width: 900px) { .panel { padding: 2.25rem; } }
 @media (max-width: 420px) {
-  .bar > [data-slot='tabs-list-wrapper'], .tabs { width: 100%; }
+  .tabs { width: 100%; }
   .tabs > button { flex: 1 1 0; min-width: 0; padding-inline: 0; }
 }
 @media (max-width: 359px) { .panel { padding-inline: 1rem; } }

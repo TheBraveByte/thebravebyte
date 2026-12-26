@@ -22,16 +22,16 @@ export function PipelineDiagram({ className = '' }: { className?: string }) {
         image (with an optional OCR engine), PDF, spreadsheet or text. Every adapter produces the
         same Document, which can be exported to CSV or XLSX, or published to Power BI.
       </desc>
-      <g fill="none" stroke="color-mix(in srgb, var(--color-text-muted) 60%, transparent)" strokeWidth="2">
+      <g fill="none" stroke="var(--fig-line)" strokeWidth="2">
         <path d="M150 14V92M32 92H244a8 8 0 0 1 8 8V208a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V100a8 8 0 0 1 8-8" />
         <path d="M108 92V216M178 92V216M150 216V290M82 328V298a8 8 0 0 1 8-8H210a8 8 0 0 1 8 8V328" />
       </g>
       {/* A signal travels one file's way through. */}
       <path className={css.flow} pathLength="100" d="M150 14V92H108V216H150V290H210a8 8 0 0 1 8 8V328" fill="none" stroke="var(--color-accent)" strokeWidth="2" strokeLinecap="round" />
-      <g fontFamily="var(--font-mono)" fontSize="13.5" fill="var(--color-text)">
+      <g fontFamily="var(--face-label)" fontSize="13.5" fill="var(--color-text)">
         {stops.map(({ label, x, y, optional }) => (
           <g key={label}>
-            <circle cx={x} cy={y} r="5" fill="var(--color-surface)" stroke="var(--color-text-muted)" strokeWidth="2" strokeDasharray={optional ? '3 2.2' : undefined} />
+            <circle cx={x} cy={y} r="5" fill="var(--panel-bg)" stroke="var(--color-text-muted)" strokeWidth="2" strokeDasharray={optional ? '3 2.2' : undefined} />
             <text x={x + 13} y={y + 4.5}>{label}</text>
           </g>
         ))}

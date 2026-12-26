@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { Figure } from './Figure'
 import { Slider } from './ui'
 import css from './Alarm.module.css'
 
@@ -19,7 +20,7 @@ export function Alarm() {
         certain, so someone has to choose how sure it must be. Too low, and toast sets it off. Too
         high, and it sleeps through a fire. <span className="print:hidden">Move the line.</span>
       </p>
-      <div className={`${css.board} print:hidden`}>
+      <Figure className={`${css.alarm} print:hidden`} caption="Example values, not measurements from my detector.">
         <div className={css.plot} aria-hidden="true">
           <div className={css.loud} style={{ left: `${at}%` }} />
           <div className={css.row}><span>fires</span>{fires.map(s => mark(s, true))}</div>
@@ -27,12 +28,11 @@ export function Alarm() {
         </div>
         <Slider className={css.slider} value={at} onValueChange={setAt} min={0} max={100} step={1} getAriaLabel={() => 'How sure it must be to sound the alarm, in percent'} />
         <p className={css.ends} aria-hidden="true"><span>not sure</span><span>certain</span></p>
-        <p className={css.score} aria-live="polite">
+        <p className={css.score} aria-live="polite" aria-atomic="true">
           <span data-bad={missed > 0 || undefined}><b>{missed}</b> {missed === 1 ? 'missed fire' : 'missed fires'}</span>
           <span><b>{wrong}</b> {wrong === 1 ? 'false alarm' : 'false alarms'}</span>
         </p>
-      </div>
-      <p className="mt-3 text-[13px] text-text-muted print:hidden">Example values, not measurements from my detector.</p>
+      </Figure>
     </div>
   )
 }

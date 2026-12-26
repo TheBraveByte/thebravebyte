@@ -1,37 +1,40 @@
 .demo { display: grid; grid-row: 1 / -1; grid-template: subgrid / minmax(0, 1fr); }
-.kicker { font-family: var(--font-mono); font-size: 13px; color: var(--color-text-secondary); }
-.title { margin: 0.4rem 0 0.6rem; font-size: var(--text-title); font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; }
+.kicker { font-family: var(--face-label); font-size: var(--fs-draw); color: var(--color-text-secondary); }
+.title { margin: 0.4rem 0 0.6rem; font-size: var(--fs-title); line-height: 1.18; }
 .deck { max-width: 34rem; line-height: 1.5; color: var(--color-text-secondary); text-wrap: pretty; }
 .controls { display: grid; align-content: start; gap: 1rem; }
 .choice { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .choice .option { font-weight: 400; color: var(--color-text-secondary); }
-.choice .option[aria-pressed='true'] { border-color: var(--color-text); color: var(--color-text); }
+.choice .option[aria-pressed='true'] { border-color: var(--color-text); background: transparent; color: var(--color-text); }
 .rows { border-top: 1px solid var(--color-border); }
-.rows li { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; padding: 0.6rem 0; border-bottom: 1px solid var(--color-border); font-family: var(--font-mono); font-size: 13px; }
+.rows li { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; padding: 0.6rem 0; border-bottom: 1px solid var(--color-border); font-family: var(--face-label); font-size: var(--fs-draw); }
 .rows li span:first-child { color: var(--color-text-secondary); }
-.rows [data-tone='bad'] span:last-child, .rows [data-tone='warn'] span:last-child { color: var(--color-accent-text); }
+.rows [data-tone='bad'] span:last-child { color: var(--fail-ink); padding: var(--fail-pad); background: var(--fail-ground); }
+.rows [data-tone='warn'] span:last-child { color: var(--color-accent-text); }
 /* Room for the longest verdict: three lines on narrow phones, two elsewhere. */
-.verdict { min-height: 3em; margin-top: 0.75rem; font-size: 15px; line-height: 1.5; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+.verdict { min-height: 3em; margin-top: 0.75rem; font-size: var(--fs-small); line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
 /* As wide as its longest label, so the link beside it stays put. */
-.primary { min-width: 10.75rem; }
-.out { min-height: 44px; font-size: 15px; font-weight: 500; }
-.note { font-size: 13px; line-height: 1.45; color: var(--color-text-secondary); }
+.primary { min-width: 10.5rem; }
+.out { min-height: 44px; font-size: var(--fs-small); font-weight: 500; }
+.note { font-size: var(--fs-draw); line-height: 1.45; color: var(--color-text-secondary); }
 @media (forced-colors: active) {
   .choice .option, .primary { border: 1px solid ButtonBorder; }
   .choice .option[aria-pressed='true'] { border: 2px solid Highlight; color: Highlight; }
 }
 @media (hover: hover) { .choice .option:hover { color: var(--color-text); } }
-@media (max-width: 389px) {
+@container exhibit (max-width: 21.2rem) {
   .title { min-height: 2.3em; }
   .verdict { min-height: 4.5em; }
 }
-@media (min-width: 768px) {
-  .head { display: grid; grid-template-columns: 1fr 1fr; align-content: start; column-gap: 3rem; }
-  .kicker { grid-column: 1 / -1; }
-  .title { margin-bottom: 0; }
-  .controls { grid-template: 'choice result' auto 'actions result' 1fr / 1fr 1fr; column-gap: 3rem; }
+@container exhibit (min-width: 33rem) {
+  .controls { grid-template: 'choice result' auto 'actions result' 1fr / 1fr 1fr; column-gap: var(--col-gap, clamp(1.5rem, 6cqi, 3rem)); }
   .choice { grid-area: choice; }
   .actions { grid-area: actions; align-self: start; }
   .result { grid-area: result; }
+}
+@container exhibit (min-width: 42rem) {
+  .head { display: grid; grid-template-columns: 1fr 1fr; align-content: start; column-gap: var(--col-gap, 3rem); }
+  .kicker { grid-column: 1 / -1; }
+  .title { margin-bottom: 0; }
 }

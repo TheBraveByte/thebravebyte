@@ -1,18 +1,18 @@
-.sdks { --line: color-mix(in srgb, var(--color-text-muted) 60%, transparent); --branch: clamp(1.5rem, 12%, 4rem); display: grid; grid-template-columns: minmax(7.5em, 1fr) minmax(0, 1.25fr); width: 100%; font-family: var(--font-mono); font-size: 13px; line-height: 1.35; }
+.sdks { --line: var(--fig-line); --branch: clamp(1.5rem, 12%, 4rem); display: grid; grid-template-columns: minmax(7.5em, 1fr) minmax(0, 1.25fr); width: 100%; font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.35; }
 /* The trunk meets the split halfway down. The words sit on it. */
 .spec { position: relative; }
-.spec::before { content: ''; position: absolute; top: calc(50% - 1px); left: 7px; right: 0; border-top: 2px solid var(--line); }
-.spec i { position: absolute; top: calc(50% - 7px); left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--color-accent); }
+.spec::before { content: ''; position: absolute; top: calc(50% - 1px); left: 7px; right: 0; border-top: var(--fig-w) solid var(--line); }
+.spec i { position: absolute; top: calc(50% - 7px); left: 0; width: 14px; height: 14px; border-radius: var(--ball-round); background: var(--color-accent); }
 .spec span { position: absolute; bottom: calc(50% + 14px); left: 0; }
 .list { --row: 1.9rem; position: relative; }
 /* The split, with the first and last branches: one shape, so both corners bend. */
-.list::before { content: ''; position: absolute; top: calc(var(--row) / 2 - 1px); bottom: calc(var(--row) / 2 - 1px); left: 0; width: var(--branch); border: 2px solid var(--line); border-right: 0; border-radius: var(--radius-inner) 0 0 var(--radius-inner); }
+.list::before { content: ''; position: absolute; top: calc(var(--row) / 2 - 1px); bottom: calc(var(--row) / 2 - 1px); left: 0; width: var(--branch); border: var(--fig-w) solid var(--line); border-right: 0; border-radius: min(var(--fig-round), 12px) 0 0 min(var(--fig-round), 12px); }
 .list li { position: relative; display: flex; align-items: center; height: var(--row); padding-left: calc(var(--branch) + 1.4rem); }
-.list li:not(:first-child, :last-child)::before { content: ''; position: absolute; top: calc(50% - 1px); left: 2px; width: calc(var(--branch) - 2px); border-top: 2px solid var(--line); }
-.list i { position: absolute; left: calc(var(--branch) - 2px); width: 12px; height: 12px; border: 2px solid var(--color-text-muted); border-radius: 50%; background: var(--color-surface); }
+.list li:not(:first-child, :last-child)::before { content: ''; position: absolute; top: calc(50% - 1px); left: 0; width: var(--branch); border-top: var(--fig-w) solid var(--line); }
+.list i { position: absolute; left: calc(var(--branch) - 2px); width: 12px; height: 12px; border: var(--fig-w) solid var(--color-text-muted); border-radius: var(--ball-round); background: var(--panel-bg); }
 @media (prefers-reduced-motion: no-preference) {
   /* The SDKs light up one after another, once, and stay lit. */
-  [data-in] .list li { animation: light 400ms calc(300ms + var(--n) * 80ms) var(--ease-out) backwards; }
+  [data-in] .list li { animation: light 400ms calc(300ms + var(--n) * 80ms) var(--ease) backwards; }
 }
 @media (forced-colors: active) { .spec i { forced-color-adjust: none; } }
 @keyframes light { from { opacity: 0.15; } }

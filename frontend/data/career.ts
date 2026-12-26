@@ -3,7 +3,7 @@
 export interface Role { from: number, to: number | null, title: string, org: string, spans?: [start: string, end: string | null][] }
 
 export const roles: Role[] = [
-  { from: 2026, to: null, title: 'Backend engineer', org: 'Busha' },
+  { from: 2026, to: null, title: 'Backend engineer', org: 'Busha', spans: [['2026-06', null]] },
   { from: 2025, to: null, title: 'Software engineer, backend (contract)', org: 'Rixl', spans: [['2025-05', null]] },
   { from: 2026, to: null, title: 'Founder', org: 'FoldLabs' },
   { from: 2025, to: 2026, title: 'Principal backend engineer', org: 'Eazyfit', spans: [['2025-06', '2026-08']] },

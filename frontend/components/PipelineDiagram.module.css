@@ -1,3 +1,5 @@
+/* A design's own typeface can run a little wide, so no label is cut at the edge of the drawing. */
+.diagram { overflow: visible; }
 .flow { stroke-dasharray: 5 100; stroke-dashoffset: 5.5; }
 @media (prefers-reduced-motion: no-preference) {
   /* Three passes once it is on screen, then still. */

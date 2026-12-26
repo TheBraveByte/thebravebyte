@@ -13,10 +13,10 @@ const UNSURE = 4
 const NAME = 0.45
 const START: Point = [0, PAID, 0.5]
 const PROVIDER: Point = [FORK, PAID]
-// Where the dot goes once the provider has answered. The wallet is as tall as the two routes into it.
+// Where the dot goes once the provider has answered. Only a payment reaches the wallet.
 const routes: Record<Outcome, Point[]> = {
   paid: [PROVIDER, [1, PAID, -1]],
-  declined: [PROVIDER, [FORK, DECLINED], [1, DECLINED, -1]],
+  declined: [PROVIDER, [FORK, DECLINED], [STOP, DECLINED]],
   unknown: [PROVIDER, [FORK, UNSURE], [STOP, UNSURE]],
 }
 export const SENT = 0.9
@@ -42,15 +42,15 @@ export function SignalPayout({ outcome, raw, t }: { outcome: Outcome, raw: strin
       <Label at={[FORK, -0.75]} side="middle">provider</Label>
       <Label at={[1, -0.75]} side="end" tone={unsure ? 'on' : undefined}>{unsure ? 'wallet: paid?' : 'wallet'}</Label>
       <span className={css.tracks} style={{ '--x': FORK, '--stop': STOP, '--paid': PAID, '--declined': DECLINED, '--unsure': UNSURE } as CSSProperties}><i /><i /><i /><i /></span>
-      <Label at={[FORK, PAID - NAME, 0.9]} tone={lit('paid')}>succeeded</Label>
+      <Label at={[FORK, PAID - NAME, 0.9]} tone={lit('paid')}>paid</Label>
       <Label at={[FORK, DECLINED - NAME, 0.9]} tone={lit('declined')}>declined</Label>
       <Label at={[FORK, UNSURE - NAME, 0.9]} tone={lit('unknown')}>unsure</Label>
-      {lit('declined') && <Label at={[1, DECLINED + NAME, -2.4]} side="end" tone="on">another way</Label>}
+      {outcome === 'declined' && arrived && <Label at={[STOP, DECLINED, 1]} tone="on">not paid</Label>}
       {t >= SENT && <Label at={[FORK, PAID + 0.6, -1]} side="end" tone="on">{raw}</Label>}
-      <Trail a={START} b={PROVIDER} p={clamp(t / SENT)} tone={leg ? 'done' : 'live'} />
-      {legs.map((l, i) => l.p > 0 && <Trail key={i} a={l.from} b={l.to} p={l.p} tone={outcome === 'declined' ? 'again' : outcome === 'paid' && arrived ? 'done' : 'live'} />)}
-      <span className={css.wallet} style={{ '--row': PAID, '--rows': DECLINED - PAID } as CSSProperties} data-unknown={unsure || undefined} />
-      <Ball at={at} look={unsure ? 'stopped' : undefined} />
+      <Trail turns a={START} b={PROVIDER} p={clamp(t / SENT)} tone={leg ? 'done' : 'live'} />
+      {legs.map((l, i) => l.p > 0 && <Trail key={i} turns a={l.from} b={l.to} p={l.p} tone={outcome === 'paid' && arrived ? 'done' : 'live'} />)}
+      <span className={css.wallet} style={{ '--row': PAID } as CSSProperties} data-unknown={unsure || undefined} />
+      <Ball at={at} look={unsure ? 'held' : outcome === 'declined' && arrived ? 'quiet' : undefined} />
       {unsure && <Label at={[STOP, UNSURE, 1]} tone="on"><span>not sent again</span></Label>}
       {unsure && asked < 1 && <Ball look="small" at={asked < 0.5 ? between([STOP, UNSURE], [FORK, UNSURE], asked * 2) : between([FORK, UNSURE], PROVIDER, asked * 2 - 1)} />}
     </>

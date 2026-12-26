@@ -1,30 +1,19 @@
-.total { font-size: 15px; color: var(--color-text-secondary); }
-.total span { display: block; font-size: 2.5rem; font-weight: 500; line-height: 1; letter-spacing: -0.04em; color: var(--color-text); }
-
-/* The same line, ball and ring as the home page's demos. The track's width is the unit (cqw), so
-   everything moves with transform alone. */
-.track { --ball: 20px; --run: calc(100cqw - var(--ball)); container-type: inline-size; position: relative; height: 20px; margin-top: 1rem; border-radius: 10px; background: color-mix(in srgb, var(--color-text-muted) 25%, var(--color-surface)); }
-.fill { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
-.fill i { position: absolute; inset: 0; border-radius: inherit; background: var(--color-text); transform: translateX(calc((var(--paid) - 1) * var(--run))); transition: transform 700ms var(--ease-out); }
-.ball, .again { position: absolute; top: 0; left: 0; width: var(--ball); height: var(--ball); border-radius: 50%; }
-.ball { background: var(--color-accent); box-shadow: 0 0 0 2px var(--color-surface); transform: translateX(calc(var(--paid) * var(--run))); transition: transform 700ms var(--ease-out); }
-/* The repeated event: it follows the second payout and stops short of it. */
-.again { border: 3px solid var(--color-accent); background: var(--color-surface); transform: translateX(calc(var(--run) - var(--ball) * 1.4)); }
-
-.marks { display: flex; flex-wrap: wrap; column-gap: 1ch; margin-top: 0.5rem; font-family: var(--font-mono); font-size: 13px; line-height: 1.35; text-align: right; color: var(--color-text-secondary); }
-.marks > :first-child { min-width: 70%; }
-.marks > :last-child { flex: 1 0 auto; }
-@media (prefers-reduced-motion: no-preference) { .again { animation: follow 900ms var(--ease-out); } }
-@media (prefers-reduced-motion: reduce) { .fill i, .ball { transition: none; } }
-@keyframes follow {
-  from { background: var(--color-accent); transform: translateX(calc(0.7 * var(--run))); }
-  70% { background: var(--color-accent); }
+/* Two places, one over the other, and a payment cut in two. A part keeps its size when it moves down. */
+.escrow { --tall: 3.25rem; --label: 1.75rem; --step: calc(var(--tall) + var(--label) + 0.75rem); position: relative; display: grid; grid-template-rows: var(--label) var(--tall) 0.75rem var(--label) var(--tall); font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.35; color: var(--color-text-secondary); }
+.escrow > :nth-child(1) { grid-row: 1; }
+.escrow > :nth-child(2) { grid-row: 2; }
+.escrow > :nth-child(3) { grid-row: 4; }
+.escrow > :nth-child(4) { grid-row: 5; }
+.place { border: max(1px, var(--fig-w)) dashed var(--fig-line); border-radius: min(var(--fig-round), 8px); }
+.part, .again { position: absolute; top: var(--label); display: grid; place-items: center; height: var(--tall); border-radius: min(var(--fig-round), 8px); font-size: var(--fs-small); font-weight: 500; }
+.part { left: 0; width: calc(70% - 2px); background: var(--fig-done); box-shadow: var(--fig-edge); color: var(--fig-on); }
+.part + .part, .again { left: calc(70% + 2px); width: calc(30% - 2px); }
+.part[data-paid] { transform: translateY(var(--step)); }
+/* The same event again: a part that isn't there, stopped on its way down. */
+.again { border: 2px dashed var(--color-fail); color: var(--color-fail); background: var(--panel-bg); transform: translateY(calc(var(--step) * 0.36)); }
+@media (prefers-reduced-motion: no-preference) {
+  .part { transition: transform 620ms var(--ease); }
+  .again { animation: stopped 700ms var(--ease); }
 }
-/* A forced palette drops backgrounds, and the drawing is made of them. */
-@media (forced-colors: active) {
-  .track { border: 1px solid CanvasText; box-sizing: content-box; }
-  .fill i, .ball, .again { forced-color-adjust: none; }
-  .fill i { background: CanvasText; }
-  .ball { background: Highlight; box-shadow: 0 0 0 2px Canvas; }
-  .again { border-color: Highlight; background: Canvas; }
-}
+@keyframes stopped { from { opacity: 0; transform: none; } }
+@media (forced-colors: active) { .part { border: 2px solid CanvasText; } }

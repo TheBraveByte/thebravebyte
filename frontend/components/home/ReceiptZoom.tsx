@@ -24,7 +24,7 @@ export function ReceiptZoom() {
       </DialogTrigger>
       <DialogContent placement="centered" className={css.zoom} onClick={() => setOpen(false)}>
         <DialogTitle className="sr-only">The babit console, enlarged</DialogTitle>
-        <DialogClose className="zoom-close font-mono text-[13px]">Close</DialogClose>
+        <DialogClose className="zoom-close label">Close</DialogClose>
         <div className="zoom-frame" tabIndex={0} role="region" aria-label="The enlarged receipt"><ThemedMedia {...full} sizes="(min-width: 1500px) 1440px, 96vw" /></div>
       </DialogContent>
     </Dialog>

@@ -1,27 +1,28 @@
-.merge { gap: 0; }
-.tab { min-height: 44px; padding-inline: 1rem; font-size: 15px; }
-.tab:focus-visible { border-radius: 999px; box-shadow: none; }
-/* Flat, like every other control here. */
-.merge [data-slot='tabs-indicator'] { background: var(--rixl-surface-raised); box-shadow: none; }
-@media (forced-colors: active) { .merge [data-slot='tabs-indicator'] { border: 2px solid Highlight; } }
-.stage { display: grid; margin-top: 0.9rem; container-type: inline-size; }
-.stage > * { grid-area: 1 / 1; min-width: 0; }
-.hold { visibility: hidden; }
-.map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; height: 100%; min-height: 9.5rem; }
-.map[data-after] { grid-template-columns: minmax(0, 1fr); }
-.app, .side { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.8rem; border: 1px solid color-mix(in srgb, var(--color-text-muted) 60%, var(--color-border)); border-radius: var(--radius-inner); background: var(--color-bg); }
-.side { border-style: dashed; }
-.map b { font-size: 13px; font-weight: 600; line-height: 1.3; }
-.map span { width: fit-content; max-width: 100%; overflow-wrap: anywhere; padding: 0.15rem 0.4rem; border-radius: 0.35rem; background: var(--color-surface); font-family: var(--font-mono); font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); }
-.map .in { margin-top: auto; box-shadow: 0 0 0 1px var(--color-accent); }
-/* Too narrow for two columns of these words: stack the services, names above their parts. */
-@container (width < 18.5em) {
-  .map { grid-template-columns: minmax(0, 1fr); }
-  .app, .side { flex-flow: row wrap; align-content: flex-start; }
-  .map b { width: 100%; }
+.merge { container-type: inline-size; }
+.plan, .words { --between: 1.75rem; }
+.plan { --wall: max(2px, var(--fig-w)); --room: 3.5rem; display: grid; grid-template: auto auto / minmax(0, 1fr); row-gap: var(--between); font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.3; }
+.plan b { font-weight: 500; }
+/* The outer walls are heavy and the inner ones are light. */
+.main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: var(--wall) solid var(--color-text); }
+.main > b { grid-column: 1 / -1; padding: 0.5rem 0.7rem; }
+.main > span { display: grid; align-items: end; min-height: var(--room); padding: 0.4rem 0.7rem; border-top: 1px solid var(--color-line); color: var(--color-text-secondary); }
+.main > span:not(:nth-of-type(3n + 1)) { border-left: 1px solid var(--color-line); }
+.delivery { position: relative; display: grid; align-items: end; min-height: var(--room); padding: 0.5rem 0.7rem; border: var(--wall) solid var(--color-text); background: color-mix(in srgb, var(--color-accent) 12%, var(--panel-bg)); }
+.systems { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0.5rem; margin-top: calc(0.75rem - var(--between)); color: var(--color-text-secondary); }
+.systems > span { padding: 0.4rem 0.6rem; border: 1px solid var(--color-text-muted); }
+/* After: it shares a wall with the rest, and the three systems beside it are gone. */
+.plan[data-view='after'] .delivery { transform: translateY(calc((var(--between) + var(--wall)) * -1)); }
+.plan[data-view='after'] .systems > span { border-style: dashed; border-color: var(--color-line); color: var(--color-text-muted); text-decoration: line-through; }
+.words { margin-top: 1.5rem; }
+.words p { max-width: 34rem; margin-top: 0.9rem; font-size: var(--fs-small); line-height: 1.5; color: var(--color-text-secondary); }
+@container (width >= 36rem) {
+  .plan, .words { --between: 2.75rem; }
+  .plan { grid-template: 1fr auto / minmax(0, 7fr) minmax(0, 4fr); column-gap: var(--between); row-gap: 0.75rem; }
+  .main { grid-row: 1 / -1; }
+  .systems { margin-top: 0; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 0.4rem; }
+  .plan[data-view='after'] .delivery { transform: translateX(calc((var(--between) + var(--wall)) * -1)); }
+  .words { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: var(--between); align-items: center; }
+  .words p { order: -1; margin: 0; }
 }
-.says { margin-top: 0.75rem; font-size: 15px; line-height: 1.5; color: var(--color-text-secondary); }
-@media (prefers-reduced-motion: no-preference) {
-  .in { animation: land 500ms var(--ease-out); }
-}
-@keyframes land { from { opacity: 0; transform: translateX(6rem); } }
+@media (prefers-reduced-motion: no-preference) { .delivery { transition: transform 600ms var(--ease); } }
+@media (forced-colors: active) { .main, .delivery { border-color: CanvasText; } }

@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { onDesignChange } from '@/lib/design'
 import css from './SignalLine.module.css'
-
-// How long the dot takes to run down, in milliseconds. The stylesheet has the same figure.
-export const RUN = 600
 
 export type Phase = 'waiting' | 'running' | 'arrived' | 'inside'
 
@@ -33,7 +31,8 @@ export function SignalLine({ phase }: { phase: Phase }) {
     watch.observe(hero)
     watch.observe(card)
     document.fonts.ready.then(measure)
-    return () => watch.disconnect()
+    const forget = onDesignChange(() => requestAnimationFrame(measure))
+    return () => { watch.disconnect(); forget() }
   }, [])
 
   return (

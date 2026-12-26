@@ -1,29 +1,29 @@
-.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border); }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
 .play { min-width: 6.25rem; }
 @media (max-width: 359px) { .play { min-width: 5rem; } .play svg { display: none; } }
 .chart { margin-top: 1rem; }
 /* One column a year, then a narrow one that only current roles reach. */
 .chart { --now: 1.9rem; }
 .years { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)) var(--now); }
-.years > * { min-height: 44px; font-family: var(--font-mono); font-size: 13px; color: var(--color-text-muted); }
+.years > * { min-height: 44px; font-family: var(--face-label); font-size: var(--fs-draw); color: var(--color-text-muted); }
 .years button { text-align: left; border-left: 1px solid var(--color-border); padding-left: 0.5rem; transition: color 160ms ease; }
 .years button[aria-pressed='true'] { color: var(--color-text); border-left-color: var(--color-accent); box-shadow: inset 0 2px 0 var(--color-accent); }
 .now { display: flex; align-items: center; justify-content: flex-end; }
 /* Narrow screens show "19". No size, rather than hidden, so the button is still named "2019". */
 .century { font-size: 0; }
 .chart li { padding: 0.55rem 0; border-top: 1px solid var(--color-border); }
-.chart p { font-size: 15px; line-height: 1.5; color: var(--color-text-secondary); }
+.chart p { font-size: var(--fs-small); line-height: 1.5; color: var(--color-text-secondary); }
 .chart b { font-weight: 600; color: var(--color-text); }
-.terms { padding: 0.1rem 0.45rem; border: 1px solid var(--color-text-muted); border-radius: 999px; font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+.terms { padding: 0.1rem 0.45rem; border: 1px solid var(--color-line); border-radius: var(--radius-control); font-family: var(--face-label); font-size: var(--fs-draw); white-space: nowrap; }
 .chart :is(p, b) { transition: color 250ms ease; }
 .chart .off :is(p, b) { color: var(--color-text-muted); }
 .lane { --year: calc((100% - var(--now)) / var(--n)); position: relative; height: 16px; margin-top: 0.35rem; transition: opacity 250ms ease; }
 .off .lane { opacity: 0.25; }
 /* An ended stretch stops on an upright. */
-.lane i { position: absolute; top: 50%; left: calc(var(--year) * var(--at)); width: calc(var(--year) * (var(--to) - var(--at))); height: 6px; translate: 0 -50%; border-right: 2px solid var(--color-text); background: color-mix(in srgb, var(--color-text-muted) 60%, var(--color-bg)); background-clip: padding-box; }
+.lane i { position: absolute; top: 50%; left: calc(var(--year) * var(--at)); width: calc(var(--year) * (var(--to) - var(--at))); height: 6px; translate: 0 -50%; border-right: 2px solid var(--color-text); background: var(--career-past); background-clip: padding-box; }
 /* A current one runs on to the dot. */
-.lane .current { right: 0; width: auto; height: 10px; border: 0; border-radius: 999px; background: var(--color-text); }
-.lane .current::after { content: ''; position: absolute; top: -3px; right: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 2px var(--color-bg); }
+.lane .current { right: 0; width: auto; height: 10px; border: 0; border-radius: min(var(--fig-round), 5px); background: var(--fig-done); box-shadow: var(--fig-edge); }
+.lane .current::after { content: ''; position: absolute; top: -3px; right: 0; width: 16px; height: 16px; border-radius: var(--ball-round); background: var(--color-accent); box-shadow: 0 0 0 2px var(--here); }
 /* The bars start where the text of the sections above does. */
 @media (min-width: 800px) {
   .years { margin-left: 21.5rem; }
@@ -33,5 +33,5 @@
   .lane { margin: 0; }
 }
 @media (hover: hover) { .years button:hover { color: var(--color-text); } }
-@media (forced-colors: active) { .lane i, .lane .current { background: CanvasText; } .lane .current::after { background: Highlight; forced-color-adjust: none; } }
+@media (forced-colors: active) { .years button[aria-pressed='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; } .lane i, .lane .current { background: CanvasText; } .lane .current::after { background: Highlight; forced-color-adjust: none; } }
 @media (prefers-reduced-motion: reduce) { .chart :is(p, b), .lane, .years button { transition: none; } }

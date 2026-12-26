@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import { Action } from '@/components/ui'
 import { Actions, Choice, Demo, Result, Rows, Verdict, type Row } from './DemoParts'
 import css from './DemoParts.module.css'
-import { useFrames, useOnScreen, useStill } from './SignalStage'
+import { useFrames, useOnScreen, useStill, watched } from './SignalStage'
 import { crashIn, plan, RETURNED, SignalVideo, victimAt, type Method } from './SignalVideo'
 
 const methods: { id: Method, label: string }[] = [{ id: 'ranges', label: 'Short ranges' }, { id: 'whole', label: 'Whole video' }]
@@ -26,7 +26,7 @@ const PACE = 1.6
 // A worker crashes in the middle of an encode. Each run has one crash; the button brings it forward.
 export function VideoDemo({ active, alone, go, seen, onStart }: { active: boolean, alone?: boolean, go: boolean, seen?: boolean, onStart?: () => void }) {
   const still = useStill()
-  const [stageRef, onScreen] = useOnScreen()
+  const [stageRef, visible] = useOnScreen()
   const [method, setMethod] = useState<Method>('ranges')
   const [crash, setCrash] = useState(crashIn('ranges'))
   const { end } = plan(method, crash)
@@ -34,7 +34,7 @@ export function VideoDemo({ active, alone, go, seen, onStart }: { active: boolea
   const [touched, setTouched] = useState(false)
 
   const t = still ? end : clock
-  useFrames(active && onScreen && (go || touched) && t < end, seconds => {
+  useFrames(active && (go || touched) && watched(visible, touched || clock > 0) && t < end, seconds => {
     if (clock === 0) onStart?.()
     setClock(Math.min(clock + seconds * PACE, end))
   })
@@ -61,10 +61,10 @@ export function VideoDemo({ active, alone, go, seen, onStart }: { active: boolea
 
   return (
     <Demo
-      kicker={alone ? undefined : 'Rixl / video encoding I built'}
+      kicker={alone ? undefined : 'Rixl / video encoding'}
       heading={alone ? 'h2' : 'h3'}
-      title="One range, one retry"
-      deck="A long video is cut into short ranges, and several workers encode them at once. When one crashes, only its range is done again."
+      title="Encoding in short ranges"
+      deck="A long video is cut into short ranges, and several workers encode them at once. When one crashes, only its range is done again. I wrote nearly all of the splitting."
       note="Simulation. No Rixl system is contacted."
       stageRef={stageRef}
       still={still}
@@ -73,7 +73,7 @@ export function VideoDemo({ active, alone, go, seen, onStart }: { active: boolea
       <Choice label="How the video is encoded" options={methods} value={method} onChange={choose} />
       <Actions>
         <Action className={css.primary} onClick={crashOne}>{retried ? 'Crash it again' : 'Crash a worker'}</Action>
-        <Link href="/writing/one-range-one-retry" className={`inline-flex items-center gap-1.5 ${css.out}`}>Read the decision<ArrowRight className="arrow-r h-4 w-4" aria-hidden="true" /></Link>
+        <Link href="/writing/one-range-one-retry" className={`inline-flex items-center gap-1.5 ${css.out}`}>Read the note<ArrowRight className="arrow-r h-4 w-4" aria-hidden="true" /></Link>
       </Actions>
       <Result>
         <Rows rows={rows} />

@@ -1,9 +1,8 @@
 /* Shared by the tiles with a demo button: content sits at the bottom, the button under its result. */
 .demo { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
-.says { margin: 0.9rem 0; font-size: 15px; line-height: 1.5; }
+.says { margin: 0.9rem 0; font-size: var(--fs-small); line-height: 1.5; }
 .press { align-self: flex-start; height: auto; min-height: 44px; max-width: 100%; padding-block: 0.25rem; white-space: normal; }
 .press > span { align-items: center; }
-.press:focus-visible { border-radius: 999px; }
 @media (forced-colors: active) { .press { border: 1px solid ButtonText; } }
 /* Without JavaScript the demo is a still picture. */
 @media (scripting: none) { .press { display: none; } }

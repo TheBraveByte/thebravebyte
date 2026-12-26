@@ -17,7 +17,7 @@ const methods = [{ id: 'resumable', label: 'Resumable' }, { id: 'single', label:
 // What survives a dropped connection.
 export function UploadDemo({ active }: { active: boolean }) {
   const reduced = useReducedMotion()
-  const [stageRef, onScreen] = useOnScreen()
+  const [stageRef, visible] = useOnScreen()
   const [method, setMethod] = useState<(typeof methods)[number]['id']>('resumable')
   const [sending, setSending] = useState(false)
   // How far the file has got, and where each try started and stopped.
@@ -26,7 +26,7 @@ export function UploadDemo({ active }: { active: boolean }) {
   const [from, setFrom] = useState(0)
 
   if (sending && (!active || at === SIZE)) setSending(false)
-  useFrames(sending && onScreen, seconds => setAt(Math.min(at + seconds * SPEED, SIZE)))
+  useFrames(sending && visible > 0, seconds => setAt(Math.min(at + seconds * SPEED, SIZE)))
 
   const sent = Math.round(at / 10) * 10
   const complete = at === SIZE
@@ -62,8 +62,8 @@ export function UploadDemo({ active }: { active: boolean }) {
     <Demo
       kicker="Rixl / Go SDK"
       title={title}
-      deck="When the connection drops, the upload carries on from the last byte the server confirmed, not from zero. I added this to Rixl’s Go SDK."
-      note="Simulation. No file is uploaded. The server side was not live yet when this merged."
+      deck="When the connection drops, the upload carries on from the last byte the server confirmed. I added this to Rixl’s Go SDK."
+      note="Simulation. No file is uploaded, and the server side of this isn’t live yet."
       stageRef={stageRef}
       drawing={<SignalUpload tries={[...past, { from, to: at }].map(t => ({ from: t.from / SIZE, to: t.to / SIZE }))} keeps={method === 'resumable'} sending={sending} />}
       under={<Slider className={stage.handle} value={Math.round(at)} onValueChange={rest} min={0} max={SIZE} step={10} getAriaLabel={() => 'Simulated server offset in MiB'} />}

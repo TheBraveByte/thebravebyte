@@ -1,35 +1,35 @@
 /* The new version is sent a quarter of the way along, and takes over at --swap. */
-.docs { --swap: 65%; --row: 2.9rem; --line: color-mix(in srgb, var(--color-text-muted) 60%, transparent); font-family: var(--font-mono); font-size: 13px; color: var(--color-text-secondary); }
+.docs { --swap: 65%; --row: 2.9rem; --line: var(--fig-line); font-family: var(--face-label); font-size: var(--fs-draw); color: var(--color-text-secondary); }
 .docs li { display: grid; grid-template-columns: 9ch minmax(0, 1fr) 9ch; align-items: center; column-gap: 0.75rem; min-height: var(--row); }
 .docs li > :last-child { text-align: right; }
 .docs li:first-child > span { color: var(--color-text); }
 .docs [data-state='in review'] > :last-child { color: var(--color-accent-text); }
 
-.lane { position: relative; container-type: inline-size; height: 8px; }
-.bar { position: absolute; inset: 0; background: var(--color-text); clip-path: inset(0 round 4px); }
-.dot { position: absolute; top: -3px; left: -7px; width: 14px; height: 14px; border: 2px solid var(--color-accent); border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 2px var(--color-surface); transform: translateX(calc(100cqw - 7px)); }
-.lane[data-version]::before { content: ''; position: absolute; top: 3px; left: 0; right: 0; border-top: 2px dashed var(--color-border); }
+.lane { --bar: min(var(--fig-round), 4px); position: relative; container-type: inline-size; height: 8px; }
+.bar { position: absolute; inset: 0; background: var(--fig-done); box-shadow: var(--fig-edge); clip-path: inset(0 round var(--bar)); }
+.dot { position: absolute; top: -3px; left: -7px; width: 14px; height: 14px; border: 2px solid var(--color-accent); border-radius: var(--ball-round); background: var(--color-accent); box-shadow: 0 0 0 2px var(--panel-bg); transform: translateX(calc(100cqw - 7px)); }
+.lane[data-version]::before { content: ''; position: absolute; top: 3px; left: 0; right: 0; border-top: var(--fig-w) dashed var(--fig-line); }
 
 /* Version 2 waits as a half dot while it is reviewed. */
-.lane[data-version='two'] .bar { clip-path: inset(0 calc(100% - var(--swap)) 0 var(--swap) round 4px); }
+.lane[data-version='two'] .bar { clip-path: inset(0 calc(100% - var(--swap)) 0 var(--swap) round var(--bar)); }
 .lane[data-version='two'] .dot { opacity: 0; transform: translateX(25cqw); }
-[data-step='1'] .lane[data-version='two'] .dot { opacity: 1; background: linear-gradient(90deg, var(--color-accent) 50%, var(--color-surface) 50%); transform: translateX(65cqw); }
-.lane[data-version='two']::after { content: ''; position: absolute; top: 3px; left: 25%; width: calc(var(--swap) - 25%); border-top: 2px solid var(--line); opacity: 0; }
+[data-step='1'] .lane[data-version='two'] .dot { opacity: 1; background: linear-gradient(90deg, var(--color-accent) 50%, var(--panel-bg) 50%); transform: translateX(65cqw); }
+.lane[data-version='two']::after { content: ''; position: absolute; top: 3px; left: 25%; width: calc(var(--swap) - 25%); border-top: var(--fig-w) solid var(--line); opacity: 0; }
 :is([data-step='1'], [data-step='2']) .lane[data-version='two']::after { opacity: 1; }
 
 /* Approved: a line hands over from the old version to the new one, and the old one is kept. */
-.lane[data-version='one']::after { content: ''; position: absolute; top: 4px; left: calc(var(--swap) - 1px); height: var(--row); border-left: 2px solid var(--line); transform: scaleY(0); transform-origin: top; }
+.lane[data-version='one']::after { content: ''; position: absolute; top: 4px; left: calc(var(--swap) - 1px); height: var(--row); border-left: var(--fig-w) solid var(--line); transform: scaleY(0); transform-origin: top; }
 [data-step='2'] .lane[data-version='one']::after { transform: none; }
 [data-step='2'] .lane[data-version='one']::before { border-color: var(--line); }
-[data-step='2'] .lane[data-version='one'] .bar { clip-path: inset(0 calc(100% - var(--swap)) 0 0 round 4px); }
+[data-step='2'] .lane[data-version='one'] .bar { clip-path: inset(0 calc(100% - var(--swap)) 0 0 round var(--bar)); }
 [data-step='2'] .lane[data-version='one'] .dot { opacity: 0; }
-[data-step='2'] .lane[data-version='two'] .bar { clip-path: inset(0 0 0 var(--swap) round 4px); }
+[data-step='2'] .lane[data-version='two'] .bar { clip-path: inset(0 0 0 var(--swap) round var(--bar)); }
 [data-step='2'] .lane[data-version='two'] .dot { opacity: 1; transform: translateX(calc(100cqw - 7px)); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .bar { transition: clip-path 600ms var(--ease-out); }
-  .dot { transition: transform 600ms var(--ease-out), opacity 150ms linear; }
-  [data-step='2'] .lane::after { transition: transform 300ms var(--ease-out); }
+  .bar { transition: clip-path 600ms var(--ease); }
+  .dot { transition: transform 600ms var(--ease), opacity 150ms linear; }
+  [data-step='2'] .lane::after { transition: transform 300ms var(--ease); }
 }
 @media (forced-colors: active) {
   .bar, .dot { forced-color-adjust: none; }

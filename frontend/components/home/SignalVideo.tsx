@@ -57,6 +57,11 @@ export function SignalVideo({ method, crash, t }: { method: Method, crash: Crash
   const joined = clamp((t - joinAt) / JOIN)
   const ends = (job: Job, row: number): [Point, Point] => [[job.from, row, gap], [job.to, row, -gap]]
   const crashed = t >= crash.at
+  const landed = jobs.filter(job => !job.lost && t >= job.end)
+  const land = (job: Job) => {
+    const [a, b] = ends(job, 4)
+    return <Trail key={job.from} a={a} b={b} lands tone={job.again ? 'again' : 'done'} />
+  }
 
   return (
     <>
@@ -90,12 +95,10 @@ export function SignalVideo({ method, crash, t }: { method: Method, crash: Crash
         return <Ball key={worker} at={between(at, ends(next, worker)[0], hop)} look={look} />
       })}
 
-      {/* The dot runs along the finished ranges and closes the gaps between them. */}
+      {/* The dot runs over the finished ranges and makes them one video. The repaired one stays marked. */}
+      {landed.filter(job => !job.again).map(land)}
       {joined > 0 && <Trail a={START} b={END} p={joined} tone="done" />}
-      {jobs.filter(job => !job.lost && t >= job.end).map(job => {
-        const [a, b] = ends(job, 4)
-        return <Trail key={job.from} a={a} b={b} lands tone={job.again ? 'again' : 'done'} />
-      })}
+      {landed.filter(job => job.again).map(land)}
       {joined > 0 && <Ball at={between(START, END, joined)} />}
     </>
   )

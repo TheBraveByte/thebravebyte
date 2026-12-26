@@ -11,7 +11,7 @@ export function Demo({ kicker, heading: Heading = 'h3', title, deck, note, stage
   return (
     <div className={css.demo}>
       <div className={css.head}>
-        {kicker && <p className={css.kicker}>{kicker}</p>}
+        {kicker && <p className={`label ${css.kicker}`}>{kicker}</p>}
         <Heading className={css.title}>{title}</Heading>
         <p className={css.deck}>{deck}</p>
       </div>
@@ -21,7 +21,7 @@ export function Demo({ kicker, heading: Heading = 'h3', title, deck, note, stage
         {under}
       </div>
       <div className={css.controls}>{children}</div>
-      <p className={css.note}>{note}</p>
+      <p className={`fig-cap ${css.note}`}>{note}</p>
     </div>
   )
 }
