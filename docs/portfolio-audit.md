@@ -12,8 +12,8 @@ pull requests and code, not with a CV alone.
 
 | # | Finding | Where | Result |
 |---|---|---|---|
-| 1 | The site's own address does not load. Cloudflare reaches Vercel over plain HTTP, Vercel answers "use HTTPS", and Cloudflare returns that to the visitor forever. Vercel itself answers 200 over HTTPS. Every `foldlabs.pro` host tested is affected | Cloudflare SSL/TLS mode for `foldlabs.pro` | Open: owner's Cloudflare account. Set the mode to Full (strict) |
-| 2 | The Video exhibit said "I put each rendition record and its encode job in one Postgres transaction". That pull request was closed without merging | `WorkExhibit.vue` | **Fixed.** Replaced with the Stripe event inbox: same idea, his commits, merged |
+| 1 | The site's own address does not load. Cloudflare reaches Vercel over plain HTTP, Vercel answers "use HTTPS", and Cloudflare returns that to the visitor forever. Vercel itself answers 200 over HTTPS. Every `foldlabs.pro` host tested is affected | Cloudflare SSL/TLS mode for `foldlabs.pro` | **Fixed** by the owner. Both hosts answer 200 on 26 December |
+| 2 | The Video exhibit said "I put each rendition record and its encode job in one Postgres transaction". That pull request was closed without merging | `WorkExhibit.vue` | **Fixed.** Replaced with the Stripe event inbox: same idea, the owner's commits, merged |
 | 3 | Public files name a client in the same sentence that says it is confidential | `docs/voice.md`, `data/work.ts` | **Fixed** in the current files. Open: `main` and git history still have them |
 
 ## High
@@ -63,7 +63,7 @@ pull requests and code, not with a CV alone.
 ## Already correct
 
 - Every internal route returns 200, unknown ones 404, and direct access and refresh work.
-- All external links respond apart from items 1 and 7. LinkedIn blocks automated checks, so that one is unverified.
+- All external links respond apart from item 7. LinkedIn blocks automated checks, so that one is unverified.
 - No horizontal overflow at any of the 12 sizes. No third-party requests. No missing assets.
 - Fonts are self-hosted variable files with `swap`; layout shift from loading is 0.016 or less.
 - axe reported no violations on the pages tested.
@@ -79,7 +79,7 @@ pull requests and code, not with a CV alone.
 | `/work/` with a trailing slash | 200, with the canonical link pointing to the version without it |
 | GitHub, Hashnode, Earthly, Rixl, babit, bloom-parser, Google Play, Zig | 200 |
 | LinkedIn | Unverified: it refuses automated requests |
-| `foldlabs.pro`, `yusuf.foldlabs.pro` | Broken, item 1 |
+| `foldlabs.pro`, `yusuf.foldlabs.pro` | 200 since item 1 was fixed |
 
 ## Claims
 
@@ -97,7 +97,7 @@ Unverified, and left as they were:
 ## Type and fonts
 
 Instrument Sans was replaced by Schibsted Grotesk on 26 December (docs/DESIGN.md). IBM Plex Mono is kept. Both are self-hosted with system fallbacks. Only declared
-weights are used now. Page titles are 32px on every inner page. Rendering was checked in Chrome only.
+weights are used now. Every inner page shares one title style, `.page-title`. Rendering was checked in Chrome only.
 
 ## Responsive, accessibility and performance
 
@@ -175,9 +175,41 @@ Fixed:
 
 For the owner to decide:
 
-- The headline says "AI that knows when to stop". With the browser agent tile gone, only babit and the
-  AI review tile support it.
 - Eazyfit's "Type" says "Startup", which is not a kind of employment.
-- The career chart draws whole years, so a 14-month job fills two.
 - Several roles overlap in 2026, and two senior titles fall inside the degree years. The site doesn't
   explain either.
+
+## Fifth pass (26 December 2026): four independent reviews
+
+Fixed:
+
+- Printing left most sections blank, because they are hidden until scrolled to. Every page now prints in
+  full and in light colours, and About prints as a one page CV on A4 and Letter.
+- Busha, the current employer, was in a plain list. The lead projects are now Busha, Rixl and Eazyfit.
+- The site said the first version of all 8 Rixl SDKs was written by the owner. The public commits show the
+  owner started all 8 repositories, and the Go client is generated from one spec. The site now says that.
+- About opened with the home headline word for word. It now opens with name, role and country.
+- The first role on About had a 37px target. It is 49px.
+- Buttons, tabs and the slider kept a shadow or gradient from Rixl UI. They are flat.
+- Unused styles, colours, exports and one original image are gone.
+
+For the owner to decide:
+
+- What NHIA stands for on the site. Nothing in the repository spells it out, so the pages don't.
+
+## Sixth pass (26 December 2026): size, colour and drawings
+
+Fixed:
+
+- The type was too large. The home headline went from 80px to 52px and page titles from 56px to 40px, and
+  the other sizes came down with them (docs/DESIGN.md).
+- Each project had a colour of its own beside the orange. Orange is now the only accent.
+- "Try again" and "another worker" were drawn the same way. A failure line now ends in one of 4 ways.
+- The Rixl page repeated the SDK drawing from the home page. It opens with the video encoding demo.
+- After the upload demo finished, it still said "The next try starts where the last one dropped."
+- The career chart drew whole years, so a 14-month job filled two. Rixl, Eazyfit and Paymax are now drawn
+  by month. The other roles still cover whole years.
+- The GitHub profile and its README link to this site and to the first version, as the owner asked.
+
+Checked in Chrome: 15 pages at 7 widths, light and dark, every control pressed. axe found nothing once the
+animations had ended. Not tested: Safari, Firefox, a real phone, a screen reader.

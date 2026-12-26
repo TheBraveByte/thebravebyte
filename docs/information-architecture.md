@@ -10,11 +10,16 @@ truth shared with the GitHub profile.
 
 ## Audience and what they came for
 
+In priority order. Where two of them pull apart, the first wins.
+
 | Reader | Arrives from | Wants within 10 seconds |
 |---|---|---|
-| Hiring engineer or recruiter | LinkedIn, GitHub, a CV | Role, domain, strongest work, CV |
-| Senior engineer | GitHub README, a shared note | How I reason about failures and trade-offs |
-| Founder or client | foldlabs.pro, Contra | Proof of backend depth, then a way to FoldLabs |
+| Employer: hiring engineer or recruiter | LinkedIn, GitHub, a CV | Role, domain, strongest work, experience, a way to email |
+| Contract client | Contra, GitHub | Proof of the same kind of work, then a way to email |
+| FoldLabs customer | foldlabs.pro, Contra | Who is behind the studio, then a way back to it |
+
+Senior engineers also arrive from the README or a shared note, to see how I reason about failures.
+They are usually reading for the first group.
 
 Mental model: people look for **work**, **writing** and **about/CV**. Nobody
 looks for "process" or "architecture notes" as a separate place; those belong
@@ -25,17 +30,18 @@ inside work and writing.
 Flat. Everything is one click from home.
 
 ```
-/                     Home: intro, selected work, bento grid, career path, contact
-/work                 Companies, founder, independent projects, client work
-/work/[slug]          One company or project
+/                     Home: hero, one main demo, 3 lead projects (Busha, Rixl, Eazyfit), more work, notes,
+                      experience by year, work with me
+/work                 Companies, independent projects, client systems, my studio
+/work/[slug]          One company or project, opened by its demo where it has one
 /writing              Engineering notes, plus articles listed from Hashnode
 /writing/[slug]       One note (articles open on Hashnode)
-/about                Short bio, roles, education
+/about                Short bio, roles, education, the alarm, how I review code with AI, contact
 ```
 
 Removed: `/process` (its useful content moves into `/work` entries and notes),
 `/blog` and `/article/[slug]` (renamed, see redirects), `/cv` (merged into
-`/about`; there is no CV download).
+`/about`, which prints as a one page CV; there is no CV download).
 
 Articles live on Hashnode (ayaacodes.hashnode.dev), the only article CMS. The site
 reads the blog's RSS feed and links straight to each post; the old Go/Mongo CMS and
@@ -54,19 +60,20 @@ its admin were removed on 2026-10-03.
 ## Navigation
 
 - **Primary:** Work · Writing · About, then the theme and Email buttons. The name links home.
+  Email is an outline button on Home, where the hero has the primary one, and solid elsewhere.
 - **Utility:** theme toggle. Search is dropped: with about ten pages, it adds
   chrome without helping anyone find anything.
-- **Footer:** the same menu, plus email, GitHub, LinkedIn and Hashnode. The home page ends with
-  those contact links, so its footer keeps only the menu.
+- **Footer:** the same menu, plus email, GitHub, LinkedIn and Hashnode. Home and About end
+  with those contact links, so there the footer keeps only the menu.
 - The menu and profile links come from one file, `data/site.ts`.
-- **FoldLabs:** linked from Work and About.
+- **FoldLabs:** linked from Home ("Work with me"), Work and About.
 - **Breadcrumb:** on project pages and notes, back to Work or Writing.
 
 ## Content types and metadata
 
 | Type | Source | Fields |
 |---|---|---|
-| Project | `data/work.ts` in the repo | see the `WorkItem` type; private client work is a separate list, one line each, with no client names |
+| Project | `data/work.ts` in the repo | see the `WorkItem` type; private client work is a separate list on /work, one line each, with no client names. Home links to it with one row |
 | Engineering note | `stories/*.md` in the repo | title, context line, seven sections |
 | Article | Hashnode RSS feed, refreshed hourly | title, date, excerpt, link |
 
@@ -85,9 +92,10 @@ scaffolding. Revisit at around twenty.
 
 ## Relationship to other surfaces
 
-- **GitHub profile:** same selected work, same notes. The README links here for
-  the longer write-ups.
-- **foldlabs.pro:** linked from About. The site does not sell services.
+- **GitHub profile:** opens with the same message, then the two public projects. It links
+  here for the rest.
+- **foldlabs.pro:** where studio customers go. This site points there and does not sell
+  the studio's services.
 - **Hashnode:** where articles live. Linked from Writing and the footer.
 
 ## Content rules
@@ -99,6 +107,6 @@ Not supported, so removed: "2,100+ concurrent users", "ten-feature model",
 ## Gaps
 
 No card sort or tree test was run; the structure follows the conventions of the
-engineering sites studied (brandur, simonw, jvns) and the three-reader table
-above. The cheapest check after launch: ask two engineers to find "how he handled
-retries" and "his CV" and watch the first click.
+engineering sites studied (brandur, simonw, jvns) and the reader table
+above. The cheapest check after launch: ask two engineers to find how retries are
+handled, and the CV, and watch the first click.
