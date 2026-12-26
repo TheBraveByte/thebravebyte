@@ -51,7 +51,7 @@ export function Reveal() {
         target.setAttribute('data-in', '')
         io.unobserve(target)
       }
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 })
+    }, { threshold: 0.12 })
 
     const inView = (el: Element) => {
       const { top, bottom } = el.getBoundingClientRect()

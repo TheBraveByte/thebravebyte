@@ -188,15 +188,15 @@
 @keyframes word-rise { from { transform: translateY(105%); } }
 
 
-.enter { animation: enter 800ms var(--ease-out) both; animation-delay: calc(120ms + var(--i, 0) * 80ms); }
+.enter { animation: enter 500ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 45ms); }
 
 .rise-words .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-.rise-words .w > span { display: inline-block; animation: word-rise 900ms var(--ease-out) both; animation-delay: calc(80ms + var(--i, 0) * 70ms); }
+.rise-words .w > span { display: inline-block; animation: word-rise 650ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 40ms); }
 
 .js-reveal [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 800ms var(--ease-out), transform 800ms var(--ease-out);
+  transform: translateY(10px);
+  transition: opacity 450ms var(--ease-out), transform 450ms var(--ease-out);
   transition-delay: calc(var(--i, 0) * 70ms);
 }
 .js-reveal [data-reveal][data-in] { opacity: 1; transform: none; }
@@ -212,7 +212,7 @@
 /* The logo's dot as a title's full stop: it rolls in under the last word and stops. */
 :is(h1, h2):has(> .dot, > * > .dot) { isolation: isolate; }
 .dot { position: relative; z-index: -1; display: inline-block; width: 0.18em; height: 0.18em; margin-left: 0.07em; border-radius: 50%; background: var(--color-accent); }
-h1 .dot { animation: roll 1200ms 500ms cubic-bezier(0.3, 0, 0.2, 1) both; }
+h1 .dot { animation: roll 900ms 300ms cubic-bezier(0.3, 0, 0.2, 1) both; }
 .is-nav h1 .dot { animation-duration: 700ms; animation-delay: 60ms; }
 @keyframes roll {
   0% { opacity: 0; transform: translate(-3em, 0.28em); }
