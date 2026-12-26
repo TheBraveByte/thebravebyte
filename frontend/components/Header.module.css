@@ -3,25 +3,29 @@
 .actions { display: flex; gap: 0.5rem; }
 .nav { display: flex; order: 1; flex-basis: 100%; gap: 1.5rem; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; color: var(--color-text-secondary); text-underline-offset: 6px; }
-.nav a[aria-current] { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
-/* Both labels share one grid cell, so the button keeps its width when the theme changes. */
+.nav a[aria-current] { color: var(--color-text); text-decoration: underline; text-decoration-thickness: 2px; }
+/* An icon with no frame, so Email is the one button that stands out. Both icons share a grid cell. */
+.theme { position: relative; display: inline-grid; width: 44px; padding: 0; border-color: transparent; background: transparent; }
 /* The border is stronger than Rixl's outline so the control's edge is visible on the page. */
-.theme { position: relative; display: inline-grid; font-weight: 400; background: var(--color-surface); border-color: color-mix(in srgb, var(--color-text-muted) 60%, var(--color-border)); }
-.theme > span { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; }
+.outlined { background: var(--color-surface); border-color: color-mix(in srgb, var(--color-text-muted) 60%, var(--color-border)); }
+.theme > span { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; }
 .whenDark, :global(.dark) .whenLight { visibility: hidden; }
 :global(.dark) .whenDark { visibility: visible; }
 .email { display: inline-flex; }
 .pill { height: 44px; padding: 0 1rem; font-size: 15px; }
 @media (hover: hover) {
   .nav a:hover { color: var(--color-text); }
-  .theme:hover { background: var(--color-bg-secondary); }
+  .outlined:hover, .theme:hover { background: var(--color-bg-secondary); }
 }
-/* Phones: the links take a second row and the two buttons keep only their icons. */
+/* Phones: the links take a second row and Email keeps only its icon. */
 @media (max-width: 639px) {
   .word { display: none; }
-  .theme, .pill { width: 44px; padding: 0; }
+  .pill { width: 44px; padding: 0; }
 }
+@media print { .actions { display: none; } .bar { padding: 0 0 0.6rem; } }
 @media (min-width: 640px) {
+  /* Less its border, so the menu doesn't move between home and the other pages. */
+  .pill.outlined { padding: 0 calc(1rem - 1px); }
   .bar { padding: 1rem 0; }
   .nav { order: 0; flex-basis: auto; margin-right: 0.75rem; }
 }

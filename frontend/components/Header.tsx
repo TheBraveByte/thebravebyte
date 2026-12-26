@@ -10,7 +10,11 @@ import styles from './Header.module.css'
 
 // Raw HTML for the same reason as in SocialLinks: Cloudflare rewrites email links it can see.
 // So this is a link with Rixl's button classes rather than an Action.
-const email = `<!--email_off--><a href="mailto:${address}" class="${buttonVariants({ variant: 'primary' })} ${styles.pill}" aria-label="Email Yusuf"><span class="${styles.word}">Email</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></a><!--/email_off-->`
+const email = (look: string) => `<!--email_off--><a href="mailto:${address}" class="${look} ${styles.pill}" aria-label="Email Yusuf"><span class="${styles.word}">Email</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></a><!--/email_off-->`
+
+const solid = { __html: email(buttonVariants({ variant: 'primary' })) }
+// On the home page, where the hero has its own "Email me", so only one button there is solid.
+const outlined = { __html: email(`${buttonVariants({ variant: 'outline' })} ${styles.outlined}`) }
 
 function toggleTheme() {
   const dark = document.documentElement.classList.toggle('dark')
@@ -30,10 +34,10 @@ export function Header() {
         <div className={styles.actions}>
           {/* Both states are in the page and CSS shows one, so the label is right before the app starts. */}
           <Action variant="outline" className={styles.theme} onClick={toggleTheme}>
-            <span className={styles.whenDark}><Sun aria-hidden /><span className={styles.word} aria-hidden>Light</span><span className="sr-only">Switch to light theme</span></span>
-            <span className={styles.whenLight}><Moon aria-hidden /><span className={styles.word} aria-hidden>Dark</span><span className="sr-only">Switch to dark theme</span></span>
+            <span className={styles.whenDark}><Sun aria-hidden /><span className="sr-only">Switch to light theme</span></span>
+            <span className={styles.whenLight}><Moon aria-hidden /><span className="sr-only">Switch to dark theme</span></span>
           </Action>
-          <span className={styles.email} dangerouslySetInnerHTML={{ __html: email }} />
+          <span className={styles.email} dangerouslySetInnerHTML={path === '/' ? outlined : solid} />
         </div>
       </div>
     </header>
