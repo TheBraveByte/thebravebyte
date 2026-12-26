@@ -21,9 +21,9 @@ export const viewport: Viewport = {
 }
 
 // Before first paint: set the theme, and opt in to scroll reveals unless the visitor asked for
-// less motion. If the app has not started within 3s, show everything. The theme follows the
-// system, live, until the visitor picks one.
-const boot = `(function(d,m){function stored(){try{return localStorage.getItem('theme')}catch(e){}}function apply(){var t=stored();d.classList.toggle('dark',t?t==='dark':m.matches)}apply();m.addEventListener('change',apply);if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window))return;d.classList.add('js-reveal');setTimeout(function(){if(!window.__reveal)d.classList.remove('js-reveal')},3000)})(document.documentElement,matchMedia('(prefers-color-scheme: dark)'))`
+// less motion. If the app has not started within 1.5s, show everything. The theme follows the
+// system, live, until the visitor picks one. Paper is always light.
+const boot = `(function(d,m){function stored(){try{return localStorage.getItem('theme')}catch(e){}}function apply(){var t=stored();d.classList.toggle('dark',t?t==='dark':m.matches)}apply();m.addEventListener('change',apply);addEventListener('beforeprint',function(){d.classList.remove('dark')});addEventListener('afterprint',apply);if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window))return;d.classList.add('js-reveal');setTimeout(function(){if(!window.__reveal)d.classList.remove('js-reveal')},1500)})(document.documentElement,matchMedia('(prefers-color-scheme: dark)'))`
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

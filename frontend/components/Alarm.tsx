@@ -15,10 +15,11 @@ export function Alarm() {
   return (
     <div>
       <p className="max-w-[38rem] text-text-secondary">
-        A fire detector is never certain, so someone has to choose how sure it must be. Too low, and
-        toast sets it off. Too high, and it sleeps through a fire. Move the line.
+        I built a machine-learning fire detector that runs on a Raspberry Pi 4. A detector is never
+        certain, so someone has to choose how sure it must be. Too low, and toast sets it off. Too
+        high, and it sleeps through a fire. <span className="print:hidden">Move the line.</span>
       </p>
-      <div className={css.board}>
+      <div className={`${css.board} print:hidden`}>
         <div className={css.plot} aria-hidden="true">
           <div className={css.loud} style={{ left: `${at}%` }} />
           <div className={css.row}><span>fires</span>{fires.map(s => mark(s, true))}</div>
@@ -31,7 +32,7 @@ export function Alarm() {
           <span><b>{wrong}</b> {wrong === 1 ? 'false alarm' : 'false alarms'}</span>
         </p>
       </div>
-      <p className="mt-3 text-[14px] text-text-muted">Example values, not measurements from my detector.</p>
+      <p className="mt-3 text-[13px] text-text-muted print:hidden">Example values, not measurements from my detector.</p>
     </div>
   )
 }

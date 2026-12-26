@@ -252,3 +252,19 @@ h1 .dot { animation: roll 900ms 300ms cubic-bezier(0.3, 0, 0.2, 1) both; }
    appears without a transition (plugins/reveal.client.ts). */
 .is-nav .enter, .is-nav .rise-words .w > span { animation: none; }
 .js-reveal [data-reveal][data-instant], .js-reveal [data-reveal][data-instant] > *, .js-reveal [data-reveal][data-instant] img, .js-reveal [data-reveal][data-instant] .when-arrow { transition: none; }
+
+/* ─── Print ──────────────────────────────────────────────────────────────────
+   Everything shows, at rest and in light colours (the boot script in the layout takes the dark
+   theme off while printing). Controls go: they do nothing on paper. */
+@page { margin: 15mm 14mm; }
+@media print {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+  html { font-size: 13.5px; }
+  body { --color-bg: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .page { max-width: none; padding-inline: 0 1px; }
+  .js-reveal [data-reveal], .js-reveal [data-reveal] .when-arrow { opacity: 1; transform: none; }
+  header nav, footer, .read-progress, [data-slot='button'], [data-slot='tabs-list-wrapper'], [data-slot^='slider'] { display: none !important; }
+  h1, h2, h3 { break-after: avoid; }
+  li, article:not(.page), picture, [data-slot='tabs'] { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+}

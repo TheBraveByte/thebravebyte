@@ -18,8 +18,8 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        {/* The home page ends with the same contact links, so its footer keeps only the menu. */}
-        {path !== '/' && <SocialLinks />}
+        {/* Home and About end with the same contact links, so there the footer keeps only the menu. */}
+        {path !== '/' && path !== '/about' && <SocialLinks />}
       </div>
     </footer>
   )
