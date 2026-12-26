@@ -64,12 +64,9 @@
   .sheet { margin-bottom: -2rem; padding-bottom: 2rem; background: var(--color-bg); border-radius: var(--sheet-round, 0px) var(--sheet-round, 0px) 0 0; }
 }
 
-/* It arrives once, from below, and is quick about it. */
+/* The question is there from the first frame. The sheets arrive under it, once, from below. */
 @media (prefers-reduced-motion: no-preference) {
-  :global(html[data-intro='first']:not([data-moving])) .head > * { animation: rise 520ms var(--ease) both; }
-  :global(html[data-intro='first']:not([data-moving])) .head > :nth-child(2) { animation-delay: 60ms; }
-  :global(html[data-intro='first']:not([data-moving])) .head > :nth-child(3) { animation-delay: 120ms; }
-  :global(html[data-intro='first']:not([data-moving])) .sheets > li { animation: rise 640ms var(--ease) both; animation-delay: calc(var(--i) * 70ms + 160ms); }
+  :global(html[data-intro='first']:not([data-moving])) .sheets > li { animation: rise 640ms var(--ease) both; animation-delay: calc(var(--i) * 70ms + 80ms); }
   /* Everything but the sheet that opens gets out of the way, and comes back when it does. */
   :global(html[data-moving='in']) :is(.head, .choice:not([data-chosen]), .choice[data-chosen] > :not(.sheet)) { opacity: 0; transition: opacity 200ms ease; }
   :global(html[data-moving='back']) :is(.head, .choice:not([data-chosen]), .choice[data-chosen] > :not(.sheet)) { animation: appear 480ms ease both; }

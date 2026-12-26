@@ -145,9 +145,9 @@ Every typeface is open source, served from this site by `next/font`. Six paid fa
 (National 2, Söhne, GT America, Suisse, Untitled Sans, Diatype). None was clearly better here, and
 their licences don't suit font files in a public repository.
 
-Only the default mode's fonts are preloaded. The others are fetched when someone reaches for the
-switcher or opens the choice, so everyone else downloads only what they see. Mono type is for labels
-and never carries a sentence.
+Only the default mode's fonts are preloaded. The others are fetched when the opening screen shows them, or
+when someone reaches for the switcher, so everyone else downloads only what they see. Mono type is for
+labels and never carries a sentence.
 
 ## Length
 
@@ -228,8 +228,8 @@ A state change moves; nothing moves to decorate. A mode sets the times and dista
 kind of entrance off (`app/styles/motion.css`). A demo starts once most of it is on screen, so the
 failure is never missed. Demos and failure lines run once, then on request.
 
-No headline fades in slowly. It is the largest thing on the first screen, and hiding it at first made a
-slow phone wait almost a second longer for it.
+No headline fades in, on a page or on the opening screen. It is the largest thing on the first screen, and
+hiding it at first made a slow phone wait a second longer for it.
 
 ## React and Rixl UI
 
