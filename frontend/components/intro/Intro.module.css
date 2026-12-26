@@ -1,0 +1,93 @@
+/* The screen has no colours or typefaces of its own. It wears the design on <html>, which is the mode being
+   pointed at, and each sheet wears its own. Sizes are fixed, so nothing moves under the pointer when the
+   look changes. */
+.intro { display: none; }
+:global(html[data-intro]) .intro { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(1rem, 3.4vh, 2rem); min-height: 100svh; padding: clamp(0.75rem, 3vh, 1.75rem) clamp(1.25rem, 3.2vw, 3rem) 1.25rem; overflow: clip; color: var(--color-text); transition: color 300ms ease; }
+/* While one gives way to the other, this lies under the page. */
+:global(html[data-moving]) .intro { position: fixed; inset: 0; pointer-events: none; }
+
+.head { display: grid; justify-items: start; width: 100%; max-width: 88rem; margin-inline: auto; }
+.who { display: flex; align-items: center; gap: 0.65rem; font-family: var(--face-ui); font-size: 0.9375rem; line-height: 1.3; color: var(--color-text-secondary); }
+.who b { margin-right: 0.35rem; font-weight: 600; color: var(--color-text); }
+.title { display: flex; align-items: end; height: 2.2em; margin-top: clamp(0.75rem, 3.4vh, 2.25rem); font-family: var(--face-head); font-size: clamp(1.6875rem, 3.5vw, 3rem); font-weight: var(--fw-head); line-height: 1.1; letter-spacing: var(--ls-head); word-spacing: var(--ws-head); text-wrap: balance; }
+.note { margin-top: 0.6rem; font-size: clamp(0.9375rem, 1.3vw, 1.0625rem); line-height: 1.45; color: var(--color-text-secondary); }
+@media (min-width: 640px) { .title { height: 1.1em; white-space: nowrap; } }
+
+.sheets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(11rem, 1fr); gap: 1rem; width: 100%; max-width: 88rem; margin-inline: auto; }
+.sheets > li { display: grid; min-width: 0; }
+.choice { display: grid; grid-template-rows: auto auto minmax(0, 1fr); min-width: 0; color: inherit; outline-offset: 0.5rem; }
+.name { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 0.4rem; font-family: var(--face-head); font-size: 1.0625rem; font-weight: var(--fw-head); line-height: 1.3; letter-spacing: var(--ls-name); white-space: nowrap; }
+.name small { font-family: var(--face-ui); font-size: 0.75rem; font-weight: 400; letter-spacing: 0; }
+.about { overflow: hidden; margin-bottom: 0.5rem; font-family: var(--face-ui); font-size: 0.8125rem; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+/* The caption stands on the screen, not on the sheet, so its colours are the screen's. */
+.name { color: var(--on-screen); }
+.about, .name small { color: var(--on-screen-2); }
+.intro { --on-screen: var(--color-text); --on-screen-2: var(--color-text-secondary); }
+
+.sheet { position: relative; display: grid; overflow: hidden; border-radius: var(--sheet-round, 0px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-text) 18%, transparent), 0 24px 48px -28px rgb(0 0 0 / 0.45); transform-origin: 0 0; transition: transform 380ms var(--ease), opacity 300ms ease; }
+[data-design='product'] > .sheet { --sheet-round: 14px; }
+[data-design='minimal'] > .sheet { --sheet-round: 10px; }
+
+/* The clock: a line along the top of the sheet that opens by itself. */
+.clock { position: absolute; inset: 0 0 auto; z-index: 2; height: 3px; background: var(--color-accent); transform: scaleX(0); transform-origin: 0 50%; }
+.soon { visibility: hidden; }
+:global(html[data-intro='first']) .intro:not([data-held]) {
+  & .clock { animation: wait 5000ms linear both; }
+  & .soon { visibility: visible; }
+}
+@keyframes wait { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Pointed at: the sheet is lifted and the others step back. Their captions stay readable. */
+.intro[data-held] .choice:not([data-on]) > .sheet { opacity: 0.55; }
+.intro[data-held] .choice:not([data-on]) .name { color: var(--on-screen-2); }
+.choice[data-on] > .sheet { transform: translateY(-8px); }
+.now { font-weight: 500; }
+
+@media (max-width: 379px) {
+  :global(html[data-intro]) .intro { padding-inline: 1rem; }
+  .sheets { gap: 0.75rem; }
+  .name { font-size: 1rem; }
+  .name small { font-size: 0.6875rem; letter-spacing: -0.02em; }
+  .about { white-space: normal; }
+}
+@media (max-width: 339px) {
+  .name { font-size: 0.9375rem; }
+  .about { min-height: 2.8em; font-size: 0.75rem; }
+}
+
+/* Four in a row, standing on the bottom edge of the window. */
+@media (min-width: 640px) and (min-aspect-ratio: 1 / 1) {
+  :global(html[data-intro]) .intro { padding-bottom: 0; }
+  .sheets { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(13rem, 1fr); gap: clamp(1rem, 2vw, 1.75rem); }
+  .name { font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); }
+  .about { margin-bottom: 1.1rem; font-size: 0.875rem; }
+  .sheet { margin-bottom: -2rem; padding-bottom: 2rem; background: var(--color-bg); border-radius: var(--sheet-round, 0px) var(--sheet-round, 0px) 0 0; }
+}
+
+/* It arrives once, from below, and is quick about it. */
+@media (prefers-reduced-motion: no-preference) {
+  :global(html[data-intro='first']:not([data-moving])) .head > * { animation: rise 520ms var(--ease) both; }
+  :global(html[data-intro='first']:not([data-moving])) .head > :nth-child(2) { animation-delay: 60ms; }
+  :global(html[data-intro='first']:not([data-moving])) .head > :nth-child(3) { animation-delay: 120ms; }
+  :global(html[data-intro='first']:not([data-moving])) .sheets > li { animation: rise 640ms var(--ease) both; animation-delay: calc(var(--i) * 70ms + 160ms); }
+  /* Everything but the sheet that opens gets out of the way, and comes back when it does. */
+  :global(html[data-moving='in']) :is(.head, .choice:not([data-chosen]), .choice[data-chosen] > :not(.sheet)) { opacity: 0; transition: opacity 200ms ease; }
+  :global(html[data-moving='back']) :is(.head, .choice:not([data-chosen]), .choice[data-chosen] > :not(.sheet)) { animation: appear 480ms ease both; }
+}
+.choice[data-chosen] > .sheet { z-index: 1; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro, .choice, .sheet { transition: none; }
+  .choice[data-on] > .sheet { transform: none; }
+  /* The clock still has to be seen to run. It fills by getting darker, in place. */
+  :global(html[data-intro='first']) .intro:not([data-held]) .clock { animation-name: wait-still; }
+}
+@keyframes wait-still { from { transform: none; opacity: 0.15; } to { transform: none; opacity: 1; } }
+
+@media (forced-colors: active) {
+  .sheet { outline: 1px solid CanvasText; }
+  .clock { background: Highlight; forced-color-adjust: none; }
+}
+@media print { .intro { display: none !important; } }

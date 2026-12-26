@@ -1,4 +1,4 @@
-// The YA monogram from the prototype. The orange dot marks where the arms of the Y meet.
+// The YA monogram. The dot marks where the arms of the Y meet.
 export function LogoMark() {
   return (
     <svg viewBox="0 0 48 48" className="h-9 w-9 flex-none" aria-hidden="true">

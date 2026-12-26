@@ -1,0 +1,134 @@
+/* Everything is measured from the sheet's own width (cqi, then em), so a sheet can be any size. The first
+   half draws the page with a mode's tokens alone. The second is how each mode lays it out. */
+.page { position: relative; display: block; overflow: hidden; container-type: size; background: var(--color-bg); color: var(--color-text); font-family: var(--face-text); font-weight: 400; line-height: 1.45; letter-spacing: 0; text-align: left; white-space: nowrap; forced-color-adjust: none; }
+.page i { font-style: normal; }
+.page [data-t]::before { content: attr(data-t); }
+.page > * { display: block; margin-inline: 1.75em; font-size: 4cqi; }
+
+.bar { display: flex; align-items: center; gap: 1.1em; padding: 1em 0; color: var(--color-text-secondary); font-family: var(--face-ui); }
+.brand { margin-right: auto; font-weight: var(--fw-strong); color: var(--color-text); }
+.strong { font-weight: var(--fw-strong); }
+.quiet { color: var(--color-text-secondary); }
+
+.hero { padding-top: 1.7em; }
+.who { display: grid; grid-template-columns: auto 1fr; align-content: center; column-gap: 0.8em; line-height: 1.35; }
+.photo { grid-row: 1 / span 2; width: 2.9em; aspect-ratio: 1; background: image-set(url(/img/work/yusuf-sq-240.avif) type('image/avif'), url(/img/work/yusuf-sq-240.webp) type('image/webp')) top / cover; }
+.title { display: block; margin-top: 0.62em; font-family: var(--face-head); font-size: 2.05em; font-weight: var(--fw-head); line-height: var(--lh-head); letter-spacing: var(--ls-head); word-spacing: var(--ws-head); }
+.title > * { display: block; }
+.dot { position: relative; display: inline-block; width: 0.18em; height: 0.18em; margin-left: 0.07em; border-radius: var(--ball-round); background: var(--color-accent); }
+.lede { display: block; margin-top: 0.95em; color: var(--color-text-secondary); white-space: normal; }
+.act { display: flex; align-items: center; gap: 1.3em; margin-top: 1.3em; font-family: var(--face-ui); font-weight: 500; }
+.button { padding: 0.55em 1.15em; border-radius: var(--radius-control); background: var(--rixl-primary); color: var(--rixl-primary-fg); }
+.link { text-decoration: underline; text-decoration-color: var(--color-line); text-underline-offset: 0.3em; }
+
+.fig { position: relative; z-index: 1; margin-top: 2em; padding: 1.35em 1.3em 1.4em; background: var(--panel-bg); color: var(--color-text); }
+.chart { display: block; margin-top: 0.9em; }
+.row { display: grid; grid-template-columns: 5.2em 1fr; align-items: center; height: 1.95em; }
+.row > .quiet { font-family: var(--face-label); font-size: 0.8em; }
+.row:nth-child(3) > .quiet { text-decoration: line-through; }
+.lane { position: relative; height: 100%; }
+.lane::before { content: ''; position: absolute; inset: calc(50% - 0.5px) 0 auto; border-top: 1px solid var(--fig-line); }
+.row:nth-child(3) > .lane::before { border-top-style: dashed; }
+.row:not(:last-child) > .lane::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(to right, transparent 0 calc(10% - 1px), var(--fig-line) calc(10% - 1px) 10%); opacity: 0.45; }
+.lane > i { --tall: calc(1em * (1 - 2 * var(--fig-thin))); position: absolute; z-index: 1; top: calc(50% - var(--tall) / 2); left: calc(var(--at, 0) * 10%); width: calc(10% - 1px); height: var(--tall); border-radius: min(var(--fig-round), 0.5em); background: var(--fig-done); box-shadow: var(--fig-edge); }
+.lane > .whole { width: 100%; }
+.whole::after { content: ''; position: absolute; top: 50%; right: -0.2em; width: 0.8em; height: 0.8em; translate: 0 -50%; border-radius: var(--ball-round); background: var(--color-accent); box-shadow: 0 0 0 1px var(--panel-bg); }
+.lane > .again { background: var(--fig-again); box-shadow: var(--fig-again-edge); }
+.lane > .lost { width: 5%; border: 1px dashed var(--color-fail); border-right: 0; background: var(--panel-bg); box-shadow: none; }
+.lost::after { content: ''; position: absolute; top: 50%; left: 100%; width: 0.8em; height: 0.8em; translate: -50% -50%; border: 1.5px solid var(--color-fail); border-radius: 50%; background: var(--panel-bg); }
+.cap { display: block; margin-top: 0.9em; font-size: 0.88em; color: var(--color-text-secondary); }
+
+.work { padding: 2.2em 0 2em; }
+.sec { display: block; font-weight: var(--fw-head); font-family: var(--face-head); }
+.item { display: block; margin-top: 0.9em; }
+.item > i { display: block; }
+.name { font-weight: var(--fw-strong); }
+.news { color: var(--color-text-secondary); white-space: normal; }
+
+/* A short, wide sheet has room for the headline and the drawing. */
+@container (min-aspect-ratio: 5 / 6) {
+  .hero > :not(.title) { display: none !important; }
+  .fig { margin-top: 1.4em; }
+}
+
+/* ── Mono: the full stop runs down to the one black panel ── */
+[data-design='mono'] > * > .page {
+  & .bar { border-bottom: 1px solid var(--color-border); }
+  & .photo { filter: grayscale(1) contrast(1.06); }
+  & .lede { width: 66%; padding-top: 0.8em; border-top: 1px solid var(--color-border); }
+  & .dot::after { content: ''; position: absolute; top: 1.4em; left: calc(50% - 0.5px); width: 1px; height: 60em; font-size: 0.18em; background: var(--fig-line); } /* it ends behind the panel */
+  & .work { margin-top: 2em; padding-top: 0.8em; border-top: 1px solid var(--color-text); }
+  & .item + .item { padding-top: 0.9em; border-top: 1px solid var(--color-border); }
+}
+
+/* ── Minimalistic: one edge, one orange, and room ── */
+[data-design='minimal'] > * > .page {
+  & > * { margin-inline: 2.4em; }
+  & .bar { padding-block: 1.6em 0.6em; }
+  & .who { display: none; }
+  & .hero { padding-top: 4.6em; }
+  & .title { margin-top: 0; font-size: 1.88em; }
+  & .lede { margin-top: 1.3em; }
+  & .act { margin-top: 1.7em; }
+  & .link { color: var(--color-accent-text); }
+  & .fig { margin-top: 4.4em; padding: 0; }
+  & .work { padding-top: 2.8em; }
+  & .sec { font-size: 1.4em; }
+  & .item > i { font-size: 1.12em; line-height: 1.32; }
+}
+
+/* ── Product: the thing itself on a card, and a colour for each project ── */
+[data-design='product'] > * > .page {
+  & .bar { margin: 1em 1.2em 0; padding: 0.7em 1.15em; border-radius: 0.95em; background: var(--p-surface); box-shadow: var(--lift); }
+  & .photo { border-radius: 50%; }
+  & .lede { display: none; }
+  & .link { text-decoration: none; font-weight: 600; }
+  & .fig { margin-inline: 1.2em; border-radius: 1.25em; box-shadow: var(--lift); }
+  & .work { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8em; margin-inline: 1.2em; padding-top: 1.7em; }
+  & .sec { grid-column: 1 / -1; padding-left: 0.4em; font-size: 1.3em; }
+  & .item { margin: 0; padding: 1.1em 1.1em 0; overflow: hidden; border-radius: 1.1em; background: var(--p-surface); box-shadow: var(--lift); }
+  & .name { font-size: 1.35em; line-height: 1.3; color: var(--tint); }
+  & .news { height: 4.6em; color: var(--color-text); font-weight: 600; line-height: 1.25; }
+  /* Its drawing: two versions of a document, and a video cut into pieces. */
+  & .item::after { --part: calc(12.5% - 2px); content: ''; display: block; height: 5.5em; margin-inline: -1.1em; border: solid var(--tinted); border-width: 1.1em 1.1em 1.3em; background: linear-gradient(var(--fig-done) 0 0) 0 0.2em / 100% 0.5em no-repeat, linear-gradient(var(--tint) 0 0) 0 1.4em / 64% 0.5em no-repeat, repeating-linear-gradient(to right, var(--fig-line) 0 0.3em, transparent 0.3em 0.6em) 0 2.7em / 100% 1px no-repeat, var(--tinted); background-origin: content-box; }
+  & .item:last-child::after { background-image: repeating-linear-gradient(to right, var(--fig-done) 0 var(--part), transparent var(--part) 12.5%), repeating-linear-gradient(to right, var(--fig-done) 0 var(--part), transparent var(--part) 12.5%), repeating-linear-gradient(to right, var(--tint) 0 var(--part), transparent var(--part) 12.5%); background-position: 0 0.1em, 0 1.3em, 0 2.3em; background-size: 100% 0.9em, 100% 0.65em, 100% 0.35em; }
+}
+
+/* ── Editorial: a masthead, a byline, a portrait beside the story, and a numbered figure between rules ── */
+[data-design='editorial'] > * > .page {
+  --rule: 1px solid var(--color-line);
+  & .bar { flex-wrap: wrap; justify-content: center; gap: 0 1.8em; padding: 1em 0 0; font-weight: 600; color: var(--color-text); }
+  & .brand { width: 100%; margin: 0 0 0.35em; font-family: var(--face-head); font-size: 1.95em; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; text-align: center; }
+  & .bar > :not(.brand) { padding-block: 0.5em; }
+  & .bar::before { content: ''; order: 1; width: 100%; height: 0; border-top: 1px solid var(--color-text); }
+  & .bar > :not(.brand) { order: 2; }
+  & .bar::after { content: ''; order: 3; width: 100%; height: 0.25em; border-block: 1px solid var(--color-text); }
+  & .hero { display: grid; grid-template-columns: auto minmax(0, 1fr) 8em; column-gap: 0.5em; padding-top: 1.3em; }
+  & .title { grid-column: 1 / -1; grid-row: 1; margin-top: 0; }
+  & .who { display: contents; }
+  & .who > i { grid-row: 2; margin-top: 0.75em; font-family: var(--face-ui); font-size: 0.92em; }
+  & .who > .quiet { grid-column: 2 / -1; }
+  & :is(.lede, .act) { grid-column: 1 / 3; }
+  & .lede { color: var(--color-text); }
+  & .act { gap: 0.9em; }
+  & .link { color: var(--color-accent-text); font-weight: 600; }
+  & .photo { position: relative; grid-column: 3; grid-row: 3 / span 2; align-self: start; width: auto; margin: 1.2em 0 0 1.7em; }
+  & .photo::before { content: ''; position: absolute; inset: 0 auto 0 -1.1em; border-left: var(--rule); }
+  & .fig { padding: 1em 0 1.1em; border-top: 1px solid var(--color-text); border-bottom: var(--rule); }
+  & .cap { font-style: italic; }
+  & .cap::before { content: 'Figure 1. ' attr(data-t); }
+  & .work { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2em; padding-top: 0.9em; background: linear-gradient(var(--color-text) 0 2px, transparent 2px 3px, var(--color-text) 3px 4px) top / 100% 4px no-repeat; }
+  & .sec { grid-column: 1 / -1; font-family: var(--face-ui); font-weight: 700; }
+  & .item { margin-top: 0.6em; }
+  & .item + .item { padding-left: 1em; border-left: var(--rule); }
+  & .name { font-family: var(--face-head); font-size: 1.7em; font-weight: 700; line-height: 1.1; letter-spacing: var(--ls-head); }
+  & .news { padding: 0.2em 0.6em 0 0; font-size: 1.14em; font-style: italic; line-height: 1.2; color: var(--color-text); }
+}
+
+/* ── Pointed at, the drawing tells its story again ── */
+@media (prefers-reduced-motion: no-preference) {
+  [data-on] > * > .page .lane > i { animation: put 320ms cubic-bezier(0.3, 0, 0.3, 1) backwards; animation-delay: calc(var(--at, 0) * 90ms + 120ms); }
+  [data-on] > * > .page .lane > .again { animation-delay: 1000ms; }
+  [data-on] > * > .page .lane > .whole { animation-duration: 900ms; animation-delay: 300ms; }
+}
+@keyframes put { from { clip-path: inset(-1em 100% -1em -0.5em); } to { clip-path: inset(-1em -1em -1em -0.5em); } }
