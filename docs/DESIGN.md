@@ -67,10 +67,24 @@ send code to the browser.
 - A plain `#` link adds a history entry Next's router ignores, which breaks Back. `Reveal.tsx` hands
   those entries over.
 
+## The dot
+
+The orange dot in the logo is the one idea every page shares. It is a signal: it runs, meets a fault,
+and either finds a way round or stops.
+
+- **Titles** end in it. It rolls in under the last word and stops (`Dot.tsx`). On the home page it is
+  the full stop of "AI that knows when to stop".
+- **"When things go wrong"** draws each failure as three stops (`Track.tsx`, data in `data/work.ts`).
+  The drawing says only what the sentence beside it says. Replay runs it again.
+- **About** has the question behind it, as a fire alarm with a movable threshold (`Alarm.tsx`). The
+  values are made up and the page says so.
+- **Notes** each have one small drawing of their idea (`NoteGlyph.tsx`). Orange marks its subject.
+- A project page's facts panel carries the colour of its tile.
+
 ## Motion
 
 A state change moves; nothing moves to decorate, except the exhibit artwork, which can be paused
-and stops off screen. Diagram flows run three times, then stop. Tiles rise in once. A new page fades in over 130ms. Everything is off under
+and stops off screen. Diagram flows run three times, then stop. Tiles rise in once. A failure line plays once in view, then on Replay. A new page fades in over 130ms. Everything is off under
 `prefers-reduced-motion`.
 
 ## Mark and motion (2026-10-03)
