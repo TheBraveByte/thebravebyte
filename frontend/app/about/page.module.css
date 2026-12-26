@@ -1,0 +1,3 @@
+.roles li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; }
+.when { padding-top: 0.1rem; font-family: var(--font-mono); font-size: 14px; font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
+.portrait { aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-panel); background: var(--color-bg-secondary); }

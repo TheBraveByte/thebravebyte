@@ -61,7 +61,7 @@ export const work: WorkItem[] = [
       'Review notes where staff can tag and notify each other.',
     ],
     risks: [
-      { when: 'a review decision is saved but its email fails to send', then: 'the notice was saved with the decision, so it is tried again.' },
+      { when: 'the email about a review decision fails to send', then: 'it is tried again, because the notice was saved with the decision.' },
       { when: 'old records have to be converted while people are still using them', then: 'the conversion can run again safely, and leaves alone anything a person has changed since.' },
     ],
     stack: 'Go, PostgreSQL',
@@ -75,7 +75,7 @@ export const work: WorkItem[] = [
     what: 'A video and media platform that other products build on.',
     myRole: 'I work across its backend and am the largest contributor to the core API, auth, gateway and analytics services.',
     role: 'Software engineer, backend',
-    context: 'Employer, contract',
+    context: 'Contract',
     years: '2025 to now',
     did: [
       'Distributed video encoding: split a video into short ranges, encode them on many workers, and join the result.',
@@ -123,7 +123,6 @@ export const work: WorkItem[] = [
     links: [
       { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.anonymous.eazyfit' },
     ],
-    media: { name: 'eazyfit-site', alt: 'The Eazyfit website: custom outfits from verified stylists, with the app on three phones', width: 1400, height: 875, widths: [800, 1400] },
   },
   {
     slug: 'paymax',
@@ -132,8 +131,8 @@ export const work: WorkItem[] = [
     headline: 'Delivery, transport, voting and health insurance',
     what: 'One platform for delivery, transport, voting, group management and health insurance, built by about 20 engineers.',
     myRole: 'I worked on it part-time and was its largest contributor. In September 2026 I came back to help get its successor, a payments app, ready to launch.',
-    role: 'Backend engineer, part-time',
-    context: 'Employer, part-time',
+    role: 'Backend engineer',
+    context: 'Part-time',
     years: '2025 to 2026',
     duration: '14 months, then a return in September 2026',
     did: [
@@ -169,7 +168,7 @@ export const work: WorkItem[] = [
       'An end-to-end test that tampers with a receipt and expects verification to fail.',
     ],
     risks: [
-      { when: 'someone asks who allowed an action', then: 'the receipt carries the signed permission behind it.' },
+      { when: 'someone changes a receipt', then: 'verification fails.' },
       { when: 'a receipt is shared outside the company', then: 'its identifiers are random, so one receipt can\'t be used to guess others.' },
     ],
     stack: 'Go, gRPC, PostgreSQL, React, TypeScript',
@@ -177,7 +176,6 @@ export const work: WorkItem[] = [
       { label: 'Try the demo', href: 'https://babit-inky.vercel.app' },
       { label: 'View source', href: 'https://github.com/TheBraveByte/babit' },
     ],
-    media: { name: 'babit', alt: 'The babit landing page', width: 2000, height: 1250, widths: [800, 1400, 2000] },
     shot: { name: 'babit-receipt', alt: 'A sealed receipt in the babit console: the action an agent took, its session and grant, and the chain of grants that authorized it', width: 1600, height: 969, widths: [800, 1200, 1600] },
     shotDark: { name: 'babit-receipt-dark', alt: 'A sealed receipt in the babit console: the action an agent took, its session and grant, and the chain of grants that authorized it', width: 1600, height: 969, widths: [800, 1200, 1600] },
     shotFull: { name: 'babit-console', alt: 'The same receipt in the full babit console', width: 2000, height: 1100, widths: [1440, 2000] },

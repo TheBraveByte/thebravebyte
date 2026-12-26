@@ -1,0 +1,27 @@
+.bar { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--color-border); }
+.brand { display: flex; align-items: center; gap: 0.65rem; min-height: 44px; margin-right: auto; font-weight: 600; }
+.actions { display: flex; gap: 0.5rem; }
+.nav { display: flex; order: 1; flex-basis: 100%; gap: 1.5rem; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; color: var(--color-text-secondary); text-underline-offset: 6px; }
+.nav a[aria-current] { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+/* Both labels share one grid cell, so the button keeps its width when the theme changes. */
+/* The border is stronger than Rixl's outline so the control's edge is visible on the page. */
+.theme { position: relative; display: inline-grid; font-weight: 400; background: var(--color-surface); border-color: color-mix(in srgb, var(--color-text-muted) 60%, var(--color-border)); }
+.theme > span { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; }
+.whenDark, :global(.dark) .whenLight { visibility: hidden; }
+:global(.dark) .whenDark { visibility: visible; }
+.email { display: inline-flex; }
+.pill { height: 44px; padding: 0 1rem; font-size: 15px; }
+@media (hover: hover) {
+  .nav a:hover { color: var(--color-text); }
+  .theme:hover { background: var(--color-bg-secondary); }
+}
+/* Phones: the links take a second row and the two buttons keep only their icons. */
+@media (max-width: 639px) {
+  .word { display: none; }
+  .theme, .pill { width: 44px; padding: 0; }
+}
+@media (min-width: 640px) {
+  .bar { padding: 1rem 0; }
+  .nav { order: 0; flex-basis: auto; margin-right: 0.75rem; }
+}

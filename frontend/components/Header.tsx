@@ -1,0 +1,41 @@
+'use client'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { buttonVariants } from '@rixl/ui/button'
+import { Moon, Sun } from 'lucide-react'
+import { address, nav } from '@/data/site'
+import { LogoMark } from './LogoMark'
+import { Action } from './ui'
+import styles from './Header.module.css'
+
+// Raw HTML for the same reason as in SocialLinks: Cloudflare rewrites email links it can see.
+// So this is a link with Rixl's button classes rather than an Action.
+const email = `<!--email_off--><a href="mailto:${address}" class="${buttonVariants({ variant: 'primary' })} ${styles.pill}" aria-label="Email Yusuf"><span class="${styles.word}">Email</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></a><!--/email_off-->`
+
+function toggleTheme() {
+  const dark = document.documentElement.classList.toggle('dark')
+  try { localStorage.setItem('theme', dark ? 'dark' : 'light') } catch { /* storage is blocked: the choice lasts for this page */ }
+}
+
+export function Header() {
+  const path = usePathname()
+  const current = (to: string) => path === to ? 'page' : path.startsWith(`${to}/`) ? 'true' : undefined
+  return (
+    <header className="page">
+      <div className={styles.bar}>
+        <Link href="/" className={styles.brand} aria-label="Yusuf Akinleye, home"><LogoMark /><span>Yusuf Akinleye</span></Link>
+        <nav aria-label="Main" className={styles.nav}>
+          {nav.map(item => <Link key={item.to} href={item.to} aria-current={current(item.to)}>{item.label}</Link>)}
+        </nav>
+        <div className={styles.actions}>
+          {/* Both states are in the page and CSS shows one, so the label is right before the app starts. */}
+          <Action variant="outline" className={styles.theme} onClick={toggleTheme}>
+            <span className={styles.whenDark}><Sun aria-hidden /><span className={styles.word} aria-hidden>Light</span><span className="sr-only">Switch to light theme</span></span>
+            <span className={styles.whenLight}><Moon aria-hidden /><span className={styles.word} aria-hidden>Dark</span><span className="sr-only">Switch to dark theme</span></span>
+          </Action>
+          <span className={styles.email} dangerouslySetInnerHTML={{ __html: email }} />
+        </div>
+      </div>
+    </header>
+  )
+}

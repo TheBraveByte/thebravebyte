@@ -1,0 +1,7 @@
+.sdks { display: block; width: 100%; height: auto; }
+.flow path { stroke-dasharray: 18 200; stroke-dashoffset: 24; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Three passes once the tile is on screen, then still. */
+  [data-in] .flow path { animation: run 3.6s var(--ease-out) 3; }
+}
+@keyframes run { 0% { stroke-dashoffset: 24; } 45%, 100% { stroke-dashoffset: -110; } }

@@ -1,4 +1,7 @@
-# Nuxt dev/build outputs
+# Build outputs
+.next
+next-env.d.ts
+*.tsbuildinfo
 .output
 .nuxt
 .nitro

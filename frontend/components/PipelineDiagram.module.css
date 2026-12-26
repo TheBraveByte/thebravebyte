@@ -1,0 +1,6 @@
+.flow { stroke-dasharray: 10 200; stroke-dashoffset: 10; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Three passes once it is on screen, then still. */
+  [data-in] .flow { animation: flow 2.4s linear 3; }
+}
+@keyframes flow { to { stroke-dashoffset: -80; } }

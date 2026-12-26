@@ -53,7 +53,7 @@ its admin were removed on 2026-10-03.
 
 ## Navigation
 
-- **Primary:** Work · Writing · About · Contact. Contact goes to the home page's last section; the name links home.
+- **Primary:** Work · Writing · About, then the theme and Email buttons. The name links home.
 - **Utility:** theme toggle. Search is dropped: with about ten pages, it adds
   chrome without helping anyone find anything.
 - **Footer:** the same menu, plus email, GitHub, LinkedIn and Hashnode. The home page ends with

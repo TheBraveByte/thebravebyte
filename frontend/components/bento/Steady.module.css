@@ -1,0 +1,3 @@
+.steady { display: inline-grid; }
+.steady > * { grid-area: 1 / 1; min-width: 0; }
+.steady > [data-text]::after { content: attr(data-text); visibility: hidden; }

@@ -1,0 +1,32 @@
+.tile {
+  position: relative; gap: 0; height: 100%; padding: 0; overflow: hidden;
+  border-color: var(--color-border); border-radius: var(--radius-panel);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tile) 7%, var(--color-surface)), var(--color-surface) 65%);
+}
+.copy { padding: 1.35rem 1.35rem 0; }
+.kicker { font-family: var(--font-mono); font-size: 13px; line-height: 1.4; color: var(--tile); }
+.tile[data-link] .kicker { padding-right: 2rem; }
+.title { margin-top: 0.45rem; font-size: 1.35rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+.text { margin-top: 0.55rem; font-size: 16px; line-height: 1.5; color: var(--color-text-secondary); max-width: 46ch; }
+.visual { position: relative; flex: 1; min-width: 0; padding: 1.25rem 1.35rem 1.35rem; }
+/* The whole tile is the link's target, except a visual with controls: there a near miss
+   on a button must not open another page. */
+.visual:has(button) { z-index: 2; }
+.cover::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.cover:focus-visible { outline: none; }
+.tile:has(.cover:focus-visible) { outline: 2px solid var(--tile); outline-offset: 3px; }
+.go { position: absolute; top: 1.3rem; right: 1.25rem; width: 1.1rem; height: 1.1rem; color: var(--color-text-muted); transition: transform 220ms var(--ease-out), color 200ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .tile[data-link]:hover { border-color: color-mix(in srgb, var(--tile) 55%, var(--color-border)); }
+  .tile[data-link]:hover .go { transform: translateX(3px); color: var(--tile); }
+}
+.tile[data-layout='rise'] .visual { order: -1; padding-bottom: 0; }
+.tile[data-layout='rise'] .copy { padding-bottom: 1.35rem; }
+.tile[data-layout='rise'] .go { top: auto; bottom: 1.3rem; }
+@media (min-width: 700px) {
+  .tile[data-layout='split'] { flex-direction: row; }
+  .tile[data-layout='split'] .copy { flex: 0 0 44%; padding-bottom: 1.35rem; }
+  .tile[data-layout='split'] .visual { display: flex; flex-direction: column; justify-content: center; padding: 1.6rem 1.35rem 1.35rem 0.5rem; }
+  .title { font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .go { transition: none; } }

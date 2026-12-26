@@ -1,0 +1,6 @@
+/* The rows share any spare height, so the tile has no gap beside a taller neighbour. */
+.docs { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; }
+.docs li { flex: 1; max-height: 5rem; align-items: center; display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-top: 1px solid var(--color-border); font-family: var(--font-mono); font-size: 14px; color: var(--color-text-secondary); }
+.docs li:last-child { border-bottom: 1px solid var(--color-border); }
+.docs [data-state='approved'] span:last-child { color: var(--tile); }
+.docs [data-state='in review'] span:last-child { color: var(--color-accent-text); }

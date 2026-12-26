@@ -1,0 +1,5 @@
+/* Shared by the tiles with a demo button: content sits at the bottom, the button under its result. */
+.demo { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.says { margin: 0.9rem 0; font-size: 15px; line-height: 1.5; }
+.press { align-self: flex-start; }
+.press:focus-visible { border-radius: 999px; }
