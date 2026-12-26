@@ -3,6 +3,8 @@ import { work } from '@/data/work'
 import { published } from '@/lib/note-dates'
 import { SITE } from '@/lib/seo'
 
+export const dynamic = 'force-static'
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ['/', '/work', '/writing', '/about', ...work.map(w => `/work/${w.slug}`)]
   return [
