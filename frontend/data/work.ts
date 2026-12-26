@@ -114,7 +114,7 @@ export const work: WorkItem[] = [
     contributions: [
       { title: 'Distributed encoding', kind: 'Media processing', text: 'A video is cut into short ranges, encoded at each size by many workers, then joined and packaged for streaming. I wrote nearly all of the splitting and packaging. Most of the encoder settings are a teammate’s.' },
       { title: 'The queue behind it', kind: 'Distributed systems', text: 'Workers claim ranges from Postgres, and two can never take the same one. When a worker goes quiet, its range goes back in the queue.' },
-      { title: 'Usage and billing', kind: 'Payments', text: 'Checkout, subscriptions and plan limits. Uploads, encoding minutes, storage and bandwidth are metered to Stripe, and limits are checked when an upload starts.' },
+      { title: 'Usage and billing', kind: 'Payments', text: 'Checkout, subscriptions and plan limits. Customers are billed through Stripe for the uploads, encoding minutes, storage and bandwidth they use, and limits are checked when an upload starts.' },
       { title: 'Sign-in and permissions', kind: 'Identity and access', text: 'Passkey sign-in, authorization policies, and how services prove who they are to each other. Signing out blocks that token from the next request.' },
       { title: 'gRPC behind one gateway', kind: 'Services and APIs', text: 'The core services moved to gRPC, behind a single REST gateway. I made the first gRPC commits in all 6 of them.' },
       { title: '8 SDKs from one spec', kind: 'Developer tools', text: 'I started all 8, generated from the same API spec. In the Go SDK I added resumable uploads: after a dropped connection it asks the server how much arrived, then carries on. The server side isn’t live yet.' },

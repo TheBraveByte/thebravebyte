@@ -15,6 +15,7 @@ export function PrintContact() {
     <p className="hidden text-text print:block">
       <span dangerouslySetInnerHTML={{ __html: email }} />
       {[SITE, ...profiles.slice(0, 2).map(p => p.href)].map(href => <Fragment key={href}> · <a href={href} className="whitespace-nowrap">{bare(href)}</a></Fragment>)}
+      {' '}· <span className="whitespace-nowrap">Available for remote roles</span>
     </p>
   )
 }

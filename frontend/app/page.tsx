@@ -50,7 +50,7 @@ export default function Home() {
           <WorkWithMeEmail label="Email me" />
           <a href="#work-list" className="act">See the work <ArrowDown className="h-4 w-4" aria-hidden="true" /></a>
         </div>
-        <p className="hero-also enter" style={nth(4)}>Need someone on contract? <a href="#contract" className="act">Contract work <ArrowDown className="h-4 w-4" aria-hidden="true" /></a></p>
+        <p className="hero-also enter" style={nth(4)}>I’m available for remote roles and <a href="#contract" className="act">contract work <ArrowDown className="h-4 w-4" aria-hidden="true" /></a></p>
         {/* The same roles as in the cards below, for a screen with room beside the demo. */}
         <ul className="hero-roles enter" style={nth(5)} aria-label="Recent roles">
           {roles.map((r) => {

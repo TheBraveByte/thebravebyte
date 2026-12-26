@@ -10,7 +10,7 @@ export function WorkWithMe() {
     <div className="routes">
       <div className="route route-first">
         <h3>Hiring a backend engineer?</h3>
-        <p>The projects show what I’ve built, and the chart shows where I’ve worked. If it looks like a fit, tell me about the role.</p>
+        <p>I’m available for remote roles. If my work looks like a fit, tell me about the role.</p>
         <div className="route-links">
           <WorkWithMeEmail label="Email me about a role" subject="Backend role" />
           {/* Together, so a phone doesn’t leave the second alone on a line. */}

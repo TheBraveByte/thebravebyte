@@ -8,7 +8,7 @@ import { PrintContact, SocialLinks } from '@/components/SocialLinks'
 import { WorkWithMeEmail } from '@/components/home/WorkWithMeEmail'
 import { roles, when } from '@/data/career'
 import { FOLDLABS } from '@/data/site'
-import { work } from '@/data/work'
+import { pageOf } from '@/data/work'
 import { pageMeta, personGraph, personId, SITE } from '@/lib/seo'
 
 export const metadata = pageMeta({
@@ -18,7 +18,6 @@ export const metadata = pageMeta({
   type: 'profile',
 })
 
-const projectPage = (org: string) => work.find(w => w.name === org)?.slug
 const aiSteps = ['Matches the pull request to its task', 'Lists the gaps', 'Suggests failure cases']
 const mySteps = ['Read the diff', 'Check the tests']
 
@@ -50,8 +49,9 @@ export default function AboutPage() {
           <p>
             I founded <a href={FOLDLABS} target="_blank" rel="noopener" className="quiet-link">FoldLabs</a>,
             my own studio, where I design products and write the code. I also research AI, robotics and
-            automation, and I’m learning{' '}
-            <a href="https://rust-lang.org/learn/" target="_blank" rel="noopener" className="quiet-link">Rust</a>.
+            automation. I’m learning{' '}
+            <a href="https://rust-lang.org/learn/" target="_blank" rel="noopener" className="quiet-link">Rust</a>,
+            and some of my recent work at Rixl is in it.
           </p>
         </div>
       </section>
@@ -60,13 +60,13 @@ export default function AboutPage() {
         <h2 id="experience" className="sec-title">Experience</h2>
         <ul className="roles">
           {roles.map((r) => {
-            const slug = projectPage(r.org)
+            const slug = pageOf(r.org)
             const [job, terms] = r.title.split(/ (?=\()/)
             return (
               <li key={r.org + r.title}>
                 <span className="role-when label" data-now={r.to === null || undefined}>{when(r)}</span>
                 <b>{slug ? <Link href={`/work/${slug}`} className="quiet-link">{r.org}</Link> : r.org}</b>
-                <span>{job}{terms && <> <span className="whitespace-nowrap">{terms}</span></>}</span>
+                <span>{job}{terms && <> <span className="whitespace-nowrap">{terms}</span></>}{r.note && <small>{r.note}</small>}</span>
               </li>
             )
           })}
@@ -111,7 +111,7 @@ export default function AboutPage() {
         <h2 id="contact" className="sec-title">Get in touch<Dot /></h2>
         <div className="sec-body">
           <p>
-            Hiring a backend engineer, or need one on contract? Email me and tell me what you’re building.
+            I’m available for remote roles and for contract work. Email me and tell me what you’re building.
             To work with my studio, go to <a href={FOLDLABS} target="_blank" rel="noopener" className="quiet-link">FoldLabs</a>.
           </p>
           <p className="mt-5"><WorkWithMeEmail label="Email me" /></p>
