@@ -26,12 +26,6 @@ export interface WorkItem {
   stack: string
   links: WorkLink[]
   note?: string
-  media?: WorkMedia
-  diagram?: 'pipeline'
-  shot?: WorkMedia // a real screen for the home page, with a dark twin and an enlarged version
-  shotDark?: WorkMedia
-  shotFull?: WorkMedia
-  shotFullDark?: WorkMedia
 }
 
 // Private client work. Named by what it does, never by client or product name, and never
@@ -39,7 +33,7 @@ export interface WorkItem {
 export interface ClientWork { what: string, text: string, role: string, years: string }
 export const clientWork: ClientWork[] = [
   { what: 'Multi-tenant attendance and access-card platform', text: 'Each organization manages its own people, access cards and check-ins.', role: 'Lead backend engineer', years: '2025 to 2026' },
-  { what: 'WhatsApp commerce assistant', text: 'Helps small vendors sell on WhatsApp by matching customers\' messages, photos and voice notes to products.', role: 'Lead engineer', years: '2026' },
+  { what: 'WhatsApp commerce assistant', text: 'Helps small vendors sell on WhatsApp by matching customers’ messages, photos and voice notes to products.', role: 'Lead engineer', years: '2026' },
   { what: 'Crypto arbitrage platform', text: 'Compares prices across exchanges, takes off fees and slippage, then alerts the user or places the trade.', role: 'Backend engineer', years: '2025 to 2026' },
   { what: 'Anti-money-laundering and compliance platform', text: 'Transaction monitoring, sanctions screening and case management.', role: 'Backend engineer', years: '2025 to 2026' },
   { what: 'Parcel delivery platform', text: 'The backend for a local parcel service.', role: 'Backend engineer', years: '2026 to now' },
@@ -78,16 +72,17 @@ export const work: WorkItem[] = [
     accent: 'rixl',
     headline: 'Video encoding, billing and authentication',
     what: 'A video and media platform that other products build on.',
-    myRole: 'I work across its backend and am the largest contributor to the core API, auth, gateway and analytics services.',
+    myRole: 'I work across its backend, and I’m the largest contributor by commits to the core API, auth, gateway and analytics services.',
     role: 'Software engineer, backend',
     context: 'Contract',
     years: '2025 to now',
+    duration: 'Since May 2025',
     did: [
       'Distributed video encoding: split a video into short ranges, encode them on many workers, and join the result.',
-      'The Postgres queue behind it, which hands a crashed worker\'s range to another worker.',
+      'The Postgres queue behind it, which hands a crashed worker’s range to another worker.',
       'Billing: checkout, subscriptions, usage meters, invoices and plan quotas.',
       'Passkey sign-in, authorization policies, and the authentication services use to call each other.',
-      'The move of the core services to gRPC, and the first version of all eight SDKs.',
+      'The move of the core services to gRPC, and the start of all 8 SDKs, generated from one spec.',
       'Resumable uploads in the Go SDK.',
     ],
     risks: [
@@ -100,7 +95,6 @@ export const work: WorkItem[] = [
       { label: 'Go SDK', href: 'https://github.com/rixlhq/rixl-go' },
       { label: 'API docs', href: 'https://developers.rixl.com/home' },
     ],
-    media: { name: 'rixl', alt: 'The Rixl documentation home page', width: 2000, height: 1344, widths: [800, 1400, 2000] },
     note: 'one-range-one-retry',
   },
   {
@@ -114,10 +108,10 @@ export const work: WorkItem[] = [
     role: 'Principal backend engineer',
     context: 'Startup',
     years: '2025 to 2026',
-    duration: '14 months',
+    duration: 'June 2025 to August 2026',
     status: 'On Google Play',
     did: [
-      'Escrow payouts in two stages: 70 percent to the stylist on acceptance, 30 percent on delivery.',
+      'Escrow payouts in 2 stages: 70 percent to the stylist on acceptance, 30 percent on delivery.',
       'The service that releases those payouts, with its tests and deploy workflow.',
       'A measurement engine that takes front, side and back photos in place of a tape measure.',
     ],
@@ -137,11 +131,11 @@ export const work: WorkItem[] = [
     accent: 'venture',
     headline: 'Delivery, transport, voting and health insurance',
     what: 'One platform for delivery, transport, voting, group management and health insurance, built by about 20 engineers.',
-    myRole: 'I worked on it part-time and was its largest contributor. In September 2026 I came back to help get its successor, a payments app, ready to launch.',
+    myRole: 'I worked on it part-time and was its largest contributor by commits. In September and October 2026 I came back to help get its successor, a payments app, ready to launch.',
     role: 'Backend engineer',
     context: 'Part-time',
     years: '2025 to 2026',
-    duration: '14 months, then a return in September 2026',
+    duration: 'January 2025 to April 2026, then September and October 2026',
     did: [
       'The transport and medical modules, and one for running groups, with members, meetings, polls and payments.',
       'Nearly all of delivery and elections, and about half of voting contests.',
@@ -149,7 +143,7 @@ export const work: WorkItem[] = [
       'On the payments app: PIN checks on transfers, protection against repeated payouts, and a record of each payout decision.',
     ],
     risks: [
-      { when: 'the same transfer request arrives twice', then: 'the second gets the first one\'s result, and no more money moves.', track: { path: ['same request', 'check', 'move money'], way: 'first result again', ends: true } },
+      { when: 'the same transfer request arrives twice', then: 'the second gets the first one’s result, and no more money moves.', track: { path: ['same request', 'check', 'move money'], way: 'first result again', ends: true } },
       { when: 'a transfer arrives with a missing or wrong PIN', then: 'it stops before any money moves.', track: { path: ['transfer', 'check PIN', 'move money'], way: 'stopped', ends: true } },
     ],
     stack: 'Go, Gin, MongoDB, PostgreSQL, Redis',
@@ -167,27 +161,22 @@ export const work: WorkItem[] = [
     role: 'Sole author',
     context: 'Personal project, source available',
     years: '2026',
-    duration: 'About a month',
-    status: 'Live demo',
+    duration: 'About a month in 2026',
+    status: 'Live site',
     did: [
       'Signed permissions that can be passed on, but only with the same access or less.',
       'An append-only ledger. A database trigger rejects any update or delete.',
       'gRPC services with a REST gateway, and a React console.',
-      'An end-to-end test that tampers with a receipt and expects verification to fail.',
     ],
     risks: [
-      { when: 'someone changes a receipt', then: 'verification fails.', track: { path: ['edited receipt', 'verify', 'accepted'], way: 'fails', ends: true } },
-      { when: 'a receipt is shared outside the company', then: 'its identifiers are random, so one receipt can\'t be used to guess others.' },
+      { when: 'someone edits a receipt', then: 'it no longer verifies, even offline. An end-to-end test edits one and expects that failure.', track: { path: ['edited receipt', 'verify', 'accepted'], way: 'fails', ends: true } },
+      { when: 'a receipt is shared outside the company', then: 'its identifiers are random, so one receipt can’t be used to guess others.' },
     ],
     stack: 'Go, gRPC, PostgreSQL, React, TypeScript',
     links: [
-      { label: 'Try the demo', href: 'https://babit-inky.vercel.app' },
+      { label: 'Project site', href: 'https://babit-inky.vercel.app' },
       { label: 'View source', href: 'https://github.com/TheBraveByte/babit' },
     ],
-    shot: { name: 'babit-receipt', alt: 'A sealed receipt in the babit console: the action an agent took, its session and grant, and the chain of grants that authorized it', width: 1600, height: 969, widths: [800, 1200, 1600] },
-    shotDark: { name: 'babit-receipt-dark', alt: 'A sealed receipt in the babit console: the action an agent took, its session and grant, and the chain of grants that authorized it', width: 1600, height: 969, widths: [800, 1200, 1600] },
-    shotFull: { name: 'babit-console', alt: 'The same receipt in the full babit console', width: 2000, height: 1100, widths: [1440, 2000] },
-    shotFullDark: { name: 'babit-console-dark', alt: 'The same receipt in the full babit console', width: 2000, height: 1100, widths: [1440, 2000] },
   },
   {
     slug: 'bloom-parser',
@@ -202,19 +191,18 @@ export const work: WorkItem[] = [
     years: '2026',
     status: 'Open source',
     did: [
-      'Four adapters that turn 11 input formats into the same document.',
+      '4 adapters that turn 11 input formats into the same document.',
       'Exports to CSV, XLSX and Power BI.',
       'Table extraction, backed by a Python pipeline.',
     ],
     risks: [
-      { when: 'the OCR engine isn\'t installed', then: 'OCR requests get a clear error for each page, and everything else keeps working.', track: { path: ['page', 'OCR', 'text'], way: 'clear error', ends: true } },
+      { when: 'the OCR engine isn’t installed', then: 'OCR requests get a clear error for each page, and everything else keeps working.', track: { path: ['page', 'OCR', 'text'], way: 'clear error', ends: true } },
     ],
     stack: 'Go, gRPC, Python, Tesseract, Vue',
     links: [
       { label: 'Try the demo', href: 'https://bloom-parser.onrender.com' },
       { label: 'View source', href: 'https://github.com/TheBraveByte/bloom-parser' },
     ],
-    diagram: 'pipeline',
   },
   {
     slug: 'remittance-ledger',
@@ -235,7 +223,7 @@ export const work: WorkItem[] = [
     ],
     risks: [
       { when: 'the reporting copy of the ledger fails to update', then: 'the entry still stands and a replay is queued. Replaying it twice changes nothing.', track: { path: ['entry', 'copy it', 'up to date'], way: 'replay' } },
-      { when: 'a payout vendor gives an answer the system can\'t read', then: 'the payout is marked unsure, and never resent until its real state is known.', track: { path: ['send payout', 'read answer', 'send again'], way: 'marked unsure', ends: true } },
+      { when: 'a payment provider gives an answer the system can’t read', then: 'the payout is marked unsure, and never resent until its real state is known.', track: { path: ['send payout', 'read answer', 'send again'], way: 'marked unsure', ends: true } },
     ],
     stack: 'Go, gRPC, PostgreSQL',
     links: [],
