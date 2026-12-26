@@ -1,6 +1,8 @@
 ### Yusuf Akinleye
 
-I'm a backend engineer and I mostly write Go. At [Busha](https://busha.io) I work on business verification and stocks. At [Rixl](https://developers.rixl.com/home) I work on video encoding, billing and authentication. I founded [FoldLabs](https://foldlabs.pro), my own studio, and I'm learning [Rust](https://rust-lang.org/learn/).
+I build backends that know what to do when things go wrong: an event arrives twice, a worker dies halfway, a payout comes back unclear.
+
+I’m a backend engineer and I mostly write Go. At [Busha](https://busha.io) I work on business verification and stocks. At [Rixl](https://developers.rixl.com/home) I work on video encoding, billing and authentication. I founded [FoldLabs](https://foldlabs.pro), my own studio, and I’m learning [Rust](https://rust-lang.org/learn/).
 
 Most of that code is private. These two are public:
 
@@ -12,4 +14,4 @@ Most of that code is private. These two are public:
   <img alt="Contributions and streaks over the last 12 months, and languages across all repositories: mostly Go, then TypeScript, Vue and Python." src="stats/card-light.svg" width="800">
 </picture>
 
-[Website](https://yusuf-akinleye.vercel.app) · [LinkedIn](https://www.linkedin.com/in/yusuf-akinleye-bb35981b4/) · [Hashnode](https://ayaacodes.hashnode.dev) · [Email](mailto:ayaaakinleye@gmail.com)
+[Website](https://yusuf.foldlabs.pro) · [First version](https://thebravebyte.pages.dev) · [LinkedIn](https://www.linkedin.com/in/yusuf-akinleye-bb35981b4/) · [Hashnode](https://ayaacodes.hashnode.dev) · [Email](mailto:ayaaakinleye@gmail.com)
