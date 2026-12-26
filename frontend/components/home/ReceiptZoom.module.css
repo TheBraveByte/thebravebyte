@@ -1,6 +1,7 @@
-.shot { position: absolute !important; inset: 1.25rem 0 0 1.35rem; overflow: hidden; border-radius: var(--radius-inner) 0 0 0; box-shadow: 0 0 0 1px var(--color-border); cursor: zoom-in; }
-.shot img { object-position: left top; transition: transform 700ms var(--ease-out); }
+/* The crops stop inside the receipt's own edges, so the panel around them is the only frame. */
+.shot { display: block; width: 100%; overflow: hidden; border-radius: var(--radius-inner); cursor: zoom-in; }
+.shot:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.shot img { height: auto; }
+.wide { display: none; }
+@media (min-width: 700px) { .wide { display: block; } .phone { display: none; } }
 .zoom { display: block; width: min(96vw, 1440px); max-width: none; max-height: 94dvh; padding: 0; overflow: visible; border: 0; background: transparent; box-shadow: none; cursor: zoom-out; }
-@media (hover: hover) { .shot:hover img { transform: scale(1.02); } }
-@media (max-width: 1059px) { .shot { position: relative !important; inset: auto; display: block; width: calc(100% + 1.35rem); margin-right: -1.35rem; margin-bottom: -1.35rem; aspect-ratio: 1600 / 969; } }
-@media (prefers-reduced-motion: reduce) { .shot img { transition: none; } }

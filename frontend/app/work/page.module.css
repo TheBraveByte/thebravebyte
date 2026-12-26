@@ -1,6 +1,43 @@
-.tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; margin-top: 1rem; }
-.did { display: grid; gap: 0.6rem; font-size: 15px; line-height: 1.5; color: var(--color-text-secondary); }
-.did li { padding-top: 0.6rem; border-top: 1px solid var(--color-border); }
-.stack { font-family: var(--font-mono); font-size: 13px; color: var(--color-text-muted); }
-@media (min-width: 700px) { .tiles { gap: 1rem; } .two { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 900px) { .three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Weight falls with priority: current companies, earlier ones, own projects as rows, then plain lists. */
+.companies { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; margin-top: 1rem; }
+.company { position: relative; padding: 1.25rem; border: 1px solid var(--color-border); border-radius: var(--radius-panel); }
+.company[data-current] { background: var(--color-surface); }
+.company h3, .project h3 { font-size: 1.0625rem; line-height: 1.2; }
+.company h3 { padding-right: 2rem; }
+.company[data-current] h3 { font-size: var(--text-name); letter-spacing: -0.025em; }
+.meta { margin-top: 0.35rem; font-family: var(--font-mono); font-size: 13px; line-height: 1.4; color: var(--color-text-secondary); }
+.what { margin-top: 0.7rem; line-height: 1.5; }
+.company[data-current] .what { font-size: 1.0625rem; line-height: 1.45; }
+.part, .did { font-size: 15px; line-height: 1.5; color: var(--color-text-secondary); }
+.part { margin-top: 0.4rem; }
+.did { display: grid; margin-top: 1.1rem; }
+.did li, .fault { padding: 0.7rem 0; border-top: 1px solid var(--color-border); }
+/* Above the link that covers the card, so a near miss on Replay doesn't open the page. */
+.fault { position: relative; z-index: 1; padding-bottom: 0; font-size: 15px; line-height: 1.5; }
+
+.projects { margin-top: 1rem; }
+.project { position: relative; display: grid; gap: 0.6rem; padding: 1.1rem 2.5rem 1.1rem 0; border-top: 1px solid var(--color-border); line-height: 1.5; }
+.project:last-child { border-bottom: 1px solid var(--color-border); }
+.stack { margin-top: 0.25rem; font-family: var(--font-mono); font-size: 13px; color: var(--color-text-muted); }
+
+/* The whole panel or row is the link's target. */
+.cover::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.cover:focus-visible { outline: none; }
+.company:has(.cover:focus-visible), .project:has(.cover:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.go { position: absolute; top: 1.35rem; right: 1.25rem; width: 1.1rem; height: 1.1rem; color: var(--color-text-muted); transition: transform 220ms var(--ease-out), color 200ms ease; }
+.project .go { top: 1.2rem; right: 0.25rem; }
+@media (hover: hover) and (pointer: fine) {
+  .company:hover { border-color: var(--color-text-muted); }
+  :is(.company, .project):hover .go { transform: translateX(3px); color: var(--color-text); }
+}
+@media (min-width: 700px) {
+  /* A pair shares its rows, so names, text and rules start on the same line in both. */
+  .companies { gap: 0 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .company { display: grid; grid-row: span 4; grid-template-rows: subgrid; margin-bottom: 1rem; padding: 1.75rem; }
+  .company[data-current] { grid-row: span 6; }
+  .did { grid-row: span 2; grid-template-rows: subgrid; }
+  .go { top: 1.9rem; right: 1.75rem; }
+  .project { grid-template-columns: 13rem minmax(0, 1fr); column-gap: 2.5rem; }
+}
+@media (min-width: 1060px) { .project { grid-template-columns: 19rem minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .go { transition: none; } }

@@ -1,22 +1,12 @@
 import type { WorkMedia } from '@/data/work'
 
-// Files come from assets/originals via ImageMagick: public/img/work/<name>-<w>.{avif,webp}.
-interface MediaProps {
-  name: string
-  alt: string
-  width: number
-  height: number
-  widths?: number[]
-  sizes?: string
-  eager?: boolean
-  position?: string
-  className?: string
-}
+interface MediaProps extends WorkMedia { sizes: string, eager?: boolean }
 
-export function Media({ name, alt, width, height, widths = [800, 1400], sizes = '(min-width: 1024px) 50vw, 100vw', eager = false, position = 'object-top', className }: MediaProps) {
+// Files come from assets/originals via ImageMagick: public/img/work/<name>-<w>.{avif,webp}.
+export function Media({ name, alt, width, height, widths, sizes, eager = false }: MediaProps) {
   const srcSet = (ext: string) => widths.map(w => `/img/work/${name}-${w}.${ext} ${w}w`).join(', ')
   return (
-    <picture className={className}>
+    <picture>
       <source type="image/avif" srcSet={srcSet('avif')} sizes={sizes} />
       <img
         loading={eager ? 'eager' : 'lazy'}
@@ -28,7 +18,7 @@ export function Media({ name, alt, width, height, widths = [800, 1400], sizes = 
         alt={alt}
         width={width}
         height={height}
-        className={`block h-full w-full object-cover ${position}`}
+        className="block h-full w-full object-cover object-top"
       />
     </picture>
   )
