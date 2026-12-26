@@ -25,8 +25,12 @@ on a phone.
   right, no wider than 46rem.
 - **Titles:** every inner page opens with the same large title (`.page-title`), flush left like
   the home headline.
-- **Type:** Instrument Sans for reading, IBM Plex Mono for labels and metadata. The home headline
-  runs from 38px to 80px at -0.05em. Mono never carries a sentence.
+- **Type:** Schibsted Grotesk for reading, IBM Plex Mono for labels and metadata, self-hosted by
+  `next/font`. Twelve Google fonts were rendered with this site's copy and measured. Schibsted
+  Grotesk had the clearest difference between capital I and lowercase l, so "AI" can't be read as
+  "Al", and a large x-height. Mono never carries a sentence.
+- **Corners:** panels use `--radius-panel`, things inside them `--radius-inner`, buttons are pills.
+- **Arrows:** right for a page here, diagonal for another site, down for a place on this page.
 - **Colour:** near-black and off-white. Signal orange still means "what the system, or a person,
   does about it". Each kind of work has one accent (`--accent-*`), used for its label and artefact.
 - **Media:** real screenshots, or a drawing of something the work does. No decoration.
@@ -35,7 +39,7 @@ on a phone.
 ## The grid
 
 `components/bento/`. Six columns from 1060px, two from 700px, one below that, placed with
-`grid-template-areas` in `BentoGrid.vue`.
+`grid-template-areas` in `BentoGrid.module.css`.
 
 - No two neighbouring rows share a split. Size follows importance, not text length.
 - Each tile has one job and one artefact. If it needs two, it is two tiles.
@@ -49,30 +53,33 @@ References: Stripe (split rhythm, a working piece of product in each tile), Line
 statement turned by a quiet second half) and the Bento media library in Rixl's dashboard (rows
 keep their order, a pair stacks beside a taller tile, nothing jumps when media arrives).
 
-## Rixl UI
+## React and Rixl UI
 
-Assessed on 24 December 2026 and not installed. `@rixl/ui` 0.12 is a React library built on
-Base UI, and this site is Vue: using it would add React for a handful of buttons. Its Tailwind
-preset would also replace the site's radii, shadows and easing with Rixl's product branding.
-What carries over is already the practice here: tokens instead of hard-coded values, a `.dark`
-class, and `color-scheme` set with the theme.
+The site moved from Nuxt to Next.js on 26 December 2026 so it could use `@rixl/ui`, a React library.
+Pages are server components and are prerendered; only the demos, filters, header and career chart
+send code to the browser.
+
+- Used: Button, Tabs, Card, Dialog, Slider and Breadcrumb, all imported from `components/ui.tsx`.
+- Colours, corners and easing come from Rixl's tokens. The typeface, the orange signal colour and the
+  accent for each kind of work are this site's own.
+- Buttons go through `Action`: 44px high, because Rixl's largest is 40px, and flat, to match the
+  Email link in the header.
+- A plain `#` link adds a history entry Next's router ignores, which breaks Back. `Reveal.tsx` hands
+  those entries over.
 
 ## Motion
 
 A state change moves; nothing moves to decorate, except the exhibit artwork, which can be paused
-and stops off screen. Diagram flows run three times, then stop. Tiles rise in once. Pages cross-fade in 130ms. Everything is off under
+and stops off screen. Diagram flows run three times, then stop. Tiles rise in once. A new page fades in over 130ms. Everything is off under
 `prefers-reduced-motion`.
 
 ## Mark and motion (2026-10-03)
 
-**Mark:** a Y drawn as a fork: two paths meet at one decision point and continue as one.
-The node is the signal orange, the same colour the site uses for "what the system does".
-Source: `frontend/components/LogoMark.vue`; favicons in `frontend/public/` (`favicon.svg`
-adapts to dark mode; PNGs and `favicon.ico` are rendered from the same paths).
+**Mark:** the YA monogram from the prototype, with one orange dot. Source:
+`frontend/components/LogoMark.tsx`; favicons in `frontend/public/` are rendered from the same paths.
 
 **Motion:** one curve (`--ease-out`), transform and opacity only, everything off under
 `prefers-reduced-motion`.
-- The mark draws itself once per visit (the header persists across routes).
 - The home headline's words rise out of a mask; the rest of the hero follows with a short stagger.
 - Below the fold, `data-reveal` elements fade up as they enter view. The `wipe` variant is for
   images. The "→" in each "When things go wrong" line lands

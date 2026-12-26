@@ -96,7 +96,7 @@ Unverified, and left as they were:
 
 ## Type and fonts
 
-Instrument Sans and IBM Plex Mono are kept. Both are self-hosted with system fallbacks. Only declared
+Instrument Sans was replaced by Schibsted Grotesk on 26 December (docs/DESIGN.md). IBM Plex Mono is kept. Both are self-hosted with system fallbacks. Only declared
 weights are used now. Page titles are 32px on every inner page. Rendering was checked in Chrome only.
 
 ## Responsive, accessibility and performance
@@ -120,7 +120,7 @@ commits, `git blame` on main branches, and merged pull requests.
 | Entry | Relationship | What the evidence shows | Change |
 |---|---|---|---|
 | Rixl | Current | Wrote the chunk planner, splitter, encoder and assembler, and the queue queries behind them, all merged in December 2026. The wider pipeline is shared with a teammate | Present tense, video work listed first |
-| Paymax | Part-time | Largest author in the first codebase, out of 23 author emails. All commits in transport and project management, nearly all in delivery, medical and elections. Returned in September 2026 | Marked part-time, return added |
+| Paymax | Part-time | Largest contributor to the first codebase: 542 of its non-merge commits, against 227 for the next person. Wrote all of transport, group management and medical, nearly all of delivery, elections and health insurance, and about half of voting contests. Returned in September 2026 | "One of the largest" corrected to "largest"; "project management" corrected to "group management"; return added |
 | FoldLabs | Founder | Its own brief says every project shown is a concept project | "For clients" removed |
 | Remittance ledger | Independent, private | Sole author. Holds, replay and failure cases have tests | Moved out of client work, given its own page |
 | Parcel delivery platform | Client | Sole author, ongoing | One line, no detail |
@@ -159,3 +159,25 @@ roles read "Backend engineer". The home page no longer says "available for roles
 **Search and answer engines:** each page has its own title, description, canonical address and social
 text. Structured data covers the person, FoldLabs, the work list, breadcrumbs, notes and the two
 open repositories, and says only what the page shows. Note dates are in the sitemap.
+
+## Fourth pass (26 December 2026): React, and an independent review
+
+Fixed:
+
+- Back could leave the wrong page on screen after a `#` link (new in the port, caught by the test).
+- Picking a filter on a phone could jump to the top of the page. Demo tabs and buttons changed the
+  page height. Three demo values were 2.47:1 in the light theme.
+- The Eazyfit page showed a marketing screenshot with delivery and rating figures this site can't
+  support. Removed. The babit page showed a pricing menu for a personal project; it now shows a receipt.
+- The first demo was the one whose server side was not live when it merged. Video now comes first.
+- The browser agent tile is gone at the owner's request.
+- The home page lists client systems without repeating the descriptions on /work.
+
+For the owner to decide:
+
+- The headline says "AI that knows when to stop". With the browser agent tile gone, only babit and the
+  AI review tile support it.
+- Eazyfit's "Type" says "Startup", which is not a kind of employment.
+- The career chart draws whole years, so a 14-month job fills two.
+- Several roles overlap in 2026, and two senior titles fall inside the degree years. The site doesn't
+  explain either.

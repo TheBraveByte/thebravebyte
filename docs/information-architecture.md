@@ -46,7 +46,7 @@ its admin were removed on 2026-10-03.
 - One pattern per type: `/writing/[slug]`, lowercase, hyphenated, no dates.
 - Note slugs match the filenames in the repo's `stories/` folder, so GitHub and
   the site point to the same piece by the same name.
-- Redirects (301, in nuxt.config routeRules): `/blog` → `/writing`, `/process` → `/work`,
+- Redirects (301, in next.config.ts): `/blog` → `/writing`, `/process` → `/work`,
   `/cv` → `/about`; the two articles that lived here (`/article/` and `/writing/`
   slugs) → their Hashnode posts; any other `/article/*` → `/writing`.
 - Companies live under `/work`. `/company` → `/work`, and `/company/[slug]` → `/work/[slug]`.
