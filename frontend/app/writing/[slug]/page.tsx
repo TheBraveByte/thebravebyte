@@ -10,7 +10,6 @@ import { JsonLd } from '@/components/JsonLd'
 import { NoteGlyph } from '@/components/NoteGlyph'
 import { findNote, notes } from '@/lib/notes'
 import { crumbs, pageMeta, personId, SITE } from '@/lib/seo'
-import css from './page.module.css'
 
 interface Props { params: Promise<{ slug: string }> }
 
@@ -31,24 +30,26 @@ export default async function NotePage({ params }: Props) {
   const note = await load(params)
   const next = notes[(notes.indexOf(note) + 1) % notes.length] ?? note
   return (
-    <article className="page pt-8 md:pt-12">
+    <article className="page note-page">
       <JsonLd graph={[
         crumbs([['Writing', '/writing'], [note.short, `/writing/${note.slug}`]]),
         { '@type': 'TechArticle', headline: note.title, description: note.summary, datePublished: note.date, inLanguage: 'en', url: `${SITE}/writing/${note.slug}`, image: `${SITE}/og.png`, author: { '@type': 'Person', ...personId(), name: 'Yusuf Akinleye', url: `${SITE}/` } },
       ]} />
       <div className="read-progress" aria-hidden="true" />
-      <Crumbs to="/writing" label="Writing" current={note.short} />
-      <h1 className="page-title enter mt-3 max-w-[22ch] [--i:1]">{note.title}<Dot /></h1>
-      <div className="rail mt-12">
-        <div className="enter mb-6 text-[15px] leading-relaxed text-text-muted [--i:2] md:mb-0">
-          <NoteGlyph slug={note.slug} className="mb-4 w-24" />
+      <header className="note-head">
+        <Crumbs to="/writing" label="Writing" />
+        <h1 className="page-title enter [--i:1]">{note.title}<Dot /></h1>
+      </header>
+      <div className="note-body">
+        <div className="note-side enter [--i:2]">
+          <NoteGlyph slug={note.slug} />
           <p>
           By <Link href="/about" className="quiet-link">Yusuf Akinleye</Link><br />
           <time dateTime={note.date}>{fmt(note.date)}</time><br />
           {note.context}</p>
         </div>
         {/* Trusted markdown from this repo's stories/ folder. */}
-        <div className={`${css.prose} enter [--i:3]`} dangerouslySetInnerHTML={{ __html: marked.parse(note.body, { async: false }) }} />
+        <div className="prose enter [--i:3]" dangerouslySetInnerHTML={{ __html: marked.parse(note.body, { async: false }) }} />
       </div>
       <EndNav label="More writing" back={{ to: '/writing', label: 'All writing' }} next={{ to: `/writing/${next.slug}`, label: next.short }} />
     </article>

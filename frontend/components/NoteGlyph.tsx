@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-// Each note's idea in one small drawing. Orange marks the part the note is about.
+// Each note's idea in one small drawing. The accent marks the part the note is about.
 const on = 'var(--color-accent)'
 const glyphs: Record<string, ReactNode> = {
   // One range out of ten is done again.
@@ -15,5 +15,5 @@ const glyphs: Record<string, ReactNode> = {
 
 export function NoteGlyph({ slug, className = '' }: { slug: string, className?: string }) {
   if (!glyphs[slug]) return null
-  return <svg viewBox="0 0 72 48" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`text-text-muted ${className}`} aria-hidden="true">{glyphs[slug]}</svg>
+  return <svg viewBox="0 0 72 48" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`glyph ${className}`} aria-hidden="true">{glyphs[slug]}</svg>
 }

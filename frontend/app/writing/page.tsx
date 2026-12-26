@@ -6,7 +6,6 @@ import { NoteGlyph } from '@/components/NoteGlyph'
 import { HASHNODE_BLOG, parseFeed, type Article } from '@/lib/hashnode'
 import { notes } from '@/lib/notes'
 import { pageMeta, personId, SITE } from '@/lib/seo'
-import css from './page.module.css'
 
 // Regenerated hourly, so a new Hashnode post shows up here without a redeploy.
 export const revalidate = 3600
@@ -34,7 +33,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numer
 export default async function WritingPage() {
   const articles = await loadArticles()
   return (
-    <div className="page pt-12 md:pt-16">
+    <div className="page writing">
       <JsonLd graph={[{
         '@type': 'CollectionPage',
         url: `${SITE}/writing`,
@@ -42,36 +41,38 @@ export default async function WritingPage() {
         about: personId(),
         mainEntity: { '@type': 'ItemList', itemListElement: notes.map((n, i) => ({ '@type': 'ListItem', position: i + 1, name: n.title, url: `${SITE}/writing/${n.slug}` })) },
       }]} />
-      <h1 className="page-title enter">Writing<Dot /></h1>
-      <p className="lead enter mt-4 [--i:1]">
-        Notes are short write-ups of one engineering decision. Articles are longer pieces on Go
-        and backend systems, published on Hashnode.
-      </p>
+      <header className="page-head">
+        <h1 className="page-title enter">Writing<Dot /></h1>
+        <p className="intro enter [--i:1]">
+          Notes are short write-ups of one engineering decision. Articles are longer pieces on Go
+          and backend systems, published on Hashnode.
+        </p>
+      </header>
 
-      <section className="rail mt-12" aria-labelledby="w-notes">
-        <h2 id="w-notes" className="section-title" data-reveal>Notes</h2>
-        <ul className="rows">
+      <section className="sec" aria-labelledby="w-notes">
+        <h2 id="w-notes" className="sec-title" data-reveal>Notes</h2>
+        <ul className="entries entries-notes">
           {notes.map(n => (
-            <li key={n.slug} data-reveal><Link href={`/writing/${n.slug}`} className={`${css.entry} ${css.note}`}><NoteGlyph slug={n.slug} /><span><b>{n.title}</b>{n.lesson}</span></Link></li>
+            <li key={n.slug} data-reveal><Link href={`/writing/${n.slug}`} className="entry"><NoteGlyph slug={n.slug} /><b>{n.title}</b><span className="entry-text">{n.lesson}</span></Link></li>
           ))}
         </ul>
       </section>
 
-      <section className="rail mt-12" aria-labelledby="w-articles">
-        <h2 id="w-articles" className="section-title" data-reveal>Articles</h2>
+      <section className="sec" aria-labelledby="w-articles">
+        <h2 id="w-articles" className="sec-title" data-reveal>Articles</h2>
         {articles.length > 0 ? (
-          <ul className="rows">
+          <ul className="entries">
             {articles.map(a => (
               <li key={a.href} data-reveal>
-                <a href={a.href} target="_blank" rel="noopener" className={css.entry}>
+                <a href={a.href} target="_blank" rel="noopener" className="entry">
                   <b>{a.title} <ArrowUpRight className="arrow-ur inline h-4 w-4" aria-hidden="true" /></b>
-                  <time className="mt-1 block font-mono text-[13px] text-text-muted" dateTime={a.date}>{fmt(a.date)}</time>
+                  <time className="label" dateTime={a.date}>{fmt(a.date)}</time>
                 </a>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="text-text-secondary">
+          <p className="sec-body">
             The article list couldn’t be loaded just now. Everything is on{' '}
             <a href={HASHNODE_BLOG} target="_blank" rel="noopener" className="quiet-link">Hashnode</a>.
           </p>
