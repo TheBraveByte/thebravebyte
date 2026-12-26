@@ -1,11 +1,30 @@
 .total { font-size: 15px; color: var(--color-text-secondary); }
-.total span { display: block; font-size: 3.5rem; font-weight: 500; line-height: 1; letter-spacing: -0.04em; color: var(--color-text); }
-.track, .marks { display: flex; gap: 4px; }
-.track > *, .marks > * { flex: 70; }
-.track > :last-child, .marks > :last-child { flex: 30; }
-.track { margin-top: 1rem; }
-.track i { position: relative; height: 14px; overflow: hidden; border-radius: 4px; background: color-mix(in srgb, var(--tile) 16%, transparent); }
-.track i::after { content: ''; position: absolute; inset: 0; background: var(--tile); transform: scaleX(0); transform-origin: 0 50%; transition: transform 600ms var(--ease-out); }
-.track i[data-on='true']::after { transform: none; }
-.marks { margin-top: 0.4rem; font-family: var(--font-mono); font-size: 13px; line-height: 1.35; color: var(--color-text-muted); }
-@media (prefers-reduced-motion: reduce) { .track i::after { transition: none; } }
+.total span { display: block; font-size: 2.5rem; font-weight: 500; line-height: 1; letter-spacing: -0.04em; color: var(--color-text); }
+
+/* The same line, ball and ring as the home page's demos. The track's width is the unit (cqw), so
+   everything moves with transform alone. */
+.track { --ball: 20px; --run: calc(100cqw - var(--ball)); container-type: inline-size; position: relative; height: 20px; margin-top: 1rem; border-radius: 10px; background: color-mix(in srgb, var(--color-text-muted) 25%, var(--color-surface)); }
+.fill { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.fill i { position: absolute; inset: 0; border-radius: inherit; background: var(--color-text); transform: translateX(calc((var(--paid) - 1) * var(--run))); transition: transform 700ms var(--ease-out); }
+.ball, .again { position: absolute; top: 0; left: 0; width: var(--ball); height: var(--ball); border-radius: 50%; }
+.ball { background: var(--color-accent); box-shadow: 0 0 0 2px var(--color-surface); transform: translateX(calc(var(--paid) * var(--run))); transition: transform 700ms var(--ease-out); }
+/* The repeated event: it follows the second payout and stops short of it. */
+.again { border: 3px solid var(--color-accent); background: var(--color-surface); transform: translateX(calc(var(--run) - var(--ball) * 1.4)); }
+
+.marks { display: flex; flex-wrap: wrap; column-gap: 1ch; margin-top: 0.5rem; font-family: var(--font-mono); font-size: 13px; line-height: 1.35; text-align: right; color: var(--color-text-secondary); }
+.marks > :first-child { min-width: 70%; }
+.marks > :last-child { flex: 1 0 auto; }
+@media (prefers-reduced-motion: no-preference) { .again { animation: follow 900ms var(--ease-out); } }
+@media (prefers-reduced-motion: reduce) { .fill i, .ball { transition: none; } }
+@keyframes follow {
+  from { background: var(--color-accent); transform: translateX(calc(0.7 * var(--run))); }
+  70% { background: var(--color-accent); }
+}
+/* A forced palette drops backgrounds, and the drawing is made of them. */
+@media (forced-colors: active) {
+  .track { border: 1px solid CanvasText; box-sizing: content-box; }
+  .fill i, .ball, .again { forced-color-adjust: none; }
+  .fill i { background: CanvasText; }
+  .ball { background: Highlight; box-shadow: 0 0 0 2px Canvas; }
+  .again { border-color: Highlight; background: Canvas; }
+}

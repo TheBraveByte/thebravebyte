@@ -1,51 +1,42 @@
 import css from './PipelineDiagram.module.css'
 
 // Drawn from the architecture in TheBraveByte/bloom-parser's README, not invented.
-const nodes = [
-  { label: 'request', x: 200, y: 26, w: 110 },
-  { label: 'validate · detect', x: 200, y: 96, w: 164 },
-  { label: 'image', x: 50, y: 176, w: 88 },
-  { label: 'pdf', x: 150, y: 176, w: 88 },
-  { label: 'xlsx', x: 250, y: 176, w: 88 },
-  { label: 'text', x: 350, y: 176, w: 88 },
-  { label: 'Document', x: 200, y: 256, w: 130, core: true },
-  { label: 'CSV / XLSX', x: 110, y: 336, w: 130 },
-  { label: 'Power BI', x: 290, y: 336, w: 130 },
+const stops = [
+  { label: 'request', x: 150, y: 14 },
+  { label: 'validate · detect', x: 150, y: 58 },
+  { label: 'image', x: 24, y: 128 },
+  { label: 'pdf', x: 108, y: 128 },
+  { label: 'xlsx', x: 178, y: 128 },
+  { label: 'text', x: 252, y: 128 },
+  { label: 'OCR', x: 24, y: 172, optional: true },
+  { label: 'CSV / XLSX', x: 82, y: 328 },
+  { label: 'Power BI', x: 218, y: 328 },
 ]
 
 export function PipelineDiagram({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 400 362" role="img" aria-labelledby="pd-title pd-desc" className={`h-full w-full ${className}`}>
+    <svg viewBox="0 0 304 340" role="img" aria-labelledby="pd-title pd-desc" className={`${css.diagram} block h-auto w-full ${className}`}>
       <title id="pd-title">bloom-parser pipeline</title>
       <desc id="pd-desc">
         A request is validated and its format detected, then routed to one adapter per format:
         image (with an optional OCR engine), PDF, spreadsheet or text. Every adapter produces the
         same Document, which can be exported to CSV or XLSX, or published to Power BI.
       </desc>
-      <g fill="none" stroke="color-mix(in srgb, var(--color-text-muted) 55%, transparent)" strokeWidth="1.5">
-        <path d="M200 48 V74 M200 118 V136 M50 136 H350 M50 136 V154 M150 136 V154 M250 136 V154 M350 136 V154" />
-        <path d="M50 198 V216 M150 198 V216 M250 198 V216 M350 198 V216 M50 216 H350 M200 216 V234" />
-        <path d="M200 278 V296 M110 296 H290 M110 296 V314 M290 296 V314" />
-        <path d="M16 198 V228" strokeDasharray="3 4" />
+      <g fill="none" stroke="color-mix(in srgb, var(--color-text-muted) 60%, transparent)" strokeWidth="2">
+        <path d="M150 14V92M32 92H244a8 8 0 0 1 8 8V208a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V100a8 8 0 0 1 8-8" />
+        <path d="M108 92V216M178 92V216M150 216V290M82 328V298a8 8 0 0 1 8-8H210a8 8 0 0 1 8 8V328" />
       </g>
-      {/* A short dash travelling the main spine. */}
-      <path className={css.flow} d="M200 48 V74 M200 118 V136 H150 V154 M150 198 V216 H200 V234 M200 278 V296 H290 V314" fill="none" stroke="var(--color-accent)" strokeWidth="2" strokeLinecap="round" />
-      <g fontFamily="var(--font-mono)" fontSize="14" textAnchor="middle">
-        {nodes.map(n => (
-          <g key={n.label}>
-            <rect
-              x={n.x - n.w / 2} y={n.y - 22} width={n.w} height="44" rx="10"
-              fill={n.core ? 'color-mix(in srgb, var(--color-accent) 12%, var(--color-bg))' : 'var(--color-bg)'}
-              stroke={n.core ? 'color-mix(in srgb, var(--color-accent) 60%, transparent)' : 'color-mix(in srgb, var(--color-text-muted) 45%, transparent)'}
-            />
-            <text x={n.x} y={n.y + 4.5} fill="var(--color-text)">{n.label}</text>
+      {/* A signal travels one file's way through. */}
+      <path className={css.flow} pathLength="100" d="M150 14V92H108V216H150V290H210a8 8 0 0 1 8 8V328" fill="none" stroke="var(--color-accent)" strokeWidth="2" strokeLinecap="round" />
+      <g fontFamily="var(--font-mono)" fontSize="13.5" fill="var(--color-text)">
+        {stops.map(({ label, x, y, optional }) => (
+          <g key={label}>
+            <circle cx={x} cy={y} r="5" fill="var(--color-surface)" stroke="var(--color-text-muted)" strokeWidth="2" strokeDasharray={optional ? '3 2.2' : undefined} />
+            <text x={x + 13} y={y + 4.5}>{label}</text>
           </g>
         ))}
-        <g textAnchor="start" fontSize="12" fill="var(--color-text-secondary)">
-          <text x="2" y="243">OCR engine</text>
-          <text x="2" y="258">behind an</text>
-          <text x="2" y="273">interface</text>
-        </g>
+        <circle cx="150" cy="253" r="7" fill="var(--color-accent)" />
+        <text x="165" y="257.5" fontWeight="500">Document</text>
       </g>
     </svg>
   )

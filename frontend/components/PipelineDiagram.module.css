@@ -1,6 +1,8 @@
-.flow { stroke-dasharray: 10 200; stroke-dashoffset: 10; }
+.flow { stroke-dasharray: 5 100; stroke-dashoffset: 5.5; }
 @media (prefers-reduced-motion: no-preference) {
   /* Three passes once it is on screen, then still. */
-  [data-in] .flow { animation: flow 2.4s linear 3; }
+  [data-in] .flow { animation: flow 1.6s linear 3; }
 }
-@keyframes flow { to { stroke-dashoffset: -80; } }
+/* An SVG keeps its own colours in a forced palette, so it keeps its own background too. */
+@media (forced-colors: active) { .diagram { background: var(--color-bg); } }
+@keyframes flow { to { stroke-dashoffset: -100; } }
