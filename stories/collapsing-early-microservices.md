@@ -1,4 +1,4 @@
-# Folding a service back in: moving delivery into the main process
+# Moving delivery into the main application
 
 *Paymax, team project, February 2025. Go, Gin, MongoDB, Redis.*
 
@@ -11,7 +11,7 @@ run and coordinate than the traffic needed.
 ## Context
 
 One platform covering delivery, transport, voting, elections, group management
-and health insurance, worked on by about 20 engineers. The team chose to
+and health insurance, worked on by a team. The team chose to
 consolidate, and I carried out the move early in my time on the codebase.
 
 ## Decision

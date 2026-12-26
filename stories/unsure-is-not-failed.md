@@ -1,10 +1,10 @@
-# “Unsure” is not “failed”: handling unknown payout responses
+# Handling unknown payout responses
 
 *Remittance ledger, independent private project, September 2026. Go, PostgreSQL.*
 
 ## Problem
 
-A payout to a mobile-money wallet is sent to a vendor, and the vendor answers later.
+A payout to a mobile-money wallet is sent to a provider, and the provider answers later.
 Sometimes the system does not recognize the answer. The first version of the code
 treated anything unrecognized as a permanent decline.
 
@@ -12,7 +12,7 @@ treated anything unrecognized as a permanent decline.
 
 The system is built to send money across borders, over bank and mobile-money rails. It
 has not launched, and I am its only engineer. A payout is the last step and it can’t be
-undone: once the vendor has paid a wallet, the money is gone.
+undone: once the provider has paid a wallet, the money is gone.
 
 ## Decision
 
@@ -24,13 +24,13 @@ into `declined`. An unsure payout is never resent until its real state is known.
 Mapping unknowns to “declined” is simple and keeps the state machine small, but it
 invites a retry or a reroute to another rail. If the first send actually
 succeeded, the recipient is paid twice. Mapping unknowns to “succeeded” is worse:
-the sender is charged and nobody is paid. A third state costs more code and an
-operations queue for payouts that stay unsure, but it avoids both mistakes.
+the sender is charged and nobody is paid. A third state costs more code, and someone
+has to look at any payout that stays unsure, but it avoids both mistakes.
 
 ## Implementation
 
-- Unrecognized vendor responses become `unsure`, not a permanent decline.
-- Before any resend, the system polls the vendor for the payout’s status. A payout
+- Unrecognized provider responses become `unsure`, not a permanent decline.
+- Before any resend, the system polls the provider for the payout’s status. A payout
   that might still be live is never rerouted to another rail.
 - The payout provider interface gained a way to confirm state before a retry, so
   every rail has to answer “did this already happen?” before sending again.

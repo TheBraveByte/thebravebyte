@@ -1,4 +1,4 @@
-# One range, one retry: splitting Rixl’s video encoding across workers
+# Splitting Rixl’s video encoding across workers
 
 *Rixl, video platform, December 2026. Go, PostgreSQL, gRPC, FFmpeg.*
 
@@ -29,8 +29,7 @@ be queried and repaired. Splitting also adds a join step that can fail on its ow
 
 ## Implementation
 
-- Ranges are cut on the same boundaries the streaming format uses, so the joined
-  video has the same segments as one encoded in a single pass.
+- Ranges are cut on the same boundaries the streaming format uses.
 - A worker claims a range with `FOR UPDATE SKIP LOCKED`, so two workers never take
   the same one.
 - A failed range retries after a growing delay. After a fixed number of tries, the

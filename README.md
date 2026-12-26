@@ -2,11 +2,11 @@
 
 I build backends that know what to do when things go wrong: an event arrives twice, a worker dies halfway, a payout comes back unclear.
 
-I’m a backend engineer and I mostly write Go. At [Busha](https://busha.io) I work on business verification and stocks. At [Rixl](https://developers.rixl.com/home) I work on video encoding, billing and authentication. I founded [FoldLabs](https://foldlabs.pro), my own studio, and I’m learning [Rust](https://rust-lang.org/learn/).
+I’m a backend engineer and I mostly write Go. At [Busha](https://busha.io) I work on business verification and staff tools. At [Rixl](https://rixl.com) I work on video encoding, billing and authentication. I founded [FoldLabs](https://foldlabs.pro), my own studio, and I’m learning [Rust](https://rust-lang.org/learn/).
 
 Most of that code is private. These two are public:
 
-- [babit](https://github.com/TheBraveByte/babit) records what an AI agent did and the signed permission that allowed it. Anyone can check a receipt offline.
+- [babit](https://github.com/TheBraveByte/babit) records what an AI agent did and the signed permission that allowed it. One command checks a receipt offline.
 - [bloom-parser](https://github.com/TheBraveByte/bloom-parser) turns images, PDFs and spreadsheets into one structured document, over gRPC or REST.
 
 <picture>
