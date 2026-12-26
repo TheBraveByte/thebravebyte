@@ -1,8 +1,8 @@
 /* Notes are plain prose and lists (stories/*.md). */
-.prose { font-size: 18px; line-height: 1.7; color: var(--color-text-secondary); overflow-wrap: break-word; }
+.prose { max-width: 46rem; font-size: 17px; line-height: 1.65; color: var(--color-text-secondary); overflow-wrap: break-word; }
 .prose p { margin-bottom: 1.2em; line-height: inherit; }
 /* The same size as section titles on the other pages. */
-.prose h2 { margin: 2em 0 0.4em; font-size: 1.25rem; line-height: 1.35; }
+.prose h2 { margin: 2em 0 0.4em; font-size: 1.1875rem; line-height: 1.3; letter-spacing: -0.015em; }
 .prose h2:first-child { margin-top: 0; }
 .prose ul, .prose ol { margin-bottom: 1.2em; padding-left: 1.3em; }
 .prose ul { list-style: disc; }

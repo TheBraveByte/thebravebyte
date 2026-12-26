@@ -65,7 +65,7 @@ export default async function WritingPage() {
               <li key={a.href} data-reveal>
                 <a href={a.href} target="_blank" rel="noopener" className={css.entry}>
                   <b>{a.title} <ArrowUpRight className="arrow-ur inline h-4 w-4" aria-hidden="true" /></b>
-                  <time className="mt-1 block font-mono text-[14px] text-text-muted" dateTime={a.date}>{fmt(a.date)}</time>
+                  <time className="mt-1 block font-mono text-[13px] text-text-muted" dateTime={a.date}>{fmt(a.date)}</time>
                 </a>
               </li>
             ))}

@@ -3,7 +3,7 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbP
 
 export function Crumbs({ to, label, current }: { to: string, label: string, current: string }) {
   return (
-    <Breadcrumb aria-label="Breadcrumb" className="enter font-mono text-[14px] text-text-muted">
+    <Breadcrumb aria-label="Breadcrumb" className="enter font-mono text-[13px] text-text-muted">
       <BreadcrumbList className="gap-x-2 gap-y-0 text-text-muted sm:gap-x-2 sm:gap-y-0">
         <BreadcrumbItem>
           <BreadcrumbLink render={<Link href={to} />} className="inline-flex min-h-11 items-center underline decoration-border underline-offset-[5px] hover:text-text">{label}</BreadcrumbLink>
