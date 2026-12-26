@@ -13,7 +13,6 @@ export interface WorkItem {
   slug: string
   name: string
   kind: 'company' | 'independent'
-  accent: 'busha' | 'rixl' | 'venture' | 'independent' | 'ai'
   headline: string // what I worked on, in a few words: tile text and page title
   what: string // one sentence: what it is
   myRole: string // one or two sentences: my part in it
@@ -45,7 +44,6 @@ export const work: WorkItem[] = [
     slug: 'busha',
     name: 'Busha',
     kind: 'company',
-    accent: 'busha',
     headline: 'Business verification, stocks and staff tools',
     what: 'A Nigerian exchange for digital assets, with stocks, savings and payments in the same app.',
     myRole: 'I work on the systems behind it: business verification, stocks, and the tools staff use for both.',
@@ -70,7 +68,6 @@ export const work: WorkItem[] = [
     slug: 'rixl',
     name: 'Rixl',
     kind: 'company',
-    accent: 'rixl',
     headline: 'Video encoding, billing and authentication',
     what: 'A video and media platform that other products build on.',
     myRole: 'I work across its backend, and I’m the largest contributor by commits to the core API, auth, gateway and analytics services.',
@@ -102,7 +99,6 @@ export const work: WorkItem[] = [
     slug: 'eazyfit',
     name: 'Eazyfit',
     kind: 'company',
-    accent: 'venture',
     headline: 'Escrow payouts and body measurement from photos',
     what: 'A marketplace where people in Nigeria order custom outfits from verified stylists.',
     myRole: 'I wrote most of the main API, almost all of the payment code, and the measurement engine.',
@@ -129,7 +125,6 @@ export const work: WorkItem[] = [
     slug: 'paymax',
     name: 'Paymax',
     kind: 'company',
-    accent: 'venture',
     headline: 'Delivery, transport, voting and health insurance',
     what: 'One platform for delivery, transport, voting, group management and health insurance, built by about 20 engineers.',
     myRole: 'I worked on it part-time and was its largest contributor by commits. In September and October 2026 I came back to help get its successor, a payments app, ready to launch.',
@@ -155,7 +150,6 @@ export const work: WorkItem[] = [
     slug: 'babit',
     name: 'babit',
     kind: 'independent',
-    accent: 'ai',
     headline: 'An audit trail for AI agents',
     what: 'Records what an AI agent did and the signed permission that allowed it.',
     myRole: 'I designed and built all of it. Anyone can check a receipt offline, without my server.',
@@ -183,7 +177,6 @@ export const work: WorkItem[] = [
     slug: 'bloom-parser',
     name: 'bloom-parser',
     kind: 'independent',
-    accent: 'independent',
     headline: 'One document model for 11 file formats',
     what: 'Turns images, PDFs and spreadsheets into one structured document, over gRPC or REST.',
     myRole: 'I built it and published it under the MIT license.',
@@ -209,7 +202,6 @@ export const work: WorkItem[] = [
     slug: 'remittance-ledger',
     name: 'Remittance ledger',
     kind: 'independent',
-    accent: 'independent',
     headline: 'Cross-border transfers and payouts',
     what: 'A double-entry ledger for cross-border transfers, with a payout system on top.',
     myRole: 'An independent project, and I am its only engineer. The code is private and it has not launched.',

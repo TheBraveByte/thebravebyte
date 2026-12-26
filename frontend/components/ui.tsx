@@ -1,13 +1,11 @@
 'use client'
 // Rixl UI, re-exported behind one client boundary so server pages can use it. Import components
 // from here, not from the package. Rixl's largest button is 40px high; every button on this site
-// is 44px and flat, like the Email link in the header, so use Action for anything a visitor presses.
+// is 44px and flat (app/globals.css takes the shadows off), so use Action for anything a visitor presses.
 import type { ComponentProps } from 'react'
 import { Button } from '@rixl/ui/button'
 
-export { Button } from '@rixl/ui/button'
 export { Tabs, TabsList, TabsTrigger, TabsContent } from '@rixl/ui/tabs'
-export { Card } from '@rixl/ui/card'
 export { Dialog, DialogContent, DialogTitle, DialogTrigger, DialogClose } from '@rixl/ui/dialog'
 export { Slider } from '@rixl/ui/slider'
 export { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from '@rixl/ui/breadcrumb'

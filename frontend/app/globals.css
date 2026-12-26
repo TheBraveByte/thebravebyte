@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "@rixl/ui/preset.css";
-@source "../node_modules/@rixl/ui/dist";
+/* Only the Rixl components this site uses. Add a name here when components/ui.tsx adds one. */
+@source "../node_modules/@rixl/ui/src/components/{button,tabs,dialog,slider,breadcrumb}/*.{ts,tsx}";
+@source "../node_modules/@rixl/ui/src/lib/*.ts";
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Rixl UI's tokens, with this site's typefaces. next/font sets the two variables. */
@@ -22,8 +24,8 @@
 }
 
 /* Ink on paper-white, one signal colour. The orange is an alarm colour, a nod to where
-   this started (a fire detector), and it marks only the "then": what the system does
-   when things go wrong. See docs/DESIGN.md. */
+   this started (a fire detector), and it marks what the system, or a person, does
+   about it when things go wrong. See docs/DESIGN.md. */
 :root {
   --color-bg: var(--rixl-bg);
   --color-bg-secondary: var(--rixl-surface-muted);
@@ -32,17 +34,10 @@
   --color-text: var(--rixl-fg);
   --color-text-secondary: var(--rixl-fg-muted);
   --color-text-muted: var(--rixl-fg-subtle);
-  --color-ink: var(--rixl-fg);
 
-  /* One accent per kind of work, used on tile labels and artefacts. */
-  --accent-busha: #096e59;
-  --accent-rixl: #285fbe;
-  --accent-venture: #8d4e00;
-  --accent-client: #6945c4;
-  --accent-independent: #0b6478;
-  --accent-studio: #a92e59;
-  --accent-writing: #51409c;
-  --accent-ai: #4b4b9a;
+  /* Flat controls: Rixl's buttons, tabs and sliders lose their bevel and shadow. */
+  --rixl-shadow-xs: 0 0 #0000;
+  --rixl-glass-shadow: 0 0 #0000;
 
   --color-accent: #d9480f;
   /* The accent for small text: 4.9:1 on the canvas, where --color-accent is 4.1:1. */
@@ -59,14 +54,8 @@
 }
 
 .dark {
-  --accent-busha: #7fe1c2;
-  --accent-rixl: #8bb8ff;
-  --accent-venture: #ffd18b;
-  --accent-client: #c3b2ff;
-  --accent-independent: #7fd0e6;
-  --accent-studio: #ffadc4;
-  --accent-writing: #c0b5ff;
-  --accent-ai: #b3a3ff;
+  --rixl-shadow-xs: 0 0 #0000;
+  --rixl-glass-shadow: 0 0 #0000;
 
   --color-accent: #ff8a4c;
   --color-accent-text: #ff8a4c;
@@ -75,7 +64,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem; /* clears the sticky filter bar */
+    scroll-padding-top: 2rem;
   }
   body {
     font-family: var(--font-sans);
@@ -100,15 +89,12 @@
   button:active { opacity: 0.7; }
   a { color: inherit; }
   ::selection {
-    background: var(--color-ink);
+    background: var(--color-text);
     color: var(--color-bg);
   }
 }
 
 @layer utilities {
-  .hide-scrollbar::-webkit-scrollbar { display: none; }
-  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
@@ -153,40 +139,29 @@
   }
   .act { color: var(--color-text); text-decoration-color: var(--color-text-muted); }
   .act:hover { color: var(--color-accent-text); text-decoration-color: currentColor; }
-  /* One button shape, solid or outlined, full tap height. */
-  .pill, .pill-line { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; border: 1px solid transparent; border-radius: 999px; font-size: 15px; transition: transform 120ms var(--ease-out); }
-  .pill { background: var(--color-text); color: var(--color-bg); font-weight: 600; }
-  .pill-line { background: var(--color-surface); border-color: color-mix(in srgb, var(--color-text-muted) 60%, var(--color-border)); }
-  .pill:active, .pill-line:active { transform: scale(0.97); }
   /* Lists on inner pages: one line between rows, none above the first. */
   .rows > li { padding: 0.8rem 0; border-top: 1px solid var(--color-border); line-height: 1.5; color: var(--color-text-secondary); }
   .rows > li:first-child { padding-top: 0; border-top: 0; }
   .rows b { display: block; font-weight: 600; color: var(--color-text); }
-  .status { font-family: var(--font-mono); font-size: 14px; color: var(--color-accent-text); }
   /* A screenshot with a dark twin: each shows only in its own theme. */
   .shot-dark, .dark .shot-light { display: none; }
   .dark .shot-dark { display: inline; }
-  /* The enlarged screenshot: a native dialog, closed by Esc, the button or a click anywhere.
-     Narrow screens scroll it sideways rather than shrink it back down. */
-  .zoom { margin: auto; padding: 0; border: 0; background: transparent; width: min(96vw, 1440px); max-width: none; max-height: 94dvh; overflow: visible; cursor: zoom-out; }
-  .zoom::backdrop { background: rgb(0 0 0 / 0.72); }
+  /* The enlarged screenshot. Narrow screens scroll it sideways rather than shrink it back down. */
   .zoom-frame { overflow: auto; max-height: calc(94dvh - 3rem); border-radius: var(--radius-inner); box-shadow: 0 0 0 1px var(--color-border); background: var(--color-bg-secondary); }
   .zoom-frame img { min-width: 900px; height: auto; }
   .zoom-close { display: block; margin: 0 0 0.5rem auto; min-height: 44px; padding: 0 1rem; border-radius: 999px; color: #fff; background: rgb(0 0 0 / 0.5); cursor: pointer; }
-  .media { overflow: hidden; border-radius: var(--radius-panel); background: var(--color-bg-secondary); box-shadow: 0 0 0 1px var(--color-border); }
 }
 
 /* ─── Motion ─────────────────────────────────────────────────────────────────
    One curve (--ease-out), short durations, transform and opacity only.
    - .enter: plays once on load (hero), staggered by --i.
    - .rise-words: headline words lift out of a mask.
-   - [data-reveal]: hidden until scrolled into view (plugins/reveal.client.ts adds
+   - [data-reveal]: hidden until scrolled into view (components/Reveal.tsx adds
      [data-in]). Hidden only when html has .js-reveal, which an inline head script
      sets, so without JS or with reduced motion everything is simply visible.
    - Scroll progress on notes uses a scroll-driven animation where supported. */
 @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
 @keyframes word-rise { from { transform: translateY(105%); } }
-
 
 .enter { animation: enter 500ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 45ms); }
 
@@ -200,14 +175,6 @@
   transition-delay: calc(var(--i, 0) * 70ms);
 }
 .js-reveal [data-reveal][data-in] { opacity: 1; transform: none; }
-
-/* Images wipe open from the bottom edge instead of fading. The clip sits on the child:
-   an element clipped to nothing never counts as visible to IntersectionObserver. */
-.js-reveal [data-reveal="wipe"] { opacity: 1; transform: none; }
-.js-reveal [data-reveal="wipe"] > * { clip-path: inset(100% 0 0 0); transition: clip-path 1100ms var(--ease-out); }
-.js-reveal [data-reveal="wipe"][data-in] > * { clip-path: inset(0 0 0 0); }
-.js-reveal [data-reveal="wipe"] img { transform: scale(1.06); transition: transform 1400ms var(--ease-out); }
-.js-reveal [data-reveal="wipe"][data-in] img { transform: none; }
 
 /* The logo's dot as a title's full stop: it rolls in under the last word and stops. */
 :is(h1, h2):has(> .dot, > * > .dot) { isolation: isolate; }
@@ -249,9 +216,17 @@ h1 .dot { animation: roll 900ms 300ms cubic-bezier(0.3, 0, 0.2, 1) both; }
 .js-reveal [data-reveal][data-in] .when-arrow { opacity: 1; transform: none; }
 
 /* After the first page of a visit: no replayed entrances, and content already on screen
-   appears without a transition (plugins/reveal.client.ts). */
+   appears without a transition (components/Reveal.tsx). */
 .is-nav .enter, .is-nav .rise-words .w > span { animation: none; }
-.js-reveal [data-reveal][data-instant], .js-reveal [data-reveal][data-instant] > *, .js-reveal [data-reveal][data-instant] img, .js-reveal [data-reveal][data-instant] .when-arrow { transition: none; }
+.js-reveal [data-reveal][data-instant], .js-reveal [data-reveal][data-instant] .when-arrow { transition: none; }
+
+/* Tabs and sliders in plain colours, without Rixl's glass. */
+[data-slot='tabs-indicator'] { background: var(--rixl-surface-raised); }
+[data-slot='slider-track'] { background: var(--rixl-border-strong); }
+:is([data-slot='tabs-indicator'], [data-slot='slider-track'], [data-slot='slider-thumb'])::after { content: none; }
+
+/* Forced colours drop backgrounds, and these dots and lines are nothing else. */
+.dot { forced-color-adjust: none; }
 
 /* ─── Print ──────────────────────────────────────────────────────────────────
    Everything shows, at rest and in light colours (the boot script in the layout takes the dark
