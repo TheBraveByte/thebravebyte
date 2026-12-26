@@ -20,7 +20,7 @@ export function pageMeta({ title: name, description, path, type = 'website', pub
   const named = `${name} | Yusuf Akinleye`
   const title = name.includes('Yusuf Akinleye') || named.length > 70 ? name : named
   const url = SITE + path
-  const images = [{ url: `${SITE}/og.png`, width: 1200, height: 630, alt: 'I build backends that know what to do when things go wrong. Yusuf Akinleye, backend engineer.' }]
+  const images = [{ url: `${SITE}/og.png`, width: 1200, height: 630, alt: 'I build backends that know what to do when things go wrong. Yusuf Akinleye, backend engineer. Beside it, a drawing of 4 workers encoding a video: 1 crashes and another takes over its piece.' }]
   const shared = { title, description, url, siteName: 'Yusuf Akinleye', images }
   return {
     title,
