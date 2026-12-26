@@ -33,7 +33,7 @@ one thing to deploy, in-process calls, and less infrastructure to run.
 
 ## Result
 
-Delivery, and the domains I went on to own, ran in one process instead of
+Delivery, and the domains I went on to work on, ran in one process instead of
 alongside a cluster of supporting systems.
 
 ## What I learned
