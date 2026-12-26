@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { roles } from '@/data/career'
-import { FOLDLABS, profiles, summary } from '@/data/site'
+import { FOLDLABS, profiles, SITE, summary } from '@/data/site'
 
-export const SITE = 'https://yusuf.foldlabs.pro'
+export { SITE }
 
 export type GraphNode = Record<string, unknown>
 
@@ -20,7 +20,7 @@ export function pageMeta({ title: name, description, path, type = 'website', pub
   const named = `${name} | Yusuf Akinleye`
   const title = name.includes('Yusuf Akinleye') || named.length > 70 ? name : named
   const url = SITE + path
-  const images = [{ url: `${SITE}/og.png`, width: 1200, height: 630, alt: 'Yusuf Akinleye, backend engineer' }]
+  const images = [{ url: `${SITE}/og.png`, width: 1200, height: 630, alt: 'I build backends that know what to do when things go wrong. Yusuf Akinleye, backend engineer.' }]
   const shared = { title, description, url, siteName: 'Yusuf Akinleye', images }
   return {
     title,
