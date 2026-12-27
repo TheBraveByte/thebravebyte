@@ -79,10 +79,9 @@ export const roles: Role[] = [
   {
     org: 'SQE.io', what: 'A small security company in the United States', title: 'Python developer', terms: 'part-time',
     from: 2023, to: 2024, spans: [['2023-09', '2024-12']],
-    work: 'Research prototypes in Python',
+    work: 'Neural network experiments, blockchain data',
     did: [
-      'I built a code made of dots around a QR code, and a first reader that finds the dots in a photo and turns it upright.',
-      'I also wrote a module that reads transactions from 2 blockchain test networks. The small neural networks I trained stayed experiments.',
+      'I trained small experimental PyTorch networks to compare signals and turn text into vectors, and wrote most of a module that reads blockchain test networks.',
     ],
   },
   {

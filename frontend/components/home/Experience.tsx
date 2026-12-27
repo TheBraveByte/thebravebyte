@@ -1,7 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import Link from 'next/link'
 import { ArrowRight, ChevronDown } from 'lucide-react'
-import { DotCode } from '@/components/figures/DotCode'
 import { Flow } from '@/components/figures/Flow'
 import { Split } from '@/components/figures/Split'
 import { OutLink } from '@/components/OutLink'
@@ -21,13 +20,12 @@ const bars = (r: Role) => r.spans
   : [{ at: r.from - first, to: r.to && r.to - first + 1 }]
 
 // One drawing for a role where it explains more than the sentences do, and the kind that fits the work: a
-// recovery, a payment cut in two, a path, an experiment. A tutorial has its drawing further down.
+// recovery, a payment cut in two, a path. A tutorial has its drawing further down.
 const drawings: Record<string, ReactNode> = {
   'Busha': <Track path={['notice saved', 'send email', 'delivered']} way="try again" end="retry" name="a notice whose email fails" />,
   'Rixl': <Track path={['cut', 'encode', 'join']} way="another worker" end="round" name="a worker that crashes" />,
   'Eazyfit': <Split />,
   'Paymax': <Track path={['hold the money', 'save the transfer', 'done']} way="the next try finishes it" end="retry" name="a transfer that stops halfway" />,
-  'SQE.io': <DotCode />,
   '1go Technologies': <Flow steps={[
     { step: 'The rider pays on Paystack’s page' },
     { step: 'Paystack calls the API' },
