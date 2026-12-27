@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
 }
 export const viewport: Viewport = {
-  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ffffff' }, { media: '(prefers-color-scheme: dark)', color: '#0b0d12' }],
+  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ffffff' }, { media: '(prefers-color-scheme: dark)', color: '#141311' }],
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

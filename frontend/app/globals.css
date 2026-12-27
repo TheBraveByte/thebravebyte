@@ -26,8 +26,8 @@
 /* The opening screen and the switch in the header, then one stylesheet for each mode, scoped to
    html[data-design] (data/designs.ts). */
 @import "./styles/switcher.css";
-@import "./designs/mono.css";
-@import "./designs/minimal.css";
-@import "./designs/product.css";
+/* @import "./designs/mono.css"; */
+/* @import "./designs/minimal.css"; */
+/* @import "./designs/product.css"; */
 @import "./designs/editorial.css";
 @import "./styles/print.css";

@@ -33,8 +33,8 @@ export default function Home() {
       <JsonLd graph={graph} />
       <section className="hero" aria-labelledby="hero">
         <div className="hero-who enter">
-          {/* 304px in Editorial, and 48px in the others. */}
-          <div className="hero-photo"><Media name="yusuf-sq" alt="" width={800} height={800} widths={[240, 480]} sizes="(min-width: 900px) 304px, 120px" eager /></div>
+          {/* 288px in Editorial, and 84px or less on a phone and in the others. */}
+          <div className="hero-photo"><Media name="yusuf-sq" alt="" width={800} height={800} widths={[240, 480, 800]} sizes="(min-width: 900px) 288px, 84px" eager /></div>
           <p><b>Backend engineer</b> <span>Mostly Go · Nigeria, UTC+1</span></p>
         </div>
         {/* Broken by phrase, so no width leaves a word alone. .br-3 makes three lines and .br-2 makes two, and
