@@ -5,12 +5,12 @@
 /* The line to the next stop, and the stop itself. The last one is where it was going. */
 .flow li:not(:last-child)::before { content: ''; position: absolute; top: 9px; bottom: -9px; left: 6px; border-left: var(--fig-w) solid var(--fig-line); }
 .flow li::after { content: ''; position: absolute; top: 3px; left: 0; width: 13px; height: 13px; border: max(1.5px, var(--fig-w)) solid var(--color-text-muted); border-radius: var(--ball-round); background: var(--panel-bg); }
-.flow li:last-child::after { border-color: var(--color-text); background: var(--color-text); }
+.flow li:last-child::after { border-color: var(--fig-end, var(--color-text)); background: var(--fig-end, var(--color-text)); }
 .who { display: block; font-family: var(--face-label); font-size: var(--fs-draw); color: var(--color-text-secondary); }
 .step { display: block; font-weight: 500; text-wrap: balance; }
 /* What happens instead, and when. */
 .exit { display: block; margin-top: 0.3rem; font-size: var(--fs-draw); line-height: 1.5; color: var(--color-text-secondary); text-wrap: pretty; }
-.exit b { font-weight: 500; white-space: nowrap; color: var(--fail-ink); padding: var(--fail-pad); background: var(--fail-ground); }
+.exit b { font-weight: 500; white-space: nowrap; color: var(--exit-ink, var(--fail-ink)); padding: var(--fail-pad); background: var(--fail-ground); }
 @container (width >= 46rem) {
   .flow { grid-template-rows: auto auto auto; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 1.25rem; }
   .flow li { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; padding: 2rem 0 0; }

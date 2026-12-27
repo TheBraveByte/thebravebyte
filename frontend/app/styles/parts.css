@@ -74,7 +74,7 @@
 
   /* A drawing or a demo, and its caption. */
   .fig { min-width: 0; }
-  .fig-body { min-width: 0; padding: var(--panel-pad); border: var(--panel-line); border-radius: var(--radius-panel); background: var(--panel-bg); box-shadow: var(--panel-shadow); }
+  .fig-body { min-width: 0; padding: var(--panel-pad); border: var(--panel-line); border-radius: var(--radius-panel); background: var(--panel-bg); }
   .fig-cap { margin-top: 0.65rem; font-size: var(--fs-draw); line-height: 1.45; color: var(--color-text-secondary); text-wrap: pretty; }
 
   /* Role, type and dates. The names show only where a design draws them as a table. */
@@ -161,7 +161,7 @@
 
   /* ── Work index ── */
   .companies { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  .company { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; padding: var(--panel-pad); border: var(--panel-line); border-radius: var(--radius-panel); background: var(--panel-bg); box-shadow: var(--panel-shadow); }
+  .company { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; padding: var(--panel-pad); border: var(--panel-line); border-radius: var(--radius-panel); background: var(--panel-bg); }
   .company-name { padding-right: 2rem; font-size: var(--fs-name); line-height: 1.15; }
   .company-meta { margin-top: 0.35rem; }
   .company-headline { margin-top: 0.9rem; font-size: var(--fs-item); font-weight: var(--fw-strong); line-height: 1.35; text-wrap: balance; }

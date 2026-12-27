@@ -3,18 +3,18 @@
    printing. Paper is white, and a card on it is a thin line. Controls go: they do nothing on paper. */
 @page { margin: 15mm 14mm; }
 @media print {
-  html[data-design] { --p-bg: #ffffff; --panel-shadow: none; --lift: none; --panel-line: 1px solid var(--color-border); --card-edge: 1px solid var(--color-border); }
+  html[data-design] { --p-bg: #ffffff; --panel-line: 1px solid var(--color-border); --card-edge: 1px solid var(--color-border); }
   *, ::before, ::after { animation: none !important; transition: none !important; }
   html { font-size: 13.5px; }
   body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   [data-design] .shell { display: flex; }
   [data-design] .page { max-width: none; padding-inline: 0 1px; }
   .js-reveal [data-reveal], .js-reveal [data-reveal] .when-arrow { opacity: 1; transform: none; }
-  .bar::before, .bar :is(.site-nav, .theme, .email-slot), .foot, .read-progress, .btn, .hero-actions, .route-links, [data-slot='tabs-list-wrapper'], [data-slot^='slider'] { display: none !important; }
+  .bar::before, .bar :is(.site-nav, .theme, .email-slot), .foot, .read-progress, .btn, .hero-actions, .route-links, .project-end, .end-nav, [data-slot='tabs-list-wrapper'], [data-slot^='slider'] { display: none !important; }
   html[data-design] :is(.bar, .bar-in) { position: static; max-width: none; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
   html[data-design] :is(.lead-figure, .contrib-figure) .fig-body { border: 0; }
   h1, h2, h3 { break-after: avoid; }
-  li, article:not(.page), picture, .fig, [data-slot='tabs'] { break-inside: avoid; }
+  li, article:not(.page), picture, .fig, .demos-panel, [data-slot='tabs'] { break-inside: avoid; }
   p, li { orphans: 3; widows: 3; }
 
   /* About is a one-page CV: contact line, roles and degree, with no cards. */

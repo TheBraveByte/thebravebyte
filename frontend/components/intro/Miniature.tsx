@@ -15,7 +15,7 @@ const rows: [string, [number, 'again' | 'lost' | ''][]][] = [
 const at = (n: number) => ({ '--at': n }) as object
 
 export function Miniature({ design }: { design: Design }) {
-  // Mono's one black panel, and Product's colour for each project, hang on these.
+  // Mono's one black panel, and Product's colour for each company, hang on these.
   const panel = design === 'mono' ? 'opposite' : ''
   const project = (slug: string) => design === 'product' ? slug : undefined
   return (

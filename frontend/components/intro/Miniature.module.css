@@ -77,20 +77,20 @@
   & .item > i { font-size: 1.12em; line-height: 1.32; }
 }
 
-/* ── Product: the thing itself on a card, and a colour for each project ── */
+/* ── Product: black and white, and two shades of each company's colour ── */
 [data-design='product'] > * > .page {
-  & .bar { margin: 1em 1.2em 0; padding: 0.7em 1.15em; border-radius: 0.95em; background: var(--p-surface); box-shadow: var(--lift); }
+  & .bar { margin: 1em 1.2em 0; padding: 0.7em 1.15em; border-radius: 0.95em; background: var(--p-bg); box-shadow: 0 0 0 1px color-mix(in srgb, var(--p-ink) 11%, transparent); }
   & .photo { border-radius: 50%; }
   & .lede { display: none; }
   & .link { text-decoration: none; font-weight: 600; }
-  & .fig { margin-inline: 1.2em; border-radius: 1.25em; box-shadow: var(--lift); }
+  & .fig { --panel-bg: var(--pale); margin-inline: 1.2em; border-radius: 1.25em; }
   & .work { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8em; margin-inline: 1.2em; padding-top: 1.7em; }
   & .sec { grid-column: 1 / -1; padding-left: 0.4em; font-size: 1.3em; }
-  & .item { margin: 0; padding: 1.1em 1.1em 0; overflow: hidden; border-radius: 1.1em; background: var(--p-surface); box-shadow: var(--lift); }
-  & .name { font-size: 1.35em; line-height: 1.3; color: var(--tint); }
-  & .news { height: 4.6em; color: var(--color-text); font-weight: 600; line-height: 1.25; }
+  & .item { margin: 0; padding: 1.1em 1.1em 0; overflow: hidden; border-radius: 1.1em; background: var(--deep); color: #ffffff; }
+  & .name { font-size: 1.35em; line-height: 1.3; }
+  & .news { height: 4.6em; color: inherit; font-weight: 600; line-height: 1.25; }
   /* Its drawing: two versions of a document, and a video cut into pieces. */
-  & .item::after { --part: calc(12.5% - 2px); content: ''; display: block; height: 5.5em; margin-inline: -1.1em; border: solid var(--tinted); border-width: 1.1em 1.1em 1.3em; background: linear-gradient(var(--fig-done) 0 0) 0 0.2em / 100% 0.5em no-repeat, linear-gradient(var(--tint) 0 0) 0 1.4em / 64% 0.5em no-repeat, repeating-linear-gradient(to right, var(--fig-line) 0 0.3em, transparent 0.3em 0.6em) 0 2.7em / 100% 1px no-repeat, var(--tinted); background-origin: content-box; }
+  & .item::after { --part: calc(12.5% - 2px); content: ''; display: block; height: 5.5em; margin-inline: -1.1em; border: solid var(--pale); border-width: 1.1em 1.1em 1.3em; background: linear-gradient(var(--fig-done) 0 0) 0 0.2em / 100% 0.5em no-repeat, linear-gradient(var(--tint) 0 0) 0 1.4em / 64% 0.5em no-repeat, repeating-linear-gradient(to right, var(--fig-line) 0 0.3em, transparent 0.3em 0.6em) 0 2.7em / 100% 1px no-repeat, var(--pale); background-origin: content-box; }
   & .item:last-child::after { background-image: repeating-linear-gradient(to right, var(--fig-done) 0 var(--part), transparent var(--part) 12.5%), repeating-linear-gradient(to right, var(--fig-done) 0 var(--part), transparent var(--part) 12.5%), repeating-linear-gradient(to right, var(--tint) 0 var(--part), transparent var(--part) 12.5%); background-position: 0 0.1em, 0 1.3em, 0 2.3em; background-size: 100% 0.9em, 100% 0.65em, 100% 0.35em; }
 }
 

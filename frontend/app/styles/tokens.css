@@ -65,7 +65,6 @@
   --radius-control: 0px;
   --panel-bg: var(--color-surface);
   --panel-line: 0 solid transparent;
-  --panel-shadow: none;
   --panel-pad: 1.25rem;
   --here: var(--color-bg); /* what is behind a drawing that has no panel */
 

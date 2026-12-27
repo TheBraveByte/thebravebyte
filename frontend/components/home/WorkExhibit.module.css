@@ -2,7 +2,7 @@
 .frame { position: relative; }
 /* Three demos in one cell, sharing four rows (words, drawing, controls, note), so a tab changes
    what is drawn and never where it is. */
-.exhibit { container: exhibit / inline-size; display: grid; grid-template: auto auto auto 1fr / minmax(0, 1fr); row-gap: 1.25rem; border: var(--panel-line); border-radius: var(--radius-panel); background: var(--panel-bg); box-shadow: var(--panel-shadow); }
+.exhibit { container: exhibit / inline-size; display: grid; grid-template: auto auto auto 1fr / minmax(0, 1fr); row-gap: 1.25rem; border: var(--panel-line); border-radius: var(--radius-panel); background: var(--panel-bg); }
 .panel { display: grid; grid-area: 1 / 1 / -1; grid-template-rows: subgrid; min-width: 0; padding: var(--panel-pad); }
 .panel:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -4px; box-shadow: none; border-radius: var(--radius-panel); }
 .panel[inert] { visibility: hidden; animation: none; }
