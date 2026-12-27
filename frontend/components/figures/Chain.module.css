@@ -9,6 +9,6 @@
 /* The two hashes differ, so the link doesn't hold. */
 .link[data-broken]::before { border: 0; height: 12px; background: linear-gradient(var(--color-fail), var(--color-fail)) 0 50% / 34% 2px no-repeat, linear-gradient(var(--color-fail), var(--color-fail)) 100% 50% / 34% 2px no-repeat, linear-gradient(var(--color-fail), var(--color-fail)) 34% 50% / 2px 100% no-repeat, linear-gradient(var(--color-fail), var(--color-fail)) 66% 50% / 2px 100% no-repeat; }
 .link[data-broken] { color: var(--color-fail); }
-@media (max-width: 420px) { .chain { grid-template-columns: 1fr 3.4rem 1fr 3.4rem 1fr; } }
-@media (max-width: 359px) { .chain { grid-template-columns: 1fr 2.6rem 1fr 2.6rem 1fr; font-size: 0.75rem; } }
-@media (forced-colors: active) { .event { border: 1px solid CanvasText; } }
+@media (max-width: 26.25em) { .chain { grid-template-columns: 1fr 3.4rem 1fr 3.4rem 1fr; } }
+@media (max-width: 22.4375em) { .chain { grid-template-columns: 1fr 2.6rem 1fr 2.6rem 1fr; } .event span { font-family: var(--face-text); padding-inline: 0.15em; } }
+@media (forced-colors: active) { .event { border: 1px solid CanvasText; } .link[data-broken]::before { height: 0; border-top: 2px dashed CanvasText; } }

@@ -3,21 +3,47 @@
    printing. Paper is white, and a card on it is a thin line. Controls go: they do nothing on paper. */
 @page { margin: 15mm 14mm; }
 @media print {
-  html[data-design] { --p-bg: #ffffff; --panel-line: 1px solid var(--color-border); --card-edge: 1px solid var(--color-border); }
+  html[data-design] { --p-bg: #ffffff; --panel-line: 1px solid var(--color-border); --card-edge: 1px solid var(--color-border); --gap-sec: 3rem; }
   *, ::before, ::after { animation: none !important; transition: none !important; }
   html { font-size: 13.5px; }
   body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   [data-design] .shell { display: flex; }
   [data-design] .page { max-width: none; padding-inline: 0 1px; }
-  .js-reveal [data-reveal], .js-reveal [data-reveal] .when-arrow { opacity: 1; transform: none; }
+  .js-reveal [data-reveal]:not([data-in]) :is(.fig-body, .draws) { opacity: 1; }
   .bar::before, .bar :is(.site-nav, .theme, .email-slot), .foot, .read-progress, .btn, .hero-actions, .route-links, .project-end, .end-nav, [data-slot='tabs-list-wrapper'], [data-slot^='slider'] { display: none !important; }
   html[data-design] :is(.bar, .bar-in) { position: static; max-width: none; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
   html[data-design] :is(.lead-figure, .contrib-figure) .fig-body { border: 0; }
-  h1, h2, h3 { break-after: avoid; }
+  h1, h2, h3, .sec-title + p { break-after: avoid; }
   li, article:not(.page), picture, .fig, .demos-panel, [data-slot='tabs'] { break-inside: avoid; }
   p, li { orphans: 3; widows: 3; }
 
-  /* About is a one-page CV: contact line, roles and degree, with no cards. */
+  /* Home. A demo does nothing on paper, so the work comes first, with words beside their drawing. */
+  .demos { display: none !important; }
+  html[data-design] .leads { --panel-pad: 1.1rem; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  html[data-design] .leads > .lead { display: grid; grid-area: auto; grid-template: repeat(6, auto) 1fr / minmax(0, 9fr) minmax(0, 11fr); column-gap: 1.5rem; }
+  html[data-design] .leads > .lead > * { grid-column: 1; }
+  html[data-design] .leads > .lead > .lead-figure { grid-area: 1 / 2 / -1 / auto; margin-top: 0; }
+
+  html .problem-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.75rem; }
+  .home .rows { break-inside: avoid; }
+  html .routes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html .routes > :is(.route-first, .routes-social) { grid-column: 1 / -1; }
+
+  /* Every role is open, in words, as in a CV. They start on a new sheet. */
+  .xp-bar, .xp-lane, .xp-mark, .xp-key, .xp-figure { display: none !important; }
+  .path { break-before: page; }
+  html[data-design] .xp { min-height: 0; padding: 0; }
+  html[data-design] .xp-list > li { padding: 0.8rem 0; border-top: 1px solid var(--color-border); }
+  html[data-design] .xp-list details { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: 1.5rem; }
+  html[data-design] .xp-list details::details-content { position: static; width: auto; content-visibility: visible; }
+  html[data-design] .xp-list .xp-row { display: block; margin: 0; padding: 0; background: none; }
+  html[data-design] .xp-more { display: block; height: auto; max-width: none; margin: 0; padding: 0; background: none; }
+  html[data-design] .xp-more > * { margin-inline: 0; }
+  html[data-design] .xp-name { display: none; }
+  div.xp-row .xp-dates { position: static; display: block; width: auto; height: auto; margin: 0; clip-path: none; }
+  .xp-dates > span { display: none; }
+
+  /* About is a CV of 2 pages: contact line, roles and degree, with no cards. */
   html[data-design] .about :is(.about-intro, .roles, .handover) { border: 0; border-radius: 0; background: none; }
   html[data-design] .about :is(.roles, .handover) { padding: 0; }
   [data-design] .about .cv { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 1.75rem; margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid var(--color-border); }
@@ -27,9 +53,9 @@
   [data-design] .about-photo { width: 100%; }
   [data-design] .about-words > p, .about .sec p, .about .sec li { font-size: 13px; line-height: 1.5; }
   [data-design] .about-words > .message { max-width: none; font-size: 22px; line-height: 1.2; }
-  [data-design] .roles li { grid-template-columns: 7rem 10rem minmax(0, 1fr); padding: 0.3rem 0; }
+  [data-design] .roles li { grid-template-columns: 8.1rem 8rem minmax(0, 1fr); padding: 0.3rem 0; } /* “January 2025 to” in Mono’s type */
+  [data-design] .roles .act { min-height: 0; padding: 0; margin: 0; }
   [data-design] .roles li:first-child { border-top: 0; padding-top: 0; }
-  [data-design] .roles li > :last-child { grid-column: auto; }
   .role-when { font-size: 12px; }
   .half h3 { padding-bottom: 0.8rem; }
   .half ul { margin-top: 0.7rem; }

@@ -1,9 +1,9 @@
 /* Two places, one over the other, and a payment cut in two. A part keeps its size when it moves down. */
-.escrow { --tall: 3.25rem; --label: 1.75rem; --step: calc(var(--tall) + var(--label) + 0.75rem); position: relative; display: grid; grid-template-rows: var(--label) var(--tall) 0.75rem var(--label) var(--tall); font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.35; color: var(--color-text-secondary); }
-.escrow > :nth-child(1) { grid-row: 1; }
-.escrow > :nth-child(2) { grid-row: 2; }
-.escrow > :nth-child(3) { grid-row: 4; }
-.escrow > :nth-child(4) { grid-row: 5; }
+.payouts { --tall: 3.25rem; --label: 1.75rem; --step: calc(var(--tall) + var(--label) + 0.75rem); position: relative; display: grid; grid-template-rows: var(--label) var(--tall) 0.75rem var(--label) var(--tall); font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.35; color: var(--color-text-secondary); }
+.payouts > :nth-child(1) { grid-row: 1; }
+.payouts > :nth-child(2) { grid-row: 2; }
+.payouts > :nth-child(3) { grid-row: 4; }
+.payouts > :nth-child(4) { grid-row: 5; }
 .place { border: max(1px, var(--fig-w)) dashed var(--fig-line); border-radius: min(var(--fig-round), 8px); }
 .part, .again { position: absolute; top: var(--label); display: grid; place-items: center; height: var(--tall); border-radius: min(var(--fig-round), 8px); font-size: var(--fs-small); font-weight: 500; }
 .part { left: 0; width: calc(70% - 2px); background: var(--fig-done); box-shadow: var(--fig-edge); color: var(--fig-on); }

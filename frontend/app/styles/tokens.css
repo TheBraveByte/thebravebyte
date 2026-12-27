@@ -19,8 +19,6 @@
   --p-fail: #b3261e;
   --p-button: initial; --p-on-button: initial; /* unset, so a mode inside another doesn't take its buttons */
 
-  --strip-h: 0px; /* the height of the switcher above the header, where there is one (switcher.css) */
-
   /* Typefaces: running text, headings, controls and menus, and the small labels on dates, roles and drawings. */
   --face-text: ui-sans-serif, system-ui, sans-serif;
   --face-head: var(--face-text);
@@ -28,10 +26,10 @@
   --face-label: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --face-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   /* Every design's faces, as document.fonts.load() takes them, to fetch ahead of a switch. */
-  --all-faces: 400 1em var(--font-schibsted) | 400 1em var(--font-plex-mono) | 400 1em var(--font-piazzolla) | italic 400 1em var(--font-piazzolla) | 400 1em var(--font-franklin) | 400 1em var(--font-instrument) | 400 1em var(--font-commissioner);
+  --all-faces: 400 1em var(--font-schibsted) | 400 1em var(--font-plex-mono) | 500 1em var(--font-plex-mono) | 400 1em var(--font-piazzolla) | italic 400 1em var(--font-piazzolla) | 400 1em var(--font-franklin) | 400 1em var(--font-flex) | 400 1em var(--font-commissioner);
 
   /* Sizes, from the headline down. */
-  --fs-hero: clamp(1.75rem, 7.4vw, 3.25rem);
+  --fs-hero: clamp(1.75rem, 7.4vw, 2.75rem);
   --fs-page: clamp(1.75rem, 4vw, 2.5rem);
   --fs-title: clamp(1.5rem, 2.4vw, 1.75rem);
   --fs-name: clamp(1.375rem, 2vw, 1.5rem);
@@ -53,9 +51,9 @@
   --measure: 40rem;
   --roles: 8rem 12rem; /* the dates and the company, in a list of roles */
 
-  /* Space. */
+  /* Space. The margins don't grow with large text on a small window, where the words need the room. */
   --page-max: 1184px;
-  --gutter: 1.25rem;
+  --gutter: min(1.25rem, 6.25vw);
   --gap-sec: 4.5rem;
   --gap-body: 1.5rem;
 
@@ -65,7 +63,7 @@
   --radius-control: 0px;
   --panel-bg: var(--color-surface);
   --panel-line: 0 solid transparent;
-  --panel-pad: 1.25rem;
+  --panel-pad: min(1.25rem, 6.25vw);
   --here: var(--color-bg); /* what is behind a drawing that has no panel */
 
   /* Drawings. Every figure on the site reads these. */
@@ -86,26 +84,25 @@
   --fail-ink: var(--color-fail);
   --fail-ground: transparent;
   --fail-pad: 0;
-  --career-past: color-mix(in srgb, var(--color-text-muted) 60%, var(--color-bg)); /* a role that has ended */
+  --career-past: color-mix(in srgb, var(--color-text-muted) 75%, var(--color-bg)); /* a role that has ended, 3:1 or more */
 
   /* Motion. */
   --ease: var(--rixl-ease-out);
   --enter-time: 500ms;
   --enter-y: 12px;
   --enter-step: 45ms;
-  --reveal-time: 450ms;
-  --reveal-y: 10px;
-  --reveal-step: 70ms;
+  --reveal-time: 300ms; /* a drawing coming up when it is reached */
   --hover-time: 150ms;
   --page-fade: 130; /* how long a new page takes to fade in. 0 is a plain cut */
   --line-run: 0; /* how long the dot takes from the headline down to the demo, where a design draws that line */
 }
-@media (min-width: 768px) { [data-design] { --gutter: 2rem; --gap-sec: 6rem; --panel-pad: 2rem; } }
+@media (min-width: 48em) { [data-design] { --gutter: min(2rem, 4.2vw); --gap-sec: 6rem; --panel-pad: min(2rem, 4.2vw); } }
 
 /* The colours, handed to Rixl UI's tokens so its buttons, tabs, sliders and dialogs change with the page,
    and to the names the site uses. .opposite is a panel in the opposite theme: a custom property is worked
-   out where it is declared, so anything with its own colours needs its own copy of these. */
-[data-design], .opposite {
+   out where it is declared, so anything with its own colours needs its own copy of these. A role's drawing
+   takes the page's colours back, for a design that puts it on a light card in a dark part. */
+[data-design], .opposite, .path, .route-first, .xp-figure {
   --rixl-bg: var(--p-bg);
   --rixl-surface: var(--p-surface);
   --rixl-surface-muted: var(--p-muted);
@@ -139,4 +136,4 @@
   --color-on-accent: var(--p-on-accent);
   --color-fail: var(--p-fail);
 }
-.opposite { color: var(--color-text); }
+.opposite, .xp-figure { color: var(--color-text); }

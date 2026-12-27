@@ -13,18 +13,24 @@ function markTarget() {
   document.getElementById(location.hash.slice(1))?.setAttribute('data-led', '')
 }
 
-// Scroll reveals. [data-reveal] elements start hidden (only when html.js-reveal is set by the
-// boot script in the layout) and get data-in when they scroll into view. React doesn't render
-// data-in, so re-renders leave it alone.
+// The link that was used to leave each page: its address, and which of the links to that address it was. Back
+// gives it the focus, so a keyboard goes on from there and not from the top.
+const left = new Map<string, [href: string, nth: number]>()
+const linksTo = (href: string) => [...document.querySelectorAll<HTMLElement>(`a[href="${CSS.escape(href)}"]`)]
+
+// A drawing that moves waits until it is seen. The parts of a page with one are marked [data-reveal], and get
+// data-in when they come into view (styles/motion.css). React doesn't render data-in, so re-renders leave it
+// alone.
 //
-// The entrance plays on the first page of a visit only. After a client-side navigation, anything
-// already on screen shows at once (data-instant skips the transition), so moving between pages,
-// and back, is immediate; content further down still reveals on scroll.
+// The entrance plays on the first page of a visit only. After a client-side navigation, a drawing that is
+// already on screen shows at once (data-instant skips the transition), so moving between pages, and back,
+// is immediate.
 export function Reveal() {
   const path = usePathname()
   const lastPath = useRef(path)
   const navigated = useRef(false)
   const scanPage = useRef<() => void>(undefined)
+  const back = useRef(false)
 
   // Runs before the MutationObserver below sees the new page, and before it is painted.
   useLayoutEffect(() => {
@@ -39,7 +45,12 @@ export function Reveal() {
       document.getElementById('main')?.animate({ opacity: [0, 1] }, { duration: fade, easing: 'ease' })
     }
     // Scroll restoration on back and forward can land after the new page renders.
-    const frame = requestAnimationFrame(() => scanPage.current?.())
+    const frame = requestAnimationFrame(() => {
+      scanPage.current?.()
+      const [href, nth] = (back.current && left.get(path)) || []
+      const link = href === undefined ? undefined : linksTo(href)[nth!]
+      ;(link ?? document.getElementById('main'))?.focus({ preventScroll: true })
+    })
     return () => cancelAnimationFrame(frame)
   }, [path])
 
@@ -50,9 +61,27 @@ export function Reveal() {
       if (!history.state?.__NA) history.replaceState(null, '', location.href)
       markTarget()
     }
+    const leave = (e: MouseEvent) => {
+      const link = (e.target as Element).closest?.<HTMLAnchorElement>('a[href^="/"]')
+      if (!link || link.pathname === location.pathname || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return
+      const href = link.getAttribute('href')!
+      left.set(location.pathname, [href, linksTo(href).indexOf(link)])
+      back.current = false
+      // A glide that is still under way would carry on in the next page.
+      scrollTo({ top: scrollY, behavior: 'instant' })
+      // Back to an address with a #part goes to that part, and not to where the page was left.
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search)
+    }
+    const travel = () => { back.current = true }
     markTarget()
     addEventListener('hashchange', adopt)
-    return () => removeEventListener('hashchange', adopt)
+    addEventListener('popstate', travel)
+    addEventListener('click', leave, true)
+    return () => {
+      removeEventListener('hashchange', adopt)
+      removeEventListener('popstate', travel)
+      removeEventListener('click', leave, true)
+    }
   }, [])
 
   useEffect(() => {

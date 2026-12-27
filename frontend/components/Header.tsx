@@ -4,12 +4,12 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { buttonVariants } from '@rixl/ui/button'
 import { Moon, Sun } from 'lucide-react'
+import { MANY } from '@/data/designs'
 import { address, nav } from '@/data/site'
 import { atOnce, matchBrowserBars } from '@/lib/design'
+import { DesignSwitch } from './DesignSwitch'
 import { LogoMark } from './LogoMark'
 import { Action } from './ui'
-// Switched off with the other modes (data/designs.ts).
-// import { DesignSwitch } from './DesignSwitch'
 
 // Raw HTML for the same reason as in SocialLinks: Cloudflare rewrites email links it can see.
 // So this is a link with Rixl's button classes rather than an Action.
@@ -37,13 +37,13 @@ export function Header() {
   }, [])
   return (
     <header className="top">
-      {/* Switched off: <DesignSwitch /> */}
       <div className="bar">
         <div className="bar-in">
           <Link href="/" className="brand" aria-label="Yusuf Akinleye, home"><LogoMark /><span className="brand-name">Yusuf Akinleye</span></Link>
           <nav aria-label="Main" className="site-nav">
             {nav.map(item => <Link key={item.to} href={item.to} aria-current={current(item.to)}><span>{item.label}</span></Link>)}
           </nav>
+          {MANY && <DesignSwitch />}
           {/* Both states are in the page and CSS shows one, so the label is right before the app starts. */}
           <Action variant="ghost" className="theme" onClick={toggleTheme}>
             <span className="when-dark"><Sun aria-hidden /><span className="sr-only">Switch to light theme</span></span>

@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import s from './Modules.module.css'
 
 // My share of the commits in each module folder of Paymax's first codebase, without merges, counted on
-// 26 December 2026. The last 3 are here because they aren't mine: the chart shows both sides.
+// 27 December 2026. The last 3 are here because they aren't mine: the chart shows both sides.
 const modules = [
   ['Transport', 100],
   ['Medical', 100],
@@ -10,6 +10,7 @@ const modules = [
   ['Elections', 100],
   ['Health insurance', 94],
   ['Delivery', 93],
+  ['Restaurants', 92],
   ['Voting contests', 55],
   ['Payments', 12],
   ['Crowdfunding', 6],

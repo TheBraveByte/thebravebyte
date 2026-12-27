@@ -6,8 +6,8 @@ Longer write-up: [How a “simple” Telegram bot turned into a payment system](
 ## Problem
 
 A friend asked for a “simple” Telegram bot that sells subscriptions. I built it in
-three days, and it ended up with three payment providers, whose webhooks could
-arrive twice, late, or not at all, and one of which returned inconsistent JSON.
+three days, and it ended up with code for three payment providers. Their webhooks
+could arrive twice, late, or not at all, and one of them returned inconsistent JSON.
 
 ## Context
 
@@ -27,9 +27,10 @@ the subscription logic stays in one place.
 
 ## Implementation
 
-- Stripe, Paystack and NOWPayments sit behind one payment manager.
-- Webhooks are checked with a keyed hash compared in constant time, and the raw
-  payload is kept, so a disputed payment can be reconstructed.
+- I wrote code for Stripe, Paystack and NOWPayments, behind one payment manager.
+  The last version uses one of them.
+- Webhooks are checked with a keyed hash compared in constant time. A “paid” event
+  that arrives twice sets the same status again.
 - Database calls retry with exponential backoff and jitter, behind a circuit
   breaker.
 - A flexible string type parses the fields where one provider returned
@@ -39,11 +40,11 @@ the subscription logic stays in one place.
 
 ## Result
 
-A forged webhook is rejected before it can activate anything, and every payment
-event is kept for later checking.
+A forged webhook is rejected before it can activate anything, and a repeated one
+changes nothing.
 
 ## What I learned
 
 Size the engineering by what happens when it fails, not by how small the project
-looks. Anything that takes money gets idempotency, verification and an audit
-trail from the first version.
+looks. This bot only writes its payment events to a log. Next time each one goes into
+the database from the first version, so a disputed payment can be checked later.

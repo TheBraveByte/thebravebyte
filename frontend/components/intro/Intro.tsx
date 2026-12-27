@@ -24,6 +24,7 @@ export function Intro() {
   const clock = useRef<HTMLElement>(null)
   const away = useRef(0)
   const opener = useRef<Element>(null)
+  const [said, setSaid] = useState('')
 
   const sheet = (design: Design) => list.current?.querySelector<HTMLElement>(`[data-design='${design}'] > span:last-child`) ?? undefined
 
@@ -41,23 +42,28 @@ export function Intro() {
   }
 
   const choose = async (design: Design) => {
+    if (root().dataset.moving) return
     clearTimeout(away.current)
-    const byKeyboard = list.current?.contains(document.activeElement)
+    const onSheet = list.current?.contains(document.activeElement)
     await leaveIntro(design, sheet(design))
+    setSaid(`The page is open. Design: ${designs.find(d => d.id === design)?.label}.`)
     setOn(undefined)
     setMine(undefined)
-    const next = opener.current ?? (byKeyboard ? document.getElementById('main') : null)
+    const next = opener.current ?? (onSheet ? document.getElementById('main') : null)
     if (next instanceof HTMLElement) next.focus({ preventScroll: true })
     opener.current = null
   }
+
+  // What the clock opens. Another tab may have made the choice in the meantime.
+  const open = () => choose(remembered() ?? DEFAULT_DESIGN)
 
   useEffect(() => {
     window.__intro = true
     const { intro } = root().dataset
     // The clock may have run out before this code arrived. In a tab nobody has looked at yet, it starts again.
-    if (intro === 'first' && !document.hidden && clock.current?.getAnimations()[0]?.playState === 'finished') choose(DEFAULT_DESIGN)
-    // Opened from its own address, /?choose.
-    if (intro === 'asked') setMine(remembered())
+    if (intro === 'first' && !document.hidden && clock.current?.getAnimations()[0]?.playState === 'finished') open()
+    // Opened from its own address, with ?choose.
+    if (intro === 'asked') { setReady(true); setMine(remembered()) }
     if (intro) warmFonts()
     return onIntroAsked(async () => {
       opener.current = document.activeElement
@@ -66,7 +72,7 @@ export function Intro() {
       warmFonts()
       await enterIntro(() => sheet(now))
       matchBrowserBars()
-      list.current?.querySelector<HTMLElement>(`[data-design='${now}']`)?.focus({ preventScroll: true, focusVisible: false } as FocusOptions)
+      list.current?.querySelector<HTMLElement>(`[data-design='${now}']`)?.focus({ preventScroll: true })
     })
   }, [])
 
@@ -85,23 +91,26 @@ export function Intro() {
   useEffect(() => {
     const stop = new AbortController()
     const { signal } = stop
-    // The clock starts again after a scroll or a touch, and in a tab that was opened in the background.
+    // The clock starts again after a scroll, a touch or a key, and in a tab that was opened in the background.
     const again = () => { if (root().dataset.intro === 'first' && !document.hidden) clock.current?.getAnimations().forEach(a => { a.currentTime = 0 }) }
     document.addEventListener('visibilitychange', again, { signal })
     addEventListener('scroll', again, { passive: true, signal })
     addEventListener('touchstart', again, { passive: true, signal })
-    addEventListener('keydown', e => keys(e), { signal })
+    addEventListener('keydown', e => { again(); keys(e) }, { signal })
     addEventListener('popstate', () => travel(), { signal })
     return () => stop.abort()
   }, [])
 
-  if (!ready) return null
+  const status = <p role="status" className="sr-only">{said}</p>
+  if (!ready) return status
   return (
-    <section role="main" className={css.intro} aria-labelledby="intro" data-held={on && ''}>
+    <>
+    {status}
+    <section role="main" className={css.intro} aria-labelledby="intro" data-pointed={on && ''} style={{ '--n': designs.length } as object}>
       <div className={css.head}>
         <p className={css.who}><LogoMark /><span><b>Yusuf Akinleye</b> Backend engineer</span></p>
         <p id="intro" role="heading" aria-level={1} className={css.title}>How would you like to experience my work?</p>
-        <p className={css.note}>Four presentations of the same engineering work. You can switch at any time.</p>
+        <p className={css.note}>{['Two', 'Three', 'Four'][designs.length - 2]} presentations of the same engineering work. <span>You can switch at any time.</span><span className={`sr-only ${css.soon}`}> {designs.find(d => d.id === DEFAULT_DESIGN)?.label} opens by itself after 5 seconds.</span></p>
       </div>
       <ul ref={list} className={css.sheets} onPointerLeave={() => point(undefined)}>
         {designs.map((d, i) => (
@@ -117,17 +126,21 @@ export function Intro() {
               onFocus={e => { if (e.currentTarget.matches(':focus-visible')) point(d.id) }}
               onBlur={() => point(undefined)}
               onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); choose(d.id) }}
+              // A link answers to Enter. A choice should answer to Space too, when it is let go, as a button does.
+              onKeyDown={e => { if (e.key === ' ') e.preventDefault() }}
+              onKeyUp={e => { if (e.key === ' ') e.currentTarget.click() }}
             >
-              <span className={css.name}>{d.label}{d.id === DEFAULT_DESIGN && <small className={css.soon}>opens by itself</small>}{mine === d.id && <small className={css.now}>you are here</small>}</span>
+              <span className={css.name}>{d.label}</span>
+              {d.id === DEFAULT_DESIGN && <small className={`${css.tell} ${css.soon}`}>opens by itself</small>}
+              {mine === d.id && <small className={css.tell}>you are here</small>}
               <span className={css.about}>{d.about}</span>
-              <span className={css.sheet}>
-                {d.id === DEFAULT_DESIGN && <i ref={clock} className={css.clock} onAnimationEnd={() => choose(DEFAULT_DESIGN)} />}
-                <Miniature design={d.id} />
-              </span>
+              {d.id === DEFAULT_DESIGN && <i ref={clock} className={css.clock} onAnimationEnd={open} />}
+              <span className={css.sheet}><Miniature design={d.id} /></span>
             </a>
           </li>
         ))}
       </ul>
     </section>
+    </>
   )
 }

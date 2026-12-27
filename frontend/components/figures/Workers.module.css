@@ -1,0 +1,39 @@
+.wrap { container-type: inline-size; break-inside: avoid; font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.3; color: var(--color-text-secondary); }
+.workers { --time: 2600ms; --wait: 300ms; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; max-width: 38rem; margin-inline: var(--fig-margin); }
+/* The emails that wait. */
+.queue { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem; border: var(--fig-w) solid var(--fig-line); border-radius: min(var(--fig-round), 8px); }
+.queue svg { flex: none; display: block; width: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.queue path { vector-effect: non-scaling-stroke; }
+.now { align-self: end; }
+.rows { grid-column: 1 / -1; display: grid; gap: 0.5rem; }
+/* A worker, and a bar for each email it took, one after the other. */
+.row { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 0.4rem; }
+.row > i { width: 11px; height: 11px; border: max(1.5px, var(--fig-w)) solid var(--color-text-muted); border-radius: var(--ball-round); }
+.emails { display: flex; gap: 3px; }
+.emails i { flex: var(--took) 1 0; min-width: 0; min-height: 1.4rem; border-radius: min(var(--fig-round), 4px); background: var(--fig-done); box-shadow: var(--fig-edge); }
+.emails i[data-sending] { background: var(--fig-live); box-shadow: var(--fig-edge), inset 0 0 0 1px var(--fig-line); }
+.emails i[data-slow] { padding: 0.16rem min(0.6em, 4cqw); box-shadow: inset 0 0 0 2px var(--color-accent); font-style: normal; color: var(--color-text); }
+@container (width < 8em) { .now { grid-column: 1 / -1; justify-self: end; } }
+/* With room beside it the queue stands on the left, and a line runs from it to each worker. */
+@container (width >= 14em) {
+  .workers { --line: 1.1rem; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 0; }
+  .name { grid-area: 1 / 2; margin-left: var(--line); }
+  .now { grid-area: 1 / 3; }
+  .queue { grid-area: 2 / 1; flex-flow: column; justify-content: space-around; align-items: center; gap: 0; padding: 0.35rem 0.5rem; }
+  .rows { grid-area: 2 / 2 / 3 / 4; }
+  .row { grid-template-columns: var(--line) auto minmax(0, 1fr); column-gap: 0; }
+  .row::before { content: ''; border-top: var(--fig-w) solid var(--fig-line); }
+  .emails { margin-left: 0.4rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Time passes once. An email is pale until it is sent, and the slow one keeps nobody else waiting. */
+  [data-in] .emails { animation: pass var(--time) var(--wait) linear backwards; }
+  [data-in] .emails i:not([data-sending]) { animation: sent 200ms calc(var(--wait) + var(--time) * var(--end) / 100) linear backwards; }
+}
+@keyframes pass { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes sent { from { opacity: 0.35; } }
+@media (forced-colors: active) {
+  .emails i { forced-color-adjust: none; border: 1px solid CanvasText; background: CanvasText; box-shadow: none; color: CanvasText; }
+  .emails i[data-sending] { background: Canvas; box-shadow: none; }
+  .emails i[data-slow] { border: 2px solid Highlight; }
+}

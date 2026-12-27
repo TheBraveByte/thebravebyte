@@ -13,7 +13,8 @@ const says = {
 const rooms = ['accounts', 'wallet', 'bills', 'event tickets', 'groups', 'voting']
 
 // Drawn as a floor plan: a service is a building and a module is a room. Delivery is the same block in
-// both views, so what moves in the drawing is what moved in the code.
+// both views, so what moves in the drawing is what moved in the code. It comes to stand beside the
+// application's name, inside the outer walls, and keeps only a thin wall of its own.
 export function BentoMerge() {
   const [view, setView] = useState<keyof typeof says>('before')
   return (

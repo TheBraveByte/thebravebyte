@@ -23,6 +23,8 @@ export function SignalLine({ phase }: { phase: Phase }) {
     const hero = dot?.closest('section')
     if (!card || !dot || !hero) return
     const measure = () => {
+      // While the opening screen gives way, the page is drawn smaller than it is.
+      if (document.documentElement.dataset.moving) { requestAnimationFrame(measure); return }
       const a = settled(dot)
       const b = settled(card, card.closest('.enter'))
       setLine({ x: a.x - b.left, from: b.top - a.bottom, dot: a.width })

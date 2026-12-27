@@ -9,7 +9,7 @@ const glyphs: Record<string, ReactNode> = {
   'unsure-is-not-failed': <><circle cx="12" cy="24" r="8" fill="currentColor" /><circle cx="60" cy="24" r="8" stroke="currentColor" /><circle cx="36" cy="24" r="8" stroke={on} /><path d="M36 16a8 8 0 0 1 0 16Z" fill={on} /></>,
   // A service moves back inside the main one.
   'collapsing-early-microservices': <><rect x="16" y="6" width="50" height="36" rx="5" stroke="currentColor" /><rect x="38" y="15" width="18" height="18" rx="3" fill={on} /><path d="M2 24h27M24 19l5 5-5 5" stroke={on} /></>,
-  // Three payment providers, one manager.
+  // Code for three payment providers, behind one manager.
   'a-small-bot-that-takes-money': <><path d="M4 8h14c14 0 14 16 28 16M4 24h42M4 40h14c14 0 14-16 28-16" stroke="currentColor" /><circle cx="54" cy="24" r="8" fill={on} /></>,
 }
 

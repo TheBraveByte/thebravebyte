@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { BentoEscrow } from '@/components/bento/BentoEscrow'
 import { BentoMerge } from '@/components/bento/BentoMerge'
+import { BentoPayouts } from '@/components/bento/BentoPayouts'
 import { BentoSdks } from '@/components/bento/BentoSdks'
 import { BentoVersions } from '@/components/bento/BentoVersions'
 import { Chain } from '@/components/figures/Chain'
@@ -67,27 +67,27 @@ export const exhibits: Record<string, Opening | undefined> = {
 // Each kind of work gets its own kind of drawing, and only where one explains more than the text.
 export const figures: Record<string, Record<string, Exhibit> | undefined> = {
   busha: {
-    'Two people saving at once': { show: <Turns />, caption: 'Time runs down, and each number is a version of the record. The second save is refused because the record has changed since it was opened. This is an example.' },
+    'Two people saving at once': { show: <Turns />, caption: 'Time runs down, and each number is a version of the record. The document is refused because the record has changed since it was opened. This is an example.' },
     'Notes and history': { show: <History />, caption: 'An example of a history, not a Busha screen.' },
   },
   rixl: {
     'Distributed encoding': { show: <Ladder />, caption: '10 ranges at 4 sizes are 40 small pieces of work. Losing one costs one. The sizes and the number of ranges are examples.' },
     'Usage and billing': {
-      caption: 'From an upload to Stripe.',
+      caption: 'What happens around one upload.',
       show: <Flow steps={[
         { step: 'An upload starts', exit: ['refused', 'if the plan’s limit is reached'] },
-        { step: 'Counted: the upload, its encoding, storage and bandwidth' },
-        { step: 'The totals go to Stripe' },
+        { step: 'Measured: the upload, its encoding, storage and bandwidth' },
+        { step: 'An email warns the customer before a limit is reached' },
       ]} />,
     },
     '8 SDKs from one spec': { show: <BentoSdks />, caption: 'One spec, 8 languages.' },
   },
   eazyfit: {
-    'Escrow in 2 stages': { show: <BentoEscrow />, caption: 'A simulated order. Complete it, then send the same event again. No money moves.' },
+    'Payouts in 2 parts': { show: <BentoPayouts />, caption: 'A simulated order. Complete it, then send the same event again. No money moves.' },
   },
   paymax: {
-    '7 modules of one application': { show: <Modules />, caption: 'My share of the commits in each module of the first app. The last 3 were mostly my teammates’ work.' },
-    'Transfers that are safe to repeat': { show: <Statement />, caption: 'Example amounts. B and C arrive at the same moment, and only one of them can be paid for.' },
+    '8 modules of one application': { show: <Modules />, caption: 'My share of the commits in each module of the first app. The last 3 were mostly my teammates’ work.' },
+    'Rules around a transfer': { show: <Statement />, caption: 'Example amounts. B and C arrive at the same moment, and only one of them can be paid for.' },
   },
   babit: {
     'Permission that can be passed on': { show: <Passing />, caption: 'An example. The second agent asks to pay, which isn’t on the first one’s list, so it is refused.' },
@@ -97,7 +97,7 @@ export const figures: Record<string, Record<string, Exhibit> | undefined> = {
     'Money held first': {
       caption: 'The path of one transfer. Under each step is what happens when it goes wrong.',
       show: <Flow steps={[
-        { step: 'The money is held', exit: ['released', 'if the payment fails, is cancelled or expires'] },
+        { step: 'The money is held', exit: ['released', 'if the payment fails, is canceled or expires'] },
         { step: 'The payment goes through' },
         { step: 'Risk checks', exit: ['no payout', 'if they don’t pass'] },
         { step: 'The payout is sent', exit: ['not sent again', 'on an unclear answer, until the provider has been asked'] },

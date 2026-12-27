@@ -6,7 +6,7 @@
 
 The delivery service ran on its own with a Kafka event bus, Open Policy Agent for
 authorization and Elasticsearch. For a young product, that meant more systems to
-run and coordinate than the traffic needed.
+run and coordinate than we wanted.
 
 ## Context
 
@@ -29,7 +29,7 @@ one thing to deploy, in-process calls, and less infrastructure to run.
 - Moved the delivery service into the main application in one change of 83 files.
 - Dropped its dependencies on Kafka, OPA and Elasticsearch; the Kafka producer
   stayed in the code, switched off, in case it was needed again.
-- Tested every endpoint as part of the same change.
+- Tested the endpoints by hand as part of the same change.
 
 ## Result
 

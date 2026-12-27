@@ -1,21 +1,120 @@
-// Roles and dates as the owner lists them. Used by the About page and the home timeline.
-// spans: exact stretches as [start, end] in months, "2025-06", for the timeline. Without them a bar covers whole years.
-// note: one line for the About page, for a role that has no project page.
-export interface Role { from: number, to: number | null, title: string, org: string, note?: string, spans?: [start: string, end: string | null][] }
+import type { WorkLink } from './work'
+
+// Every role, one source for the home page, the About page, the project pages and the structured data. The
+// months come from commits and documents. An entry says what the company is, what I was there and what I did,
+// and leaves out what can't be shown, so a role can be a single line.
+export interface Role {
+  org: string
+  what?: string // the company or the product, in a few words
+  title: string
+  terms?: string // the kind of engagement, where it was something else than a job
+  from: number
+  to: number | null
+  /** The months, as [first, last], for the timeline. Without them only the years are known, and the bar is hollow. */
+  spans?: [start: string, end: string | null][]
+  about?: string // the dates in words, where the months are only about right
+  work?: string // what I worked on, in one line
+  did?: string[] // one or two sentences, and only what I did myself
+  link?: WorkLink // where to see it, for a role without a project page
+}
 
 export const roles: Role[] = [
-  { from: 2026, to: null, title: 'Backend engineer', org: 'Busha', spans: [['2026-06', null]] },
-  { from: 2025, to: null, title: 'Software engineer, backend (contract)', org: 'Rixl', spans: [['2025-05', null]] },
-  { from: 2026, to: null, title: 'Founder', org: 'FoldLabs' },
-  { from: 2025, to: 2026, title: 'Principal backend engineer', org: 'Eazyfit', spans: [['2025-06', '2026-08']] },
-  { from: 2025, to: 2026, title: 'Backend engineer (part-time)', org: 'Paymax', spans: [['2025-01', '2026-04'], ['2026-09', '2026-10']] },
-  { from: 2024, to: 2024, title: 'Backend engineer (contract)', org: 'Volomn' },
-  { from: 2023, to: 2024, title: 'Senior software engineer (contract)', org: 'NHIA', note: 'The National Health Insurance Authority.' },
-  { from: 2023, to: 2024, title: 'Applied ML researcher (part-time)', org: 'SQE.io' },
-  { from: 2023, to: 2024, title: 'Technical writer', org: 'Earthly' },
-  { from: 2022, to: 2024, title: 'Founding software engineer', org: '1go Technologies', note: 'I wrote its API for booking campus rides, in Go, with Paystack payments.' },
-  { from: 2019, to: 2021, title: 'Python freelancer', org: 'Fiverr' },
+  {
+    org: 'Busha', what: 'A Nigerian exchange for digital assets', title: 'Backend engineer',
+    from: 2026, to: null, spans: [['2026-06', null]],
+    work: 'Business verification and staff tools',
+    did: [
+      'I built the document history that lets a verified business replace a document and stay verified.',
+      'The notice about each review is saved with the decision, so if the email fails it is tried again.',
+    ],
+  },
+  {
+    org: 'Rixl', what: 'A video and media platform that other products build on', title: 'Software engineer, backend', terms: 'contract',
+    from: 2025, to: null, spans: [['2025-05', null]],
+    work: 'Video encoding, billing, analytics and SDKs',
+    did: [
+      'I built the step that cuts a video into short ranges, so a crash costs one range and not the whole encode.',
+      'I also wrote most of the billing and the analytics service, and moved the core services to gRPC with a teammate.',
+    ],
+  },
+  {
+    org: 'FoldLabs', what: 'My own studio for products, brands and websites', title: 'Founder',
+    from: 2026, to: null, spans: [['2026-09', null]],
+    work: 'Product design, brands and websites',
+    did: ['I design products there and write the code.'],
+    link: { label: 'foldlabs.pro', href: 'https://foldlabs.pro' },
+  },
+  {
+    org: 'Eazyfit', what: 'A marketplace in Nigeria for outfits made to order', title: 'Principal backend engineer',
+    from: 2025, to: 2026, spans: [['2025-06', '2026-08']],
+    work: 'Payments, payouts and body measurements',
+    did: [
+      'I wrote most of the backend: requests, offers, orders, chat, payments, and the payouts to stylists.',
+      'I also wrote most of an engine that estimates body measurements from photos.',
+    ],
+  },
+  {
+    org: 'Paymax', what: 'Many daily services in one app, from transport and health to payments', title: 'Backend engineer', terms: 'part-time',
+    from: 2025, to: 2026, spans: [['2025-01', '2026-04'], ['2026-10', '2026-10']],
+    work: 'Transport, health, voting and payments',
+    did: [
+      'I built most of the transport, medical, elections, groups and restaurant parts of its first app, and moved delivery into it.',
+      'In October 2026 I came back for a month to work on payments in its new app.',
+    ],
+  },
+  {
+    org: 'Volomn', what: 'A software studio', title: 'Backend engineer', terms: 'contract',
+    from: 2024, to: 2024, spans: [['2024-08', '2024-10']], about: 'About 3 months in 2024',
+    work: 'Backend work in Go',
+  },
+  {
+    org: 'NHIA complaints app', what: 'A phone app for complaints about health insurance. NHIA is Nigeria’s National Health Insurance Authority', title: 'Software engineer', terms: 'contract',
+    from: 2023, to: 2024, spans: [['2023-10', '2024-06']],
+    work: 'The server behind the app',
+    did: [
+      'I built the whole server in Go: sign-in, complaints with a reference number, status updates, and statistics for each state.',
+      '2 colleagues built the phone app.',
+    ],
+  },
+  {
+    org: 'SQE.io', what: 'A small security company in the United States', title: 'Python developer', terms: 'part-time',
+    from: 2023, to: 2024, spans: [['2023-09', '2024-12']],
+    work: 'Research prototypes in Python',
+    did: [
+      'I built a code made of dots around a QR code, and a first reader that finds the dots in a photo and turns it upright.',
+      'I also wrote a module that reads transactions from 2 blockchain test networks. The small neural networks I trained stayed experiments.',
+    ],
+  },
+  {
+    org: 'Earthly', what: 'A build tool for developers, with a blog of tutorials', title: 'Contributing writer',
+    from: 2023, to: 2023, spans: [['2023-06', '2023-08']],
+    work: 'A tutorial on concurrency in Go',
+    did: ['I wrote a tutorial on sending email concurrently in Go. Earthly’s editors reviewed it and published it in August 2023.'],
+    link: { label: 'Read the tutorial', href: 'https://earthly.dev/blog/mail-server-API-goroutines-gmail/' },
+  },
+  {
+    org: '1go Technologies', what: 'A bus service for students at the University of Ilorin', title: 'Founding software engineer',
+    from: 2022, to: 2024, spans: [['2022-11', '2023-09'], ['2024-11', '2024-11']],
+    work: 'Bookings, seats and payments for buses',
+    did: [
+      'I wrote the API behind its booking site, in Go. Payment tracking moved from memory into the database, so a booking waits for a saved payment.',
+      'Before that I wrote most of the server code for Travas, a marketplace for tours.',
+    ],
+  },
+  { org: 'Fiverr', title: 'Python freelancer', from: 2019, to: 2021 },
 ]
 
+/** "2025 to 2026", for a list. */
 export const when = (r: Role) =>
   r.to === null ? `${r.from} to now` : r.from === r.to ? `${r.from}` : `${r.from} to ${r.to}`
+
+const names = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const month = (m: string) => names[Number(m.slice(5)) - 1]!
+const full = (m: string) => `${month(m)}\u00a0${m.slice(0, 4)}` // never on two lines
+
+/** "June 2025 to August 2026", or as much as is known. */
+export const dates = (r: Role) => r.about ?? r.spans?.map(([a, b]) =>
+  b === null ? `Since ${full(a)}` : a === b ? full(a) : `${a.slice(0, 4) === b.slice(0, 4) ? month(a) : full(a)} to ${full(b)}`,
+).join(', then ') ?? when(r)
+
+export const roleAt = (org: string) => roles.find(r => r.org === org)

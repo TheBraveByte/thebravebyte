@@ -2,10 +2,9 @@ import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
-// Switched off with the other modes (data/designs.ts).
-// import { Intro } from '@/components/intro/Intro'
+import { Intro } from '@/components/intro/Intro'
 import { Reveal } from '@/components/Reveal'
-import { DEFAULT_DESIGN } from '@/data/designs'
+import { DEFAULT_DESIGN, MANY } from '@/data/designs'
 import { boot } from '@/lib/boot'
 import { SITE } from '@/lib/seo'
 import { fontVariables } from './fonts'
@@ -35,7 +34,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main id="main" tabIndex={-1}>{children}</main>
           <Footer />
         </div>
-        {/* The opening screen, switched off: <Intro /> */}
+        {MANY && <Intro />}
         <Reveal />
       </body>
     </html>

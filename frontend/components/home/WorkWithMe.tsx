@@ -15,14 +15,14 @@ export function WorkWithMe() {
           <WorkWithMeEmail label="Email me about a role" subject="Backend role" />
           {/* Together, so a phone doesn’t leave the second alone on a line. */}
           <span className="route-more">
-            <a href="#work-list" className="act">Projects <ArrowUp className="h-4 w-4" aria-hidden="true" /></a>
+            <a href="#work-list" className="act">Selected work <ArrowUp className="h-4 w-4" aria-hidden="true" /></a>
             <a href="#path" className="act">Experience <ArrowUp className="h-4 w-4" aria-hidden="true" /></a>
           </span>
         </div>
       </div>
       <div className="route">
         <h3 id="contract">Have a contract project?</h3>
-        <p>For clients I’ve worked on systems for attendance, compliance, crypto arbitrage, WhatsApp sales and parcel delivery. I’ve also written payment code for <Link href="/work/eazyfit" className="quiet-link">Eazyfit</Link> and for <Link href="/work/paymax" className="quiet-link">Paymax</Link>’s new app.</p>
+        <p>I work on contract for <Link href="/work/rixl" className="quiet-link">Rixl</Link>, on video encoding, billing and analytics. For other clients I’ve worked on systems for attendance, compliance, crypto arbitrage, WhatsApp sales and parcel delivery. I’ve also written payment code for <Link href="/work/eazyfit" className="quiet-link">Eazyfit</Link> and for <Link href="/work/paymax" className="quiet-link">Paymax</Link>’s new app.</p>
         <p>Tell me what you’re building, what exists today and what you need.</p>
         <div className="route-links"><WorkWithMeEmail look="line" label="Email me about a project" subject="Contract project" /></div>
       </div>

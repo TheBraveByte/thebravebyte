@@ -1,7 +1,7 @@
 /* The parts every page is made of, phone first and with no point of view. A design moves and restyles
    them from its own file. Names here are the ones the pages use. */
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--strip-h) + 2.75rem); }
+  html { scroll-behavior: smooth; scroll-padding-top: 2.75rem; }
   body {
     font-family: var(--face-text);
     font-size: var(--fs-body);
@@ -24,7 +24,7 @@
 
 @layer utilities {
   /* A link that covers its card leaves the ring to the card. */
-  :focus-visible:not(.cover) { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  :focus-visible:not(.cover, main) { outline: 2px solid var(--color-accent); outline-offset: 3px; }
   /* These two lie over the page, on whatever colour is there, so the ring is inside them. */
   [href='#main']:focus-visible, .zoom-close:focus-visible { outline-color: currentColor; outline-offset: -4px; }
 }
@@ -59,7 +59,7 @@
   .label { font-family: var(--face-label); font-size: var(--fs-label); font-weight: 400; line-height: 1.45; letter-spacing: var(--ls-label); color: var(--color-text-secondary); }
   .muted { color: var(--color-text-secondary); }
   .item-title { font-size: var(--fs-item); font-weight: var(--fw-strong); line-height: 1.35; }
-  .tag { margin-left: 0.4rem; font-family: var(--face-label); font-size: var(--fs-label); font-weight: 400; color: var(--color-text-secondary); }
+  .tag { display: inline-block; margin-left: 0.4rem; font-family: var(--face-label); font-size: var(--fs-label); font-weight: 400; color: var(--color-text-secondary); }
   .glyph { width: 100%; color: var(--color-text-muted); }
 
   /* A section: a title, then its content. */
@@ -75,6 +75,13 @@
   /* A drawing or a demo, and its caption. */
   .fig { min-width: 0; }
   .fig-body { min-width: 0; padding: var(--panel-pad); border: var(--panel-line); border-radius: var(--radius-panel); background: var(--panel-bg); }
+  /* Every drawing fits in 14.5rem. Where large text leaves it less than that, the drawing as a whole gets smaller,
+     by as much as is missing. A button under it keeps its size. The first form is for Firefox, which can't divide
+     a length by a length. WebKit works it out wrongly, so it must not apply where there is room. */
+  .fig-body, .row-figure { container-type: inline-size; }
+  @container (width < 14.5rem) {
+    :is(.fig-body > :only-child:not(:has(button)), .fig-body > :has(button) > :first-child, .row-figure > *) { zoom: tan(atan2(100cqi, 14.5rem)); zoom: calc(100cqi / 14.5rem); }
+  }
   .fig-cap { margin-top: 0.65rem; font-size: var(--fs-draw); line-height: 1.45; color: var(--color-text-secondary); text-wrap: pretty; }
 
   /* Role, type and dates. The names show only where a design draws them as a table. */
@@ -106,14 +113,16 @@
   .hero-title { margin-top: 1.4rem; font-size: var(--fs-hero); line-height: var(--lh-head); letter-spacing: var(--ls-head); }
   .hero-lede { max-width: 36rem; margin-top: 1.1rem; color: var(--color-text-secondary); text-wrap: pretty; }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-top: 1.5rem; }
-  .hero-also { margin-top: 0.4rem; font-size: var(--fs-small); color: var(--color-text-secondary); }
+  .hero-also { margin-top: 1rem; font-size: var(--fs-small); color: var(--color-text-secondary); }
   .hero-also .act { gap: 0.25rem; }
+  :is(.hero-also, .companies-more) .act { margin-block: -0.625rem; } /* a link 44px high, in lines that aren't */
   .hero-roles { display: none; } /* only where a design has room for it */
   .br-2 { display: none; }
-  @media (min-width: 900px) { .br-3 { display: none; } .br-2 { display: inline; } }
+  @media (width < 22.4em) { .hero-title { font-size: 1.7rem; } } /* or its last word is left alone on a line */
+  @media (min-width: 56.25em) { .br-3 { display: none; } .br-2 { display: inline; } }
 
   .demos-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; }
-  @media (max-width: 420px) { .demos-bar > [data-slot='tabs-list-wrapper'] { width: 100%; } }
+  @media (max-width: 26.25em) { .demos-bar > [data-slot='tabs-list-wrapper'] { width: 100%; } }
 
   .leads { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
   .lead { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
@@ -144,27 +153,113 @@
   .row .go { top: 1.15rem; }
   @media (hover: hover) { :is(.row, .problem):hover .go { color: var(--color-text); } }
 
-  .note-list { display: grid; }
+  .row-figure { display: none; } /* only where a design has room for it */
+
+  /* Writing that was published somewhere else, each with a drawing of what it is about. */
+  .pieces { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .pieces > li { display: grid; }
+  .piece { display: grid; grid-template-rows: 1fr; padding: var(--panel-pad); border: var(--panel-line); border-radius: var(--radius-panel); background: var(--panel-bg); line-height: 1.45; }
+  .piece-figure { align-self: center; margin-bottom: 1.35rem; }
+  .piece-title { font-size: var(--fs-item); line-height: 1.35; text-wrap: balance; }
+  .piece-text { margin-top: 0.3rem; color: var(--color-text-secondary); text-wrap: pretty; }
+  .piece .label { margin-top: 0.5rem; }
+  /* One under the other, a drawing that comes before its title looks like the end of the piece above. */
+  @media (width < 56.25em) { .piece { grid-template-rows: none; } .piece-figure { order: 1; margin: 1.35rem 0 0; } }
+  /* The guides are drawn as their own contents page. */
+  .guide-parts { counter-reset: part; font-size: var(--fs-small); line-height: 1.4; }
+  .guide-parts li { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.45rem 0; border-top: 1px solid var(--color-border); }
+  .guide-parts li::before { counter-increment: part; content: counter(part); width: 1rem; font-family: var(--face-label); font-size: var(--fs-draw); font-variant-numeric: tabular-nums; color: var(--color-text-secondary); }
+  .guide-parts li:first-child { border-top-color: var(--color-text); }
+  .notes-title { margin-top: 2.25rem; font-size: var(--fs-item); line-height: 1.35; }
+  .note-list { display: grid; margin-top: 0.75rem; }
   .note-link { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: center; column-gap: 1.1rem; min-height: 44px; padding: 0.55rem 0; line-height: 1.4; }
   .note-link b { font-size: var(--fs-small); font-weight: 500; text-wrap: balance; }
-  .note-link .label { display: inline-block; width: 100%; }
   /* A title with no arrow beside it has a line under it, so it looks like the link it is. */
   :is(.note-link, .entries-notes .entry) b { text-decoration: underline 1px var(--color-line); text-underline-offset: 0.25em; }
 
+  /* ── Experience ──
+     Rows under years. The line above each row is its own timeline: thick where I was there. A row with more
+     to say is a <details>. It opens in its place, or beside the list where a design has room for that. */
+  .path-intro { max-width: var(--measure); margin-top: 0.6rem; color: var(--color-text-secondary); text-wrap: pretty; }
+  /* One column a year, then the word “now” beside the end of the last one. */
+  .xp { --now: 2.25rem; --year: calc((100% - var(--now)) / var(--n)); position: relative; margin-top: 1.25rem; }
+  .xp-bar { display: grid; gap: 0.75rem; }
+  .xp-play { justify-self: start; }
+  .xp-years { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)) var(--now); }
+  .xp-years > * { min-height: 44px; padding-left: 0.5rem; border-left: 1px solid var(--color-border); font-family: var(--face-label); font-size: var(--fs-draw); font-variant-numeric: tabular-nums; color: var(--color-text-secondary); }
+  .xp-years button { text-align: left; cursor: pointer; transition: color 160ms ease; }
+  .xp-years button[aria-pressed='true'] { color: var(--color-text); border-left-color: var(--color-accent); box-shadow: inset 0 2px 0 var(--color-accent); }
+  @media (hover: hover) { .xp-years button:hover { color: var(--color-text); } }
+  .xp-now { display: flex; align-items: center; }
+  /* On a phone the years stay at the top while the roles go by under them. They are the scale of the bars, and
+     most of what a picked year changes is further down. */
+  @media (width < 40em) {
+    .xp-bar { display: contents; }
+    .xp-play { margin-bottom: 0.75rem; }
+    .xp-years { position: sticky; top: 0; z-index: 2; background: var(--here); }
+    .xp-row { scroll-margin-top: 44px; }
+  }
+  /* Narrow screens show "19". No size, rather than hidden, so the button is still named "2019". */
+  .xp-century { font-size: 0; }
+
+  .xp-list { overflow-anchor: none; } /* Years.tsx keeps the row that was pressed in its place, and one of them is enough */
+  .xp-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding: 0 2rem 0.85rem 0; line-height: 1.45; }
+  summary.xp-row { cursor: pointer; list-style: none; }
+  summary.xp-row::-webkit-details-marker { display: none; }
+  .xp-who { display: block; font-size: var(--fs-small); color: var(--color-text-secondary); }
+  .xp-who b { color: var(--color-text); }
+  .xp-who, .xp-who > * { transition: color 250ms ease; }
+  .xp-work { display: block; text-wrap: pretty; }
+  .xp-mark { position: absolute; top: 1.7rem; right: 0; width: 1.15rem; height: 1.15rem; color: var(--color-text-secondary); transition: rotate 200ms var(--ease); }
+  [open] > .xp-row > .xp-mark { rotate: 180deg; }
+
+  .xp-lane { position: relative; order: -1; height: 15px; margin: 0 -2rem 0.5rem 0; background: linear-gradient(var(--color-border) 0 0) 0 50% / calc(100% - var(--now)) 1px no-repeat; transition: opacity 250ms ease; }
+  .xp-lane i { position: absolute; top: 50%; left: calc(var(--year) * var(--at)); width: max(3px, calc(var(--year) * (var(--to) - var(--at)))); height: 5px; translate: 0 -50%; background: var(--career-past); }
+  /* A current one ends in the dot, at now. */
+  .xp-lane [data-now] { right: var(--now); width: auto; height: 7px; border-radius: min(var(--fig-round), 4px); background: var(--fig-done); box-shadow: var(--fig-edge); }
+  .xp-lane [data-now]::after { content: ''; position: absolute; top: 50%; right: 0; width: 15px; height: 15px; translate: 50% -50%; border-radius: var(--ball-round); background: var(--color-accent); box-shadow: 0 0 0 2px var(--here); }
+  /* Hollow where the dates are only about right. */
+  .xp-lane [data-about] { height: 7px; border: 1.5px solid var(--career-past); background: none; }
+  /* The roles of another year than the one that was picked. */
+  [data-off] .xp-who, [data-off] .xp-who > * { color: color-mix(in srgb, var(--color-text) 64%, var(--here)); }
+  [data-off] .xp-lane { opacity: 0.3; }
+
+  .xp-more { max-width: var(--measure); padding-bottom: 1.5rem; }
+  .xp-name { display: none; } /* beside the list, where the row it belongs to is further away */
+  .xp-what { font-weight: 500; text-wrap: pretty; }
+  .xp-when { margin-top: 0.15rem; }
+  .xp-did { margin-top: 0.6rem; color: var(--color-text-secondary); text-wrap: pretty; }
+  .xp-figure { max-width: 26rem; margin-top: 1.25rem; }
+  .xp-text > .act { margin-top: 0.4rem; }
+  @media (min-width: 50em) {
+    .xp { --who: 21.5rem; }
+    .xp-bar { grid-template-columns: var(--who) minmax(0, 1fr); gap: 0; align-items: center; }
+    .xp-years { grid-column: 2; }
+    .xp-century { font-size: inherit; }
+    .xp-list > li { border-top: 1px solid var(--color-border); }
+    .xp-row { grid-template-columns: var(--who) minmax(0, 1fr); align-items: center; padding: 0.65rem 0 0.7rem; }
+    .xp-who { padding-right: 2.5rem; }
+    .xp-lane { order: 0; margin: 0; background: none; }
+    .xp-mark { top: 0.8rem; right: auto; left: calc(var(--who) - 2.1rem); }
+    .xp-more { padding: 0.25rem 0 1.5rem; }
+  }
+
   .routes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  .route h3 { font-size: var(--fs-item); line-height: 1.35; }
-  .route-first h3 { font-size: var(--fs-name); line-height: 1.2; text-wrap: balance; }
+  .route h3 { font-size: var(--fs-item); line-height: 1.35; text-wrap: balance; }
+  .route-first h3 { font-size: var(--fs-name); line-height: 1.2; }
   .route p { max-width: 48ch; margin-top: 0.5rem; color: var(--color-text-secondary); text-wrap: pretty; }
   .route-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; margin-top: 1.1rem; }
-  .route-more { display: flex; gap: inherit; }
+  .route-more { display: flex; flex-wrap: wrap; gap: inherit; }
   .routes-social { font-size: var(--fs-small); color: var(--color-text-secondary); }
 
   /* ── Work index ── */
   .companies { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .companies-more { margin-top: 1.5rem; color: var(--color-text-secondary); text-wrap: pretty; }
   .company { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; padding: var(--panel-pad); border: var(--panel-line); border-radius: var(--radius-panel); background: var(--panel-bg); }
   .company-name { padding-right: 2rem; font-size: var(--fs-name); line-height: 1.15; }
   .company-meta { margin-top: 0.35rem; }
   .company-headline { margin-top: 0.9rem; font-size: var(--fs-item); font-weight: var(--fw-strong); line-height: 1.35; text-wrap: balance; }
+  .company-what, .company-fault > p { max-width: var(--measure); }
   .company-what { margin-top: 0.35rem; font-size: var(--fs-small); color: var(--color-text-secondary); text-wrap: pretty; }
   .company-did { margin-top: 1rem; font-size: var(--fs-small); line-height: 1.45; }
   .company-did li { border-top: 1px solid var(--color-border); }
@@ -172,6 +267,7 @@
      card, so a near miss on Replay doesn't open the page. */
   .company-did a { position: relative; z-index: 1; display: block; padding: 0.42rem 0; }
   .company-fault { margin-top: 0.6rem; padding-top: 0.9rem; border-top: 1px solid var(--color-border); font-size: var(--fs-small); line-height: 1.5; color: var(--color-text-secondary); }
+  .company-fault .draws { position: relative; z-index: 1; }
   .company .go { top: calc(var(--panel-pad) + 0.15rem); right: var(--panel-pad); pointer-events: none; } /* it lies over the link */
   @media (hover: hover) and (pointer: fine) { .company:hover .go { transform: translateX(3px); color: var(--color-text); } }
 
@@ -192,9 +288,9 @@
   .project-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.75rem; }
   .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.5em, 40%)), 1fr)); gap: 1rem 1.5rem; margin-top: 1.5rem; }
   .facts dd { margin-top: 0.1rem; font-size: var(--fs-small); line-height: 1.45; }
-  @media (max-width: 479px) { .facts > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+  @media (max-width: 29.9375em) { .facts > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
   .project-exhibit { margin-top: 2.5rem; }
-  .exhibit-title { margin-bottom: 0.9rem; font-size: var(--fs-title); line-height: 1.2; }
+  .exhibit-title { margin-bottom: 0.9rem; font-size: var(--fs-title); line-height: 1.2; text-wrap: balance; }
 
   .contrib-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
   .contrib { padding: 1.1rem 0 1.25rem; border-top: 1px solid var(--color-border); }
@@ -202,7 +298,7 @@
   .contrib-kind { margin-top: 0.15rem; }
   .contrib-text { max-width: var(--measure); margin-top: 0.5rem; color: var(--color-text-secondary); text-wrap: pretty; }
   .contrib-figure { margin-top: 1.1rem; }
-  .contrib-see { white-space: nowrap; }
+  .contrib-see { display: inline-block; }
   /* The one a link led to ends in the dot. */
   .contrib[data-led] > .contrib-title::after { content: ''; display: inline-block; width: 0.42em; height: 0.42em; margin-left: 0.4em; border-radius: var(--ball-round); background: var(--color-accent); }
 
@@ -219,7 +315,9 @@
   .risk-then { display: grid; grid-template-columns: 1.35rem minmax(0, 1fr); max-width: var(--measure); margin-top: 0.25rem; color: var(--color-text-secondary); }
   .when-arrow { width: 0.9rem; height: 0.9rem; margin-top: 0.35em; color: var(--color-text-muted); }
 
-  .project-ask { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.5rem; margin-top: 1rem; color: var(--color-text-secondary); text-wrap: balance; }
+  /* The last line of a page that doesn't end in “Work with me”. */
+  :not(.end-nav) + .project-end { margin-top: var(--gap-sec); }
+  .project-ask { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem 0.5rem; margin-top: 1rem; color: var(--color-text-secondary); text-wrap: balance; }
   .end-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; margin-top: 1rem; }
   .project > .end-nav { margin-top: 3.5rem; }
   .end-next { margin-left: auto; text-align: right; }
@@ -234,14 +332,16 @@
   .about-words > p + p { margin-top: 0.9rem; }
   .about-words > p { max-width: var(--measure); color: var(--color-text-secondary); text-wrap: pretty; }
   .about-words > .message { max-width: 24ch; font-family: var(--face-head); font-size: var(--fs-name); font-weight: var(--fw-head); line-height: 1.2; letter-spacing: var(--ls-name); color: var(--color-text); text-wrap: balance; }
-  .roles li { position: relative; display: grid; grid-template-columns: min(7rem, 40%) minmax(0, 1fr); column-gap: 1rem; align-items: baseline; padding: 0.75rem 0; border-top: 1px solid var(--color-border); line-height: 1.45; }
-  .roles li > :last-child { grid-column: 2; color: var(--color-text-secondary); }
-  .roles small { display: block; font-size: var(--fs-small); text-wrap: pretty; }
-  @media (min-width: 43.75em) { .roles li { grid-template-columns: var(--roles) minmax(0, 1fr); } .roles li > :last-child { grid-column: auto; } }
+  /* When, who and what: one under the other on a phone, and beside each other where there is room. */
+  .roles li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 1rem; align-items: baseline; padding: 0.75rem 0; border-top: 1px solid var(--color-border); line-height: 1.45; }
+  .roles li > :last-child { color: var(--color-text-secondary); }
+  .roles p { max-width: var(--measure); text-wrap: pretty; }
+  .roles b a { display: inline-block; margin-block: -0.35rem; padding-block: 0.35rem; }
+  .role-title { font-weight: 500; color: var(--color-text); }
+  .role-title + p { margin-top: 0.15rem; }
+  @media (min-width: 43.75em) { .roles li { grid-template-columns: var(--roles) minmax(0, 1fr); } }
   .role-when { font-variant-numeric: lining-nums tabular-nums; }
   .role-when[data-now] { color: var(--color-text); }
-  /* A role with a project page: the whole row opens it. */
-  .roles a::after { content: ''; position: absolute; inset: 0; }
 
   /* One line through both halves: dashed while AI is only suggesting, solid from the dot on, where I
      take over. It runs down the side on a phone, and under the two headings from 768px. */
@@ -253,7 +353,7 @@
   .mine { --line: var(--fig-w) solid var(--color-text); padding-bottom: 0; }
   .mine ul { color: var(--color-text); }
   .signal { --from: 0, -7rem; position: absolute; top: 3px; left: calc(-9px - var(--fig-w) / 2); width: 18px; height: 18px; border-radius: var(--ball-round); background: var(--color-accent); forced-color-adjust: none; }
-  @media (min-width: 768px), print {
+  @media (min-width: 48em), print {
     .handover { display: grid; grid-template: auto auto / 1fr 1fr; }
     .half { display: grid; grid-row: span 2; grid-template-rows: subgrid; padding: 0; border: 0; }
     .half h3 { position: relative; padding: 0 1rem 1.1rem 0; border-bottom: var(--line); }
@@ -277,6 +377,7 @@
   .note-side .glyph { width: 5rem; margin-bottom: 0.75rem; }
   /* Notes are plain prose and lists (stories/*.md). */
   .prose { max-width: 44rem; font-size: 1.0625rem; line-height: 1.65; color: var(--color-text-secondary); overflow-wrap: break-word; }
+  .prose :is(p, li) { text-wrap: pretty; }
   .prose p { margin-bottom: 1.15em; }
   .prose h2 { margin: 2em 0 0.4em; font-size: var(--fs-sec); line-height: 1.3; color: var(--color-text); }
   .prose h2:first-child { margin-top: 0; }
@@ -307,11 +408,30 @@
   .zoom-close { display: block; min-height: 44px; margin: 0 0 0.5rem auto; padding: 0 1rem; border-radius: 999px; color: #fff; background: rgb(0 0 0 / 0.5); cursor: pointer; }
 }
 
+/* Forced colours take the bars away, and what is behind the open role. No design may undo this. */
+@media (forced-colors: active) {
+  .xp-lane i:not([data-about]) { background: CanvasText !important; }
+  .xp-lane [data-now]::after { background: Highlight !important; forced-color-adjust: none; }
+  .xp-years button[aria-pressed='true'] { background: Highlight; color: HighlightText !important; forced-color-adjust: none; }
+  [open] > .xp-row:not(:focus-visible) { outline: 1px solid; outline-offset: 3px; }
+}
+/* Playing the years needs a script, and movement. Printing from a button needs a script. */
+@media (scripting: none), (prefers-reduced-motion: reduce) { .xp-play { display: none !important; } }
+@media (scripting: none), print { .print-cv { display: none !important; } }
+/* A window this narrow means large text on a phone. There is one column, and no room for the years. */
+@media (width < 20em) {
+  .xp-years, .xp-key, .xp-figure { display: none !important; }
+  .entries-notes .entry { grid-template-columns: minmax(0, 1fr) !important; }
+  .entries-notes .entry > :not(.go) { grid-area: auto !important; }
+  .entries-notes .glyph { width: 4rem; }
+}
+
 /* ── Controls ──
    Outside the layers, because these change what Rixl UI's own classes set. */
 .btn, .tab { font-family: var(--face-ui); }
 .btn { border-radius: var(--radius-control); box-shadow: none; }
 .btn-line { border-color: var(--color-line); background: transparent; }
+.route .btn { flex-shrink: 1; max-width: 100%; height: auto; min-height: 44px; white-space: normal; } /* two lines where the text is large */
 .theme { position: relative; display: inline-grid; width: 44px; height: 44px; padding: 0; }
 .theme > span { display: inline-flex; grid-area: 1 / 1; align-items: center; justify-content: center; }
 .when-dark, .dark .when-light { visibility: hidden; }

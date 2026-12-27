@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "@rixl/ui/preset.css";
 /* Only the Rixl components this site uses. Add a name here when components/ui.tsx adds one. */
-@source "../node_modules/@rixl/ui/src/components/{button,tabs,dialog,slider,breadcrumb}/*.{ts,tsx}";
+@source "../node_modules/@rixl/ui/src/components/{button,tabs,dialog,slider,breadcrumb,dropdown-menu}/*.{ts,tsx}";
 @source "../node_modules/@rixl/ui/src/lib/*.ts";
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -23,11 +23,11 @@
 @import "./styles/tokens.css";
 @import "./styles/parts.css";
 @import "./styles/motion.css";
-/* One stylesheet for each mode, scoped to html[data-design]. Three are switched off, and so is the
-   switcher (data/designs.ts). */
-/* @import "./styles/switcher.css"; */
-/* @import "./designs/mono.css"; */
-/* @import "./designs/minimal.css"; */
+/* The opening screen and the switch in the header, then one stylesheet for each mode, scoped to
+   html[data-design] (data/designs.ts). */
+@import "./styles/switcher.css";
+@import "./designs/mono.css";
+@import "./designs/minimal.css";
 @import "./designs/product.css";
-/* @import "./designs/editorial.css"; */
+@import "./designs/editorial.css";
 @import "./styles/print.css";

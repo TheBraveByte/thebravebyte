@@ -13,7 +13,7 @@
 .out { height: 0; margin: 0 calc(var(--out) - 1.1rem) 0 0.45rem; border-top: var(--fig-w) solid var(--fig-line); }
 .pack { position: absolute; right: 0; bottom: calc(var(--cell) / 2 - var(--fig-w) / 2); display: grid; align-items: center; width: calc(var(--out) - 1.1rem); height: calc(var(--cell) * 3 + 2.1rem + var(--fig-w)); padding-left: 0.7rem; border-left: var(--fig-w) solid var(--fig-line); }
 .pack b { font-weight: 500; color: var(--color-text); }
-@media (max-width: 480px) { .ladder { --name: 3.5rem; --out: 4.1rem; --cell: 1.6rem; } .out { margin-right: calc(var(--out) - 0.8rem); margin-left: 0.3rem; } .pack { width: calc(var(--out) - 0.8rem); padding-left: 0.45rem; } }
+@media (max-width: 30em) { .ladder { --name: 3.5rem; --out: 4.1rem; --cell: 1.6rem; } .out { margin-right: calc(var(--out) - 0.8rem); margin-left: 0.3rem; } .pack { width: calc(var(--out) - 0.8rem); padding-left: 0.45rem; } }
 @media (prefers-reduced-motion: no-preference) {
   /* The pieces finish in their own order, once, when the drawing comes on screen. */
   [data-in] .cells i { animation: finish 320ms calc(250ms + var(--at)) var(--ease) backwards; }

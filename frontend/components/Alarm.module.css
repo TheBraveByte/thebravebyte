@@ -22,5 +22,5 @@
 .score > span { display: grid; grid-row: span 2; grid-template-rows: subgrid; justify-items: start; }
 .score b { align-self: center; font-family: var(--face-head); font-size: 2rem; font-weight: var(--fw-head); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: lining-nums tabular-nums; color: var(--color-text); }
 .score [data-bad] b { color: var(--fail-ink); padding: var(--fail-pad); background: var(--fail-ground); }
-@media (max-width: 480px) { .row i { width: 10px; height: 10px; margin-left: -5px; } }
+@media (max-width: 30em) { .row i { width: 10px; height: 10px; margin-left: -5px; } }
 @media (prefers-reduced-motion: reduce) { .row i { transition: none; } }

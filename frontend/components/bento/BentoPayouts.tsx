@@ -3,24 +3,24 @@ import { useState } from 'react'
 import { Action } from '@/components/ui'
 import { Steady } from './Steady'
 import demo from './Demo.module.css'
-import s from './BentoEscrow.module.css'
+import s from './BentoPayouts.module.css'
 
 // One payment in two parts, and who has each part. It opens after the first payout, so the drawing says
 // something before anyone presses. The last step is the guard against an event that arrives twice.
 const steps = [
-  { paid: 0, says: 'The customer has paid, and Eazyfit holds all of it.', action: 'Accept the order' },
-  { paid: 1, says: 'The stylist accepted the order, so 70 percent is paid out.', action: 'Complete the order' },
+  { paid: 0, says: 'The customer has paid in full.', action: 'Confirm the payment' },
+  { paid: 1, says: 'The payment is confirmed, so 70 percent goes to the stylist, to make the outfit.', action: 'Complete the order' },
   { paid: 2, says: 'The order is completed, so the other 30 percent is paid out.', action: 'Send that event again' },
-  { paid: 2, says: 'Ignored. That stage of the order already has a payout.', action: 'Start again' },
+  { paid: 2, says: 'Skipped. That payout is already on record.', action: 'Start again' },
 ] as const
 
-export function BentoEscrow() {
+export function BentoPayouts() {
   const [i, setStep] = useState(1)
   const step = steps[i] ?? steps[1]
   return (
     <div className={demo.demo}>
-      <div className={s.escrow} aria-hidden="true">
-        <p>held by Eazyfit</p>
+      <div className={s.payouts} aria-hidden="true">
+        <p>paid by the customer</p>
         <div className={s.place} />
         <p>paid to the stylist</p>
         <div className={s.place} />

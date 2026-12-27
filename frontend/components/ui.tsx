@@ -9,6 +9,8 @@ export { Tabs, TabsList, TabsTrigger, TabsContent } from '@rixl/ui/tabs'
 export { Dialog, DialogContent, DialogTitle, DialogTrigger, DialogClose } from '@rixl/ui/dialog'
 export { Slider } from '@rixl/ui/slider'
 export { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from '@rixl/ui/breadcrumb'
+// 34 kB, so it is only fetched when somebody reaches for it.
+export const dropdownMenu = () => import('@rixl/ui/dropdown-menu')
 
 const looks = { primary: 'btn-solid', outline: 'btn-line' } as Record<string, string>
 

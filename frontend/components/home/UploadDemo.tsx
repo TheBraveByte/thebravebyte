@@ -13,6 +13,7 @@ const SIZE = 420
 const DROPPED_AT = 300
 const SPEED = 75
 const methods = [{ id: 'resumable', label: 'Resumable' }, { id: 'single', label: 'Single request' }] as const
+const verdicts = { resumable: 'The next try starts where the last one dropped.', single: 'A single request starts again from zero.', complete: `All ${SIZE} MiB sent.` }
 
 // What survives a dropped connection.
 export function UploadDemo({ active }: { active: boolean }) {
@@ -66,7 +67,7 @@ export function UploadDemo({ active }: { active: boolean }) {
       note="Simulation. No file is uploaded, and the server side of this isn’t live yet."
       stageRef={stageRef}
       drawing={<SignalUpload tries={[...past, { from, to: at }].map(t => ({ from: t.from / SIZE, to: t.to / SIZE }))} keeps={method === 'resumable'} sending={sending} />}
-      under={<Slider className={stage.handle} value={Math.round(at)} onValueChange={rest} min={0} max={SIZE} step={10} getAriaLabel={() => 'Simulated server offset in MiB'} />}
+      under={<Slider className={stage.handle} value={Math.round(at)} onValueChange={rest} min={0} max={SIZE} step={10} getAriaLabel={() => 'How much of the file has arrived, in MiB'} />}
     >
       <Choice label="Upload method" options={methods} value={method} onChange={(id) => { setMethod(id); rest(sent === 0 || complete ? DROPPED_AT : sent) }} />
       <Actions>
@@ -75,7 +76,7 @@ export function UploadDemo({ active }: { active: boolean }) {
       </Actions>
       <Result>
         <Rows rows={[{ name: 'upload', state: status, live: true }, { name: 'sent', state: `${sent} / ${SIZE} MiB` }]} />
-        <Verdict live>{complete ? `All ${SIZE} MiB sent.` : method === 'resumable' ? 'The next try starts where the last one dropped.' : 'A single request starts again from zero.'}</Verdict>
+        <Verdict live options={Object.values(verdicts)} value={verdicts[complete ? 'complete' : method]} />
       </Result>
     </Demo>
   )

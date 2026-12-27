@@ -1,0 +1,32 @@
+/* One step under the other: its picture, and the words for it. Side by side where there is room. */
+.wrap { container-type: inline-size; break-inside: avoid; font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.35; color: var(--color-text-secondary); }
+.steps { --pic: min(5.25rem, 100cqw); --gap: 1.1rem; --edge: max(1.5px, var(--fig-w)); --corner: min(var(--fig-round), 8px); display: grid; gap: var(--gap); width: fit-content; margin-inline: var(--fig-margin); }
+.steps li { position: relative; display: grid; gap: 0.4rem 1rem; align-items: center; }
+.steps li > div { width: var(--pic); color: var(--color-text); }
+.steps li > span { text-wrap: balance; }
+.steps b { display: block; font-weight: 500; color: var(--color-text); }
+/* The way from one step to the next. It is dashed where the next one was never built. */
+.steps li:not(:first-child)::before { content: ''; position: absolute; bottom: 100%; left: calc(var(--pic) / 2); height: var(--gap); border-left: var(--edge) solid var(--fig-line); translate: -50% 0; }
+.steps li:last-child::before { border-left-style: dashed; }
+/* A sheet of paper, and a photo of it. */
+.sheet { border: 1px solid var(--fig-line); }
+.photo { overflow: hidden; border: var(--edge) solid var(--color-text-muted); border-radius: var(--corner); }
+.missing { height: calc(var(--pic) / 2); border: var(--edge) dashed var(--fig-line); border-radius: var(--corner); }
+.code { display: block; width: 100%; fill: currentColor; }
+.code[data-found] g { fill: var(--color-accent); }
+.hexagon { fill: none; stroke: var(--color-accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.tilted, .upright { --tilt: perspective(12rem) rotateX(38deg) rotateZ(-24deg) scale(0.9); border: 1px solid var(--fig-line); }
+.tilted { transform: var(--tilt); }
+/* A little larger than the photo, so the edge of the paper is out of the picture. */
+.upright { transform: scale(1.04); }
+@container (width >= 14em) { .steps li { grid-template-columns: var(--pic) minmax(0, 1fr); } }
+@container (width >= 38em) {
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); width: auto; }
+  .steps li { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .steps li:not(:first-child)::before { top: calc(var(--pic) / 2); right: 100%; bottom: auto; left: auto; width: calc(100% - var(--pic) + var(--gap)); height: 0; border-top: var(--edge) solid var(--fig-line); border-left: 0; translate: 0 -50%; }
+  .steps li:last-child::before { border-top-style: dashed; }
+  .missing { height: var(--pic); }
+}
+@media (prefers-reduced-motion: no-preference) { [data-in] .upright { animation: turn 1100ms 700ms cubic-bezier(0.45, 0, 0.2, 1) backwards; } }
+@keyframes turn { from { transform: var(--tilt); } to { transform: perspective(12rem) rotateX(0deg) rotateZ(0deg) scale(1.04); } }
+@media (forced-colors: active) { .hexagon { stroke: Highlight; } .code[data-found] g { fill: Highlight; } }

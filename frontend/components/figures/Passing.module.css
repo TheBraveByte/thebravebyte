@@ -7,5 +7,6 @@
 .row b { font-style: normal; font-weight: 500; color: var(--fail-ink); padding: var(--fail-pad); background: var(--fail-ground); }
 /* Where it is narrow each agent's name goes above its row, so the 4 columns get the full width. */
 @container (width < 22rem) { .head, .row { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 0.3rem; } .head > :first-child { display: none; } .row > span { grid-column: 1 / -1; } }
-@media (max-width: 359px) { .passing { font-size: 0.75rem; } .row b { letter-spacing: -0.02em; } }
+/* In the narrowest cells the word is set in the text's own face, which takes less room. */
+@container (width < 19rem) { .row b { font-family: var(--face-text); padding-inline: 0.15em; } }
 @media (forced-colors: active) { .row i[data-state='has'] { forced-color-adjust: none; background: CanvasText; } }

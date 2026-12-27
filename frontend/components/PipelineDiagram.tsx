@@ -15,7 +15,7 @@ const stops = [
 
 export function PipelineDiagram({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 304 340" role="img" aria-labelledby="pd-title pd-desc" className={`${css.diagram} block h-auto w-full ${className}`}>
+    <svg viewBox="0 0 304 340" role="img" aria-labelledby="pd-title" aria-describedby="pd-desc" className={`${css.diagram} block h-auto w-full ${className}`}>
       <title id="pd-title">bloom-parser pipeline</title>
       <desc id="pd-desc">
         A request is validated and its format detected, then routed to one adapter per format:

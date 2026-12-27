@@ -1,6 +1,7 @@
 /* Everything is measured from the sheet's own width (cqi, then em), so a sheet can be any size. The first
-   half draws the page with a mode's tokens alone. The second is how each mode lays it out. */
-.page { position: relative; display: block; overflow: hidden; container-type: size; background: var(--color-bg); color: var(--color-text); font-family: var(--face-text); font-weight: 400; line-height: 1.45; letter-spacing: 0; text-align: left; white-space: nowrap; forced-color-adjust: none; }
+   half draws the page with a mode's tokens alone. The second is how each mode lays it out. The page is as
+   long as it needs to be, and the sheet shows the top of it. */
+.page { display: flex; flex-direction: column; align-self: start; min-height: 100%; background: var(--color-bg); color: var(--color-text); font-family: var(--face-text); font-weight: 400; line-height: 1.45; letter-spacing: 0; text-align: left; white-space: nowrap; forced-color-adjust: none; }
 .page i { font-style: normal; }
 .page [data-t]::before { content: attr(data-t); }
 .page > * { display: block; margin-inline: 1.75em; font-size: 4cqi; }
@@ -18,7 +19,7 @@
 .dot { position: relative; display: inline-block; width: 0.18em; height: 0.18em; margin-left: 0.07em; border-radius: var(--ball-round); background: var(--color-accent); }
 .lede { display: block; margin-top: 0.95em; color: var(--color-text-secondary); white-space: normal; }
 .act { display: flex; align-items: center; gap: 1.3em; margin-top: 1.3em; font-family: var(--face-ui); font-weight: 500; }
-.button { padding: 0.55em 1.15em; border-radius: var(--radius-control); background: var(--rixl-primary); color: var(--rixl-primary-fg); }
+.button { padding: 0.55em 1.15em; border-radius: var(--radius-control); background: var(--rixl-primary); color: var(--rixl-primary-fg); font-family: var(--face-ui); font-weight: 500; }
 .link { text-decoration: underline; text-decoration-color: var(--color-line); text-underline-offset: 0.3em; }
 
 .fig { position: relative; z-index: 1; margin-top: 2em; padding: 1.35em 1.3em 1.4em; background: var(--panel-bg); color: var(--color-text); }
@@ -32,7 +33,7 @@
 .row:not(:last-child) > .lane::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(to right, transparent 0 calc(10% - 1px), var(--fig-line) calc(10% - 1px) 10%); opacity: 0.45; }
 .lane > i { --tall: calc(1em * (1 - 2 * var(--fig-thin))); position: absolute; z-index: 1; top: calc(50% - var(--tall) / 2); left: calc(var(--at, 0) * 10%); width: calc(10% - 1px); height: var(--tall); border-radius: min(var(--fig-round), 0.5em); background: var(--fig-done); box-shadow: var(--fig-edge); }
 .lane > .whole { width: 100%; }
-.whole::after { content: ''; position: absolute; top: 50%; right: -0.2em; width: 0.8em; height: 0.8em; translate: 0 -50%; border-radius: var(--ball-round); background: var(--color-accent); box-shadow: 0 0 0 1px var(--panel-bg); }
+.whole::after, .now::after { content: ''; position: absolute; top: 50%; right: -0.2em; width: 0.8em; height: 0.8em; translate: 0 -50%; border-radius: var(--ball-round); background: var(--color-accent); box-shadow: 0 0 0 1px var(--panel-bg); }
 .lane > .again { background: var(--fig-again); box-shadow: var(--fig-again-edge); }
 .lane > .lost { width: 5%; border: 1px dashed var(--color-fail); border-right: 0; background: var(--panel-bg); box-shadow: none; }
 .lost::after { content: ''; position: absolute; top: 50%; left: 100%; width: 0.8em; height: 0.8em; translate: -50% -50%; border: 1.5px solid var(--color-fail); border-radius: 50%; background: var(--panel-bg); }
@@ -45,20 +46,46 @@
 .name { font-weight: var(--fw-strong); }
 .news { color: var(--color-text-secondary); white-space: normal; }
 
+/* The years, and a bar for each stretch of a role. --who is the width of the names, and --bar is how thick
+   a bar is. */
+.path { --who: 5.4em; --bar: 0.36em; padding-block: 1.4em; background: var(--panel-bg); color: var(--color-text); }
+.years { display: flex; justify-content: space-between; margin-top: 0.6em; padding: 0 0 0.2em var(--who); color: var(--color-text-secondary); }
+.years > i { font-family: var(--face-label); font-size: 0.8em; }
+.role { --pad: 0.4em; --year: calc((100% - var(--who)) / 8); position: relative; display: block; padding-block: var(--pad); }
+.role > i:first-child { font-weight: var(--fw-strong); }
+.role > u { position: absolute; top: calc(var(--pad) + 0.725em - var(--bar) / 2); left: calc(var(--who) + var(--at) * var(--year)); width: calc((var(--to) - var(--at)) * var(--year)); height: var(--bar); background: var(--career-past); }
+.role > .now { background: var(--fig-done); }
+.role:last-child > u { border: 1px solid var(--career-past); background: var(--panel-bg); } /* only the years are known */
+/* The role that is open has its drawing under it: a transfer that failed halfway, and was finished. */
+.open { display: block; color: var(--color-text-secondary); }
+.open::after { content: ''; display: block; height: 2.4em; background: radial-gradient(circle, var(--color-accent) 0.4em, transparent 0.44em) 100% / 1em 100% no-repeat, radial-gradient(circle, var(--panel-bg) 0.28em, var(--color-fail) 0.32em 0.42em, transparent 0.46em) 50% / 1em 100% no-repeat, radial-gradient(circle, var(--panel-bg) 0.28em, var(--color-accent) 0.32em 0.42em, transparent 0.46em) 0 / 1em 100% no-repeat, linear-gradient(var(--color-accent) 0 0) center / calc(100% - 1em) 1.5px no-repeat; }
+
+.end { flex: 1; padding: 2.2em 0 1.8em; }
+.hire { display: block; margin-top: 0.9em; }
+.hire > i { display: block; }
+.hire > .button { width: fit-content; margin-top: 1em; }
+.foot { display: block; margin-top: 2.2em; font-family: var(--face-ui); font-size: 0.9em; word-spacing: 1.1em; color: var(--color-text-secondary); }
+
 /* A short, wide sheet has room for the headline and the drawing. */
-@container (min-aspect-ratio: 5 / 6) {
+@container (min-aspect-ratio: 3 / 4) {
   .hero > :not(.title) { display: none !important; }
+  .title { --drop: 15em; }
   .fig { margin-top: 1.4em; }
 }
 
-/* ── Mono: the full stop runs down to the one black panel ── */
+/* ── Mono: the full stop runs down to the first black ground ── */
 [data-design='mono'] > * > .page {
   & .bar { border-bottom: 1px solid var(--color-border); }
   & .photo { filter: grayscale(1) contrast(1.06); }
   & .lede { width: 66%; padding-top: 0.8em; border-top: 1px solid var(--color-border); }
-  & .dot::after { content: ''; position: absolute; top: 1.4em; left: calc(50% - 0.5px); width: 1px; height: 60em; font-size: 0.18em; background: var(--fig-line); } /* it ends behind the panel */
-  & .work { margin-top: 2em; padding-top: 0.8em; border-top: 1px solid var(--color-text); }
+  & .title .dot::after { content: ''; position: absolute; top: 1.4em; left: calc(50% - 0.5px); width: 1px; height: var(--drop, 60em); font-size: 0.18em; background: var(--fig-line); } /* it ends behind the panel */
+  & :is(.work, .end) { margin-top: 2em; padding-top: 0.8em; border-top: 1px solid var(--color-text); }
   & .item + .item { padding-top: 0.9em; border-top: 1px solid var(--color-border); }
+  /* The years are the second, as wide as the page. */
+  & .path { --bar: 0.75em; --career-past: var(--fig-done); margin-inline: 0; padding: 1.5em 1.75em 1.6em; }
+  & .role { --pad: 0.5em; --lane: linear-gradient(var(--fig-line) 0 0) var(--who) calc(var(--pad) + 0.725em) / 100% 1px no-repeat; }
+  & .hire { padding: 1.2em 1.3em 1.4em; background: var(--panel-bg); color: var(--color-text); }
+  & .hire > .strong { font-size: 1.4em; }
 }
 
 /* ── Minimalistic: one edge, one orange, and room ── */
@@ -70,11 +97,17 @@
   & .title { margin-top: 0; font-size: 1.88em; }
   & .lede { margin-top: 1.3em; }
   & .act { margin-top: 1.7em; }
-  & .link { color: var(--color-accent-text); }
   & .fig { margin-top: 4.4em; padding: 0; }
-  & .work { padding-top: 2.8em; }
+  & :is(.work, .path, .end) { padding-block: 2.8em; }
+  /* The band of the real page, and orange for the one role that is open. */
+  & .path { --bar: 0.2em; --panel-bg: var(--band); --fig-done: var(--color-text); margin-inline: 0; padding-inline: 2.4em; }
+  & .now::after { right: 0; width: 0.5em; height: 0.5em; background: var(--color-text); }
+  & .role:has(.open) { --career-past: var(--color-accent); }
+  & .role:last-child > u { height: 0; border: dashed var(--career-past); border-width: var(--bar) 0 0; }
   & .sec { font-size: 1.4em; }
   & .item > i { font-size: 1.12em; line-height: 1.32; }
+  & .end > .sec { font-size: 1.12em; }
+  & .hire > .strong { font-family: var(--face-head); font-size: 1.6em; line-height: 1.35; letter-spacing: var(--ls-head); }
 }
 
 /* ── Product: black and white, and two shades of each company's colour ── */
@@ -85,18 +118,38 @@
   & .link { text-decoration: none; font-weight: 600; }
   & .fig { --panel-bg: var(--pale); margin-inline: 1.2em; border-radius: 1.25em; }
   & .work { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8em; margin-inline: 1.2em; padding-top: 1.7em; }
-  & .sec { grid-column: 1 / -1; padding-left: 0.4em; font-size: 1.3em; }
+  & .work > .sec { grid-column: 1 / -1; padding-left: 0.4em; }
+  & .sec { font-size: 1.3em; }
   & .item { margin: 0; padding: 1.1em 1.1em 0; overflow: hidden; border-radius: 1.1em; background: var(--deep); color: #ffffff; }
   & .name { font-size: 1.35em; line-height: 1.3; }
   & .news { height: 4.6em; color: inherit; font-weight: 600; line-height: 1.25; }
   /* Its drawing: two versions of a document, and a video cut into pieces. */
   & .item::after { --part: calc(12.5% - 2px); content: ''; display: block; height: 5.5em; margin-inline: -1.1em; border: solid var(--pale); border-width: 1.1em 1.1em 1.3em; background: linear-gradient(var(--fig-done) 0 0) 0 0.2em / 100% 0.5em no-repeat, linear-gradient(var(--tint) 0 0) 0 1.4em / 64% 0.5em no-repeat, repeating-linear-gradient(to right, var(--fig-line) 0 0.3em, transparent 0.3em 0.6em) 0 2.7em / 100% 1px no-repeat, var(--pale); background-origin: content-box; }
   & .item:last-child::after { background-image: repeating-linear-gradient(to right, var(--fig-done) 0 var(--part), transparent var(--part) 12.5%), repeating-linear-gradient(to right, var(--fig-done) 0 var(--part), transparent var(--part) 12.5%), repeating-linear-gradient(to right, var(--tint) 0 var(--part), transparent var(--part) 12.5%); background-position: 0 0.1em, 0 1.3em, 0 2.3em; background-size: 100% 0.9em, 100% 0.65em, 100% 0.35em; }
+  /* The one dark part, a little narrower than the page. The role that is open is a card in its company's
+     colour. Its side borders are see-through, so the bars in it still stand under their years. */
+  & .path { --panel-bg: var(--deep); margin-inline: 0.4em; padding: 1.6em 1.35em 1.2em; border-radius: 1.6em; color: #ffffff; }
+  & .years { color: rgb(255 255 255 / 0.8); }
+  & .role { --career-past: color-mix(in srgb, var(--bright) 78%, var(--dark)); }
+  & .role > u { border-radius: 0.18em; }
+  & .role > .now { background: var(--career-past); }
+  & .now::after { background: var(--bright); }
+  & .role:has(.open) { --pad: 0.6em; margin: 0.2em -0.75em; border: solid transparent; border-width: 0 0.75em; border-radius: 1em; background: var(--deep); }
+  & .open { color: inherit; }
+  & .open::after { --panel-bg: var(--pale); height: 3.4em; margin-top: 0.6em; border: solid var(--pale); border-width: 0 0.9em; border-radius: 0.7em; background-color: var(--pale); }
+  /* The end is grey, with one black card on it. In the dark theme that card is the white one. */
+  & .end { margin: 1.8em 0 0; padding-inline: 1.2em; background: var(--p-surface); }
+  & .end > .sec { padding-left: 0.4em; }
+  & .hire { padding: 1.25em 1.3em 1.4em; border-radius: 1.25em; background: var(--p-ink); color: var(--p-bg); }
+  & .hire > .strong { font-size: 1.2em; }
+  & .hire > .button { background: var(--p-bg); color: var(--p-ink); }
+  & .foot { padding-left: 0.6em; }
 }
 
 /* ── Editorial: a masthead, a byline, a portrait beside the story, and a numbered figure between rules ── */
 [data-design='editorial'] > * > .page {
   --rule: 1px solid var(--color-line);
+  --double: linear-gradient(var(--color-text) 0 2px, transparent 2px 3px, var(--color-text) 3px 4px) top / 100% 4px no-repeat;
   & .bar { flex-wrap: wrap; justify-content: center; gap: 0 1.8em; padding: 1em 0 0; font-weight: 600; color: var(--color-text); }
   & .brand { width: 100%; margin: 0 0 0.35em; font-family: var(--face-head); font-size: 1.95em; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; text-align: center; }
   & .bar > :not(.brand) { padding-block: 0.5em; }
@@ -117,18 +170,38 @@
   & .fig { padding: 1em 0 1.1em; border-top: 1px solid var(--color-text); border-bottom: var(--rule); }
   & .cap { font-style: italic; }
   & .cap::before { content: 'Figure 1. ' attr(data-t); }
-  & .work { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2em; padding-top: 0.9em; background: linear-gradient(var(--color-text) 0 2px, transparent 2px 3px, var(--color-text) 3px 4px) top / 100% 4px no-repeat; }
+  & .work { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2em; padding-top: 0.9em; background: var(--double); }
   & .sec { grid-column: 1 / -1; font-family: var(--face-ui); font-weight: 700; }
   & .item { margin-top: 0.6em; }
   & .item + .item { padding-left: 1em; border-left: var(--rule); }
   & .name { font-family: var(--face-head); font-size: 1.7em; font-weight: 700; line-height: 1.1; letter-spacing: var(--ls-head); }
   & .news { padding: 0.2em 0.6em 0 0; font-size: 1.14em; font-style: italic; line-height: 1.2; color: var(--color-text); }
+  /* A supplement on paper of its own, as wide as the page. The role that is open is a cutting laid on it. */
+  & .path { --panel-bg: var(--sheet, var(--p-muted)); --color-border: var(--sheet-line, var(--p-line)); margin-inline: 0; padding: 1.2em 1.75em 1.7em; }
+  & .path > .sec { padding-top: 0.6em; background: var(--double); font-family: var(--face-head); font-size: 1.9em; line-height: 1.1; letter-spacing: -0.03em; text-align: center; }
+  & .years { padding-block: 0.3em; border-block: 1px solid var(--color-text); font-weight: 600; color: var(--color-text); }
+  & .role + .role { border-top: 1px solid var(--color-border); }
+  & .open { --panel-bg: var(--color-bg); margin: 0.4em -1.75em -0.4em; padding: 0.6em 1.75em 0.2em; }
+  & .end { margin-top: 2em; padding-top: 0.9em; background: var(--double); }
+  /* The notice on the last page, in a frame. */
+  & .hire { padding: 1.4em 0 1.6em; border: 2px solid var(--color-text); box-shadow: inset 0 0 0 1px var(--color-bg), inset 0 0 0 2px var(--color-text); text-align: center; }
+  & .hire > .strong { font-family: var(--face-head); font-size: 1.55em; font-weight: 700; line-height: 1.3; letter-spacing: var(--ls-head); }
+  & .hire > .button { margin-inline: auto; }
 }
 
-/* ── Pointed at, the drawing tells its story again ── */
-@media (prefers-reduced-motion: no-preference) {
-  [data-on] > * > .page .lane > i { animation: put 320ms cubic-bezier(0.3, 0, 0.3, 1) backwards; animation-delay: calc(var(--at, 0) * 90ms + 120ms); }
-  [data-on] > * > .page .lane > .again { animation-delay: 1000ms; }
-  [data-on] > * > .page .lane > .whole { animation-duration: 900ms; animation-delay: 300ms; }
+/* Mono and Editorial: the years have lines that run down behind the bars, and what is open covers them. */
+:is([data-design='mono'], [data-design='editorial']) > * > .page {
+  & .years { padding-left: calc(var(--who) + 0.4em); }
+  & :is(.years, .role) { background: var(--lane, linear-gradient(transparent 0 0)), repeating-linear-gradient(90deg, var(--color-border) 0 1px, transparent 1px 12.5%) var(--who) 0 / calc(100% - var(--who)) 100% no-repeat; }
+  & .open { background: var(--panel-bg); }
 }
-@keyframes put { from { clip-path: inset(-1em 100% -1em -0.5em); } to { clip-path: inset(-1em -1em -1em -0.5em); } }
+
+/* ── Pointed at, the page goes by, slowly, down to its end ──
+   After a rest, so that a pointer on its way across starts nothing. The sheet has come up 8px by then, so
+   the page has to come down that much. */
+@media (prefers-reduced-motion: no-preference) {
+  .page { transition: transform 900ms cubic-bezier(0.5, 0, 0.2, 1); }
+  [data-on] > * > .page { transform: translateY(min(0px, 100cqh - 100% + 8px)); transition: transform 4400ms cubic-bezier(0.35, 0, 0.45, 1) 600ms; }
+  /* Chosen, it is at its top again at once, where it lines up with the page that grows out of it. */
+  :global(html[data-moving]) .page { transform: none; transition: none; }
+}

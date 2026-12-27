@@ -1,13 +1,14 @@
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import { ArrowDown } from 'lucide-react'
-import { CareerPath } from '@/components/home/CareerPath'
+import { Experience } from '@/components/home/Experience'
 import { LeadProjects } from '@/components/home/LeadProjects'
-import { OtherWork } from '@/components/home/OtherWork'
+import { MoreWork } from '@/components/home/MoreWork'
 import { Problems } from '@/components/home/Problems'
 import { WorkExhibit } from '@/components/home/WorkExhibit'
 import { WorkWithMe } from '@/components/home/WorkWithMe'
 import { WorkWithMeEmail } from '@/components/home/WorkWithMeEmail'
+import { Writing } from '@/components/home/Writing'
 import { Dot } from '@/components/Dot'
 import { JsonLd } from '@/components/JsonLd'
 import { Media } from '@/components/Media'
@@ -32,19 +33,18 @@ export default function Home() {
       <JsonLd graph={graph} />
       <section className="hero" aria-labelledby="hero">
         <div className="hero-who enter">
-          {/* Editorial draws it larger: sizes="(min-width: 900px) 360px, 120px". */}
-          <div className="hero-photo"><Media name="yusuf-sq" alt="" width={800} height={800} widths={[240, 480, 800]} sizes="48px" eager /></div>
+          {/* 304px in Editorial, and 48px in the others. */}
+          <div className="hero-photo"><Media name="yusuf-sq" alt="" width={800} height={800} widths={[240, 480]} sizes="(min-width: 900px) 304px, 120px" eager /></div>
           <p><b>Backend engineer</b> <span>Mostly Go · Nigeria, UTC+1</span></p>
         </div>
         {/* Broken by phrase, so no width leaves a word alone. .br-3 makes three lines and .br-2 makes two, and
             each design shows the one that fits. The dot is the full stop. */}
         <h1 id="hero" className="hero-title enter" style={nth(1)}>
-          I build backends <br className="br-3" />that know <br className="br-2" />what to do{' '}
-          <br className="br-3" />when things go <span className="whitespace-nowrap">wrong<Dot /></span>
+          I build backends <br className="br-3" />that know <br className="br-2" />what to do <br className="br-3" />when things go <span className="whitespace-nowrap">wrong<Dot /></span>
         </h1>
         <p className="hero-lede enter" style={nth(2)}>
           At Busha, a Nigerian <span className="whitespace-nowrap">digital-asset</span> exchange, I work on business verification and staff tools.
-          At Rixl, a video platform, I work on encoding, billing and authentication.
+          At Rixl, a video platform, I work on encoding, billing and analytics.
         </p>
         <div className="hero-actions enter" style={nth(3)}>
           <WorkWithMeEmail label="Email me" />
@@ -55,8 +55,9 @@ export default function Home() {
         <ul className="hero-roles enter" style={nth(5)} aria-label="Recent roles">
           {roles.map((r) => {
             const slug = pageOf(r.org)
-            return slug && <li key={slug} data-project={slug}><Link href={`/work/${slug}`}><b>{r.org}</b><span>{r.title}</span><span>{when(r)}</span></Link></li>
+            return slug && <li key={slug} data-project={slug}><Link href={`/work/${slug}`}><b>{r.org}</b><span>{r.title}{r.terms && ` (${r.terms})`}</span><span>{when(r)}</span></Link></li>
           })}
+          <li><a href="#path"><b>All {roles.length} roles</b><span>Since {Math.min(...roles.map(r => r.from))}</span><ArrowDown className="h-4 w-4" aria-hidden="true" /></a></li>
         </ul>
       </section>
 
@@ -64,16 +65,16 @@ export default function Home() {
 
       {/* An id that is linked to stands on the section. In Mono the title is sticky, and a link to it would stop in the wrong place. */}
       <section id="work-list" className="sec" aria-labelledby="work-list-title">
-        <h2 id="work-list-title" className="sec-title" data-reveal>Selected work</h2>
+        <h2 id="work-list-title" className="sec-title">Selected work</h2>
         <LeadProjects />
       </section>
 
+      <Experience />
       <Problems />
-      <OtherWork />
+      <MoreWork />
+      <Writing />
 
-      <section id="path" className="sec path" aria-labelledby="path-title" data-reveal><CareerPath /></section>
-
-      <section className="sec contact" aria-labelledby="contact" data-reveal>
+      <section className="sec contact" aria-labelledby="contact">
         <h2 id="contact" className="sec-title">Work with me<Dot /></h2>
         <WorkWithMe />
       </section>

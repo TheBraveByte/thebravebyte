@@ -11,7 +11,7 @@ import css from './Track.module.css'
 export function Track({ path, way, end, name }: NonNullable<Risk['track']> & { name: string }) {
   const [run, setRun] = useState(0)
   return (
-    <div className={css.track} data-end={end}>
+    <div className={`draws ${css.track}`} data-end={end}>
       <div className={css.drawing} aria-hidden="true">
         <div className={css.stops}>{path.map(p => <span key={p}>{p}</span>)}</div>
         <div className={css.rail}>

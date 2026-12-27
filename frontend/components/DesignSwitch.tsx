@@ -1,36 +1,101 @@
 'use client'
-import { useEffect } from 'react'
-import { DEFAULT_DESIGN, designs, type Design } from '@/data/designs'
-import { setDesign, useDesign, warmFonts } from '@/lib/design'
+import { useRef, useState, type UIEvent } from 'react'
+import { flushSync } from 'react-dom'
+import { designs, type Design } from '@/data/designs'
+import { root, setDesign, useDesign, warmFonts } from '@/lib/design'
 import { askIntro } from '@/lib/intro'
+import { Action, dropdownMenu } from './ui'
 
-// A strip above the header that changes the design of the whole site. It keeps its place and size in
-// every design, so the pointer, or the arrow keys, can go from one to the next. The active option is
-// styled from <html data-design>, so it is right before this code runs.
+// The opening screen in small, as a phone lays it out. The sheet of the mode that is on is filled.
+const Sheets = ({ on }: { on?: number }) => (
+  <svg className="sheets" viewBox="0 0 14 16" aria-hidden="true">
+    {designs.map((d, i) => <rect key={d.id} x={i % 2 * 8 + 0.625} y={(i >> 1) * 9 + 0.625} width="4.75" height="5.75" data-on={i === on ? '' : undefined} />)}
+  </svg>
+)
+
+// The button in the header that says which mode is on, and its menu.
 export function DesignSwitch() {
-  const current = useDesign()
-  useEffect(() => {
-    // An option pressed before React started: the browser has checked it, but nobody heard. The page
-    // arrives with the default checked, so anything else was pressed.
-    const early = document.querySelector<HTMLInputElement>('.switch input:checked')?.value as Design | undefined
-    if (early && early !== DEFAULT_DESIGN) setDesign(early)
-  }, [])
+  const design = useDesign()
+  const [ui, setUi] = useState<Awaited<ReturnType<typeof dropdownMenu>>>()
+  const [open, setOpen] = useState(false)
+  const button = useRef<HTMLButtonElement>(null)
+  const menu = useRef<HTMLDivElement>(null)
+  const waiting = useRef(false)
+
+  // The code of the menu and the other modes' typefaces come when somebody reaches for the button.
+  const reach = () => { warmFonts(); dropdownMenu().catch(() => {}) }
+
+  // The first press swaps the plain button for the menu's own. If the code is still on its way, the press waits for it.
+  const press = async (e: UIEvent) => {
+    const byKey = !e.detail
+    if (waiting.current) return
+    waiting.current = true
+    const parts = await dropdownMenu().catch(() => undefined)
+    waiting.current = false
+    if (!parts) return askIntro() // the opening screen is here already, and offers the same choice
+    if (![button.current, document.body].includes(document.activeElement as HTMLElement)) return // gone on to something else
+    flushSync(() => setUi(parts))
+    if (byKey) button.current?.click() // so the first row is ready for the arrow keys
+    else setOpen(true)
+  }
+
+  const look = {
+    ref: button, variant: 'ghost', className: 'mode', onPointerEnter: reach, onFocus: reach,
+    children: <>
+      <span className="sr-only">Design: </span>
+      {/* Every name is in the page and CSS shows one, so it is right before the app starts. */}
+      <span className="mode-names">{designs.map((d, i) => <span key={d.id} data-for={d.id}><Sheets on={i} /><span>{d.label}</span></span>)}</span>
+    </>,
+  } as const
+
+  if (!ui) return <Action {...look} aria-haspopup="menu" aria-expanded={false} onClick={press} onKeyDown={e => { if (/^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); press(e) } }} />
+
+  // The menu stays where it opened in the window. Most headers scroll away, and every mode has the button in another
+  // place, so a menu that followed it would jump from under the pointer.
+  const hold = () => {
+    const box = menu.current?.parentElement
+    if (!box || 'held' in box.dataset) return
+    const { top, right } = box.getBoundingClientRect()
+    box.style.setProperty('--first', `${top + parseFloat(getComputedStyle(menu.current!).paddingTop)}px`)
+    box.style.setProperty('--right', `${root().clientWidth - right}px`)
+    box.dataset.held = ''
+  }
+  const choose = (next: Design) => {
+    hold()
+    setDesign(next)
+    if (matchMedia('(hover: none)').matches) setOpen(false) // on a phone it covers the page that was chosen
+  }
+  // The opening screen gives the focus back to what had it.
+  const all = () => { button.current?.focus({ preventScroll: true }); askIntro() }
+
+  const { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } = ui
   return (
-    <div className="strip">
-      {/* Four sheets: the opening screen, with this page as one of them. A link, so it also works on its own. */}
-      <a href="/?choose" rel="nofollow" className="strip-open" onPointerEnter={warmFonts} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); askIntro() }}>
-        <svg viewBox="0 0 19 12" width="19" height="12" fill="none" stroke="currentColor" aria-hidden="true"><path d="M.5.5h3v11h-3zM5.5.5h3v11h-3zM10.5.5h3v11h-3zM15.5.5h3v11h-3z" /></svg>
-        <span id="design-label">Design</span><span className="sr-only">: see all four</span>
-      </a>
-      <div role="radiogroup" aria-labelledby="design-label" className="switch" onPointerEnter={warmFonts} onFocus={warmFonts}>
-        {designs.map(d => (
-          <label key={d.id} data-for={d.id}>
-            <input type="radio" name="design" autoComplete="off" value={d.id} checked={d.id === current} onChange={() => setDesign(d.id)} />
-            <span>{d.label}</span>
-          </label>
-        ))}
-      </div>
-      <p className="strip-about">{designs.map(d => <span key={d.id} data-for={d.id}>{d.about}</span>)}</p>
-    </div>
+    <DropdownMenu
+      modal={false} open={open}
+      onOpenChangeComplete={opened => {
+        if (opened) hold()
+        // A press on the page itself would leave the focus there, where nothing can be done with it.
+        else if (document.activeElement?.matches('body, main, [role=tabpanel]')) button.current?.focus({ preventScroll: true })
+      }}
+      onOpenChange={(next, details) => {
+        // A finger that scrolls the page is not a press outside.
+        if (details.event.type.startsWith('touch')) details.cancel()
+        else setOpen(next)
+      }}
+    >
+      <DropdownMenuTrigger render={<Action {...look} />} />
+      <DropdownMenuContent ref={menu} align="end" sideOffset={() => parseFloat(getComputedStyle(button.current!).getPropertyValue('--drop'))} className="mode-menu">
+        <DropdownMenuRadioGroup value={design} onValueChange={choose} aria-label="Design">
+          {designs.map(d => (
+            <DropdownMenuRadioItem key={d.id} value={d.id} className="mode-row" aria-label={d.label} aria-describedby={`about-${d.id}`}>
+              <span className="mode-sample" data-design={d.id} aria-hidden="true"><i data-project="busha" /><i data-project="rixl" /></span>
+              <span className="mode-words"><b>{d.label}</b><span id={`about-${d.id}`}>{d.about}</span></span>
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+        <DropdownMenuSeparator className="mode-line" />
+        <DropdownMenuItem className="mode-row mode-all" onClick={all}><Sheets />{`See all ${designs.length} side by side`}</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }

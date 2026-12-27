@@ -17,7 +17,7 @@
 .turns li[data-refused]::before { right: calc(50% + var(--node) / 2 + 0.45rem); width: 0.8rem; height: 0.8rem; border-top: 0; border-right: 2px solid var(--color-fail); translate: 0 -50%; background: linear-gradient(var(--color-fail), var(--color-fail)) 0 50% / 100% max(1.5px, var(--fig-w)) no-repeat; }
 .turns li[data-refused] .version { border-style: dashed; border-color: var(--fig-line); color: var(--color-text-secondary); }
 .turns li:last-child .version { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); }
-@media (max-width: 420px) { .head, .turns li { column-gap: 1.6rem; } .turns { font-size: var(--fs-draw); } }
+@media (max-width: 26.25em) { .head, .turns li { column-gap: 1.6rem; } .turns { font-size: var(--fs-draw); } }
 @media (prefers-reduced-motion: no-preference) {
   [data-in] .turns li { animation: arrive 380ms var(--ease) backwards; }
   [data-in] .turns li:nth-child(2) { animation-delay: 220ms; }

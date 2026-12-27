@@ -9,4 +9,6 @@
 .statement [data-refused] th > span { width: fit-content; margin-top: 0.3em; color: var(--fail-ink); padding: var(--fail-pad); background: var(--fail-ground); }
 /* A line that moved nothing steps back. */
 .statement tr:nth-child(even) td:nth-child(3) { color: var(--color-text-secondary); }
-@media (max-width: 420px) { .statement :is(th, td) { padding-left: 0.65rem; } .statement { font-size: var(--fs-draw); } }
+@media (max-width: 26.25em) { .statement :is(th, td) { padding-left: 0.65rem; } .statement { font-size: var(--fs-draw); } }
+/* What happened to a request stands on a line of its own, and runs on under the numbers beside it. */
+@media (20em <= width <= 26.25em) { .statement tbody th > span { margin-right: -7rem; white-space: nowrap; } }

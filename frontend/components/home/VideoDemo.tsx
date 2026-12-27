@@ -20,6 +20,7 @@ const after: Record<Method, { rows: Row[], verdict: string }> = {
     verdict: 'The encode starts again from zero.',
   },
 }
+const verdicts = [...Object.values(before), ...Object.values(after).map(a => a.verdict)]
 // Demo seconds in each real one. The opening run, crash and repair included, takes under 5.
 const PACE = 1.6
 
@@ -72,12 +73,12 @@ export function VideoDemo({ active, alone, go, seen, onStart }: { active: boolea
     >
       <Choice label="How the video is encoded" options={methods} value={method} onChange={choose} />
       <Actions>
-        <Action className={css.primary} onClick={crashOne}>{retried ? 'Crash it again' : 'Crash a worker'}</Action>
-        <Link href="/writing/one-range-one-retry" className={`inline-flex items-center gap-1.5 ${css.out}`}>Read the note<ArrowRight className="arrow-r h-4 w-4" aria-hidden="true" /></Link>
+        <Action className={`${css.primary} ${css.moving}`} onClick={crashOne}>{retried ? 'Crash it again' : 'Crash a worker'}</Action>
+        <Link href="/writing/one-range-one-retry" className={`inline-flex items-center gap-1.5 ${css.out}`}>Read the note<span className="sr-only"> on splitting a video</span><ArrowRight className="arrow-r h-4 w-4" aria-hidden="true" /></Link>
       </Actions>
       <Result>
         <Rows rows={rows} />
-        <Verdict live={touched}>{retried ? after[method].verdict : before[method]}</Verdict>
+        <Verdict live={touched} options={verdicts} value={retried ? after[method].verdict : before[method]} />
       </Result>
     </Demo>
   )

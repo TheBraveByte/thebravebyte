@@ -13,6 +13,7 @@ const answers: Answer[] = [
   { id: 'declined', label: 'Declined', raw: '"REJECTED"', state: 'declined', next: 'Nothing was paid, so the customer is owed a refund. That step isn’t built yet.' },
   unknown,
 ]
+const waiting = 'Waiting for the provider to answer.'
 
 // An answer nobody recognizes.
 export function PayoutDemo({ active, alone }: { active: boolean, alone?: boolean }) {
@@ -40,11 +41,11 @@ export function PayoutDemo({ active, alone }: { active: boolean, alone?: boolean
     >
       <Choice label="The provider answers" options={answers} value={answer.id} onChange={(id) => { setAnswer(answers.find(a => a.id === id) ?? unknown); setClock(0); setTouched(true) }} />
       <Actions>
-        <Link href="/writing/unsure-is-not-failed" className={`inline-flex items-center gap-1.5 ${css.out}`}>Read the note<ArrowRight className="arrow-r h-4 w-4" aria-hidden="true" /></Link>
+        <Link href="/writing/unsure-is-not-failed" className={`inline-flex items-center gap-1.5 ${css.out}`}>Read the note<span className="sr-only"> on unknown payout responses</span><ArrowRight className="arrow-r h-4 w-4" aria-hidden="true" /></Link>
       </Actions>
       <Result>
         <Rows rows={[{ name: 'provider said', state: t < SENT ? 'waiting' : answer.raw }, t < ANSWERED ? { name: 'payout state', state: 'waiting' } : { name: 'payout state', state: answer.state, tone: answer.tone }]} />
-        <Verdict live={touched}>{t < ANSWERED ? 'Waiting for the provider to answer.' : answer.next}</Verdict>
+        <Verdict live={touched} options={[waiting, ...answers.map(a => a.next)]} value={t < ANSWERED ? waiting : answer.next} />
       </Result>
     </Demo>
   )

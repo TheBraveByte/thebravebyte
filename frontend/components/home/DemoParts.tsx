@@ -1,4 +1,5 @@
 import type { ReactNode, Ref } from 'react'
+import { Steady } from '@/components/bento/Steady'
 import { Action } from '@/components/ui'
 import css from './DemoParts.module.css'
 import stage from './SignalStage.module.css'
@@ -44,6 +45,6 @@ export function Rows({ rows }: { rows: Row[] }) {
   )
 }
 
-export const Verdict = ({ live, children }: { live: boolean, children: string }) => <p className={css.verdict} aria-live={live ? 'polite' : 'off'}>{children}</p>
+export const Verdict = ({ live, options, value }: { live: boolean, options: readonly string[], value: string }) => <p className={css.verdict} aria-live={live ? 'polite' : 'off'}><Steady options={options} value={value} /></p>
 export const Actions = ({ children }: { children: ReactNode }) => <div className={css.actions}>{children}</div>
 export const Result = ({ children }: { children: ReactNode }) => <div className={css.result}>{children}</div>

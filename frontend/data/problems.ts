@@ -11,16 +11,16 @@ const groups: ProblemGroup[] = [
     kind: 'Money',
     items: [
       { ask: 'Did that payout happen or not?', did: 'An unclear answer is its own state, and nothing is sent again until it is known.', slug: 'remittance-ledger', part: 'Unclear payout answers' },
-      { ask: 'When should the seller be paid?', did: '70 percent when the stylist accepts the order, and the rest when it is completed.', slug: 'eazyfit', part: 'Escrow in 2 stages' },
-      { ask: 'What if the same transfer arrives twice?', did: 'The second gets the first one’s result, and no more money moves.', slug: 'paymax', part: 'Transfers that are safe to repeat' },
-      { ask: 'How much did this customer use?', did: 'Uploads, encoding, storage and bandwidth, metered to Stripe.', slug: 'rixl', part: 'Usage and billing' },
+      { ask: 'When should the seller be paid?', did: '70 percent at the start, to make the outfit, and 30 percent when the order is completed.', slug: 'eazyfit', part: 'Payouts in 2 parts' },
+      { ask: 'What if the same transfer arrives twice?', did: 'The second gets the first one’s result, and no more money moves.', slug: 'paymax', part: 'Rules around a transfer' },
+      { ask: 'What if a payment event is lost halfway?', did: 'It is saved together with the job it starts, or not at all, and Stripe sends it again.', slug: 'rixl', part: 'Payment events' },
     ],
   },
   {
     id: 'trust',
     kind: 'Trust and records',
     items: [
-      { ask: 'Is this business what it says it is?', did: 'Documents that keep their history, and ID checks on the owners.', slug: 'busha', part: 'Document history' },
+      { ask: 'Is this business what it says it is?', did: 'Documents that keep their history, and IDs with an expiration date.', slug: 'busha', part: 'Document history' },
       { ask: 'What if two people change the same record?', did: 'Each save takes its turn, and checks for changes first.', slug: 'busha', part: 'Two people saving at once' },
       { ask: 'Who is calling, and what may they do?', did: 'Passkeys for people, policies for access, and identity between services.', slug: 'rixl', part: 'Sign-in and permissions' },
       { ask: 'Who allowed the agent to do that?', did: 'Signed permissions, and a receipt for each action that can be checked offline.', slug: 'babit', part: 'Permission that can be passed on' },
@@ -31,7 +31,7 @@ const groups: ProblemGroup[] = [
     kind: 'Media and files',
     items: [
       { ask: 'How do you encode a long video when machines crash?', did: 'Short ranges across many workers, so a crash costs one range.', slug: 'rixl', part: 'Distributed encoding' },
-      { ask: 'How do you measure someone without a tape?', did: 'An engine that estimates it from photos. Only the front one is required.', slug: 'eazyfit', part: 'Measurements from photos' },
+      { ask: 'How do you measure someone without a tape?', did: 'An engine estimates the measurements from photos. Only the front one is required.', slug: 'eazyfit', part: 'Measurements from photos' },
       { ask: 'How do 11 file formats become one?', did: '4 adapters that all produce the same document.', slug: 'bloom-parser', part: '4 adapters, 1 document' },
     ],
   },

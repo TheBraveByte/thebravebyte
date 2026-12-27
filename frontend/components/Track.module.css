@@ -1,16 +1,18 @@
-.track { --drop: 2.75rem; --bend: min(var(--fig-round), 12px); container-type: inline-size; font-size: var(--fs-draw); display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; column-gap: 1.25rem; margin-top: 1.1rem; }
-.stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; column-gap: 0.5rem; font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.35; color: var(--color-text-secondary); }
+.track { --drop: 2.75rem; --bend: min(var(--fig-round), 12px); container: track / inline-size; font-size: var(--fs-draw); display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-content: center; align-items: center; column-gap: 1.25rem; margin-top: 1.1rem; }
+/* No column is narrower than its longest word. */
+.stops { display: grid; grid-template-columns: repeat(3, minmax(min-content, 1fr)); align-items: end; column-gap: 0.5rem; font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.35; color: var(--color-text-secondary); }
 .stops > :nth-child(2) { text-align: center; color: var(--color-text); }
 .stops > :nth-child(3) { text-align: right; }
+.drawing { pointer-events: none; } /* in a narrow panel Replay stands under it */
 .track[data-end='stop'] .stops > :nth-child(3) { color: var(--color-text-muted); text-decoration: line-through; }
 
-/* Its width is the unit (cqw), so the dot can cross it with transform alone. */
-.rail { position: relative; container-type: inline-size; height: calc(var(--drop) + 1rem); margin: 0.5rem 6px 0; }
+/* Its width is the unit (cqw), so the dot can cross it with transform alone. The label gives it its height. */
+.rail { position: relative; container-type: inline-size; margin: 0.5rem 6px 0; padding: 6px 0 calc(1rem - 6px); }
 .rail i { position: absolute; }
 .done, .rest { top: 5px; width: 50%; height: 0; border-top: var(--fig-w) solid var(--fig-line); }
 .rest { left: 50%; border-top-style: dashed; }
 /* The way round the fault, with an arrow where it joins the line again. */
-.way { top: 6px; left: 50%; width: 50%; height: var(--drop); border: max(1.5px, var(--fig-w)) solid var(--color-accent); border-top: 0; border-radius: 0 0 var(--bend) var(--bend); }
+.way { top: 6px; bottom: calc(1rem - 6px); left: 50%; width: 50%; border: max(1.5px, var(--fig-w)) solid var(--color-accent); border-top: 0; border-radius: 0 0 var(--bend) var(--bend); }
 .way::after { content: ''; position: absolute; top: 10px; right: -5px; width: 8px; height: 8px; border: solid var(--color-accent); border-width: max(1.5px, var(--fig-w)) 0 0 max(1.5px, var(--fig-w)); rotate: 45deg; }
 /* Trying again starts from the first stop. */
 .track[data-end='retry'] .way { left: 0; }
@@ -23,22 +25,53 @@
 /* The fault. */
 .stop:nth-of-type(5) { left: 50%; border: 2px solid var(--color-fail); }
 .stop:nth-of-type(6) { left: 100%; }
-.label { position: absolute; top: 6px; left: 50%; display: grid; align-content: center; width: 50%; height: var(--drop); padding: 0 0.9rem; font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.3; color: var(--color-accent-text); }
+.label { position: relative; left: 50%; display: grid; align-content: center; width: 50%; min-height: var(--drop); padding: 2px 0.9rem; font-family: var(--face-label); font-size: var(--fs-draw); line-height: 1.3; color: var(--color-accent-text); }
 .track[data-end='retry'] .label { left: 0; }
 .track[data-end='stop'] .label { color: var(--color-fail); }
 
+/* In a panel, which has room on top already. */
+:global(.xp-figure) .track { margin-top: 0; }
+:global(.xp-figure) .label { text-wrap: balance; }
+
 /* A phone wraps the label to three lines, so the way down is longer. */
-@media (max-width: 479px) {
+@media (max-width: 29.9375em) {
   .track { --drop: 3.5rem; column-gap: 8px; }
-  .label { padding: 0 0.6em 0 0.9em; }
-  .stops { grid-template-columns: repeat(3, minmax(min-content, 1fr)); column-gap: 0.3rem; }
+  .label { padding: 2px 0.6em 2px 0.9em; }
+  .stops { column-gap: 0.3rem; }
 }
 /* With enlarged text on a phone the labels no longer fit. The sentence above says the same thing. */
-@container (width < 17em) { .drawing, .again { display: none; } }
+@container track (width < 17em) { .drawing, .again { display: none; } }
+/* In a narrow panel Replay takes the corner that the way leaves empty, and the words get the full width. A
+   project's own page is never this narrow, except on a phone, where the drawing is most of the window. */
+@container track (width < 238px) or ((width < 60vw) and ((width < 300px) or (width < 17em))) {
+  .drawing, .again { display: grid; grid-area: 1 / 1 / 2 / 3; }
+  .drawing { grid-template-columns: minmax(0, 1fr); }
+  .again { place-self: end; }
+  .track[data-end='round'] .again { justify-self: start; }
+  .label { min-height: max(var(--drop), 3.5rem); padding: 2px 0.6em 2px 0.9em; }
+  .stops { column-gap: 0.3rem; }
+}
+@container track (width < 13em) { .drawing, .again { display: none; } }
+/* In a panel the drawing may be all there is, so there its words stay, one under the other. The way round
+   comes after the fault and before the end. */
+@container track (width < 13em) or ((width < 17em) and (width >= 60vw) and (width >= 238px)) {
+  :global(.xp-figure) .drawing { position: relative; display: grid; gap: 0.6rem; padding-left: calc(1.2rem + 6px); }
+  :global(.xp-figure) .drawing::before { content: ''; position: absolute; top: 0.675em; bottom: 0.675em; left: calc(6px - var(--fig-w) / 2); border-left: var(--fig-w) solid var(--fig-line); }
+  :global(.xp-figure) :is(.stops, .rail) { display: contents; }
+  :global(.xp-figure) .rail i { display: none; }
+  :global(.xp-figure) .stops > * { position: relative; text-align: left; }
+  :global(.xp-figure) .stops > ::before { content: ''; position: absolute; top: calc(0.675em - 6px); left: calc(-1.2rem - 6px); width: 12px; height: 12px; border: var(--fig-w) solid var(--color-text-muted); border-radius: var(--ball-round); background: var(--here); }
+  :global(.xp-figure) .stops > :nth-child(2)::before { border: 2px solid var(--color-fail); }
+  :global(.xp-figure) .stops > :nth-child(3) { order: 2; }
+  :global(.xp-figure) .stops > :nth-child(3)::before { border-color: var(--color-accent); background: var(--color-accent); }
+  :global(.xp-figure) .label { left: 0; order: 1; width: auto; min-height: 0; padding: 0; }
+}
 
-/* Drawn where it ends up. The run plays when the row scrolls into view, and on Replay. */
-.signal { top: -1px; left: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: var(--ball-round); background: var(--color-accent); transform: translate(100cqw, 0); }
-.track[data-end='stop'] .signal { transform: translate(50cqw, var(--drop)); }
+/* Drawn where it ends up. The run plays when the row scrolls into view, and on Replay. It is as tall as the
+   way is deep, with the dot at its top, so 100% takes the dot down to the bottom. */
+.signal { top: -1px; bottom: calc(1rem + 1px); left: 0; width: 14px; margin-left: -7px; transform: translate(100cqw, 0); }
+.signal::before { content: ''; display: block; height: 14px; border-radius: var(--ball-round); background: var(--color-accent); }
+.track[data-end='stop'] .signal { transform: translate(50cqw, 100%); }
 .again { width: 44px; padding: 0; }
 @media (prefers-reduced-motion: no-preference) {
   [data-in] .signal { animation: round 2800ms 250ms cubic-bezier(0.45, 0, 0.3, 1) backwards; }
@@ -49,24 +82,25 @@
   .track { grid-template-columns: minmax(0, 1fr); }
   .again { display: none; }
 }
+@media (scripting: none) { .track { grid-template-columns: minmax(0, 1fr); } .again { display: none; } }
 @media (forced-colors: active) { .signal { forced-color-adjust: none; } }
 @keyframes round {
   0% { transform: translate(0, 0); }
   32%, 48% { transform: translate(50cqw, 0); }
-  60% { transform: translate(50cqw, var(--drop)); }
-  84% { transform: translate(100cqw, var(--drop)); }
+  60% { transform: translate(50cqw, 100%); }
+  84% { transform: translate(100cqw, 100%); }
   100% { transform: translate(100cqw, 0); }
 }
 @keyframes retry {
   0% { transform: translate(0, 0); }
   22%, 32% { transform: translate(50cqw, 0); }
-  39% { transform: translate(50cqw, var(--drop)); }
-  56% { transform: translate(0, var(--drop)); }
+  39% { transform: translate(50cqw, 100%); }
+  56% { transform: translate(0, 100%); }
   63% { transform: translate(0, 0); }
   100% { transform: translate(100cqw, 0); }
 }
 @keyframes halt {
   0% { transform: translate(0, 0); }
   45%, 68% { transform: translate(50cqw, 0); }
-  100% { transform: translate(50cqw, var(--drop)); }
+  100% { transform: translate(50cqw, 100%); }
 }

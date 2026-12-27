@@ -24,7 +24,7 @@ export function Alarm() {
         <div className={css.plot} aria-hidden="true">
           <div className={css.loud} style={{ left: `${at}%` }} />
           <div className={css.row}><span>fires</span>{fires.map(s => mark(s, true))}</div>
-          <div className={css.row}><span>toast, steam, dust</span>{harmless.map(s => mark(s, false))}</div>
+          <div className={css.row}><span>toast, steam</span>{harmless.map(s => mark(s, false))}</div>
         </div>
         <Slider className={css.slider} value={at} onValueChange={setAt} min={0} max={100} step={1} getAriaLabel={() => 'How sure it must be to sound the alarm, in percent'} />
         <p className={css.ends} aria-hidden="true"><span>not sure</span><span>certain</span></p>

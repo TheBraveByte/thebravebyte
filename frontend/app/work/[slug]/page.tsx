@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { Ask } from '@/components/Ask'
 import { Crumbs } from '@/components/Crumbs'
 import { Dot } from '@/components/Dot'
 import { EndNav } from '@/components/EndNav'
 import { Figure } from '@/components/Figure'
-import { WorkWithMeEmail } from '@/components/home/WorkWithMeEmail'
 import { JsonLd } from '@/components/JsonLd'
 import { NoteCard } from '@/components/NoteCard'
 import { OutLink } from '@/components/OutLink'
 import { WhenThen } from '@/components/WhenThen'
+import { dates, roleAt } from '@/data/career'
 import { anchor, companyOf, findWork, work } from '@/data/work'
 import { findNote } from '@/lib/notes'
 import { crumbs, pageMeta, personId, SITE } from '@/lib/seo'
@@ -49,10 +50,11 @@ export default async function ProjectPage({ params }: Props) {
   // A renamed contribution stops the build here, instead of losing its drawing.
   for (const title of [...(exhibit ? [exhibit.of] : []), ...Object.keys(drawn)]) if (!item.contributions.some(c => c.title === title)) throw new Error(`exhibits.tsx: ${item.slug} has no contribution called “${title}”`)
   const alone = leftAlone(item.contributions.map(c => !drawn[c.title]))
+  const role = roleAt(item.name)
   const facts = [
     ['Role', item.role],
     ['Type', item.context],
-    ['When', item.duration ?? item.years],
+    ['When', role ? dates(role) : item.years],
     ['Field', item.field],
     ['Built with', item.stack],
   ].filter(([, fact]) => fact)
@@ -91,13 +93,13 @@ export default async function ProjectPage({ params }: Props) {
         </section>
       )}
 
-      <section className="sec problem-sec" aria-labelledby="problem" data-reveal>
+      <section className="sec problem-sec" aria-labelledby="problem">
         <h2 id="problem" className="sec-title">The problem</h2>
         <div className="sec-body">{item.problem.map(p => <p key={p}>{p}</p>)}</div>
       </section>
 
       <section className="sec" aria-labelledby="did">
-        <h2 id="did" className="sec-title" data-reveal>{item.years.endsWith('now') ? 'What I work on' : 'What I built'}</h2>
+        <h2 id="did" className="sec-title">{item.years.endsWith('now') ? 'What I work on' : 'What I built'}</h2>
         <ol className="contrib-list">
           {item.contributions.map((c, i) => (
             <li key={c.title} id={anchor(c.title)} className="contrib" data-drawn={drawn[c.title] ? '' : undefined} data-alone={alone[i] ? '' : undefined} data-reveal>
@@ -112,7 +114,7 @@ export default async function ProjectPage({ params }: Props) {
           ))}
         </ol>
         {item.also && (
-          <div className="also" data-reveal>
+          <div className="also">
             <h3 className="item-title">Also</h3>
             <ul>{item.also.map(a => <li key={a}>{a}</li>)}</ul>
           </div>
@@ -121,10 +123,10 @@ export default async function ProjectPage({ params }: Props) {
 
       {item.decisions && (
         <section className="sec" aria-labelledby="decisions">
-          <h2 id="decisions" className="sec-title" data-reveal>Decisions</h2>
+          <h2 id="decisions" className="sec-title">Decisions</h2>
           <ul className="decision-list">
             {item.decisions.map(d => (
-              <li key={d.chose} className="decision" data-reveal>
+              <li key={d.chose} className="decision">
                 <h3 className="item-title">{d.chose}</h3>
                 <p>{d.why}</p>
               </li>
@@ -134,19 +136,19 @@ export default async function ProjectPage({ params }: Props) {
       )}
 
       <section className="sec" aria-labelledby="wrong">
-        <h2 id="wrong" className="sec-title" data-reveal>When things go wrong</h2>
-        <ol className="risk-list">{item.risks.map((r, i) => <WhenThen key={r.when} risk={r} index={i + 1} />)}</ol>
+        <h2 id="wrong" className="sec-title">When things go wrong</h2>
+        <ol className="risk-list">{item.risks.map(r => <WhenThen key={r.when} risk={r} />)}</ol>
       </section>
 
       {note && (
-        <section className="sec" aria-labelledby="note" data-reveal>
+        <section className="sec" aria-labelledby="note">
           <h2 id="note" className="sec-title">Read more</h2>
           <ul className="entries entries-notes"><li><NoteCard note={note} /></li></ul>
         </section>
       )}
 
       <EndNav label="More work" back={{ to: '/work', label: 'All work' }} next={{ to: `/work/${next.slug}`, label: next.name, what: next.headline, company: companyOf(next) }} />
-      <div className="project-end"><p className="project-ask">Hiring, or building something like this? <WorkWithMeEmail label="Email me" /></p></div>
+      <Ask />
     </article>
   )
 }

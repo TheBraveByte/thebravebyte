@@ -2,7 +2,7 @@
    that draws this line sets how long the dot takes to run down it (--line-run, in milliseconds). */
 .signal { display: none; }
 .signal > i { position: absolute; display: block; }
-@media (min-width: 1184px) { .signal:not([hidden]) { position: absolute; z-index: 1; top: 0; left: var(--x); display: block; width: 0; height: 0; pointer-events: none; } }
+@media (min-width: 74em) { .signal:not([hidden]) { position: absolute; z-index: 1; top: 0; left: var(--x); display: block; width: 0; height: 0; pointer-events: none; } }
 /* The box leaves a gap under the full stop; the line inside it runs centre to centre, so its tip stays under the dot. */
 .line { left: -1px; bottom: 11px; width: 2px; height: calc(var(--from) - 11px - 12px); overflow: hidden; }
 .line::before { content: ''; position: absolute; left: 0; bottom: -11px; width: 100%; height: calc(var(--from) + var(--dot) / 2); background: var(--fig-line); transform-origin: top; }

@@ -1,7 +1,10 @@
 import { ArrowUpRight } from 'lucide-react'
+import { Ask } from '@/components/Ask'
 import { Dot } from '@/components/Dot'
 import { JsonLd } from '@/components/JsonLd'
 import { NoteCard } from '@/components/NoteCard'
+import { NewTab } from '@/components/OutLink'
+import { Pieces } from '@/components/Pieces'
 import { projectOf } from '@/data/work'
 import { HASHNODE_BLOG, parseFeed, type Article } from '@/lib/hashnode'
 import { notes } from '@/lib/notes'
@@ -12,7 +15,7 @@ export const revalidate = 3600
 
 export const metadata = pageMeta({
   title: 'Writing on Go and backend systems',
-  description: 'Engineering notes and articles by Yusuf Akinleye on Go, Postgres, payments, video encoding and moving a service back into the main application.',
+  description: 'Technical writing by Yusuf Akinleye: a tutorial for Earthly, the first guides to Rixl, notes on engineering decisions, and articles on Go and backend systems.',
   path: '/writing',
 })
 
@@ -44,30 +47,36 @@ export default async function WritingPage() {
       <header className="page-head">
         <h1 className="page-title enter">Writing<Dot /></h1>
         <p className="intro enter [--i:1]">
-          Notes are short write-ups of one engineering decision. Articles are longer pieces on Go
-          and backend systems, published on Hashnode.
+          Technical writing for 2 companies, short notes on one engineering decision each, and
+          longer articles on Go and backend systems.
         </p>
       </header>
 
+      <section className="sec" aria-labelledby="w-companies">
+        <h2 id="w-companies" className="sec-title">For companies</h2>
+        <Pieces />
+      </section>
+
       <section className="sec" aria-labelledby="w-notes">
-        <h2 id="w-notes" className="sec-title" data-reveal>Notes</h2>
+        <h2 id="w-notes" className="sec-title">Notes</h2>
         <ul className="entries entries-notes">
           {notes.map(n => {
             const project = projectOf(n.slug)
-            return <li key={n.slug} data-project={project?.slug} data-reveal><NoteCard note={n} project={project} /></li>
+            return <li key={n.slug} data-project={project?.slug}><NoteCard note={n} project={project} /></li>
           })}
         </ul>
       </section>
 
       <section className="sec" aria-labelledby="w-articles">
-        <h2 id="w-articles" className="sec-title" data-reveal>Articles</h2>
+        <h2 id="w-articles" className="sec-title">Articles</h2>
         {articles.length > 0 ? (
           <ul className="entries">
             {articles.map(a => (
-              <li key={a.href} data-reveal>
+              <li key={a.href}>
                 <a href={a.href} target="_blank" rel="noopener" className="entry">
-                  <b>{a.title} <ArrowUpRight className="arrow-ur inline h-4 w-4" aria-hidden="true" /></b>
+                  <b>{a.title}&#8288;<ArrowUpRight className="arrow-ur ml-1 inline h-4 w-4" aria-hidden="true" /></b>
                   <time className="label" dateTime={a.date}>{fmt(a.date)}</time>
+                  <NewTab />
                 </a>
               </li>
             ))}
@@ -75,10 +84,12 @@ export default async function WritingPage() {
         ) : (
           <p className="sec-body">
             The article list couldn’t be loaded just now. Everything is on{' '}
-            <a href={HASHNODE_BLOG} target="_blank" rel="noopener" className="quiet-link">Hashnode</a>.
+            <a href={HASHNODE_BLOG} target="_blank" rel="noopener" className="quiet-link">Hashnode<NewTab /></a>.
           </p>
         )}
       </section>
+
+      <Ask>Hiring, or have a project in mind?</Ask>
     </div>
   )
 }

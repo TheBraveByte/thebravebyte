@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Marked } from 'marked'
 import { gfmHeadingId } from 'marked-gfm-heading-id'
+import { Ask } from '@/components/Ask'
 import { Crumbs } from '@/components/Crumbs'
 import { Dot } from '@/components/Dot'
 import { EndNav } from '@/components/EndNav'
@@ -57,6 +58,7 @@ export default async function NotePage({ params }: Props) {
         <div className="prose enter [--i:3]" dangerouslySetInnerHTML={{ __html: marked.parse(note.body, { async: false }) }} />
       </div>
       <EndNav label="More writing" back={{ to: '/writing', label: 'All writing' }} next={{ to: `/writing/${next.slug}`, label: next.short, what: next.lesson, company: companyOf(projectOf(next.slug)) }} />
+      <Ask />
     </article>
   )
 }

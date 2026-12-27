@@ -1,8 +1,8 @@
 /* The crops stop inside the receipt's own edges, so the panel around them is the only frame. No wider
    than the picture is sharp. */
-.shot { display: block; width: 100%; max-width: 46rem; margin-inline: auto; overflow: hidden; border-radius: var(--radius-inner); cursor: zoom-in; }
+.shot { display: block; width: 100%; max-width: 47.5rem; margin-inline: auto; overflow: hidden; border-radius: var(--radius-inner); cursor: zoom-in; }
 .shot:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 .shot img { height: auto; }
 .wide { display: none; }
-@media (min-width: 700px) { .wide { display: block; } .phone { display: none; } }
+@media (min-width: 43.75em) { .wide { display: block; } .phone { display: none; } }
 .zoom { display: block; width: min(96vw, 1440px); max-width: none; max-height: 94dvh; padding: 0; overflow: visible; border: 0; background: transparent; box-shadow: none; cursor: zoom-out; }

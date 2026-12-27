@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { Ask } from '@/components/Ask'
 import { ClientWork } from '@/components/ClientWork'
 import { Dot } from '@/components/Dot'
 import { JsonLd } from '@/components/JsonLd'
@@ -7,11 +8,14 @@ import { Meta } from '@/components/Meta'
 import { OutLink } from '@/components/OutLink'
 import { Track } from '@/components/Track'
 import { FOLDLABS } from '@/data/site'
-import { anchor, work } from '@/data/work'
+import { roles } from '@/data/career'
+import { anchor, pageOf, work } from '@/data/work'
 import { pageMeta, personId, SITE } from '@/lib/seo'
 
 const companies = work.filter(w => w.kind === 'company')
 const independent = work.filter(w => w.kind === 'independent')
+// The roles with no page of their own here. My studio has its own section below.
+const others = new Intl.ListFormat('en-GB').format(roles.filter(r => !pageOf(r.org) && r.org !== 'FoldLabs').map(r => r.org))
 
 export const metadata = pageMeta({
   title: 'Work: Busha, Rixl and independent projects',
@@ -37,7 +41,7 @@ export default function WorkPage() {
       </header>
 
       <section className="sec" aria-labelledby="companies">
-        <h2 id="companies" className="sec-title" data-reveal>Companies</h2>
+        <h2 id="companies" className="sec-title">Companies</h2>
         <ul className="companies">
           {companies.map(w => {
             const fault = w.risks[0]!
@@ -57,15 +61,16 @@ export default function WorkPage() {
             )
           })}
         </ul>
+        <p className="companies-more">Other roles: {others}. <Link href="/about#experience" className="act">All {roles.length} roles <ArrowRight className="arrow-r h-4 w-4" aria-hidden="true" /></Link></p>
       </section>
 
       <section className="sec" aria-labelledby="independent">
-        <h2 id="independent" className="sec-title" data-reveal>Independent projects</h2>
+        <h2 id="independent" className="sec-title">Independent projects</h2>
         <ul className="rows">
           {independent.map(w => (
-            <li key={w.slug} data-project={w.slug} data-reveal>
+            <li key={w.slug} data-project={w.slug}>
               <Link href={`/work/${w.slug}`} className="row">
-                <b className="row-name">{w.name}</b>
+                <b className="row-name">{w.name}</b>{' '}
                 <span className="row-text">{w.what}</span>
                 <span className="row-meta"><span>{w.status}, {w.years}</span><span>{w.stack}</span></span>
                 <ArrowRight className="arrow-r go" aria-hidden="true" />
@@ -76,14 +81,14 @@ export default function WorkPage() {
       </section>
 
       <section id="clients" className="sec" aria-labelledby="clients-title">
-        <h2 id="clients-title" className="sec-title" data-reveal>Client systems</h2>
-        <div className="sec-body" data-reveal>
+        <h2 id="clients-title" className="sec-title">Client systems</h2>
+        <div className="sec-body">
           <p className="sec-note">These are private, so they are listed by what they do.</p>
           <ClientWork />
         </div>
       </section>
 
-      <section className="sec" aria-labelledby="studio" data-reveal>
+      <section className="sec" aria-labelledby="studio">
         <h2 id="studio" className="sec-title">My studio</h2>
         <div className="sec-body">
           <h3 className="item-title">FoldLabs</h3>
@@ -91,6 +96,8 @@ export default function WorkPage() {
           <OutLink href={FOLDLABS} label="foldlabs.pro" className="act" />
         </div>
       </section>
+
+      <Ask>Hiring, or have a project in mind?</Ask>
     </div>
   )
 }

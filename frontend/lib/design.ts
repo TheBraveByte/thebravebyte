@@ -31,22 +31,19 @@ export function matchBrowserBars() {
 
 // Remembers what is being read, so a design that sets the page longer or shorter keeps it in place: the
 // words nearest a third of the way down the window. Drawings don't count, because some designs put them
-// beside the words and some below. Nor does a title that stays put while its section scrolls.
+// beside the words and some below. Nor does a title that stays put while its section scrolls, nor what a
+// closed role holds. Words that the next design doesn't show give way to the nearest ones it does.
 export function holdPlace() {
   if (scrollY < 80) return () => {}
   const eye = innerHeight / 3
-  let mark: Element | undefined
-  let nearest = Infinity
-  for (const el of document.querySelectorAll('main :is(h1, h2, h3, p, li, dd)')) {
-    const { top, height } = el.getBoundingClientRect()
-    const off = Math.abs(top - eye)
-    if (!height || off >= nearest || el.closest('figure, .demos-panel') || getComputedStyle(el).position === 'sticky') continue
-    mark = el
-    nearest = off
-  }
-  const before = mark?.getBoundingClientRect().top
+  const still = (el: Element) => el.checkVisibility?.() !== false && el.getClientRects().length > 0 && getComputedStyle(el).position !== 'sticky'
+  const marks = [...document.querySelectorAll('main :is(h1, h2, h3, p, li, dd)')]
+    .map(el => ({ el, top: el.getBoundingClientRect().top }))
+    .filter(({ el, top }) => Math.abs(top - eye) < innerHeight && !el.closest('figure, .demos-panel') && still(el))
+    .sort((a, b) => Math.abs(a.top - eye) - Math.abs(b.top - eye))
   return () => {
-    if (mark && before !== undefined) scrollBy({ top: mark.getBoundingClientRect().top - before, behavior: 'instant' })
+    const mark = marks.find(({ el }) => still(el))
+    if (mark) scrollBy({ top: mark.el.getBoundingClientRect().top - mark.top, behavior: 'instant' })
   }
 }
 
@@ -80,7 +77,7 @@ export function setDesign(next: Design) {
 }
 
 // Fetches the other designs' typefaces when someone reaches for the switcher, so the first switch to
-// each one doesn't change type twice. Everyone else downloads only the design they see.
+// each one doesn't change type twice. Everyone else downloads only Product's and those of the design they see.
 export function warmFonts() {
   const faces = getComputedStyle(root()).getPropertyValue('--all-faces').split('|').map(f => f.trim()).filter(Boolean)
   faces.forEach(face => { document.fonts.load(face).catch(() => {}) })

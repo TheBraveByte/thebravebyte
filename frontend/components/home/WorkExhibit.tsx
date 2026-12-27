@@ -1,14 +1,12 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui'
+import { useReducedMotion } from '@/lib/useReducedMotion'
 import { PayoutDemo } from './PayoutDemo'
-import type { Phase } from './SignalLine'
+import { SignalLine, type Phase } from './SignalLine'
 import { UploadDemo } from './UploadDemo'
 import { VideoDemo } from './VideoDemo'
 import css from './WorkExhibit.module.css'
-// Mono’s line from the headline to this card, switched off with it (data/designs.ts).
-// import { SignalLine } from './SignalLine'
-// import { useReducedMotion } from '@/lib/useReducedMotion'
 
 const tabs = [['video', 'Video'], ['payout', 'Payout'], ['upload', 'Upload']] as const
 
@@ -17,7 +15,7 @@ let played = false
 let last = 'video'
 
 export function WorkExhibit() {
-  // const reduced = useReducedMotion()
+  const reduced = useReducedMotion()
   const [seen] = useState(played)
   const [mode, setMode] = useState(last)
   const [phase, setPhase] = useState<Phase>(seen ? 'inside' : 'waiting')
@@ -65,13 +63,13 @@ export function WorkExhibit() {
         </TabsList>
       </div>
       <div className={`demos-frame ${css.frame}`}>
-        {/* All three stay mounted, so the exhibit is always as tall as the tallest. The CSS hides the inert ones. */}
+        {/* All three stay mounted, so on a wide screen the exhibit is always as tall as the tallest. The CSS hides the inert ones. */}
         <div className={`demos-panel opposite ${css.exhibit}`}>
           <TabsContent {...panel('video', 'rixl')}><VideoDemo active={mode === 'video'} go={phase === 'arrived' || phase === 'inside'} seen={seen} onStart={start} /></TabsContent>
           <TabsContent {...panel('payout', 'remittance-ledger')}><PayoutDemo active={mode === 'payout'} /></TabsContent>
           <TabsContent {...panel('upload', 'rixl')}><UploadDemo active={mode === 'upload'} /></TabsContent>
         </div>
-        {/* <SignalLine phase={reduced ? 'inside' : phase} /> */}
+        <SignalLine phase={reduced ? 'inside' : phase} />
       </div>
     </Tabs>
   )

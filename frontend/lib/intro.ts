@@ -60,7 +60,7 @@ export async function leaveIntro(design: Design, sheet: HTMLElement | undefined)
   if (design !== place.design) place.settle() // in the same design everything is still where it was
   let done = () => {}
   if (sheet && !calm()) {
-    // Nothing the zoom passes over may still be waiting to be scrolled to.
+    // No drawing the zoom passes over may still be waiting to be reached.
     const reach = innerHeight * innerWidth / sheet.offsetWidth
     for (const el of shell().querySelectorAll('[data-reveal]:not([data-in])')) {
       if (el.getBoundingClientRect().top < reach) { el.setAttribute('data-instant', ''); el.setAttribute('data-in', '') }

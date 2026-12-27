@@ -1,26 +1,28 @@
 /* ── Product ──────────────────────────────────────────────────────────────────
-   The design the site shows (data/designs.ts). Black, white, and one colour for each company.
+   Black, white, and one colour for each company. The site opens in this mode (data/designs.ts).
 
-   Black, white and grey are mine: the words, my buttons, my own projects, and the end of every page, where a
-   visitor can reach me. A colour is a company I worked for. It stands behind the words or beside them, and
-   has 3 shades:
+   White, black and grey are mine: the words, my buttons and my own projects. A colour is a company I worked
+   for. It stands behind the words or beside them, and has 3 shades:
      --deep    where I say what I did, under white words
      --pale    under its drawings, and under a small card that opens its page
      --bright  marks on the deep shade, and in the dark theme
    White keeps the companies apart. The page of a project or a note opens on its own colour and ends on the
    next one's. Red is only for what went wrong.
 
-   A card is something to open or to try. Everything else stands on the page, with a line between one thing
-   and the next. What opens has an arrow, or a line under it. */
+   The home page has one dark part, the years I have worked, so the page has a middle. It ends light, and
+   there the one dark card is for somebody who is hiring. In the dark theme that card is the white one.
+
+   A card is something to open or to try. Everything else stands on the page. What opens has an arrow, or a
+   line under it. */
 [data-design='product'] {
-  --ink: #10131c; --ink-2: #4a5263; /* the light theme's words, which the white card at the end keeps in both themes */
+  --ink: #10131c; /* the light theme's words, which a white button keeps in the dark theme */
   --p-bg: #ffffff; --p-surface: #f4f5f7; --p-muted: #e9ebef; --p-line: #dcdfe5; --p-strong: #7f8797;
-  --p-ink: var(--ink); --p-ink-2: var(--ink-2); --p-ink-3: #5d6575; --p-accent: var(--p-ink); --p-accent-text: var(--p-ink); --p-on-accent: var(--p-bg);
+  --p-ink: var(--ink); --p-ink-2: #4a5263; --p-ink-3: #5d6575; --p-accent: var(--p-ink); --p-accent-text: var(--p-ink); --p-on-accent: var(--p-bg);
   --p-fail: #bb2430;
-  --end: #0b0d12; --end-card: #1a1e29;
+  --dark: #0b0d12; --dark-card: #1d212c; /* my own dark ground, and a card on it */
   /* Mine. Every project starts from this, or one on another's page would take its colour. */
   &, & [data-project] {
-    --deep: var(--end); --pale: var(--p-surface); --bright: #f3f5f9;
+    --deep: var(--dark); --pale: var(--p-surface); --bright: #f3f5f9;
     --tint: var(--deep); /* what a project's name, marks and buttons are drawn in */
     --dot: oklch(from var(--deep) calc(l + c) c h); /* a dot is small, so it needs more light to show its colour */
   }
@@ -33,13 +35,17 @@
   --p-bg: #0b0d12; --p-surface: #171a23; --p-muted: #20242f; --p-line: #2a2f3c; --p-strong: #6f798d;
   --p-ink: #f3f5f9; --p-ink-2: #b1b9c8; --p-ink-3: #959eb0;
   --p-fail: #ff9189;
-  --end: #20242f; --end-card: #2d3342;
+  --dark: #1b1f29; --dark-card: #2a2f3c;
   &, & [data-project] { --tint: var(--bright); --dot: var(--bright); }
   & :is([data-project='busha'], [data-project='rixl'], [data-project='eazyfit'], [data-project='paymax']) { --pale: color-mix(in oklab, var(--deep) 42%, var(--p-bg)); }
 }
+/* On a deep ground a drawing is made of the bright shade. */
+@media screen and (forced-colors: none) {
+  [data-design='product'] .rows > [data-project='babit'] { --tint: var(--bright); --pale: var(--deep); --dot: var(--bright); --p-ink: #ffffff; --color-fail: #ff9189; --fail-ink: #ff9189; }
+}
 /* What a company's colour changes in a drawing. Finished work is pale with an edge, so the piece that
    matters can be the full colour. */
-[data-design='product'], [data-design='product'] :is([data-project], [data-project] .opposite) {
+[data-design='product'], [data-design='product'] :is([data-project], [data-project] .opposite, .xp-figure) {
   --color-accent: var(--tint);
   --rixl-focus-ring: var(--tint);
   --fig-done: color-mix(in srgb, var(--tint) 24%, var(--pale));
@@ -58,10 +64,10 @@
 /* Each ground sets its own ink. In the base layer, so a part with a quieter colour of its own keeps it. */
 @layer base {
   [data-design='product'] :focus-visible { border-radius: 4px; } /* so the ring round a word has the corners everything else has */
-  [data-design='product'] :is(.lead > *, .company > *, .project-head, .note-head, .end-nav, .project-ask, .contact, .route) { color: var(--color-text); }
+  [data-design='product'] :is(.lead > *, .company > *, .project-head, .note-head, .end-nav, .path, .xp-more, .route, .row) { color: var(--color-text); }
 }
 [data-design='product'] {
-  --face-text: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --face-text: var(--font-flex), ui-sans-serif, system-ui, sans-serif;
   --face-label: var(--face-text);
   --fs-hero: clamp(2rem, 8.4vw, 2.5rem);
   --fs-page: clamp(2rem, 5vw, 2.875rem);
@@ -69,34 +75,30 @@
   --fs-sec: clamp(1.375rem, 3vw, 1.625rem);
   --fs-item: 1.125rem;
   --fs-label: 0.875rem;
-  --ls-head: -0.035em;
-  --lh-head: 1.08;
+  --fw-head: 500;
+  --fw-strong: 500;
+  --ls-head: -0.03em;
+  --ls-name: -0.018em;
+  --lh-head: 1.1;
   --gap-sec: clamp(3.75rem, 8vw, 5.5rem);
   --roles: 9rem 13rem;
   --radius-panel: 20px;
   --radius-inner: 12px;
   --radius-control: 10px;
+  --chosen: var(--p-ink); --on-chosen: var(--p-bg); /* the chosen one of several buttons */
   --card-edge: 0 solid;
   @media (forced-colors: active) { --card-edge: 1px solid; --panel-line: 1px solid; } /* forced colours take the fills away */
-  --panel-pad: 1.25rem;
   --gap: 1.25rem; /* between cards, so each colour has white around it */
   --columns: 3.5rem; /* between two columns of a list */
-  --ws-head: 0.07em; /* this face has narrow spaces, and "I build" has to stay two words */
   --enter-time: 380ms;
   --enter-y: 8px;
   --enter-step: 30ms;
-  --reveal-time: 340ms;
-  --reveal-y: 12px;
   --hover-time: 180ms;
-  --chosen: var(--p-ink); --on-chosen: var(--p-bg); /* one of several buttons */
   --page-fade: 180;
-  @media (min-width: 768px) { --panel-pad: 1.75rem; }
+  @media (min-width: 48em) { --panel-pad: min(1.75rem, 4.2vw); }
 
-  & :is(h1, h2, h3, .brand-name) { word-spacing: var(--ws-head); }
   /* The headline is there from the first moment. What stands around it comes up after. */
   & :is(h1.enter, h1 .dot) { animation: none; }
-  /* On a colour, a card that hasn't come up yet would be a hole. And a band as wide as the window doesn't fade in. */
-  & :is(.project-exhibit, .contact)[data-reveal] { opacity: 1; transform: none; }
 
   /* ── Grounds ──
      Pale. The lines on it take some of its colour, or they would be lost on it in the dark theme. */
@@ -105,39 +107,36 @@
   }
   & .demos-panel { background: none; } /* each demo brings its own */
   & .handover { background: var(--p-surface); }
-  /* Deep, and black. Words on it are white, and lines are see-through white. Paper and forced colours have no
-     such ground, so there these parts keep the page's own colours. */
+  /* Deep. Words on it are white, and lines are see-through white. Paper and forced colours have no such ground,
+     so there these parts keep the page's own colours. */
   @media screen and (forced-colors: none) {
-    & :is(.lead > :not(.lead-figure), .company > :not(.company-did, .company-fault), .project-head, .note-head, .end-nav, .contact, .foot) {
+    & :is(.lead > :not(.lead-figure), .company > :not(.company-did, .company-fault), .project-head, .note-head, .end-nav, .path, .xp-more, .route-first, [data-project='babit'] > .row) {
       --color-bg: var(--deep); --color-text: #ffffff; --color-text-secondary: rgb(255 255 255 / 0.85); --color-text-muted: rgb(255 255 255 / 0.8);
       --color-border: rgb(255 255 255 / 0.24); --color-line: rgb(255 255 255 / 0.62); --color-accent: #ffffff; --color-accent-text: #ffffff; --rixl-fg: #ffffff;
+      --rixl-primary: #ffffff; --rixl-primary-fg: var(--ink); --rixl-primary-hover: rgb(255 255 255 / 0.88); --rixl-primary-active: rgb(255 255 255 / 0.78);
     }
     /* Pale only behind the corners it reaches, so neither shade shows as a thin edge round the other. */
     & :is(.lead, .company) { background: linear-gradient(var(--deep) calc(100% - var(--radius-panel)), var(--pale) 0); }
     /* A band as wide as the window: a border image is painted outside its box and never makes a page scroll
        sideways. It goes 1px too far down, so no line shows between two bands. The plain colour is the same one,
        for tools that measure contrast and can't read the image. */
-    & :is(.project-head, .note-head, .end-nav, .project-end, .contact) { border-image: linear-gradient(var(--deep), var(--deep)) fill 0 / 0 / var(--up, 0px) 100vw var(--down, 1px); }
-    & :is(.project-head, .note-head, .end-nav, .project-end, .contact) { background-color: var(--deep); }
+    & :is(.project-head, .note-head, .end-nav) { border-image: linear-gradient(var(--deep), var(--deep)) fill 0 / 0 / var(--up, 0px) 100vw var(--down, 1px); background-color: var(--deep); }
     & :is(.project-head, .note-head) .dot { background: var(--bright); }
-    & .foot { background: var(--end); }
-    & .contact { --rixl-primary: #ffffff; --rixl-primary-fg: var(--ink); --rixl-primary-hover: rgb(255 255 255 / 0.88); --rixl-primary-active: rgb(255 255 255 / 0.78); }
-    & .route { background: var(--end-card); }
-    /* The reader I most want to hear from gets the one white card. */
-    & :is(.route-first, .project-ask) {
-      --color-bg: #ffffff; --color-text: var(--ink); --color-text-secondary: var(--ink-2); --color-accent: var(--ink); --color-accent-text: var(--ink);
-      --rixl-primary: var(--ink); --rixl-primary-fg: #ffffff; --rixl-primary-hover: color-mix(in srgb, var(--ink) 86%, #ffffff); --rixl-primary-active: color-mix(in srgb, var(--ink) 76%, #ffffff);
-      background: #ffffff;
-    }
+    & .route-first { background: var(--deep); }
+    &.dark .route-first { --deep: var(--dark-card); }
   }
+  /* The end of every page is the quiet grey, as wide as the window. */
+  & :is(.contact, .project-end) { border-image: linear-gradient(var(--p-surface), var(--p-surface)) fill 0 / 0 / 0 100vw 1px; background-color: var(--p-surface); }
+  & .foot { background: var(--p-surface); }
+  & .route:not(.route-first) { background: var(--p-bg); }
 
   /* ── Cards ──
      Where a list stands in :where(), it counts for less than one selector, and the rules for paper and for the
      first appearance (print.css, motion.css) still win. */
-  & :is(.lead, .company, .row, .entries-notes .entry, .project-exhibit:has(> .exhibit-title), .project-ask, .route, .handover) { border: var(--card-edge); border-radius: var(--radius-panel); }
+  & :is(.lead, .company, .row, .entries-notes .entry, .piece, .project-exhibit:has(> .exhibit-title), .route, .handover) { border: var(--card-edge); border-radius: var(--radius-panel); }
   & :is(.demos-panel > *, .contrib-figure, .risk[data-drawn] > :last-child) { border-radius: var(--radius-panel); }
-  & :where(.lead-figure, .project-exhibit:has(> .exhibit-title), .contrib-figure, .risk[data-drawn] > :last-child, .project-ask, .route, .handover) { padding: var(--panel-pad); }
-  @media (max-width: 639px) { & .demos-panel > * { padding: 1.1rem; } }
+  & :where(.lead-figure, .project-exhibit:has(> .exhibit-title), .contrib-figure, .risk[data-drawn] > :last-child, .route, .handover) { padding: var(--panel-pad); }
+  @media (max-width: 39.9375em) { & .demos-panel > * { padding: 1.1rem; } }
   /* A drawing inside a card or a list has its ground already. */
   & :is(.lead-figure, .contrib-figure) { display: grid; align-content: start; }
   & :is(.lead-figure, .exhibit-title + *, .contrib-figure) .fig-body { padding: 0; border: 0; background: none; }
@@ -160,8 +159,8 @@
   & :where(.contrib, .risk, .problem-list > li, .entries:not(.entries-notes) > li, .roles li):first-child { border-top: 1px solid var(--color-border); }
   & :is(.rows, .entries-notes) > li { border: 0; }
   /* A project's dot stands before its name. */
-  & :is([data-project] > .row .row-name, .problem-where, .where, .hero-roles b, .roles [data-project] b)::before { content: ''; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.45em; border-radius: 50%; background: var(--dot); forced-color-adjust: none; }
-  & .roles [data-project] b::before { margin-left: -1.05em; } /* in the gap before the names, which all start at one line */
+  & :is([data-project] > .row .row-name, .problem-where, .where, .hero-roles [data-project] b, .roles [data-project] b)::before { content: ''; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.45em; border-radius: 50%; background: var(--dot); forced-color-adjust: none; }
+  @media (min-width: 43.75em) { & .roles [data-project] b::before { margin-left: -1.05em; } } /* in the gap before the names, which all start at one line */
   & .where { display: block; font-size: var(--fs-label); line-height: 1.5; color: var(--color-text-secondary); }
   /* A name that opens a page, with no arrow beside it. */
   & :is(.company-did a, .hero-roles b) { text-decoration: underline 1px var(--color-line); text-underline-offset: 0.25em; }
@@ -189,8 +188,8 @@
     & .site-nav a[aria-current] > span { box-shadow: 0 2px 0 currentColor !important; }
   }
   @media (min-width: 40em) {
-    scroll-padding-top: calc(var(--strip-h) + 7rem);
-    & .bar { position: sticky; top: calc(var(--strip-h) + 0.7rem); z-index: 30; margin-top: 0.7rem; padding-inline: var(--gutter); pointer-events: none; }
+    scroll-padding-top: 7rem;
+    & .bar { position: sticky; top: 0.7rem; z-index: 30; margin-top: 0.7rem; padding-inline: var(--gutter); pointer-events: none; }
     /* What scrolls past above the card is blurred, whatever colour the page has there. No wider than the
        page's own cards, or their colours would run out past their edges. */
     & .bar::before { content: ''; position: absolute; inset: -0.7rem var(--gutter) auto; z-index: -1; height: 1.8rem; max-width: calc(var(--page-max) - 2 * var(--gutter)); margin-inline: auto; backdrop-filter: blur(10px); }
@@ -216,12 +215,14 @@
   & .lead-more::after { content: ''; position: absolute; inset: 0; }
   & .lead-figure { position: relative; margin-top: 0; }
 
-  & .problem-groups { gap: 2.75rem var(--columns); }
-  & .problem-kind { margin-bottom: 0.7rem; }
-  & .problem { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; padding: 0.85rem 1.9rem 0.9rem 0; }
-  & .problem-where { grid-area: 1 / 2; line-height: 1.65; font-weight: 500; }
-  & .problem-did { grid-column: 1 / -1; }
-  & .problem .go { top: 1.05rem; }
+  /* Questions and answers as running text: the question in ink, and what I did in grey after it. */
+  & .problem-groups { gap: 2.25rem; }
+  & .problem-kind { margin-bottom: 0.35rem; font-size: var(--fs-label); font-weight: 400; letter-spacing: 0; color: var(--color-text-secondary); }
+  & .problem-list > li { border: 0; }
+  & .problem { display: block; padding: 0.5rem 0; line-height: 1.45; text-wrap: pretty; }
+  & .problem-where { white-space: nowrap; margin-left: 0.15em; }
+  & .problem .go { display: none; }
+  @media (hover: hover) { & .problem:hover b { text-decoration: underline 1px; text-underline-offset: 0.2em; } }
 
   & .rows { display: grid; gap: var(--gap); }
   & :is(.row, .entries-notes .entry) .go { top: 1.4rem; right: 1.25rem; color: var(--color-text); }
@@ -229,20 +230,43 @@
   & .row-meta { margin-top: 0.35rem; color: var(--color-text-secondary); }
   & .tag { padding: 0.1rem 0.5rem; border-radius: 999px; background: color-mix(in srgb, var(--color-text) 10%, transparent); font-size: 0.8125rem; font-weight: 500; color: var(--color-text); }
 
+  @media screen { & [data-project='babit'] > .row { background: var(--deep); --here: var(--deep); --panel-bg: var(--deep); } } /* mine, and dark */
+
+  & [data-project='babit'] > .row:focus-visible { outline-color: var(--p-ink); } /* its own accent is white, and the ring lies on the page */
+
+  & .pieces { gap: var(--gap); }
+  & .piece { padding: var(--panel-pad); background: var(--pale); --panel-bg: var(--pale); --here: var(--pale); --color-border: color-mix(in srgb, var(--tint) 26%, var(--pale)); }
+  & .notes-title { font-size: 1.125rem; }
+
+  /* ── Experience ──
+     The one dark part of the page: a sheet a little narrower than the window. */
+  & .path { position: relative; isolation: isolate; padding-block: clamp(2.5rem, 6vw, 4rem); }
+  & :is(.path, .xp-more) { --here: var(--deep); --panel-bg: var(--deep); }
+  @media screen and (forced-colors: none) { & .path::before { content: ''; position: absolute; inset: 0 calc(50% - 50vw + 8px); z-index: -1; border-radius: 28px; background: var(--deep); } }
+  & .path .xp-list > li { --color-accent: var(--bright); --career-past: color-mix(in srgb, var(--bright) 78%, var(--dark)); }
+  & .xp-list > li:not([data-project]) { --deep: var(--dark-card); }
+  & .xp-lane i { border-radius: 3px; }
+  & .xp-lane [data-now] { background: var(--career-past); box-shadow: none; }
+  /* What a role opens is a card in its company's colour, with the drawing on a pale one. */
+  & .xp-more { display: flex; flex-direction: column; align-items: flex-start; max-width: none; margin-bottom: 1rem; padding: 1.1rem 0.5rem 0.5rem; border-radius: var(--radius-panel); background: var(--deep); }
+  & .xp-more > :not(.xp-figure) { margin-inline: 0.75rem; }
+  & .xp-more:not(:has(.xp-figure)) { padding-bottom: 1rem; }
+  & .xp-figure { width: 100%; max-width: none; margin-top: 0.75rem; padding: 1.1rem 0.9rem; border-radius: var(--radius-inner); background: var(--pale); --panel-bg: var(--pale); --here: var(--pale); }
+
   /* A year is a button, so it looks like one. */
-  & .path-chart button { position: relative; isolation: isolate; border: 0; }
-  & .path-chart button::before { content: ''; position: absolute; inset: 8px 5px 8px 0; z-index: -1; border-radius: 8px; background: var(--p-surface); transition: background-color 160ms ease; }
-  & .path-chart button[aria-pressed='true'] { box-shadow: none; color: var(--on-chosen); }
-  & .path-chart button[aria-pressed='true']::before { background: var(--chosen); }
-  @media (hover: hover) { & .path-chart button[aria-pressed='false']:hover::before { background: var(--p-muted); } }
+  & .xp-years > * { padding-left: 4px; border: 0; }
+  & .xp-years button { position: relative; isolation: isolate; padding: 0 4px 0 0; text-align: center; }
+  & .xp-years button::before { content: ''; position: absolute; inset: 8px 4px 8px 0; z-index: -1; border-radius: 8px; background: rgb(255 255 255 / 0.1); transition: background-color 160ms ease; }
+  & .xp-years button[aria-pressed='true'] { box-shadow: none; color: var(--ink); }
+  & .xp-years button[aria-pressed='true']::before { background: #ffffff; }
+  @media (forced-colors: active) { & .xp-years button::before { content: none; } }
+  @media (hover: hover) { & .xp-years button[aria-pressed='false']:hover::before { background: rgb(255 255 255 / 0.2); } }
 
   & .note-link { row-gap: 0.1rem; }
-  & .note-link .label { margin-top: 0.1rem; line-height: 1.5; }
   & .note-link > :not(.glyph) { grid-column: 2; }
   & .note-link .glyph { grid-row: 1 / span 2; }
 
   & .routes { gap: var(--gap); }
-  & .route .btn { flex-shrink: 1; max-width: 100%; height: auto; min-height: 44px; white-space: normal; } /* with larger text it takes two lines */
   & .route-first p { text-wrap: balance; }
   & .contact { padding-block: clamp(3rem, 7vw, 4.5rem) 2rem; }
 
@@ -255,7 +279,7 @@
   & .company-did { align-content: start; margin: 0; padding-block: 1.1rem 0.9rem; }
   & .company-did li { border: 0; }
   & .company-did a { width: fit-content; padding: 0.3rem 0; font-weight: 500; }
-  @media (min-width: 480px) { & .company-did { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; } }
+  @media (min-width: 30em) { & .company-did { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; } }
   /* The shadow covers a hairline that some screens leave between two boxes of one colour. */
   & .company-fault { margin: 0; padding-block: 0 1.35rem; border: 0; border-radius: 0 0 var(--radius-panel) var(--radius-panel); box-shadow: 0 -1px 0 var(--pale); }
   & .company-fault > :first-child { padding-top: 1rem; border-top: 1px solid var(--color-border); }
@@ -284,13 +308,13 @@
   & .end-next::after { content: ''; position: absolute; inset: 0; }
   @supports (overflow-x: clip) { & main { overflow-x: clip; } & .end-next::after { inset-inline: -50vw; } } /* as wide as the band */
   & .end-next:hover { text-decoration: none; }
-  & .end-name { font-size: var(--fs-sec); line-height: 1.2; letter-spacing: -0.025em; word-spacing: var(--ws-head); text-wrap: balance; }
+  & .end-name { font-size: var(--fs-sec); line-height: 1.2; letter-spacing: -0.025em; text-wrap: balance; }
   & .end-name > span::after { content: none; }
   & .end-name > span { display: block; margin-bottom: 0.3rem; font-size: var(--fs-label); font-weight: 400; letter-spacing: 0; color: var(--color-text-secondary); }
   & .end-what { display: block; max-width: 44rem; margin-top: 0.2rem; font-weight: 400; color: var(--color-text-secondary); text-wrap: pretty; }
   & .end-next > svg { grid-area: 1 / 2 / span 2; align-self: center; width: 1.5rem; height: 1.5rem; }
-  & .project-end { --deep: var(--end); padding-block: 1.75rem; }
-  & .project-ask { align-items: center; justify-content: space-between; gap: 1rem 1.5rem; margin-top: 0; font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.015em; color: var(--color-text); }
+  & .project-end { padding-block: 1.75rem 0; }
+  & .project-ask { align-items: center; justify-content: space-between; gap: 1rem 1.5rem; margin-top: 0; font-size: 1.1875rem; font-weight: 500; letter-spacing: -0.015em; color: var(--color-text); }
 
   /* ── About ── */
   & .about-photo { border-radius: var(--radius-inner); }
@@ -301,23 +325,21 @@
   & .entries-notes .entry > b { text-decoration: none; }
   & .entries-notes .entry > :not(.glyph, .go) { grid-column: 2; }
   & .entries-notes .entry .glyph { grid-row: 1 / span 3; }
-  /* Large text on a small phone: the drawing goes above the words. */
-  @media (width < 19em) { & .entries-notes .entry { grid-template-columns: minmax(0, 1fr); } & .entries-notes .entry > :not(.go) { grid-column: 1; } & .entries-notes .entry .glyph { grid-row: auto; width: 4rem; } }
   & .entries-notes .entry .go { display: block; }
   & .note-head { padding-bottom: 2.25rem; }
   & .note-cover { display: block; width: 7rem; margin-top: 0.75rem; }
   & .note-side .glyph { display: none; }
 
-  /* ── The black at the end ── */
+  /* ── The end ── */
   & .foot { margin-top: 0; }
   @media (forced-colors: active) { & .foot { border-top: 1px solid; } }
-  /* A page shorter than the window ends in black, not in a strip of white between two bands. */
-  & .shell:has(.contact, .end-nav) { & > main { flex: none; } & > .foot { flex: 1; } }
-  & .shell > main:not(:has(.contact, .end-nav)) { padding-bottom: var(--gap-sec); }
-  @media (forced-colors: none) { & main:has(.contact, .project-end, .end-nav[data-project='none']) + .foot .foot-in::before { content: ''; flex: none; width: 100%; margin-bottom: 1rem; border-top: 1px solid var(--color-border); } }
+  /* A page shorter than the window ends in the grey, not in a strip of white between two bands. */
+  & .shell:has(.contact, .project-end) { & > main { flex: none; } & > .foot { flex: 1; } }
+  & .shell > main:not(:has(.contact, .project-end)) { padding-bottom: var(--gap-sec); }
+  & main:has(.contact, .project-end) + .foot .foot-in::before { content: ''; flex: none; width: 100%; margin-bottom: 1rem; border-top: 1px solid var(--color-border); }
 
-  @media (min-width: 640px) { & .decision-list { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 900px) {
+  @media (min-width: 40em) { & .decision-list { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 56.25em) {
     /* One wide card, then two whose rows line up. The space above them is a margin, because a gap would be
        shared out between the rows as well. */
     & .leads { grid-template-columns: 1fr 1fr; gap: 0 var(--gap); }
@@ -329,17 +351,23 @@
     & .lead:nth-child(n + 2) > .lead-headline { max-width: 17em; }
     & .lead:nth-child(n + 2) > .lead-figure { --ladder-cell: 2.6rem; --measure-tall: 13.9rem; align-content: center; }
 
-    & .problem-groups { grid-template-columns: 1fr 1fr; }
+    & .problem-group { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 2rem; }
+    & .problem { padding: 0.65rem 0; font-size: 1.0625rem; }
+    & .problem-kind { margin: 0; padding-top: 0.7rem; }
+    & .problem-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; }
     & .entries { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--columns); }
     & .entries-notes { column-gap: var(--gap); }
     & .entries-notes > :only-child { grid-column: 1 / -1; }
     & .entries-notes .entry { grid-template-columns: 5.5rem minmax(0, 1fr); }
     & .rows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    & .more .rows > :last-child { grid-column: span 2; }
-    & .note-list { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 2rem; }
+    & .rows > :has(.row-figure) { grid-column: span 2; }
+    & .rows > :has(.row-figure) > .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); column-gap: 2rem; align-content: center; }
+    & .rows > :has(.row-figure) > .row > :not(.row-figure, .go) { grid-column: 1; }
+    & .row-figure { display: block; grid-area: 1 / 2 / span 3; align-self: center; padding-right: 1rem; }
+    & .pieces { grid-template-columns: 7fr 5fr; }
+    & .note-list { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 2rem; margin-top: 1rem; }
     & .note-link { grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: 0.25rem; height: 100%; padding: 1.25rem 0 0; border-top: 1px solid var(--color-border); }
     & .note-link > :not(.glyph) { grid-column: 1; }
-    & .note-link .label { margin-top: 0.25rem; }
     & .note-link .glyph { grid-row: 1; width: 5.5rem; margin-bottom: 0.65rem; }
     & .routes { grid-template-columns: 1fr 1fr; }
     & .route { display: flex; flex-direction: column; align-items: flex-start; }
@@ -348,6 +376,9 @@
     & .route-first > :not(.route-links) { grid-column: 1; }
     & .route-first > .route-links { grid-column: 2; grid-row: 1 / span 2; margin: 0; padding: 0; }
     & .routes-social { grid-column: 1 / -1; }
+
+    & .path-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 2rem; align-items: baseline; }
+    & .path-intro { margin: 0; }
 
     & .companies { grid-template-columns: 1fr 1fr; gap: 0 var(--gap); }
     & .company { grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
@@ -387,7 +418,7 @@
      columns share their lines: the portrait is level with the tabs, the headline starts where the card
      does, and the roles end where it ends. The height is the demo's, given here as well, so the roles
      don't move when the demo arrives. */
-  @media (min-width: 1100px) {
+  @media (min-width: 68.75em) {
     & .home { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 3rem; }
     & .home > * { grid-column: 1 / -1; }
     & .home > :is(.hero, .demos) { padding: 1.75rem 0 0; }
@@ -399,7 +430,38 @@
     & .hero-title .br-2 { display: none; }
     & .hero-lede { font-size: 1.0625rem; }
     & .hero-roles { display: grid; margin-top: auto; padding-top: 1.5rem; font-size: var(--fs-small); }
+    @media (height < 54em) { & .hero-roles { margin-top: 0; } } /* where the end of the demo is below the window */
     & .hero-roles a { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr) auto; column-gap: 0.55rem; padding: 0.65rem 0; border-top: 1px solid var(--color-border); color: var(--color-text-secondary); }
     & .hero-roles b { color: var(--color-text); }
+    & .hero-roles li:last-child a { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; }
   }
+
+  /* The open role stands beside the list, and its row runs into it. In em, because the names are as wide as
+     their text. */
+  @media (min-width: 68.75em) {
+    @supports selector(::details-content) {
+      & .xp { --who: 22.5rem; --side: 22rem; min-height: 40rem; margin-top: 2rem; padding-right: calc(var(--side) + 1.75rem); }
+      /* A line at the start of each year. */
+      & .xp-list { background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.13) 0 1px, transparent 1px calc((100% - 1px) / var(--n))) var(--who) 0 / calc(100% - var(--who) - var(--now) + 1px) 100% no-repeat; }
+      & .xp-list > li { position: static; border: 0; }
+      & .xp-row { margin-left: -0.9rem; padding: 0.45rem 0 0.5rem 0.9rem; border-radius: 12px; line-height: 1.35; }
+      & .xp-who { padding-right: 1.25rem; }
+      & .xp-mark { top: calc(50% - 0.55rem); left: calc(var(--who) - 1.1rem); width: 1.1rem; height: 1.1rem; rotate: -90deg; }
+      & [open] > .xp-row { z-index: 1; margin-right: -1.75rem; padding-right: 1.75rem; border-radius: 12px 0 0 12px; background: var(--deep); pointer-events: none; & > .xp-mark { display: none; } }
+      @media (hover: hover) { & details:not([open]) > .xp-row:hover { background: rgb(255 255 255 / 0.09); } }
+      & [open]::details-content { position: absolute; inset: 0 0 0 auto; width: var(--side); }
+      & .xp-more { height: 100%; margin: 0; padding-top: 1.6rem; }
+      & .xp-more > :not(.xp-figure) { margin-inline: 1.25rem; }
+      & .xp-name { display: block; margin-bottom: 0.25rem; font-size: 1.625rem; font-weight: 500; line-height: 1.2; letter-spacing: var(--ls-name); }
+      & .xp-figure { flex: 1; display: grid; align-content: center; margin-top: 1rem; padding: 1.25rem; }
+      /* The drawing fills its card: a deeper way back, and pictures that fit one under the other. */
+      & .xp-figure .draws > .draws { --drop: 5.5rem; }
+      & .xp-figure ol { --pic: 3.75rem; }
+      /* With no drawing there is room for larger words, and the link stands at the bottom. */
+      & .xp-more:not(:has(.xp-figure)) > .xp-text { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+      & .xp-more:not(:has(.xp-figure)) .act { margin-top: auto; }
+      & .xp-more:not(:has(.xp-figure)) .xp-did { margin-top: 1.1rem; font-size: 1.25rem; line-height: 1.4; letter-spacing: -0.012em; color: var(--color-text); }
+    }
+  }
+  @media (width < 75em) { & .xp-century { font: 0 sans-serif; } } /* in WebKit this typeface has a width at size 0 */
 }
