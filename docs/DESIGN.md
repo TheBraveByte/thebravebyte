@@ -34,10 +34,10 @@ printed contact line in `components/SocialLinks.tsx`.
 |---|---|
 | **Idea** | A product site: the work itself comes first, running, beside a sentence about it |
 | **Type** | Instrument Sans for everything |
-| **Colour** | White cards on a cool grey. The site is neutral. Each project has 1 colour, and it follows the project from its name in a list to the drawings and buttons on its page. Red is only for what went wrong |
-| **Page** | Cards. From 1100px the demo stands beside the headline, and the recent roles end level with it |
-| **Drawings** | On a tint of their project's colour, up to the edge of the card |
-| **Motion** | Cards come up as they are reached, and rise under the pointer |
+| **Colour** | Black, white, and 1 colour for each company I worked for, in 3 shades. See [Colour](#colour) |
+| **Page** | From 1100px the demo stands beside the headline, and the recent roles end level with it. A card is something to open or to try. Everything else is a list with lines |
+| **Drawings** | On the pale shade of their company's colour. My own projects are drawn on grey |
+| **Motion** | Cards come up as they are reached. What opens rises a little under the pointer |
 
 ### How it works
 
@@ -56,6 +56,61 @@ printed contact line in `components/SocialLinks.tsx`.
 - Touch targets of 44px.
 - Colour is never the only sign. A caption or a label says it too.
 - Everything still under `prefers-reduced-motion`, and everything visible without JavaScript.
+
+## Colour
+
+Black, white and grey are mine: the words, my own buttons, my own projects, and the end of every page. A colour is a
+company I worked for, always the same one. The colours are in `app/designs/product.css`, under each company's name
+in `data-project`.
+
+| Shade | Where it goes |
+|---|---|
+| **Deep** | Where I say what I did, under white words: half of a large card, and the top of a company's page and its note |
+| **Pale** | Under the drawings of that work, and under a small card that opens it |
+| **Bright** | Marks on the deep shade, and every mark in the dark theme |
+
+| Company | Deep | Pale | Bright |
+|---|---|---|---|
+| Busha | `#025936` | `#dcf4e5` | `#63d99b` |
+| Rixl | `#1b44ae` | `#e4edfe` | `#98baff` |
+| Eazyfit | `#851b55` | `#fde6ef` | `#f79ec5` |
+| Paymax | `#8f4102` | `#fee8da` | `#ffb481` |
+
+babit, bloom-parser and the remittance ledger are my own, so their deep shade is black and their pale one is grey. The
+colours were picked for this site and don't come from the companies' brand guides. In the dark theme the pale shade is
+made from the deep one.
+
+- **White keeps the companies apart.** The colours of 2 companies never touch.
+- **Black is the end of every page,** where a visitor can reach me. The card for employers is the one white card on
+  it. In the dark theme the end is a lighter grey, so it still shows where the page stops.
+- **A page opens on its own colour and ends on the next one's,** so the way on already looks like the page it
+  leads to.
+- **Red is only for what went wrong.** A safe way out of a failure is not red.
+- **What opens has an arrow, or a line under it.** The name of the company stands beside its colour every time.
+
+### Why it is like this
+
+Until 27 December 2026 every page was white cards on a cool grey, and a project's colour was only in small marks:
+its name, its drawings and its buttons. All sections weighed the same, and one project's page looked much like
+another's. Three things changed after reviewers, all AI, had used the first versions:
+
+- **7 colours became 4.** Each of my own projects had one too. No olive or slate stayed clean at that depth, and
+  babit's blue-green was close to Busha's green. Black for my own work is calmer, and it gives a colour one meaning.
+- **The demos on Home stand on the pale shade.** On the deep one they took the eye before the headline did, and the
+  red mark of a failure turned pink.
+- **Contributions, decisions and failures were grey boxes.** They looked like cards that open and didn't, so they
+  became lists.
+
+### A colour for a new company
+
+1. Take a hue away from the other 4. In `product.css`, give it a deep, a pale and a bright shade, and add its name to
+   the list that makes the pale shades of the dark theme.
+2. Deep: white words at 7:1 or more. Pale: `--p-ink-3` at 4.5:1 and `--p-strong` at 3:1. Bright: 4:1 or more on
+   the deep shade.
+3. Look at it in the dark theme too, and beside its neighbours on Home and on /work.
+
+Measured on 27 December 2026, over both themes, the lowest are: words on a deep shade 5.2:1, small grey words on a
+pale one 4.9:1, the edge of a control 3:1. A link under the pointer stays above 5.6:1.
 
 ## Why Product
 
@@ -77,7 +132,7 @@ reasons for it:
 
 - Its first screen shows the work. The demo runs beside the headline, where the others start with words. The
   reviewer who read as a hiring manager said that it shows the work sooner.
-- Each project has its own colour, so it is clear on every page whose work it is.
+- Each company has its own colour, so it is clear on every page whose work it is.
 - It is the closest to Rixl UI, which the controls come from.
 
 What the reviewers held against it was fixed before it became the only one: empty space beside the demo,
@@ -156,7 +211,9 @@ depths: the headline, the project names, and the demos.
 
 The same order everywhere: what it is and what I did, kept apart. Then one demo or drawing, the
 problem, the contributions with the kind of engineering each one is, the decisions, and what happens
-when things go wrong. The failures share one card, with a row each.
+when things go wrong. These are lists, with a line between one thing and the next. On a wide screen the
+titles stand on the left and the words on the right, with a drawing under the words it explains. The page ends with
+the way to the next project, then a card for someone who is hiring.
 
 ## Drawings
 
@@ -188,8 +245,8 @@ Each kind of work gets its own kind of drawing, and only where it explains more 
 ## The dot
 
 The dot in the logo is the one idea every page shares. It is a signal: it runs, meets a fault, then
-goes round, tries again, stops or waits. It has the colour of the text, and on a project's page the
-colour of the project.
+goes round, tries again, stops or waits. It has the colour of the text, and on a company's page the
+colour of that company.
 
 - **Titles** end in it (`Dot.tsx`). On the home page it is the full stop of the headline.
 - **"When things go wrong"** draws a failure as three stops, where there is a recovery to draw
@@ -203,7 +260,7 @@ colour of the project.
 
 **The mark** is the YA monogram with the dot (`LogoMark.tsx`). The icons in `frontend/public/` are drawn from
 the same paths in the site's own colours. The share image, `og.png`, is the first screen again: the
-headline, and a worker that crashes while another takes its range.
+headline, and a worker that crashes while another takes its range, on the deep blue of that company.
 
 ## Motion
 
@@ -228,4 +285,5 @@ page is open sends code to the browser: the demos, the replays, the header and f
 
 Printing shows every section on white paper and in light colours, without controls or replay buttons
 (`app/styles/print.css`; `lib/boot.ts` takes the dark theme off for the print and puts it back). A card
-becomes a thin line. About becomes a one page CV: contact line, roles, degree.
+becomes a thin line, and the deep shades and the black are left out. About becomes a one page CV: contact
+line, roles, degree.

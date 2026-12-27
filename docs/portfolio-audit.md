@@ -294,3 +294,42 @@ Still open:
 - Home is long on a phone, close to 12 screens.
 - The design hasn't been scored again since the fixes.
 - `thebravebyte.pages.dev` still serves the first version of the site.
+
+## Ninth pass (27 December 2026): colour
+
+The owner asked for the use of colour to be thought through again, on every page. Black, white and grey are now the
+owner's own, and a colour is a company they worked for. The palette, the rules and the reasons are in
+[DESIGN.md](DESIGN.md#colour).
+
+Also changed:
+
+- A project page ends with the way to the next project, then a card for someone who is hiring.
+- In the lists on a project page, titles stand on the left and words on the right. They used to swap sides.
+- A note links to the project it comes from.
+
+Faults that were there before and are fixed:
+
+| Where | What was wrong |
+|---|---|
+| Work | The arrow on a company's card didn't open its page |
+| About | The line in the fire detector looked movable and wasn't. A mouse or a finger can drag it now |
+| Demos | The chosen option was hard to tell from the others |
+| Experience by year | The years didn't look like buttons |
+| Larger browser text | The menu, the footer's address and Home were wider than a small screen |
+| Without JavaScript | The name of the chosen demo couldn't be read |
+
+Checked in Chrome on the final build: 15 pages at 9 widths, light and dark, with no overflow, clipped text or script
+errors. axe found nothing at the 3 widths it ran on. Nothing moved while loading, on 21 loads. The words of every link
+and button were measured under the pointer, 1,102 in all, and none fell below 5.6:1. Larger text, forced colours,
+print and WebKit were looked at too. With the other 3 designs switched on in a copy, only the end of a page, "Read
+more" and the details of a note look different. Not tested: Safari itself, Firefox, a real phone, a screen reader.
+
+Three reviewers looked at an earlier version of these colours, all AI: one compared it blind with the live site, one
+used every page as a visitor, one read the code. Most of what they found is fixed. The result hasn't been scored since.
+
+Still open:
+
+- Home is long on a phone.
+- With browser text at twice its size, some labels in the drawings are cut on a phone.
+- Five earlier roles say little or nothing about the work: Volomn, NHIA, SQE.io, Earthly and 1go Technologies.
+- `thebravebyte.pages.dev` still serves the first version of the site.
