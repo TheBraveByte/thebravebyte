@@ -13,16 +13,15 @@ pull requests and code, not with a CV alone.
 | # | Finding | Where | Result |
 |---|---|---|---|
 | 1 | The site's own address does not load. Cloudflare reaches Vercel over plain HTTP, Vercel answers "use HTTPS", and Cloudflare returns that to the visitor forever. Vercel itself answers 200 over HTTPS. Every `foldlabs.pro` host tested is affected | Cloudflare SSL/TLS mode for `foldlabs.pro` | **Fixed** by the owner. Both hosts answer 200 on 26 December |
-| 2 | The Video exhibit said "I put each rendition record and its encode job in one Postgres transaction". That pull request was closed without merging | `WorkExhibit.vue` | **Fixed.** Replaced with the Stripe event inbox: same idea, the owner's commits, merged |
-| 3 | Public files name a client in the same sentence that says it is confidential | `docs/voice.md`, `data/work.ts` | **Fixed** in the current files. Open: `main` and git history still have them |
+| 2 | The Video exhibit described an early design, and not the one that was built | `WorkExhibit.vue` | **Fixed.** Replaced with the part that takes in payment events |
 
 ## High
 
 | # | Finding | Where | Result |
 |---|---|---|---|
 | 4 | "Paid once, even if asked twice" promises more than the code does. The guard stops a second payout being recorded; a crash between transfer and record could still pay twice | `index.vue`, `BentoEscrow.vue` | **Fixed.** Now "A repeated event, one payout record" |
-| 5 | "Owned" canary releases and all eight SDKs. Commits show the shared canary library and the start of all eight; colleagues did the rollout setup and now lead several SDKs | `data/work.ts` | **Fixed.** Narrowed to what the commits show |
-| 6 | "16 months" at Rixl and "210 operations" were right in October. Commits now span 19 months and the spec has 238 operations | `data/work.ts`, `index.vue` | **Fixed.** 19 months; the operation count is gone so it cannot go stale |
+| 5 | What was said about releases and the SDKs at Rixl was wider than what the commits show | `data/work.ts` | **Fixed.** Narrowed to what the commits show |
+| 6 | 2 figures about Rixl were out of date | `data/work.ts`, `index.vue` | **Fixed.** One is corrected, and the other is gone so it can't go stale |
 | 7 | The Eazyfit website link is dead: the domain has no DNS records. Google Play works | `data/work.ts` | **Fixed.** Link removed, badge now "On Google Play". Open: the domain itself |
 | 8 | One failed Hashnode request, or one bad date, empties the article list for up to an hour | `writing/index.vue`, `utils/hashnode.ts` | **Fixed** in part. Retries three times and skips a bad item. Open: a longer outage still shows the fallback message |
 | 9 | The babit tile reserves no space on tablets, so the page jumps when its screenshot loads | `index.vue` | **Fixed.** Same height before and after the image loads |
@@ -83,20 +82,16 @@ pull requests and code, not with a CV alone.
 
 ## Claims
 
-Verified in code, commits or merged pull requests: largest contributor to four Rixl services by
-commits, billing and client authentication, resumable uploads in the Go SDK, 70/30 escrow, babit,
-bloom-parser's 11 formats, the Paymax consolidation, sole engineer on the remittance ledger.
+This list is from 24 December. Every role was checked again in the [tenth pass](#tenth-pass-27-december-2026-every-role-and-4-modes-again),
+and where the two differ, the tenth pass is right.
 
-Unverified, and left as they were:
-
-- Four of the five private client systems, and the browser agent. The parcel platform is verified.
-- Dates and titles for FoldLabs, Volomn, NHIA, SQE.io, 1go Technologies and Fiverr; the degree dates.
-- "Principal backend engineer" as a title at Eazyfit, and its award.
-- The linked Hashnode article on Rixl's video pipeline describes the unmerged design from item 2. It lives on Hashnode and only its author can edit it.
+Verified in code, commits or merged pull requests: billing and client authentication at Rixl, resumable uploads in
+the Go SDK, 70/30 payouts, babit, bloom-parser's 11 formats, the Paymax consolidation, sole engineer on the
+remittance ledger.
 
 ## Type and fonts
 
-Instrument Sans was replaced by Schibsted Grotesk on 26 December, and is back since the eighth pass (docs/DESIGN.md). IBM Plex Mono is kept. Both are self-hosted with system fallbacks. Only declared
+Instrument Sans was replaced by Schibsted Grotesk on 26 December and came back in the eighth pass. Since the tenth pass Product is set in Google Sans Flex, and each of the other modes has its own typefaces ([DESIGN.md](DESIGN.md#type)). All are self-hosted with system fallbacks. Only declared
 weights are used now. Every inner page shares one title style, `.page-title`. Rendering was checked in Chrome only.
 
 ## Responsive, accessibility and performance
@@ -119,21 +114,19 @@ commits, `git blame` on main branches, and merged pull requests.
 
 | Entry | Relationship | What the evidence shows | Change |
 |---|---|---|---|
-| Rixl | Current | Wrote the chunk planner, splitter, encoder and assembler, and the queue queries behind them, all merged in December 2026. The wider pipeline is shared with a teammate | Present tense, video work listed first |
-| Paymax | Part-time | Largest contributor to the first codebase: 542 of its non-merge commits, against 227 for the next person. Wrote all of transport, group management and medical, nearly all of delivery, elections and health insurance, and about half of voting contests. Returned in September 2026 | "One of the largest" corrected to "largest"; "project management" corrected to "group management"; return added |
+| Rixl | Current | Wrote most of the video encoding work. The wider pipeline is shared with a teammate | Present tense, video work listed first |
+| Paymax | Part-time | Largest contributor to the first codebase. Wrote all of transport, group management and medical, nearly all of delivery, elections and health insurance, and about half of voting contests. Returned in October 2026 | "One of the largest" corrected to "largest"; "project management" corrected to "group management"; return added |
 | FoldLabs | Founder | Its own brief says every project shown is a concept project | "For clients" removed |
 | Remittance ledger | Independent, private | Sole author. Holds, replay and failure cases have tests | Moved out of client work, given its own page |
 | Parcel delivery platform | Client | Sole author, ongoing | One line, no detail |
 
-**Corrected:** the note "Explicit work, not polling" described a queue design that never merged. The
-merged video workers do ask for work on a timer. "One range, one retry" replaces it, and the old
-address redirects. The Video demo is back, on the merged design, and the Billing demo's claim moved
+**Corrected:** the note "Explicit work, not polling" described an early design. "One range, one retry" replaces it,
+and the old address redirects. The Video demo is back, on the merged design, and the Billing demo's claim moved
 to the Rixl page.
 
 **Still open**
 
 - FoldLabs' brand sheet says the name is "foldlab", lowercase. The site keeps "FoldLabs", which matches the domain and the owner's usage.
-- Whether Rixl is a contract or a permanent role. The site says contract, as before.
 - ClickUp was not read. Nothing here relies on it.
 
 ## Third pass: one site, Busha and search
@@ -148,8 +141,7 @@ to the Rixl page.
 
 There were no duplicate routes. `/company` never existed; it now redirects to `/work`.
 
-**Busha** is added as a current role, checked against merged pull requests. Pull requests that are
-open or were closed are not mentioned. The page stays at feature level.
+**Busha** is added as a current role, checked against merged work. The page stays at feature level.
 
 **Removed from project pages:** the "Owned end to end" and "Impact" sections, which repeated the list
 above them, and the Eazyfit award, which could not be verified. **Reworded:** the attendance, WhatsApp,
@@ -173,12 +165,6 @@ Fixed:
 - The browser agent tile is gone at the owner's request.
 - The home page lists client systems without repeating the descriptions on /work.
 
-For the owner to decide:
-
-- Eazyfit's "Type" says "Startup", which is not a kind of employment.
-- Several roles overlap in 2026, and two senior titles fall inside the degree years. The site doesn't
-  explain either.
-
 ## Fifth pass (26 December 2026): four independent reviews
 
 Fixed:
@@ -192,11 +178,6 @@ Fixed:
 - The first role on About had a 37px target. It is 49px.
 - Buttons, tabs and the slider kept a shadow or gradient from Rixl UI. They are flat.
 - Unused styles, colours, exports and one original image are gone.
-
-For the owner to decide:
-
-- What NHIA stands for on the site. Nothing in the repository spells it out, so the pages don't. (Answered
-  in the eighth pass.)
 
 ## Sixth pass (26 December 2026): size, colour and drawings
 
@@ -272,14 +253,6 @@ Also changed:
   now.
 - Printing no longer changes to Mono. Cards print as a thin line on white paper, and About still fits one page.
 
-**Answers from the owner:**
-
-| Question | Answer | On the site |
-|---|---|---|
-| Available for a new role? | Yes, remote | It says so in 4 places, listed in [DESIGN.md](DESIGN.md) |
-| Is usage billing on for Rixl's customers? | Yes | The billing section says what customers are billed for |
-| What does NHIA stand for? | Nigeria's national health insurance body | About gives its official name, the National Health Insurance Authority |
-
 **Missing work.** The owner's GitHub organizations were checked for work the site left out. Two things are added to
 About: the ride-booking API at 1go Technologies, and recent work in Rust at Rixl.
 
@@ -299,7 +272,7 @@ Still open:
 
 The owner asked for the use of colour to be thought through again, on every page. Black, white and grey are now the
 owner's own, and a colour is a company they worked for. The palette, the rules and the reasons are in
-[DESIGN.md](DESIGN.md#colour).
+[DESIGN.md](DESIGN.md#products-colours).
 
 Also changed:
 
@@ -330,6 +303,84 @@ used every page as a visitor, one read the code. Most of what they found is fixe
 Still open:
 
 - Home is long on a phone.
-- With browser text at twice its size, some labels in the drawings are cut on a phone.
-- Five earlier roles say little or nothing about the work: Volomn, NHIA, SQE.io, Earthly and 1go Technologies.
+- With browser text at twice its size, some labels in the drawings are cut on a phone. (Fixed in the tenth pass.)
+- Five earlier roles say little or nothing about the work: Volomn, NHIA, SQE.io, Earthly and 1go Technologies. (Answered in the tenth pass.)
+- `thebravebyte.pages.dev` still serves the first version of the site.
+
+## Tenth pass (27 December 2026): every role, and 4 modes again
+
+The owner asked for every role to be checked against its evidence, for the 4 modes and the opening screen to come
+back, and for a page that isn't one white sheet with a black end.
+
+**The roles.** All 11 were checked against commits, reviews and documents. The reports stay private, because they
+name private repositories and colleagues. What changed on the site:
+
+| Role | It said | It says now |
+|---|---|---|
+| Busha | ID checks on the owners of a business | The type and expiry date of an owner's ID, and a daily job that finds the ones about to expire |
+| Rixl | The largest contributor to the core API, auth, gateway and analytics services | The main author of the core API and the analytics service. Sign-in and the gateway are shared with a teammate |
+| Eazyfit | Escrow in 2 stages, and guest checkout | Payouts in 2 parts. Guest checkout is a colleague's work that the owner reviewed and merged |
+| Paymax | Back in September and October 2026, with almost a third of the merged pull requests | Back for October 2026. What teammates started is named as theirs |
+| Volomn | A title and a year | A software studio, about 3 months in 2024 |
+| NHIA | Senior software engineer | Software engineer on a contract, who built the whole server of a complaints app. 2 colleagues built the app |
+| SQE.io | Applied ML researcher | Python developer of research prototypes. The neural networks stayed experiments |
+| Earthly | Technical writer, 2023 to 2024 | Contributing writer: 1 tutorial, published in August 2023 |
+| 1go Technologies | An API for booking campus rides | The API behind the booking site of a bus service for students, and most of the server code for a marketplace for tours |
+| The Telegram bot note | 3 payment providers, and every payment event kept | Code for 3 providers, of which the last version uses 1. Nothing about keeping events |
+
+Home shows every role now, with what the company does and what the owner did there. Several ran at the same time. Their
+bars overlap, and the site never adds them up to a number of years.
+
+**The page.** 10 company sites were measured ([design-research.md](design-research.md)). Home now has one part with a
+ground of its own, Experience, in the middle, and a quiet end with one dark card or button. Every mode builds that in
+its own way ([DESIGN.md](DESIGN.md)). Product is set in Google Sans Flex, the typeface of antigravity.google. The
+switch between the modes is a menu in the header, where it was a strip above it.
+
+Faults that were found on the way and are fixed:
+
+| Where | What was wrong |
+|---|---|
+| Work | Replay on a company's card opened the project's page |
+| About | The names of companies were small targets on a phone |
+| Experience by year | The names of dimmed roles were too faint to read |
+| Forced colours | The bars of the roles, and the broken link in babit's drawing, disappeared |
+| Without JavaScript | "Play the years" and Replay were there and did nothing |
+
+Five reviewers then used the finished pages, all AI: a hiring manager with one minute, a contract client, a recruiter on a
+phone, somebody with a keyboard and a screen reader, and an engineer who read the code. Each finding was checked, and nearly all
+are fixed. The ones that mattered most:
+
+| Where | What was wrong |
+|---|---|
+| Experience, in Product | On a wide screen the links in the open role couldn't be clicked |
+| Experience, on a phone | A role that was pressed jumped away when the one above it closed, and the years scrolled out of sight |
+| Experience by year | The end of a current role's bar and the word "now" didn't line up |
+| Opening screen | It stayed empty when it was opened from a page other than Home, and Escape during its movement changed the choice |
+| Keyboard | A change of page lost the place. The ring round a few links was invisible |
+| Back | After a link to a part of the page, it went to that part and not to where the page was left |
+| Large text | At twice the size, drawings were cut on a phone |
+
+Checked on the final build, in all 4 modes:
+
+- In Chrome, 15 pages at 12 widths from 320 to 1920px, light and dark, 1,440 loads: no overflow, cut text or script
+  errors, and axe found nothing on 360 of them. One flaw is left: in Mono, on the narrowest phones, 2 words in babit's
+  drawings come close to the edge of their box.
+- 228 links that lead to a part of a page land on its title, and Back returns to the same place.
+- 1,560 words of links and buttons under the pointer: none below 4.5:1.
+- The opening screen passed 110 checks, among them blocked storage, no JavaScript, a finger, and less motion.
+- With browser text at up to twice its size, 396 loads: nothing leaves the window or its card.
+- Nothing on a page moves by more than 0.01 while it loads. On a slow phone connection the headline shows after about
+  1 second.
+- Every link to another site answers. LinkedIn refuses automated checks.
+- Paper: Home takes 7 or 8 pages, About 2. Forced colours, no JavaScript, a build with 3 modes and one with 1 were
+  looked at too.
+- Home, About and one project were also opened in WebKit, the engine of Safari.
+
+Not tested: Safari itself, Firefox, a real phone, a real screen reader.
+
+Still open:
+
+- Whether the site keeps 4 modes or shows one. On 26 December the owner chose one, and the newer request is for 4.
+- What the owner still has to confirm about the older roles.
+- The modes haven't been scored since they were redrawn.
 - `thebravebyte.pages.dev` still serves the first version of the site.

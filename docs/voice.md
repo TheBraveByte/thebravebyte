@@ -50,10 +50,11 @@ where readers may not be engineers.
 
 ## Project descriptions
 
-Say what it is, what I did, and stop. Titles name the work ("Escrow for a tailoring marketplace"),
+Say what it is, what I did, and stop. Titles name the work ("Payouts in 2 parts"),
 not a slogan about it. Don't pair a claim with its clever opposite. For employers, stay at the level
 of what a customer or the company's own site already shows: no ticket numbers, vendors, service
-names, rules or regulator details.
+names, rules or regulator details. A tool the work is built on may be named where it explains the work
+(Postgres, Stripe). A company that an employer buys checks or data from may not.
 
 ## Grammar and style
 
@@ -121,9 +122,9 @@ Taken from the copy this replaced.
 - *Same idea, everyday words.*
 
 **Role statement**
-- Off: "Development Lead at Rixl" (a title the contribution can't establish)
-- On: "Software engineer, backend. The largest contributor to the backend: about 60 percent of the commits in the core services."
-- *Use the real title; let the checked scope show the level.*
+- Off: "Development Lead at Example Media" (a title the contribution can't establish)
+- On: "Software engineer, backend. I’m the main author of the API, and I share sign-in with a teammate."
+- *Use the real title, and say which parts are mine and which are shared.*
 
 **Engineering-note result**
 - Off: "Zero duplicate payments, zero lost data, zero panics."

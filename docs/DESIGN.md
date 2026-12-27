@@ -1,11 +1,12 @@
 # Design: yusuf.foldlabs.pro
 
 Structure: [information-architecture.md](information-architecture.md). Copy:
-[voice.md](voice.md).
+[voice.md](voice.md). The sites this was measured against: [design-research.md](design-research.md).
 
-The site has one design, called Product. For part of 26 December 2026 it had 4, and an opening screen
-asked visitors to choose one. The other 3 are switched off, not deleted. This page covers the design, why
-it was chosen, and how to bring another one back.
+The site has 4 modes: Mono, Minimalistic, Product and Editorial. The pages, the words, the links and the
+demos are the same in all of them. A mode changes the type, the colours, the layout and the motion. The site
+opens in Product. A first visit to the home page starts with the choice, which answers itself after 5
+seconds, and a menu in the header changes the mode at any time.
 
 ## The idea
 
@@ -24,48 +25,130 @@ In this order: employers hiring a backend engineer, contract clients, FoldLabs c
 get a route in "Work with me"; employers get the first and largest. Routes are worded from the
 visitor's side ("Hiring a backend engineer?").
 
-I am available for remote roles and for contract work. The site says so in 4 places, so change all 4 when
-it stops being true: `app/page.tsx`, `app/about/page.tsx`, `components/home/WorkWithMe.tsx` and the
-printed contact line in `components/SocialLinks.tsx`.
+I am available for remote roles and for contract work. The site says so in 5 places, so change all 5 when
+it stops being true: `app/page.tsx`, `app/about/page.tsx`, `components/home/WorkWithMe.tsx`, the printed
+contact line in `components/SocialLinks.tsx`, and the small pages on the opening screen in
+`components/intro/Miniature.tsx`.
 
-## Product
+## The 4 modes
 
-| | |
-|---|---|
-| **Idea** | A product site: the work itself comes first, running, beside a sentence about it |
-| **Type** | Instrument Sans for everything |
-| **Colour** | Black, white, and 1 colour for each company I worked for, in 3 shades. See [Colour](#colour) |
-| **Page** | From 1100px the demo stands beside the headline, and the recent roles end level with it. A card is something to open or to try. Everything else is a list with lines |
-| **Drawings** | On the pale shade of their company's colour. My own projects are drawn on grey |
-| **Motion** | Cards come up as they are reached. What opens rises a little under the pointer |
+| | Mono | Minimalistic | Product | Editorial |
+|---|---|---|---|---|
+| **Idea** | A specification sheet | One thing at a time | A product site: the work comes first, running | A newspaper |
+| **Type** | Schibsted Grotesk, with IBM Plex Mono for labels | Commissioner | Google Sans Flex | Piazzolla, with Libre Franklin for labels and controls |
+| **Colour** | Black, white and greys | Warm grey and 1 orange | Black, white, and 1 colour for each company | Paper, ink and 1 teal |
+| **Page** | Hairlines instead of cards. What is read keeps its title in the margin, and what is looked up has it on top | 2 edges: names start at the left one, and what I say about them starts in the middle | What opens is a card, and everything else is a list | A masthead, and stories in ruled columns. A drawing with a caption has a number, and the text names it |
+| **Experience** | A black ground as wide as the window, with white bars. The open role has its words under the names and its drawing under the bars | On white, as wide as the window, where the rest of the page is a warm grey. In the dark theme it is one step lighter | A dark sheet a little narrower than the window, and a raised slate one in the dark theme. The open role is a card in its company's colour | A supplement on its own darker paper. The open role is a cutting of the main paper laid on it |
+| **The end** | White, with one black box for employers after a longer pause | The request to employers, in the size of the headline | Light grey, with one dark card for employers | The notice for employers in a double frame in the middle, with the other 2 routes beside it |
+| **Motion** | One line runs from the headline down to the first demo. A row turns black at once under the pointer | Slow fades | Cards come up as they are reached, and what opens rises a little under the pointer | None, apart from the demos |
 
 ### How it works
 
+- `data/designs.ts` names the modes and the one the site opens in.
 - `app/styles/tokens.css` is the contract: colour, type, space, shape, drawings and motion. It also
-  hands the colours to Rixl UI, so its buttons, tabs and sliders match the page.
-- `app/styles/parts.css` builds every part from those tokens. It sits in a CSS layer, so a design always
+  hands the colours to Rixl UI, so its buttons, tabs, sliders and menus match the page.
+- `app/styles/parts.css` builds every part from those tokens. It sits in a CSS layer, so a mode always
   wins over it.
-- `app/designs/product.css` fills in the tokens and lays the parts out.
+- `app/designs/<mode>.css` fills in the tokens and lays the parts out. `data-design` on `<html>` says which
+  one is on.
+- A part with a ground of its own (`.opposite`, `.path`, `.route-first`, `.xp-figure`) takes the colours from the
+  tokens again, because a custom property is worked out where it is declared. The list is at the end of
+  `tokens.css`.
+- `lib/boot.ts` picks the mode before the first paint: from `?design=` in the address, then from the last
+  visit, then the default. `lib/design.ts` changes it in place, without a reload, and keeps the line you were
+  reading where it was.
 - Demos and drawings lay themselves out by the room they are given (container queries).
-- No component asks which design is on. If a drawing needs to look different, it reads a token.
+- No page asks which mode is on. If a drawing needs to look different, it reads a token.
+- Only Product's typeface is preloaded. The others are fetched when somebody reaches for the menu or meets the
+  opening screen.
 
-### What it has to keep
+### The opening screen
+
+`components/intro/`. It asks "How would you like to experience my work?" and shows the home page 4 times, small,
+each in its own mode.
+
+- It shows once, on the home page, to somebody who hasn't chosen a mode yet. It stays away from links to a
+  place on the page, from crawlers, and from browsers that would forget the answer.
+- **Product opens by itself after 5 seconds.** A line along its sheet fills up, and that line is the clock. It
+  stops while a sheet is pointed at, and starts again after a scroll, a touch or a key. A screen reader hears about
+  it before the choices, and hears which mode opened.
+- The screen takes on the look of the sheet you point at. After a short rest that small page also moves down to
+  its end.
+- The choice is kept for the next visit. `?choose` in the address, or the last line of the menu in the header,
+  opens the screen again.
+- The sheets are links to `?design=`, so they work before the code has arrived. If the code never arrives, the
+  page shows by itself.
+- The small pages are typed by hand from the real ones, to keep them light. Their roles are in `Miniature.tsx`,
+  so change them together with `data/career.ts`.
+
+### The menu in the header
+
+`components/DesignSwitch.tsx`. Its button shows 4 small sheets with the current one filled, and the name of the mode. The menu
+lists the 4 modes, each with a small sample of it. The last line opens the opening screen.
+
+- The menu stays where it opened while the page changes behind it, so several modes can be tried in a row.
+- The code of the menu (34 KB) and the other typefaces are only fetched when somebody reaches for the button. If the
+  code can't load, the button opens the opening screen instead.
+- Where a window is too narrow for the name, the sheets stay. The menu looks like the mode it is in
+  (`app/styles/switcher.css`).
+
+### What every mode has to keep
 
 - Text at 4.5:1 or more on every fill, and the edge of a control at 3:1, in light and dark.
-- No headline above 52px, and nothing below 12px.
+- No headline above 44px, and nothing below 13px.
 - Touch targets of 44px.
 - Colour is never the only sign. A caption or a label says it too.
 - Everything still under `prefers-reduced-motion`, and everything visible without JavaScript.
+- Every role, every project and every word. A mode may move a part, but it may not leave one out.
+- Room for large text. With the browser's text at 200 percent nothing runs out of the window.
 
-## Colour
+### Large text
 
-Black, white and grey are mine: the words, my own buttons, my own projects, and the end of every page. A colour is a
-company I worked for, always the same one. The colours are in `app/designs/product.css`, under each company's name
-in `data-project`.
+- Every breakpoint is in `em`, so larger text gets the simpler layout sooner. Container queries stay in their own
+  units.
+- A drawing has to fit in 14.5rem. Where large text leaves it less, it gets smaller as a whole, and a button under it
+  keeps its size (`zoom` in `parts.css`, near the end).
+- The margins don't grow with the text on a small window, because the words need that room.
+- `zoom` is written twice there. The first is for browsers that can't divide a length by a length. WebKit works that
+  one out wrongly, and uses the second.
+- Below 20em there is one column. The years and the drawings of Experience go, and every role is still there in words.
+
+### Showing fewer modes
+
+1. Comment out the mode's line in `data/designs.ts`, its `@import` in `app/globals.css`, and its fonts in
+   `app/fonts.ts`, also in `fontVariables`.
+2. With one mode left, the opening screen and the menu in the header go away by themselves.
+3. The site opens in Product, or in the first mode that is left when Product isn't one of them. To open in another,
+   change `DEFAULT_DESIGN`. Then take `preload: false` off its fonts and give it to
+   Product's, and put its ground in the browser colours in `app/layout.tsx` and `public/site.webmanifest`.
+
+To delete a mode, delete those lines and its stylesheet. When only one is left for good, these can go too:
+`components/intro/`, `components/DesignSwitch.tsx`, `lib/intro.ts` and `app/styles/switcher.css`. In
+`lib/design.ts` keep `atOnce` and `matchBrowserBars`, which the theme button uses. `components/home/SignalLine.tsx`
+belongs to Mono, but `WorkExhibit.tsx` takes its `Phase` type from it.
+
+## The shape of the home page
+
+Until 27 December 2026 the page was white for 86 percent of its length, and then "Work with me" turned black.
+The largest step came last, under the most important request on the page. Ten company sites were measured to find
+out how they avoid that ([design-research.md](design-research.md)), and none of their home pages does it.
+
+- **One part of the page has a ground of its own,** and it stands in the middle: Experience. It has a subject,
+  all 11 roles, and then the page is light again.
+- **The page ends quietly.** One dark object stands on it, the card or the button for somebody who is hiring.
+- **Each section has its own form,** so the page doesn't look like one long list. In Product, Selected work is 1
+  large card and 2 smaller ones, Experience is a list beside a panel, the problems are running text, More work is 2
+  parts and 1, and Writing is 7 and 5.
+- **A few things are drawn, and the rest are rows.**
+
+## Product's colours
+
+Black, white and grey are mine: the words, my own buttons and my own projects. A colour is a company I worked for,
+always the same one. The colours are in `app/designs/product.css`, under each company's name in `data-project`.
 
 | Shade | Where it goes |
 |---|---|
-| **Deep** | Where I say what I did, under white words: half of a large card, and the top of a company's page and its note |
+| **Deep** | Where I say what I did, under white words: half of a large card, the open role in Experience, and the top of a company's page and its note |
 | **Pale** | Under the drawings of that work, and under a small card that opens it |
 | **Bright** | Marks on the deep shade, and every mark in the dark theme |
 
@@ -76,30 +159,20 @@ in `data-project`.
 | Eazyfit | `#851b55` | `#fde6ef` | `#f79ec5` |
 | Paymax | `#8f4102` | `#fee8da` | `#ffb481` |
 
-babit, bloom-parser and the remittance ledger are my own, so their deep shade is black and their pale one is grey. The
-colours were picked for this site and don't come from the companies' brand guides. In the dark theme the pale shade is
-made from the deep one.
+babit, bloom-parser and the remittance ledger are my own, so their deep shade is black and their pale one is grey.
+The dark sheet of Experience is that same black. The colours were picked for this site and don't come from the
+companies' brand guides. In the dark theme the pale shade is made from the deep one.
 
 - **White keeps the companies apart.** The colours of 2 companies never touch.
-- **Black is the end of every page,** where a visitor can reach me. The card for employers is the one white card on
-  it. In the dark theme the end is a lighter grey, so it still shows where the page stops.
 - **A page opens on its own colour and ends on the next one's,** so the way on already looks like the page it
-  leads to.
+  leads to. Below that every page ends in light grey.
 - **Red is only for what went wrong.** A safe way out of a failure is not red.
 - **What opens has an arrow, or a line under it.** The name of the company stands beside its colour every time.
+- **A role without a page has no colour.** Its card in Experience is a dark grey.
 
-### Why it is like this
-
-Until 27 December 2026 every page was white cards on a cool grey, and a project's colour was only in small marks:
-its name, its drawings and its buttons. All sections weighed the same, and one project's page looked much like
-another's. Three things changed after reviewers, all AI, had used the first versions:
-
-- **7 colours became 4.** Each of my own projects had one too. No olive or slate stayed clean at that depth, and
-  babit's blue-green was close to Busha's green. Black for my own work is calmer, and it gives a colour one meaning.
-- **The demos on Home stand on the pale shade.** On the deep one they took the eye before the headline did, and the
-  red mark of a failure turned pink.
-- **Contributions, decisions and failures were grey boxes.** They looked like cards that open and didn't, so they
-  became lists.
+7 colours became 4 after the first version. Each of my own projects had one too, but no olive or slate stayed clean
+at that depth, and babit's blue-green was close to Busha's green. Black for my own work is calmer, and it gives a
+colour one meaning.
 
 ### A colour for a new company
 
@@ -112,9 +185,9 @@ another's. Three things changed after reviewers, all AI, had used the first vers
 Measured on 27 December 2026, over both themes, the lowest are: words on a deep shade 5.2:1, small grey words on a
 pale one 4.9:1, the edge of a control 3:1. A link under the pointer stays above 5.6:1.
 
-## Why Product
+## Why it opens in Product
 
-All 4 designs were built in full first. Then they were scored on the finished pages, with Busha, Rixl and
+All 4 were built in full first. On 26 December 2026 they were scored on the finished pages, with Busha, Rixl and
 the other project pages counting as much as Home. There are 8 criteria: overall quality, professional
 presentation, type and readability, hierarchy, how well the work is shown, fit across companies,
 desktop and phone, and motion. Each is out of 10, so a total is out of 80. The scores come from AI
@@ -126,67 +199,28 @@ reviewers, each in a role such as staff engineer, design director or hiring mana
 | 2, with 3 new ones | 62.0 | 59.0 | 54.3 | 47.3 |
 | 3, with the same 3 | 64.7 | 63.7 | 58.7 | 58.7 |
 
-**Mono scored highest, and Product was still chosen.** The site opened in Mono at first. After seeing all 4
-live, the owner asked for one design, with no choice for a visitor to make, and liked Product most. The
-reasons for it:
+**Mono scored highest, and Product still opens the site.** The owner chose it after seeing all 4 live. The reasons
+for it:
 
 - Its first screen shows the work. The demo runs beside the headline, where the others start with words. The
   reviewer who read as a hiring manager said that it shows the work sooner.
 - Each company has its own colour, so it is clear on every page whose work it is.
 - It is the closest to Rixl UI, which the controls come from.
 
-What the reviewers held against it was fixed before it became the only one: empty space beside the demo,
-headings that didn't line up, a headline that changed size between widths, a pill on every problem, a card
-for every failure, and slow fades. It hasn't been scored since.
-
-## The other 3 designs, switched off
-
-| | Mono | Minimalistic | Editorial |
-|---|---|---|---|
-| **Idea** | A specification sheet | One thing at a time | A newspaper |
-| **Type** | Schibsted Grotesk, with IBM Plex Mono for labels | Commissioner | Piazzolla, with Libre Franklin for labels and controls |
-| **Colour** | Black, white and greys | Light grey and 1 orange | Paper, ink and 1 teal |
-| **Page** | Titles stay in the margin while their section goes by | 1 column on 1 left edge, with no cards and no rules | A masthead, ruled columns, numbered figures |
-| **Motion** | 1 line runs from the headline to the demo. A row turns black under the pointer | Slow fades | None, apart from the demos |
-
-Every page is built once. `data-design` on `<html>` says which design is on, and a design is one stylesheet
-in `app/designs/`. The words, their order, the drawings and the demos are the same in all of them. The
-lines that load the other 3 are commented out, and `rg -i "switched off"` in `frontend/` finds each place.
-
-### Showing another one instead
-
-1. `data/designs.ts`: uncomment its line, comment out Product's, and make it `DEFAULT_DESIGN`.
-2. `app/globals.css`: uncomment its `@import`.
-3. `app/fonts.ts`: uncomment its fonts and put them in `fontVariables`. Take `preload: false` off them.
-4. `app/layout.tsx` and `public/site.webmanifest`: change the browser colours to its ground.
-5. For Mono, uncomment `SignalLine` in `components/home/WorkExhibit.tsx`, its line from the headline to the
-   demo. For Editorial, use the portrait's other `sizes`, which are beside it in `app/page.tsx`.
-
-### Letting visitors choose again
-
-1. Do the steps above for each design, but keep Product's lines and its place as the default. Fonts of any
-   design but the default need `preload: false`.
-2. `app/globals.css`: uncomment `switcher.css`.
-3. `components/Header.tsx`: uncomment `DesignSwitch`, the strip above the header.
-4. For the opening screen as well: `app/layout.tsx`, uncomment `Intro`, and in `lib/boot.ts` uncomment
-   `first` and write `choose + first`.
-
-With 2 or more designs in `data/designs.ts`, `lib/boot.ts` picks one before the first paint: from `?design=`
-in the address, then from the last visit, then the default. `lib/design.ts` changes it in place, without a
-reload.
-
-### Deleting them
-
-Delete `mono.css`, `minimal.css` and `editorial.css`, `app/styles/switcher.css`, `components/DesignSwitch.tsx`,
-`components/intro/`, `lib/intro.ts`, `components/home/SignalLine.tsx` and its stylesheet, and the lines that
-`rg -i "switched off"` finds. In `lib/design.ts` keep `atOnce` and `matchBrowserBars`, which the theme button
-uses. `WorkExhibit.tsx` takes its `Phase` type from `SignalLine.tsx`, so move that first.
+What the reviewers held against it was fixed. All 4 were redrawn on 27 December 2026, and they haven't been scored
+since.
 
 ## Type
 
-Instrument Sans is open source and served from this site by `next/font`: 1 file, 30 KB. Six paid faces were
-compared (National 2, Söhne, GT America, Suisse, Untitled Sans, Diatype). None was clearly better here,
-and their licences don't suit font files in a public repository.
+Product is set in Google Sans Flex, the typeface of antigravity.google. Google publishes it under the SIL Open Font
+License, so its file may be served from this site and kept in a public repository. Only the weight axis is used, in
+1 file, and headings are at weight 500. The optical sizes are another 84 KB, and at these sizes nobody could tell.
+
+It took the place of Instrument Sans, whose narrow spaces needed extra room between the words of a heading. Six paid
+faces were compared as well (National 2, Söhne, GT America, Suisse, Untitled Sans, Diatype). None was clearly better
+here, and their licences don't suit font files in a public repository.
+
+Every typeface on the site is open source and comes through `next/font`, so no visitor's browser asks Google for it.
 
 ## Length
 
@@ -196,29 +230,38 @@ depths: the headline, the project names, and the demos.
 ## The home page
 
 1. **Hero:** portrait and role, the headline, what I do at Busha and Rixl, "Email me", then "See the work".
-   One quiet line says I am available, and takes contract clients to "Work with me". From 1100px my
-   recent roles stand at the foot of it. The header's Email button is an outline on this page only, so
-   the hero has one primary button.
-2. **One main demo,** with a tab for each of video, payout and upload.
+   One quiet line says I am available, and takes contract clients to "Work with me". In Product, from 1100px, the
+   companies with a page stand at the foot of it, and the last line leads to all 11 roles. The header's Email button
+   is an outline on this page only, so the hero has one primary button.
+2. **One main demo,** with a tab for each of video, payout and upload. On a wide screen all 3 are as tall as the
+   tallest, so nothing moves when a tab is changed. On a phone each has its own height.
 3. **Selected work:** Busha, Rixl, Eazyfit, each with a drawing of the work and not of the company.
-4. **Problems I've worked on:** the breadth, as questions a visitor may have had too. Each one links to
+4. **Experience:** all 11 roles under the years, with a bar for each stretch, so overlaps show. A bar that runs to a
+   dot is a current role, and a hollow one has dates that are only about right. A role opens to say what the company
+   is, the dates, and what I did, in 1 or 2 sentences, with a drawing where one explains more. One is open at a time,
+   and it starts with Paymax, because the companies before it have a card further up. Picking a year dims the roles of
+   other years. On a phone the years stay at the top of the window while the roles scroll under them. A role that
+   was pressed stays where it is when the one above it closes, and Back finds the same one open.
+5. **Problems I've worked on:** the breadth, as questions a visitor may have had too. Each one links to
    the project that answers it (`data/problems.ts`).
-5. **More work,** then the engineering notes, each with its small drawing.
-6. **Experience by year.** A current role runs to a dot at the right edge; an ended one stops.
-7. **Work with me:** the three routes, then contact links.
+6. **More work:** Paymax, my own projects, and private client systems by what they do.
+7. **Writing:** what I wrote for companies, then the engineering notes, each with its small drawing.
+8. **Work with me:** the three routes, then contact links.
+
+The roles are in `data/career.ts`. Home and About both read them from there.
 
 ## A project page
 
 The same order everywhere: what it is and what I did, kept apart. Then one demo or drawing, the
 problem, the contributions with the kind of engineering each one is, the decisions, and what happens
-when things go wrong. These are lists, with a line between one thing and the next. On a wide screen the
-titles stand on the left and the words on the right, with a drawing under the words it explains. The page ends with
-the way to the next project, then a card for someone who is hiring.
+when things go wrong. These are lists, not cards. The page ends with the way to the next project, then a line for
+someone who is hiring.
 
 ## Drawings
 
 Each kind of work gets its own kind of drawing, and only where it explains more than the text.
-`app/work/[slug]/exhibits.tsx` says which drawing belongs to which page and contribution.
+`app/work/[slug]/exhibits.tsx` says which drawing belongs to which page and contribution, and
+`components/home/Experience.tsx` which one belongs to a role.
 
 | Drawing | What it explains | Where |
 |---|---|---|
@@ -227,20 +270,27 @@ Each kind of work gets its own kind of drawing, and only where it explains more 
 | Upload demo | A dropped upload carries on | Home |
 | Versions | A business stays verified while a document is replaced | Home, /work/busha |
 | Ladder | One source, cut once and encoded at every size | Home, /work/rixl |
-| Escrow | Two payouts, and a repeated event that pays nothing | Home, /work/eazyfit |
+| Measure | The photos, and the measurements estimated from them | Home, /work/eazyfit |
+| Split | A payment in full, and the 2 payouts it becomes | Home, Eazyfit's role |
+| DotCode | A code made of dots, a photo of it, and the picture turned upright. The step that was never built is dashed | Home, SQE.io's role |
+| Chain | A record that was edited no longer fits the one after it | Home, /work/babit |
+| Workers | One slow email holds up one worker, and the other 4 carry on | Home, /writing |
+| Payouts | 2 payouts, and a repeated event that pays nothing | /work/eazyfit |
 | Merge | What there was to run before a move, and after it | /work/paymax |
-| Flow | The steps of a review, a bill or a transfer, with what happens when each fails | /work/busha, /work/rixl, /work/remittance-ledger |
-| History | Who did what, and when | /work/busha |
-| Measure | The photos, and the measurements estimated from them | /work/eazyfit |
 | Modules | My share of the commits in each module, counted | /work/paymax |
+| Flow | The steps of a review, a bill, a booking or a transfer, with what happens when one fails | Home, /work/rixl, /work/remittance-ledger |
+| Turns | Two people saving at once: the second is refused and tries again | /work/busha |
+| History | Who did what, and when | /work/busha |
+| Statement | A request that arrives twice moves money once, and 2 at the same moment can't spend the same money | /work/paymax |
+| SDKs | One API spec, and the 8 SDKs generated from it | /work/rixl |
 | Passing | A permission handed on, and a request that is refused | /work/babit |
 | Pipeline | One path for every file | /work/bloom-parser |
 | Alarm | When to sound it | /about |
 
 - Real screenshots, or a drawing of something the work does. No decoration.
-- Simulations say they are simulations, and examples say they are examples.
+- Simulations say they are simulations, and examples say they are examples. What was never built says so.
 - Lines, finished work, work in progress and work done again each have a token (`--fig-*`), so every
-  drawing follows the design.
+  drawing follows the mode.
 
 ## The dot
 
@@ -264,26 +314,37 @@ headline, and a worker that crashes while another takes its range, on the deep b
 
 ## Motion
 
-A state change moves; nothing moves to decorate. A design sets the times and distances
-(`app/styles/motion.css`). A demo starts once most of it is on screen, so the failure is never missed.
-Demos and failure lines run once, then on request.
+A state change moves; nothing moves to decorate. A mode sets the times and distances
+(`app/styles/motion.css`).
 
-The headline doesn't fade in. It is the largest thing on the first screen, and hiding it at first made a
-slow phone wait a second longer for it.
+- **Words are there at once.** Sections don't fade in as they are reached. Only a drawing waits until it is seen.
+- A demo starts once most of it is on screen, so the failure is never missed. Demos and failure lines run once,
+  then on request.
+- "Play the years" goes through the years of Experience one by one. It can be paused, and it isn't there for
+  somebody who asked for less motion.
+- The headline doesn't fade in either. It is the largest thing on the first screen, and hiding it at first made a
+  slow phone wait a second longer for it.
 
 ## React and Rixl UI
 
 Pages are server components and are prerendered. Only what moves, answers a press or needs to know which
-page is open sends code to the browser: the demos, the replays, the header and footer, and the career chart.
+page is open sends code to the browser: the demos, the replays, the years, the opening screen, the header and the
+footer. A role in Experience is a plain `<details>`, so it opens without any.
 
-- Used: Button, Tabs, Dialog, Slider and Breadcrumb, all imported from `components/ui.tsx`.
+- Used: Button, Tabs, Dialog, Slider, Breadcrumb and Dropdown Menu, all imported from `components/ui.tsx`.
 - Buttons go through `Action`: 44px high, because Rixl's largest is 40px.
+- After a change of page the focus is on the new page's `main`, and after Back on the link that was used
+  (`Reveal.tsx`), so a keyboard goes on from there.
 - A plain `#` link adds a history entry Next's router ignores, which breaks Back. `Reveal.tsx` hands
   those entries over.
 
 ## Print
 
-Printing shows every section on white paper and in light colours, without controls or replay buttons
+Every page prints in the mode it is in, on white paper and in light colours, without controls or replay buttons
 (`app/styles/print.css`; `lib/boot.ts` takes the dark theme off for the print and puts it back). A card
-becomes a thin line, and the deep shades and the black are left out. About becomes a one page CV: contact
-line, roles, degree.
+becomes a thin line, and dark grounds are left out.
+
+- **Home** starts with the 3 projects, because a demo does nothing on paper. Every role is open and set as in a CV,
+  with its dates in words. It takes 7 or 8 pages.
+- **A project page** keeps its demo and shows how it ends. `useReducedMotion` counts paper as a wish for no motion.
+- **About** becomes a CV of 2 pages: contact line, roles, degree.

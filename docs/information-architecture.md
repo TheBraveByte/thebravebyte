@@ -30,18 +30,18 @@ inside work and writing.
 Flat. Everything is one click from home.
 
 ```
-/                     Home: hero, one main demo, 3 lead projects (Busha, Rixl, Eazyfit), problems I've worked
-                      on, more work, notes, experience by year, work with me
-/work                 Companies, independent projects, client systems, my studio
+/                     Home: hero with the recent roles, one main demo, 3 lead projects (Busha, Rixl, Eazyfit),
+                      every role by year, problems I've worked on, more work, writing, work with me
+/work                 Companies, the other roles, independent projects, client systems, my studio
 /work/[slug]          One company or project, opened by its demo where it has one
-/writing              Engineering notes, plus articles listed from Hashnode
+/writing              What I wrote for companies, engineering notes, then articles listed from Hashnode
 /writing/[slug]       One note (articles open on Hashnode)
-/about                Short bio, roles, education, the alarm, how I review code with AI, contact
+/about                Short bio, the full record of roles, education, the alarm, how I review code with AI, contact
 ```
 
 Removed: `/process` (its useful content moves into `/work` entries and notes),
 `/blog` and `/article/[slug]` (renamed, see redirects), `/cv` (merged into
-`/about`, which prints as a one page CV; there is no CV download).
+`/about`, which prints as a CV of 2 pages, and has a button for it; there is no CV download).
 
 Articles live on Hashnode (ayaacodes.hashnode.dev), the only article CMS. The site
 reads the blog's RSS feed and links straight to each post; the old Go/Mongo CMS and
@@ -58,13 +58,17 @@ its admin were removed on 2026-10-03.
 - Each contribution has an address of its own, made from its title: `/work/busha#document-history`. The
   work page and the problems on Home link straight to it.
 - Companies live under `/work`. `/company` → `/work`, and `/company/[slug]` → `/work/[slug]`.
+- A role without enough to show for a page has no address of its own. It opens in its place in the timeline on
+  Home, and stands in full on About.
+- A mode is not a page. `?design=mono` puts the site in that mode and `?choose` opens the choice, and both are
+  taken out of the address again. Every mode has the same addresses, so search engines see one site.
 
 ## Navigation
 
-- **Primary:** Work · Writing · About, then the theme and Email buttons. The name links home.
+- **Primary:** Work · Writing · About, then the mode, theme and Email buttons. The name links home.
   Email is an outline button on Home, where the hero has the primary one, and solid elsewhere.
-- **Utility:** theme toggle. Search is dropped: with about ten pages, it adds
-  chrome without helping anyone find anything.
+- **Utility:** the switch between the 4 modes, and the theme toggle. Search is dropped: with about ten
+  pages, it adds chrome without helping anyone find anything.
 - **Footer:** the same menu, plus email, GitHub, LinkedIn and Hashnode. Home and About end
   with those contact links, so there the footer keeps only the menu.
 - The menu and profile links come from one file, `data/site.ts`.
@@ -76,12 +80,13 @@ its admin were removed on 2026-10-03.
 | Type | Source | Fields |
 |---|---|---|
 | Project | `data/work.ts` in the repo | see the `WorkItem` type; private client work is a separate list on /work, one line each, with no client names. Home links to it with one row |
+| Role | `data/career.ts` in the repo | see the `Role` type. One source for Home, About, /work and the structured data |
+| Writing for a company | `data/writing.ts` in the repo | title, one line, the company, link |
 | Engineering note | `stories/*.md` in the repo | title, context line, seven sections |
 | Article | Hashnode RSS feed, refreshed hourly | title, date, excerpt, link |
 
-Writing lists notes first, then articles by date. No
-categories or tags: with fewer than twenty pieces, they would be empty
-scaffolding. Revisit at around twenty.
+Writing lists what I wrote for companies first, then notes, then articles by date. No categories or tags: with
+fewer than twenty pieces, they would be empty scaffolding. Revisit at around twenty.
 
 ## Labels
 
