@@ -316,6 +316,10 @@ export const work: WorkItem[] = [
 ]
 
 export const findWork = (slug: string) => work.find(w => w.slug === slug)
+/** The project a note is about, where it has one. */
+export const projectOf = (note: string) => work.find(w => w.note === note)
+/** The company a project belongs to. My own projects have none. */
+export const companyOf = (project?: WorkItem) => project?.kind === 'company' ? project.slug : undefined
 /** The project page of a company in data/career.ts, where it has one. */
 export const pageOf = (org: string) => work.find(w => w.name === org)?.slug
 

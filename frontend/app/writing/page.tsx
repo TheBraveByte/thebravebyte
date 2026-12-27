@@ -1,8 +1,8 @@
-import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { Dot } from '@/components/Dot'
 import { JsonLd } from '@/components/JsonLd'
-import { NoteGlyph } from '@/components/NoteGlyph'
+import { NoteCard } from '@/components/NoteCard'
+import { projectOf } from '@/data/work'
 import { HASHNODE_BLOG, parseFeed, type Article } from '@/lib/hashnode'
 import { notes } from '@/lib/notes'
 import { pageMeta, personId, SITE } from '@/lib/seo'
@@ -52,9 +52,10 @@ export default async function WritingPage() {
       <section className="sec" aria-labelledby="w-notes">
         <h2 id="w-notes" className="sec-title" data-reveal>Notes</h2>
         <ul className="entries entries-notes">
-          {notes.map(n => (
-            <li key={n.slug} data-reveal><Link href={`/writing/${n.slug}`} className="entry"><NoteGlyph slug={n.slug} /><b>{n.title}</b><span className="entry-text">{n.lesson}</span></Link></li>
-          ))}
+          {notes.map(n => {
+            const project = projectOf(n.slug)
+            return <li key={n.slug} data-project={project?.slug} data-reveal><NoteCard note={n} project={project} /></li>
+          })}
         </ul>
       </section>
 

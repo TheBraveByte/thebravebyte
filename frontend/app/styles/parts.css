@@ -216,9 +216,13 @@
   .risk-then { display: grid; grid-template-columns: 1.35rem minmax(0, 1fr); max-width: var(--measure); margin-top: 0.25rem; color: var(--color-text-secondary); }
   .when-arrow { width: 0.9rem; height: 0.9rem; margin-top: 0.35em; color: var(--color-text-muted); }
 
-  .project-ask { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.5rem; margin-top: 3.5rem; color: var(--color-text-secondary); }
+  .project-ask { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.5rem; margin-top: 1rem; color: var(--color-text-secondary); text-wrap: balance; }
   .end-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; margin-top: 1rem; }
+  .project > .end-nav { margin-top: 3.5rem; }
   .end-next { margin-left: auto; text-align: right; }
+  .end-name > span::after { content: ':'; }
+  /* Only where a design has room for them. */
+  .end-what, .note-cover, .where, .entry .go { display: none; }
 
   /* ── About ── */
   .about > .page-title { padding-top: 2.25rem; }

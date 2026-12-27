@@ -8,6 +8,7 @@ import { Dot } from '@/components/Dot'
 import { EndNav } from '@/components/EndNav'
 import { JsonLd } from '@/components/JsonLd'
 import { NoteGlyph } from '@/components/NoteGlyph'
+import { companyOf, projectOf } from '@/data/work'
 import { findNote, notes } from '@/lib/notes'
 import { crumbs, pageMeta, personId, SITE } from '@/lib/seo'
 
@@ -29,8 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function NotePage({ params }: Props) {
   const note = await load(params)
   const next = notes[(notes.indexOf(note) + 1) % notes.length] ?? note
+  const project = projectOf(note.slug)
   return (
-    <article className="page note-page">
+    <article className="page note-page" data-project={project?.slug}>
       <JsonLd graph={[
         crumbs([['Writing', '/writing'], [note.short, `/writing/${note.slug}`]]),
         { '@type': 'TechArticle', headline: note.title, description: note.summary, datePublished: note.date, inLanguage: 'en', url: `${SITE}/writing/${note.slug}`, image: `${SITE}/og.png`, author: { '@type': 'Person', ...personId(), name: 'Yusuf Akinleye', url: `${SITE}/` } },
@@ -39,6 +41,8 @@ export default async function NotePage({ params }: Props) {
       <header className="note-head">
         <Crumbs to="/writing" label="Writing" />
         <h1 className="page-title enter [--i:1]">{note.title}<Dot /></h1>
+        {/* Only where a design opens the page with it. */}
+        <NoteGlyph slug={note.slug} className="note-cover" />
       </header>
       <div className="note-body">
         <div className="note-side enter [--i:2]">
@@ -46,12 +50,13 @@ export default async function NotePage({ params }: Props) {
           <p>
           By <Link href="/about" className="quiet-link">Yusuf Akinleye</Link><br />
           <time dateTime={note.date}>{fmt(note.date)}</time><br />
-          {note.context}</p>
+          {/* The details start with the project's name. It opens the project. */}
+          {project && note.context.startsWith(project.name) ? <><Link href={`/work/${project.slug}`} className="quiet-link">{project.name}</Link>{note.context.slice(project.name.length)}</> : note.context}</p>
         </div>
         {/* Trusted markdown from this repo's stories/ folder. */}
         <div className="prose enter [--i:3]" dangerouslySetInnerHTML={{ __html: marked.parse(note.body, { async: false }) }} />
       </div>
-      <EndNav label="More writing" back={{ to: '/writing', label: 'All writing' }} next={{ to: `/writing/${next.slug}`, label: next.short }} />
+      <EndNav label="More writing" back={{ to: '/writing', label: 'All writing' }} next={{ to: `/writing/${next.slug}`, label: next.short, what: next.lesson, company: companyOf(projectOf(next.slug)) }} />
     </article>
   )
 }

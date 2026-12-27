@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { NoteGlyph } from '@/components/NoteGlyph'
-import { findWork } from '@/data/work'
+import { findWork, projectOf } from '@/data/work'
 import { notes } from '@/lib/notes'
 
-const others = ['babit', 'paymax', 'bloom-parser', 'remittance-ledger'].map(slug => findWork(slug)!)
+const others = ['paymax', 'babit', 'bloom-parser', 'remittance-ledger'].map(slug => findWork(slug)!)
 
 export function OtherWork() {
   return (
@@ -36,9 +36,10 @@ export function OtherWork() {
       <section className="sec" aria-labelledby="notes" data-reveal>
         <h2 id="notes" className="sec-title">Engineering notes</h2>
         <ul className="note-list">
-          {notes.map(n => (
-            <li key={n.slug}><Link href={`/writing/${n.slug}`} className="note-link"><NoteGlyph slug={n.slug} /><b>{n.short}</b></Link></li>
-          ))}
+          {notes.map(n => {
+            const project = projectOf(n.slug)
+            return <li key={n.slug} data-project={project?.slug}><Link href={`/writing/${n.slug}`} className="note-link"><NoteGlyph slug={n.slug} /><b>{n.short}</b>{project && <span className="where">{project.name}</span>}</Link></li>
+          })}
           <li>
             <a href="https://earthly.dev/blog/mail-server-API-goroutines-gmail/" target="_blank" rel="noopener" className="note-link">
               {/* One request, several goroutines. */}

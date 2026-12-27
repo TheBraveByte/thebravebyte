@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Crumbs } from '@/components/Crumbs'
 import { Dot } from '@/components/Dot'
@@ -7,9 +6,10 @@ import { EndNav } from '@/components/EndNav'
 import { Figure } from '@/components/Figure'
 import { WorkWithMeEmail } from '@/components/home/WorkWithMeEmail'
 import { JsonLd } from '@/components/JsonLd'
+import { NoteCard } from '@/components/NoteCard'
 import { OutLink } from '@/components/OutLink'
 import { WhenThen } from '@/components/WhenThen'
-import { anchor, findWork, work } from '@/data/work'
+import { anchor, companyOf, findWork, work } from '@/data/work'
 import { findNote } from '@/lib/notes'
 import { crumbs, pageMeta, personId, SITE } from '@/lib/seo'
 import { exhibits, figures } from './exhibits'
@@ -141,12 +141,12 @@ export default async function ProjectPage({ params }: Props) {
       {note && (
         <section className="sec" aria-labelledby="note" data-reveal>
           <h2 id="note" className="sec-title">Read more</h2>
-          <p className="sec-body"><Link href={`/writing/${note.slug}`} className="quiet-link -my-2.5 block w-fit py-2.5">{note.title}</Link></p>
+          <ul className="entries entries-notes"><li><NoteCard note={note} /></li></ul>
         </section>
       )}
 
-      <p className="project-ask">Hiring, or building something like this? <WorkWithMeEmail look="link" label="Email me" /></p>
-      <EndNav label="More work" back={{ to: '/work', label: 'All work' }} next={{ to: `/work/${next.slug}`, label: next.name, project: next.slug }} />
+      <EndNav label="More work" back={{ to: '/work', label: 'All work' }} next={{ to: `/work/${next.slug}`, label: next.name, what: next.headline, company: companyOf(next) }} />
+      <div className="project-end"><p className="project-ask">Hiring, or building something like this? <WorkWithMeEmail label="Email me" /></p></div>
     </article>
   )
 }

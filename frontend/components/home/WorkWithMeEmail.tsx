@@ -3,9 +3,8 @@ import { buttonVariants } from '@rixl/ui/button'
 import { address } from '@/data/site'
 
 const looks = {
-  solid: `${buttonVariants({ variant: 'primary' })} btn btn-solid h-11 px-5 text-[15px]`,
-  line: `${buttonVariants({ variant: 'outline' })} btn btn-line h-11 px-5 text-[15px]`,
-  link: 'act',
+  solid: `${buttonVariants({ variant: 'primary' })} btn btn-solid h-11 px-5 text-[0.9375rem]`,
+  line: `${buttonVariants({ variant: 'outline' })} btn btn-line h-11 px-5 text-[0.9375rem]`,
 }
 
 // Raw HTML, like the Email link in the header: Cloudflare rewrites email links it can see, and it

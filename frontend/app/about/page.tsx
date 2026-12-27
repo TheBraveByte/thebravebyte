@@ -63,7 +63,7 @@ export default function AboutPage() {
             const slug = pageOf(r.org)
             const [job, terms] = r.title.split(/ (?=\()/)
             return (
-              <li key={r.org + r.title}>
+              <li key={r.org + r.title} data-project={slug}>
                 <span className="role-when label" data-now={r.to === null || undefined}>{when(r)}</span>
                 <b>{slug ? <Link href={`/work/${slug}`} className="quiet-link">{r.org}</Link> : r.org}</b>
                 <span>{job}{terms && <> <span className="whitespace-nowrap">{terms}</span></>}{r.note && <small>{r.note}</small>}</span>
