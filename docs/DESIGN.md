@@ -3,10 +3,9 @@
 Structure: [information-architecture.md](information-architecture.md). Copy:
 [voice.md](voice.md). The sites this was measured against: [design-research.md](design-research.md).
 
-The site has 4 modes: Mono, Minimalistic, Product and Editorial. The pages, the words, the links and the
-demos are the same in all of them. A mode changes the type, the colours, the layout and the motion. The site
-opens in Product. A first visit to the home page starts with the choice, which answers itself after 5
-seconds, and a menu in the header changes the mode at any time.
+The site has one design, Editorial. Three others, Mono, Minimalistic and Product, are finished and commented out, so
+they can come back ("Showing other modes" below). A mode changes the type, the colours, the layout and the motion,
+and never the pages, the words or the links.
 
 ## The idea
 
@@ -30,16 +29,38 @@ it stops being true: `app/page.tsx`, `app/about/page.tsx`, `components/home/Work
 contact line in `components/SocialLinks.tsx`, and the small pages on the opening screen in
 `components/intro/Miniature.tsx`.
 
+## Editorial
+
+A technical magazine: black on white, a press typeface, ruled columns, and drawings printed on plates. The first
+version was thin lines and small headings on one cream sheet, with teal that meant nothing, and the owner found it
+too basic. This one has 3 grounds, and each says something:
+
+| Ground | What it means | Where |
+|---|---|---|
+| **Yellow** `#ffd21f` | Mine | "My part" on Home, on /work and on every project page, the caption of the portrait, all of Experience, and the request to employers |
+| **Black** `#141311` | The drawing or demo a page leads with | The demos on Home, the first drawing of a project, the drawing that opens a note |
+| **Grey** `#efeeea` | Every other drawing | Selected work, contributions, failures, writing |
+
+- **Yellow is never decoration.** The brief was to keep what a company did apart from what I did, and now a reader can
+  see it without reading. In a drawing yellow is the piece to look at, such as the range that was encoded again.
+- **Yellow never carries words on white.** It is 1.4:1 there. It is a ground under black words, or a mark on black.
+- **Links are black with a line under them,** and red is only for what went wrong.
+- **The dark theme** keeps the yellow blocks. Experience is a dark shade of yellow there, because a whole sheet of the
+  full one is too bright at night. The plate a page leads with is one step lighter than the others.
+- **Rules have 3 weights:** 6px under the name, 5px above a section, 1px inside one.
+- **Headings** are Piazzolla at weight 800, and what a company or project is about stands under its name in italics.
+- **Drawings are numbered,** and the text names the one it means.
+
 ## The 4 modes
 
 | | Mono | Minimalistic | Product | Editorial |
 |---|---|---|---|---|
-| **Idea** | A specification sheet | One thing at a time | A product site: the work comes first, running | A newspaper |
+| **Idea** | A specification sheet | One thing at a time | A product site: the work comes first, running | A technical magazine |
 | **Type** | Schibsted Grotesk, with IBM Plex Mono for labels | Commissioner | Google Sans Flex | Piazzolla, with Libre Franklin for labels and controls |
-| **Colour** | Black, white and greys | Warm grey and 1 orange | Black, white, and 1 colour for each company | Paper, ink and 1 teal |
-| **Page** | Hairlines instead of cards. What is read keeps its title in the margin, and what is looked up has it on top | 2 edges: names start at the left one, and what I say about them starts in the middle | What opens is a card, and everything else is a list | A masthead, and stories in ruled columns. A drawing with a caption has a number, and the text names it |
-| **Experience** | A black ground as wide as the window, with white bars. The open role has its words under the names and its drawing under the bars | On white, as wide as the window, where the rest of the page is a warm grey. In the dark theme it is one step lighter | A dark sheet a little narrower than the window, and a raised slate one in the dark theme. The open role is a card in its company's colour | A supplement on its own darker paper. The open role is a cutting of the main paper laid on it |
-| **The end** | White, with one black box for employers after a longer pause | The request to employers, in the size of the headline | Light grey, with one dark card for employers | The notice for employers in a double frame in the middle, with the other 2 routes beside it |
+| **Colour** | Black, white and greys | Warm grey and 1 orange | Black, white, and 1 colour for each company | Black, white, and yellow for what is mine |
+| **Page** | Hairlines instead of cards. What is read keeps its title in the margin, and what is looked up has it on top | 2 edges: names start at the left one, and what I say about them starts in the middle | What opens is a card, and everything else is a list | Ruled columns, and drawings on plates. A drawing with a caption has a number, and the text names it |
+| **Experience** | A black ground as wide as the window, with white bars. The open role has its words under the names and its drawing under the bars | On white, as wide as the window, where the rest of the page is a warm grey. In the dark theme it is one step lighter | A dark sheet a little narrower than the window, and a raised slate one in the dark theme. The open role is a card in its company's colour | A yellow sheet as wide as the window. The open role is a white cutting laid on it |
+| **The end** | White, with one black box for employers after a longer pause | The request to employers, in the size of the headline | Light grey, with one dark card for employers | A yellow notice for employers, with the other 2 routes beside it |
 | **Motion** | One line runs from the headline down to the first demo. A row turns black at once under the pointer | Slow fades | Cards come up as they are reached, and what opens rises a little under the pointer | None, apart from the demos |
 
 ### How it works
@@ -59,10 +80,12 @@ contact line in `components/SocialLinks.tsx`, and the small pages on the opening
   reading where it was.
 - Demos and drawings lay themselves out by the room they are given (container queries).
 - No page asks which mode is on. If a drawing needs to look different, it reads a token.
-- Only Product's typeface is preloaded. The others are fetched when somebody reaches for the menu or meets the
+- Only the typefaces of the mode the site opens in are preloaded. The others are fetched when somebody reaches for the menu or meets the
   opening screen.
 
 ### The opening screen
+
+Only there with 2 modes or more, so nobody sees it now.
 
 `components/intro/`. It asks "How would you like to experience my work?" and shows the home page 4 times, small,
 each in its own mode.
@@ -82,6 +105,8 @@ each in its own mode.
   so change them together with `data/career.ts`.
 
 ### The menu in the header
+
+Also only there with 2 modes or more.
 
 `components/DesignSwitch.tsx`. Its button shows 4 small sheets with the current one filled, and the name of the mode. The menu
 lists the 4 modes, each with a small sample of it. The last line opens the opening screen.
@@ -113,14 +138,16 @@ lists the 4 modes, each with a small sample of it. The last line opens the openi
   one out wrongly, and uses the second.
 - Below 20em there is one column. The years and the drawings of Experience go, and every role is still there in words.
 
-### Showing fewer modes
+### Showing other modes
 
-1. Comment out the mode's line in `data/designs.ts`, its `@import` in `app/globals.css`, and its fonts in
-   `app/fonts.ts`, also in `fontVariables`.
-2. With one mode left, the opening screen and the menu in the header go away by themselves.
-3. The site opens in Product, or in the first mode that is left when Product isn't one of them. To open in another,
-   change `DEFAULT_DESIGN`. Then take `preload: false` off its fonts and give it to
-   Product's, and put its ground in the browser colours in `app/layout.tsx` and `public/site.webmanifest`.
+1. A mode is 3 things: its line in `data/designs.ts`, its `@import` in `app/globals.css`, and its fonts in
+   `app/fonts.ts`, also in `fontVariables`. Uncomment them to bring one back.
+2. With 2 or more, the opening screen and the menu in the header come back by themselves.
+3. The site opens in `DEFAULT_DESIGN`: Product when it is one of them, and the first in the list if not. The fonts of
+   that mode are the ones to preload, so give the others `preload: false`. Its ground goes in the browser colours in
+   `app/layout.tsx` and `public/site.webmanifest`.
+4. The small page of Editorial on the opening screen (`components/intro/Miniature.module.css`) still draws its first
+   version. Draw it again before that screen returns.
 
 To delete a mode, delete those lines and its stylesheet. When only one is left for good, these can go too:
 `components/intro/`, `components/DesignSwitch.tsx`, `lib/intro.ts` and `app/styles/switcher.css`. In
@@ -136,9 +163,9 @@ out how they avoid that ([design-research.md](design-research.md)), and none of 
 - **One part of the page has a ground of its own,** and it stands in the middle: Experience. It has a subject,
   all 11 roles, and then the page is light again.
 - **The page ends quietly.** One dark object stands on it, the card or the button for somebody who is hiring.
-- **Each section has its own form,** so the page doesn't look like one long list. In Product, Selected work is 1
-  large card and 2 smaller ones, Experience is a list beside a panel, the problems are running text, More work is 2
-  parts and 1, and Writing is 7 and 5.
+- **Each section has its own form,** so the page doesn't look like one long list. Selected
+  work is 1 wide story and 2 beside each other, Experience is a table under the years, the problems are an interview
+  in 4 columns, More work is an index, and Writing is 7 parts and 5.
 - **A few things are drawn, and the rest are rows.**
 
 ## Product's colours
@@ -185,7 +212,10 @@ colour one meaning.
 Measured on 27 December 2026, over both themes, the lowest are: words on a deep shade 5.2:1, small grey words on a
 pale one 4.9:1, the edge of a control 3:1. A link under the pointer stays above 5.6:1.
 
-## Why it opens in Product
+## How the design was chosen
+
+The owner chose Editorial on 27 December 2026, after seeing all 4 live, and asked for it to be less basic. What
+follows is the earlier round, in which Product was chosen.
 
 All 4 were built in full first. On 26 December 2026 they were scored on the finished pages, with Busha, Rixl and
 the other project pages counting as much as Home. There are 8 criteria: overall quality, professional
@@ -199,7 +229,7 @@ reviewers, each in a role such as staff engineer, design director or hiring mana
 | 2, with 3 new ones | 62.0 | 59.0 | 54.3 | 47.3 |
 | 3, with the same 3 | 64.7 | 63.7 | 58.7 | 58.7 |
 
-**Mono scored highest, and Product still opens the site.** The owner chose it after seeing all 4 live. The reasons
+**Mono scored highest, and Product opened the site until 27 December.** The reasons
 for it:
 
 - Its first screen shows the work. The demo runs beside the headline, where the others start with words. The
@@ -211,6 +241,11 @@ What the reviewers held against it was fixed. All 4 were redrawn on 27 December 
 since.
 
 ## Type
+
+Editorial is set in Piazzolla, a press typeface by Juan Pablo del Peral that stays clear at small sizes, with Libre
+Franklin for labels and controls. Both are under the SIL Open Font License. Until they arrive the page shows Times,
+sized to run as wide (`app/designs/editorial.css`), so nothing moves by more than 0.002 even when they are 2 seconds
+late.
 
 Product is set in Google Sans Flex, the typeface of antigravity.google. Google publishes it under the SIL Open Font
 License, so its file may be served from this site and kept in a public repository. Only the weight axis is used, in
@@ -230,8 +265,8 @@ depths: the headline, the project names, and the demos.
 ## The home page
 
 1. **Hero:** portrait and role, the headline, what I do at Busha and Rixl, "Email me", then "See the work".
-   One quiet line says I am available, and takes contract clients to "Work with me". In Product, from 1100px, the
-   companies with a page stand at the foot of it, and the last line leads to all 11 roles. The header's Email button
+   One quiet line says I am available, and takes contract clients to "Work with me". From 900px, the
+   companies with a page stand in a strip at the foot of it, and the last one leads to all 11 roles. The header's Email button
    is an outline on this page only, so the hero has one primary button.
 2. **One main demo,** with a tab for each of video, payout and upload. On a wide screen all 3 are as tall as the
    tallest, so nothing moves when a tab is changed. On a phone each has its own height.
@@ -272,7 +307,6 @@ Each kind of work gets its own kind of drawing, and only where it explains more 
 | Ladder | One source, cut once and encoded at every size | Home, /work/rixl |
 | Measure | The photos, and the measurements estimated from them | Home, /work/eazyfit |
 | Split | A payment in full, and the 2 payouts it becomes | Home, Eazyfit's role |
-| DotCode | A code made of dots, a photo of it, and the picture turned upright. The step that was never built is dashed | Home, SQE.io's role |
 | Chain | A record that was edited no longer fits the one after it | Home, /work/babit |
 | Workers | One slow email holds up one worker, and the other 4 carry on | Home, /writing |
 | Payouts | 2 payouts, and a repeated event that pays nothing | /work/eazyfit |
@@ -310,7 +344,7 @@ colour of that company.
 
 **The mark** is the YA monogram with the dot (`LogoMark.tsx`). The icons in `frontend/public/` are drawn from
 the same paths in the site's own colours. The share image, `og.png`, is the first screen again: the
-headline, and a worker that crashes while another takes its range, on the deep blue of that company.
+headline, and a worker that crashes while another takes its range, in black, white and yellow.
 
 ## Motion
 

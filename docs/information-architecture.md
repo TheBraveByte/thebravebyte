@@ -65,9 +65,9 @@ its admin were removed on 2026-10-03.
 
 ## Navigation
 
-- **Primary:** Work · Writing · About, then the mode, theme and Email buttons. The name links home.
+- **Primary:** Work · Writing · About, then the theme and Email buttons. The name links home.
   Email is an outline button on Home, where the hero has the primary one, and solid elsewhere.
-- **Utility:** the switch between the 4 modes, and the theme toggle. Search is dropped: with about ten
+- **Utility:** the theme toggle. A switch between modes is only there while the site shows more than one. Search is dropped: with about ten
   pages, it adds chrome without helping anyone find anything.
 - **Footer:** the same menu, plus email, GitHub, LinkedIn and Hashnode. Home and About end
   with those contact links, so there the footer keeps only the menu.

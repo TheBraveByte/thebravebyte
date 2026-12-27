@@ -380,7 +380,32 @@ Not tested: Safari itself, Firefox, a real phone, a real screen reader.
 
 Still open:
 
-- Whether the site keeps 4 modes or shows one. On 26 December the owner chose one, and the newer request is for 4.
+- Whether the site keeps 4 modes or shows one. (Answered in the eleventh pass.)
 - What the owner still has to confirm about the older roles.
 - The modes haven't been scored since they were redrawn.
 - `thebravebyte.pages.dev` still serves the first version of the site.
+
+## Eleventh pass (27 December 2026): Editorial, and only Editorial
+
+The owner chose Editorial, found it too basic, and asked for 2 or 3 significant things about SQE.io.
+
+- **One design.** Mono, Minimalistic and Product are commented out, not deleted. The opening screen and the menu in the
+  header are gone with them. A visitor who had chosen another mode now gets this one.
+- **Editorial was drawn again.** The first version was thin lines on one cream sheet. Now yellow marks what is mine,
+  black is the drawing a page leads with, and grey is every other one ([DESIGN.md](DESIGN.md)). The mark is back beside
+  the name in the header.
+- **SQE.io** is one sentence: 2 small PyTorch networks, called experimental because neither was measured on data it
+  hadn't seen, and the module that reads blockchain test networks. The dot code and its drawing are gone, as the owner
+  asked.
+- **The icons and the share picture** are in the new colours.
+
+Checked in Chrome on the final build:
+
+- 15 pages at 12 widths, light and dark, 360 loads: no overflow, cut text or script errors, and axe found nothing on 90
+  of them. One flaw is left: at 768px, 2 words in babit's drawing come close to the edge of their box.
+- 57 links to a part of a page land on its title, and 1,326 words under the pointer stay above 4.5:1.
+- With text at up to twice its size, 99 loads: nothing leaves the window. The name and the portrait did at first.
+- Paper, forced colours, no JavaScript, and 5 pages in WebKit were looked at.
+- A copy with all 4 modes switched on again passes the type check. It was not built or looked at.
+
+Not tested: Safari itself, Firefox, a real phone, a real screen reader.
