@@ -5,7 +5,7 @@
 .controls { display: grid; align-content: start; gap: 1rem; }
 .choice { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .choice .option { font-weight: 400; color: var(--color-text-secondary); }
-.choice .option[aria-pressed='true'] { border-color: var(--color-text); background: transparent; color: var(--color-text); }
+.choice .option[aria-pressed='true'] { border-color: var(--color-text); background: var(--chosen, transparent); color: var(--on-chosen, var(--color-text)); }
 .rows { border-top: 1px solid var(--color-border); }
 .rows li { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; padding: 0.6rem 0; border-bottom: 1px solid var(--color-border); font-family: var(--face-label); font-size: var(--fs-draw); }
 .rows li span:first-child { color: var(--color-text-secondary); }
@@ -22,7 +22,7 @@
   .choice .option, .primary { border: 1px solid ButtonBorder; }
   .choice .option[aria-pressed='true'] { border: 2px solid Highlight; color: Highlight; }
 }
-@media (hover: hover) { .choice .option:hover { color: var(--color-text); } }
+@media (hover: hover) { .choice .option[aria-pressed='false']:hover { color: var(--color-text); } }
 @container exhibit (max-width: 21.2rem) {
   .title { min-height: 2.3em; }
   .verdict { min-height: 4.5em; }

@@ -28,7 +28,8 @@
 .handle { margin: calc((var(--row-h) + 44px) / -2) calc(var(--ball) / 2) calc((var(--row-h) - 44px) / 2); width: auto; }
 .handle [data-slot='slider-control'] { height: 44px; }
 .handle [data-slot='slider-track'] { opacity: 0; }
-.handle [data-slot='slider-thumb'] { width: max(var(--ball), 16px); height: max(var(--ball), 16px); background: var(--color-accent); box-shadow: 0 0 0 2px var(--panel-bg); }
+/* The ring says that this one moves. */
+.handle [data-slot='slider-thumb'] { width: max(var(--ball), 16px); height: max(var(--ball), 16px); background: var(--color-accent); box-shadow: 0 0 0 2px var(--panel-bg), 0 0 0 7px color-mix(in srgb, var(--color-accent) 24%, transparent); cursor: grab; }
 
 /* Balls and labels are placed by their centre line, with translate, which leaves scale free to animate. */
 .ball, .label { top: 0; left: 0; translate: calc(var(--x) * 100cqw + var(--nudge) * var(--ball)) calc((var(--row) + 0.5) * var(--row-h)); }

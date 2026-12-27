@@ -9,7 +9,11 @@
 .row i[data-loud] { background: var(--color-text-muted); }
 .row i[data-fire] { border-color: var(--color-accent); }
 .row i[data-fire][data-loud] { background: var(--color-accent); }
-.slider [data-slot='slider-control'] { height: 44px; }
+/* A finger that moves up or down still scrolls the page. */
+.slider, .slider [data-slot='slider-control'] { touch-action: pan-y; }
+.slider [data-slot='slider-control'] { height: 44px; cursor: ew-resize; }
+/* It reaches up over the plot, so the line can be dragged as well as the thumb. */
+.slider [data-slot='slider-control']::before { content: ''; position: absolute; inset: -7.5rem 0 100%; }
 .slider [data-slot='slider-indicator'] { background: var(--color-text); }
 .slider [data-slot='slider-thumb'] { background: var(--color-text); }
 .ends { display: flex; justify-content: space-between; font-family: var(--face-label); font-size: var(--fs-draw); color: var(--color-text-muted); }

@@ -6,7 +6,7 @@ import { OutLink } from './OutLink'
 // Cloudflare's email obfuscation rewrites addresses in the HTML, which breaks hydration and the
 // link without JS. It skips anything inside email_off comments; JSX can't output comments, so
 // the link goes in as raw HTML.
-const email = `<!--email_off--><a href="mailto:${address}" class="inline-flex min-h-11 items-center print:min-h-0 text-text underline decoration-text-muted underline-offset-[5px] hover:decoration-current">${address}</a><!--/email_off-->`
+const email = `<!--email_off--><a href="mailto:${address}" class="inline-flex min-h-11 items-center print:min-h-0 wrap-anywhere text-text underline decoration-text-muted underline-offset-[5px] hover:decoration-current">${address}</a><!--/email_off-->`
 
 // The same details on one line, for the top of a printed page.
 const bare = (href: string) => href.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')

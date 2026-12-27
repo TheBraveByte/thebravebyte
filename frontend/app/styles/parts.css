@@ -19,12 +19,14 @@
   button { -webkit-tap-highlight-color: transparent; }
   :is(a, button):active { opacity: 0.7; }
   a { color: inherit; }
-  ::selection { background: var(--color-text); color: var(--color-bg); }
+  ::selection { background: var(--color-text); color: var(--color-bg); fill: var(--color-bg); }
 }
 
 @layer utilities {
   /* A link that covers its card leaves the ring to the card. */
   :focus-visible:not(.cover) { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  /* These two lie over the page, on whatever colour is there, so the ring is inside them. */
+  [href='#main']:focus-visible, .zoom-close:focus-visible { outline-color: currentColor; outline-offset: -4px; }
 }
 
 @layer components {
@@ -40,14 +42,15 @@
   .bar-in { reading-flow: flex-visual; display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.75rem; max-width: var(--page-max); margin-inline: auto; padding: 0.5rem var(--gutter); }
   .brand { display: flex; align-items: center; gap: 0.65rem; min-height: 44px; margin-right: auto; font-weight: var(--fw-strong); white-space: nowrap; }
   .site-nav, .act, .foot { font-family: var(--face-ui); }
-  .site-nav { order: 1; display: flex; flex-basis: 100%; gap: 1.5rem; }
+  .site-nav { order: 1; display: flex; flex-wrap: wrap; flex-basis: 100%; column-gap: 1.5rem; }
   .site-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-text-secondary); transition: color var(--hover-time) ease; }
   /* Never by colour alone. A design with a stronger mark can take the line away. */
   .site-nav a[aria-current] { color: var(--color-text); }
   .site-nav a[aria-current] > span { box-shadow: 0 1.5px 0 currentColor; }
   .email-slot { display: inline-flex; }
   @media (hover: hover) { .site-nav a:hover { color: var(--color-text); } }
-  @media (min-width: 640px) { .site-nav { order: 0; flex-basis: auto; margin-right: 0.5rem; } }
+  /* In em, so a reader with larger text gets the two-row header sooner. */
+  @media (min-width: 40em) { .site-nav { order: 0; flex-basis: auto; margin-right: 0.5rem; } }
 
   /* ── Words ── */
   .page-head, .project-head, .note-head { padding-top: 2.25rem; }
@@ -98,7 +101,7 @@
   .hero { padding: 2rem 0 2.5rem; }
   .hero-who { display: flex; align-items: center; gap: 0.85rem; line-height: 1.35; }
   .hero-who b { display: block; }
-  .hero-who span { font-size: clamp(13px, 4vw, 15px); color: var(--color-text-secondary); }
+  .hero-who span { font-size: clamp(0.8125rem, 4vw, 0.9375rem); color: var(--color-text-secondary); }
   .hero-photo { flex: none; width: 48px; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-inner); }
   .hero-title { margin-top: 1.4rem; font-size: var(--fs-hero); line-height: var(--lh-head); letter-spacing: var(--ls-head); }
   .hero-lede { max-width: 36rem; margin-top: 1.1rem; color: var(--color-text-secondary); text-wrap: pretty; }
@@ -168,8 +171,8 @@
   /* Each opens the project at that piece of work. These and the drawing lie above the link that covers the
      card, so a near miss on Replay doesn't open the page. */
   .company-did a { position: relative; z-index: 1; display: block; padding: 0.42rem 0; }
-  .company-fault { position: relative; z-index: 1; margin-top: 0.6rem; padding-top: 0.9rem; border-top: 1px solid var(--color-border); font-size: var(--fs-small); line-height: 1.5; color: var(--color-text-secondary); }
-  .company .go { top: calc(var(--panel-pad) + 0.15rem); right: var(--panel-pad); }
+  .company-fault { margin-top: 0.6rem; padding-top: 0.9rem; border-top: 1px solid var(--color-border); font-size: var(--fs-small); line-height: 1.5; color: var(--color-text-secondary); }
+  .company .go { top: calc(var(--panel-pad) + 0.15rem); right: var(--panel-pad); pointer-events: none; } /* it lies over the link */
   @media (hover: hover) and (pointer: fine) { .company:hover .go { transform: translateX(3px); color: var(--color-text); } }
 
   .clients { display: grid; gap: 0 2.5rem; margin-top: 1rem; }
@@ -234,7 +237,7 @@
   .roles li { position: relative; display: grid; grid-template-columns: min(7rem, 40%) minmax(0, 1fr); column-gap: 1rem; align-items: baseline; padding: 0.75rem 0; border-top: 1px solid var(--color-border); line-height: 1.45; }
   .roles li > :last-child { grid-column: 2; color: var(--color-text-secondary); }
   .roles small { display: block; font-size: var(--fs-small); text-wrap: pretty; }
-  @media (min-width: 700px) { .roles li { grid-template-columns: var(--roles) minmax(0, 1fr); } .roles li > :last-child { grid-column: auto; } }
+  @media (min-width: 43.75em) { .roles li { grid-template-columns: var(--roles) minmax(0, 1fr); } .roles li > :last-child { grid-column: auto; } }
   .role-when { font-variant-numeric: lining-nums tabular-nums; }
   .role-when[data-now] { color: var(--color-text); }
   /* A role with a project page: the whole row opens it. */
@@ -314,7 +317,7 @@
 .when-dark, .dark .when-light { visibility: hidden; }
 .dark .when-dark { visibility: visible; }
 .header-email { height: 44px; padding: 0 1rem; font-size: var(--fs-small); }
-@media (max-width: 639px) { .header-email { width: 44px; padding: 0; } .header-email > span { display: none; } }
+@media (width < 40em) { .header-email { width: 44px; padding: 0; } .header-email > span { display: none; } }
 [data-slot='tabs-list'], [data-slot='tabs-indicator'], [data-slot='tabs-trigger'] { border-radius: var(--radius-control); }
 [data-slot='tabs-indicator'] { background: var(--rixl-surface-raised); box-shadow: none; }
 [data-slot='slider-track'] { background: var(--color-line); }

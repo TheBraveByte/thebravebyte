@@ -13,5 +13,5 @@ export { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbP
 const looks = { primary: 'btn-solid', outline: 'btn-line' } as Record<string, string>
 
 export function Action({ className = '', variant = 'primary', ...props }: ComponentProps<typeof Button>) {
-  return <Button glass={false} variant={variant} {...props} className={`btn ${looks[variant ?? 'primary'] ?? ''} h-11 px-4 text-[15px] has-[>svg]:px-4 ${className}`} />
+  return <Button glass={false} variant={variant} {...props} className={`btn ${looks[variant ?? 'primary'] ?? ''} h-11 px-4 text-[0.9375rem] has-[>svg]:px-4 ${className}`} />
 }
