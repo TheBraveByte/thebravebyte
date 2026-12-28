@@ -510,3 +510,42 @@ Still open:
 - With all 4 modes on, the other 3 also fetch the cut-out portrait, though they don't show it.
 - The small page of Editorial on the opening screen shows an older version.
 - Nobody who hires has been asked what they see in the first seconds.
+
+## Fourteenth pass (28 December 2026): colour, large windows and Product as an option
+
+The owner liked the film, and found 3 things: every variant was a shade of black, the page didn't use a large window, and the
+pages other than Home had no colour.
+
+| | Before | Now |
+|---|---|---|
+| Colour in Editorial | Ink, warm paper and gold | The same ink for my words, and one ink and one paper for each company |
+| Work, Writing, About, notes and projects | Plain paper | Each opens on the paper of the work it is about, and its drawings lie on it |
+| Large windows | 1200px, whatever the window | Up to 76 percent of the window, and type that grows a little |
+| Portrait | An older photo | A newer one, black and white |
+| Modes | Editorial | Editorial, with Product as an option in the header |
+| Product's first screen | The headline beside a demo | The photo in a T-shirt that wears the work of the company that is picked |
+
+No claim about the work changed. The share image shows the same photo and colours as the site. The rules are in
+[DESIGN.md](DESIGN.md). `thebravebyte.pages.dev` no longer serves the first version of the site: it was replaced today.
+
+**Found and fixed on the way:**
+
+- The bars of current roles ran far past the years on a wide window.
+- In the dark theme the text of the first screen ran over the white shirt on tall windows.
+- The film threw an error, or came back in the wrong size, when somebody changed mode or resized the window in Product.
+- Roles were printed in a very narrow column.
+
+**Checked in Chrome, in both modes:**
+
+- 10 pages at 8 widths from 320 to 3440px, light and dark, 320 loads: no overflow, cut text or script errors, and axe found
+  nothing in 120 scans.
+- The film at 11 window sizes, theme, pause, "Crash a worker", links, Back and Forward, the keyboard, less motion and no JavaScript.
+- Changing mode in both directions, on Home and on Work, and after a resize. The choice is kept on the next visit.
+
+Not tested: Safari itself, Firefox, a real phone, a real screen reader.
+
+Still open:
+
+- Product also fetches the portrait of Editorial, which it doesn't show. On a slowed connection its own photo is there after 3.4
+  seconds on a desktop, against 1.9 for Editorial.
+- The small page of Editorial on the opening screen shows an older version. Nobody sees it with fewer than 3 modes.

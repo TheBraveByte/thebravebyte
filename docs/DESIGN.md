@@ -3,9 +3,9 @@
 Structure: [information-architecture.md](information-architecture.md). Copy:
 [voice.md](voice.md). The sites this was measured against: [design-research.md](design-research.md).
 
-The site has one design, Editorial. Three others, Mono, Minimalistic and Product, are finished and commented out, so
-they can come back ("Showing other modes" below). A mode changes the type, the colours, the layout and the motion,
-and never the pages, the words or the links.
+The site opens in Editorial, and the menu in the header offers Product. Two others, Mono and Minimalistic, are
+finished and commented out, so they can come back ("Showing other modes" below). A mode changes the type, the colours,
+the layout and the motion, and never the pages, the words or the links. Only the few words on the first screen differ.
 
 ## The idea
 
@@ -24,8 +24,8 @@ In this order: employers hiring a backend engineer, contract clients, FoldLabs c
 get a route in "Work with me"; employers get the first and largest. Routes are worded from the
 visitor's side ("Hiring a backend engineer?").
 
-I am available for remote roles and for contract work. The site says so in 5 places, so change all 5 when
-it stops being true: `app/page.tsx`, `app/about/page.tsx`, `components/home/WorkWithMe.tsx`, the printed
+I am available for remote roles and for contract work. The site says so in 6 places, so change all 6 when
+it stops being true: `app/page.tsx`, `components/home/First.tsx`, `app/about/page.tsx`, `components/home/WorkWithMe.tsx`, the printed
 contact line in `components/SocialLinks.tsx`, and the small pages on the opening screen in
 `components/intro/Miniature.tsx`.
 
@@ -40,29 +40,32 @@ The repair glows gold while it happens and then it is gone. A first version left
 kintsugi, where a bowl is mended with gold. The owner asked what the marks on the photo were, so they were taken off:
 nothing is drawn over a face, and nothing here needs its idea explained.
 
-### Colour: Repair
+### Colour: I am black and white, the work is in colour
 
-| | Light | Dark | For |
-|---|---|---|---|
-| Paper | `#f6f2e9` | `#131211` | The page |
-| Second paper | `#ebe5d7` | `#1d1b18` | The demo a page leads with, and behind the closing portrait |
-| Ink | `#1a1815` | `#ece6da` | Words, links, the main button |
-| Second and third ink | `#454037`, `#575146` | `#c9c2b4`, `#aaa396` | Longer text, labels |
-| Lines | `#d5cdbc` | `#38342d` | Rules between parts |
-| Edge | `#7f7768` | `#7f786b` | Controls |
-| Gold | `#9a7b3c` | `#c9a24b` | Only what broke and was done again |
-| Red | `#94301f` | `#dd8a72` | Only what broke |
-| Pattern | `#cfc3a6` | `#4a4130` | The engraving behind the portrait |
+The words, the buttons and the portrait are ink. A colour says whose work something is, and nothing else. Each company has
+one ink and one paper. They were picked for this site and don't come from anyone's brand guide.
 
-- **Gold isn't an accent.** Links, buttons and headings are ink. If something is gold, it broke and was repaired.
-- **Each theme has its own gold.** No colour can reach 4.5:1 on both papers; the best possible is 4.1:1.
-- **Contrast:** on either paper the three inks are at 6.3:1 or more, red at 6.2:1, edges at 3.5:1, and gold marks
-  at 3.2:1. Gold is never used for words here.
-- The dark theme isn't the light one turned over. The paper is a warm black, red gets lighter and gold brighter, the
-  pattern gets quieter, and the scenes are painted again: a morning at sea becomes a night.
-- Values are written once, at the top of `app/designs/editorial.css`. The film reads paper, ink, gold and red from there, and
-  paints again when the theme changes. Moonlight, water, metal and printed paper have shades of their own in `scenes.ts`,
-  because they are pictures.
+| | Ink, light | Paper, light | Ink, dark | Paper, dark |
+|---|---|---|---|---|
+| Mine: the portrait, my own projects, Work, Writing and About | `#1a1815` | `#f1d2b3` | `#ece6da` | `#35211a` |
+| Rixl | `#1f5a85` | `#cbdde7` | `#8bbbe0` | `#13283a` |
+| Eazyfit | `#983556` | `#efcdcc` | `#e597ad` | `#3a1a25` |
+| Paymax | `#2c6a49` | `#cddec6` | `#8fc79f` | `#16301f` |
+| Busha | `#57488f` | `#d9d2ea` | `#b5a6ea` | `#28213f` |
+
+- **Where the paper goes:** behind a scene of the film, at the top of every page as wide as the window, with the header on
+  it, and under a drawing. The rest of a page stays on plain paper, where the reading is.
+- **Where the ink goes:** what is finished in a drawing, the bar of a role in the years, and the company's name on About.
+- **The page itself** is `#f6f2e9` in light and `#131211` in dark. Lines are `#d5cdbc` and `#38342d`.
+- **Gold is work done again after a fault, and red is what broke.** Neither is an accent.
+- **Contrast:** words are at 4.5:1 or more on every paper, in both themes.
+- The dark theme isn't the light one turned over. Its papers are deep versions of the same hues, the inks get lighter, and
+  the scenes are painted again: a morning at sea becomes a night.
+- Values are written once, at the top of `app/designs/editorial.css`. The film reads them from there, and paints again when
+  the theme changes. Water, metal and printed paper have shades of their own in `scenes.ts`, because they are pictures.
+
+An earlier version had ink, warm paper and one gold. The owner found that a site of this size needs more than shades of
+black.
 
 How it was chosen, and the 5 directions it was compared with: [design-research.md](design-research.md).
 
@@ -89,7 +92,8 @@ there to fill a space: no waves, paper grain or crests.
 - **Type:** Newsreader at weight 400 for headings (at most 44px) and text (17px), Libre Franklin for labels and
   controls (at least 13px). What a company is about stands under its name in italics.
 - **Importance comes from size and room,** never from weight or a block of colour.
-- **Grid:** 12 columns in 1200px (`75rem`, so it grows with the reader's text). The roles take 6 and 6, then 3 and 9,
+- **Grid:** 12 columns in 1200px (`75rem`, so it grows with the reader's text). On a window above about 1580px the page takes 76 percent of it, up to `104rem`,
+  and from 1600px the type grows a little too, by a quarter at most. Headlines stay at 44px. The roles take 6 and 6, then 3 and 9,
   9 and 3, 7 and 5, and 3, 7 and 2, as stories on a page of a paper. Below 64em there are 2 columns, and below 43.75em one.
 - **Lines** are 1px. A darker one opens a section, and a lighter one stands between parts.
 - **Edges** are square, and nothing has a shadow.
@@ -113,9 +117,9 @@ controls.
 
 | | Mono | Minimalistic | Product | Editorial |
 |---|---|---|---|---|
-| **Idea** | A specification sheet | One thing at a time | A product site: the work comes first, running | The portrait is the video: it breaks, and is drawn again in sight |
+| **Idea** | A specification sheet | One thing at a time | A product site: I wear the work, and the visitor picks whose | The portrait is the video: it breaks, and is drawn again in sight |
 | **Type** | Schibsted Grotesk, with IBM Plex Mono for labels | Commissioner | Google Sans Flex | Newsreader, with Libre Franklin for labels and controls |
-| **Colour** | Black, white and greys | Warm grey and 1 orange | Black, white, and 1 colour for each company | Ink on warm paper. Gold for what was done again, red for what broke |
+| **Colour** | Black, white and greys | Warm grey and 1 orange | Black, white, and 1 colour for each company | Ink on warm paper, and 1 ink and 1 paper for each company. Gold for what was done again, red for what broke |
 | **Page** | Hairlines instead of cards. What is read keeps its title in the margin, and what is looked up has it on top | 2 edges: names start at the left one, and what I say about them starts in the middle | What opens is a card, and everything else is a list | A film, then columns set like a paper, with drawings straight on the page |
 | **Experience** | A black ground as wide as the window, with white bars. The open role has its words under the names and its drawing under the bars | On white, as wide as the window, where the rest of the page is a warm grey. In the dark theme it is one step lighter | A dark sheet a little narrower than the window, and a raised slate one in the dark theme. The open role is a card in its company's colour | The years end the film, and all 11 roles stand open under them |
 | **The end** | White, with one black box for employers after a longer pause | The request to employers, in the size of the headline | Light grey, with one dark card for employers | The portrait again, beside the ways to reach me |
@@ -133,8 +137,10 @@ controls.
 - A part with a ground of its own (`.opposite`, `.path`, `.route-first`, `.xp-figure`) takes the colours from the
   tokens again, because a custom property is worked out where it is declared. The list is at the end of
   `tokens.css`.
-- Home has 2 openings. `FILM` and `OTHERS` in `data/designs.ts` say which of them a shown mode needs, so nothing is in the
-  page for a mode that is commented out. With all 4 on, both are there and CSS shows one (`.with-film`, `.without-film`).
+- Home has 3 openings: the film (Editorial), the T-shirt (Product), and a headline with the demo (the other 2). `FILM`,
+  `SHIRT` and `OPENING` in `data/designs.ts` say which of them a shown mode needs, so nothing is in the page for a mode that
+  is commented out. CSS shows the one that belongs to the mode.
+- The code of the film is only fetched when the film can be seen, also when somebody switches to Editorial later.
 - `lib/boot.ts` picks the mode before the first paint: from `?design=` in the address, then from the last
   visit, then the default. `lib/design.ts` changes it in place, without a reload, and keeps the line you were
   reading where it was.
@@ -145,7 +151,7 @@ controls.
 
 ### The opening screen
 
-Only there with 2 modes or more, so nobody sees it now.
+Only there with 3 modes or more (`ASK` in `data/designs.ts`), so nobody sees it now. With 2, the menu is enough.
 
 `components/intro/`. It asks "How would you like to experience my work?" and shows the home page 4 times, small,
 each in its own mode.
@@ -166,14 +172,14 @@ each in its own mode.
 
 ### The menu in the header
 
-Also only there with 2 modes or more.
+Only there with 2 modes or more.
 
-`components/DesignSwitch.tsx`. Its button shows 4 small sheets with the current one filled, and the name of the mode. The menu
-lists the 4 modes, each with a small sample of it. The last line opens the opening screen.
+`components/DesignSwitch.tsx`. Its button shows a small sheet for each mode with the current one filled, and the
+name of the mode. The menu lists the modes, each with a small sample of it. With 3 or more, a last line opens the opening screen.
 
 - The menu stays where it opened while the page changes behind it, so several modes can be tried in a row.
 - The code of the menu (34 KB) and the other typefaces are only fetched when somebody reaches for the button. If the
-  code can't load, the button opens the opening screen instead.
+  code can't load, the button opens the opening screen instead, or changes to the other mode if there are only 2.
 - Where a window is too narrow for the name, the sheets stay. The menu looks like the mode it is in
   (`app/styles/switcher.css`).
 
@@ -202,8 +208,8 @@ lists the 4 modes, each with a small sample of it. The last line opens the openi
 
 1. A mode is 3 things: its line in `data/designs.ts`, its `@import` in `app/globals.css`, and its fonts in
    `app/fonts.ts`, also in `fontVariables`. Uncomment them to bring one back.
-2. With 2 or more, the opening screen and the menu in the header come back by themselves.
-3. The site opens in `DEFAULT_DESIGN`: Product when it is one of them, and the first in the list if not. The fonts of
+2. With 2, the menu is in the header. With 3 or more, the opening screen comes back by itself.
+3. The site opens in the first mode on the list. The fonts of
    that mode are the ones to preload, so give the others `preload: false`. Its ground goes in the browser colours in
    `app/layout.tsx` and `public/site.webmanifest`.
 4. The small page of Editorial on the opening screen (`components/intro/Miniature.module.css`) still draws its first
@@ -216,7 +222,7 @@ belongs to Mono, but `WorkExhibit.tsx` takes its `Phase` type from it.
 
 ## The shape of the home page
 
-This is about Mono, Minimalistic and Product. Editorial has the film instead.
+This is about Mono, Minimalistic and Product. Editorial has the film instead, and Product has its T-shirt above all this.
 
 Until 27 December 2026 the page was white for 86 percent of its length, and then "Work with me" turned black.
 The largest step came last, under the most important request on the page. Ten company sites were measured to find
@@ -229,6 +235,12 @@ out how they avoid that ([design-research.md](design-research.md)), and none of 
   work is 1 wide story and 2 beside each other, Experience is a table under the years, the problems are an interview
   in 4 columns, More work is an index, and Writing is 7 parts and 5.
 - **A few things are drawn, and the rest are rows.**
+
+## Product's first screen
+
+`components/home/First.tsx`. The black and white photo again, in my own white T-shirt, printed with the work of the company that
+is picked: a coin that was sent twice and paid once, a document that is verified, a tape, and a play sign made of pieces.
+The ground is the company's bright shade in light and its deep one in dark. One sentence says what the print means.
 
 ## Product's colours
 
@@ -243,14 +255,14 @@ always the same one. The colours are in `app/designs/product.css`, under each co
 
 | Company | Deep | Pale | Bright |
 |---|---|---|---|
-| Busha | `#025936` | `#dcf4e5` | `#63d99b` |
+| Busha | `#4a3b86` | `#ebe6fa` | `#b9a8f2` |
 | Rixl | `#1b44ae` | `#e4edfe` | `#98baff` |
 | Eazyfit | `#851b55` | `#fde6ef` | `#f79ec5` |
-| Paymax | `#8f4102` | `#fee8da` | `#ffb481` |
+| Paymax | `#0d5a38` | `#ddf3e3` | `#7fd6a2` |
 
 babit, bloom-parser and the remittance ledger are my own, so their deep shade is black and their pale one is grey.
 The dark sheet of Experience is that same black. The colours were picked for this site and don't come from the
-companies' brand guides. In the dark theme the pale shade is made from the deep one.
+companies' brand guides. Each company has the same hue here as in Editorial. In the dark theme the pale shade is made from the deep one.
 
 - **White keeps the companies apart.** The colours of 2 companies never touch.
 - **A page opens on its own colour and ends on the next one's,** so the way on already looks like the page it
@@ -260,7 +272,7 @@ companies' brand guides. In the dark theme the pale shade is made from the deep 
 - **A role without a page has no colour.** Its card in Experience is a dark grey.
 
 7 colours became 4 after the first version. Each of my own projects had one too, but no olive or slate stayed clean
-at that depth, and babit's blue-green was close to Busha's green. Black for my own work is calmer, and it gives a
+at that depth, and babit's blue-green was close to another company's green. Black for my own work is calmer, and it gives a
 colour one meaning.
 
 ### A colour for a new company
@@ -272,11 +284,13 @@ colour one meaning.
 3. Look at it in the dark theme too, and beside its neighbours on Home and on /work.
 
 Measured on 27 December 2026, over both themes, the lowest are: words on a deep shade 5.2:1, small grey words on a
-pale one 4.9:1, the edge of a control 3:1. A link under the pointer stays above 5.6:1.
+pale one 4.9:1, the edge of a control 3:1. A link under the pointer stays above 5.6:1. Busha and Paymax got new shades on
+28 December. White words on them are at 8.3:1 or more, and axe found nothing on any page.
 
 ## How the design was chosen
 
-The owner chose Editorial on 27 December 2026, after seeing all 4 live, and asked for it to be less basic. What
+The owner chose Editorial on 27 December 2026, after seeing all 4 live, and asked for it to be less basic. On 28
+December Product came back beside it, as an option. What
 follows is the earlier round, in which Product was chosen.
 
 All 4 were built in full first. On 26 December 2026 they were scored on the finished pages, with Busha, Rixl and
