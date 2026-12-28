@@ -15,7 +15,7 @@ export function Closing() {
       <div className="closing-picture">
         <svg className="guilloche" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="wave" d={wave} /></defs>{turns.map(t => <use key={t} href="#wave" transform={`rotate(${t} 50 50)`} />)}</svg>
         <div className="closing-photo">
-          <Media name="yusuf-cut" alt="Yusuf Akinleye" width={1200} height={1200} widths={[480, 800, 1200]} sizes="(min-width: 900px) 460px, 90vw" />
+          <Media name="yusuf-head" alt="Yusuf Akinleye" width={1200} height={1200} widths={[480, 800, 1200]} sizes="(min-width: 900px) 690px, 128vw" />
         </div>
       </div>
     </figure>

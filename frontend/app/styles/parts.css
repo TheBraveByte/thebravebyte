@@ -328,7 +328,7 @@
   /* ── About ── */
   .about > .page-title { padding-top: 2.25rem; }
   .about-intro { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
-  .about-photo { width: 9rem; aspect-ratio: 1; align-self: start; overflow: hidden; border-radius: var(--radius-panel); }
+  .about-photo { width: 9rem; aspect-ratio: 1; align-self: start; overflow: hidden; border-radius: var(--radius-panel); background: var(--me-tint, var(--color-bg-secondary)); & img { transform: translateY(6%) scale(1.42); transform-origin: 50% 0; } }
   .about-words > p + p { margin-top: 0.9rem; }
   .about-words > p { max-width: var(--measure); color: var(--color-text-secondary); text-wrap: pretty; }
   .about-words > .message { max-width: 24ch; font-family: var(--face-head); font-size: var(--fs-name); font-weight: var(--fw-head); line-height: 1.2; letter-spacing: var(--ls-name); color: var(--color-text); text-wrap: balance; }

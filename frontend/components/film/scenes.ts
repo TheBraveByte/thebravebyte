@@ -1,10 +1,10 @@
 // The pictures of the film. Each one is painted whole, and the engine cuts it into strips. The colours come from the
-// page's own tokens, so a scene has a light and a dark version and not an inverted one. Nothing here is gold: gold
-// is a strip that broke and was done again, and only the engine paints that.
+// page's own tokens, so a scene has a light and a dark version and not an inverted one. The portrait is black and white,
+// and the work has colour: each scene stands on its company's tint, and its things have the colours they have in life.
 
-export interface Look { dark: boolean, bg: string, ink: string, head: string, ui: string }
+export interface Look { dark: boolean, bg: string, ink: string, own: string, head: string, ui: string }
 export interface Frame { w: number, h: number, phone: boolean, cx: number, cy: number, r: number, ps: number, px: number, py: number }
-export interface Props { c: CanvasRenderingContext2D, g: Frame, look: Look, img: HTMLImageElement, lines: HTMLCanvasElement, t: number, since: number, still: boolean }
+export interface Props { c: CanvasRenderingContext2D, g: Frame, look: Look, img: HTMLImageElement, t: number, since: number, still: boolean }
 
 export const sheetOf = (w: number, h: number) => Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(h)) })
 export const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v))
@@ -18,8 +18,8 @@ function ground({ c, g, look }: Props, glow = 0) {
   c.fillRect(0, 0, g.w, g.h)
   if (!glow) return
   const a = c.createRadialGradient(g.cx, g.cy, 0, g.cx, g.cy, g.r * 2.3)
-  a.addColorStop(0, look.dark ? '#36332d' : '#fffdf8')
-  a.addColorStop(1, look.dark ? '#36332d00' : '#fffdf800')
+  a.addColorStop(0, look.dark ? '#ffffff24' : '#ffffffa6')
+  a.addColorStop(1, '#ffffff00')
   c.globalAlpha = glow
   c.fillStyle = a
   c.fillRect(0, 0, g.w, g.h)
@@ -29,41 +29,6 @@ function ground({ c, g, look }: Props, glow = 0) {
 export function portrait(p: Props) {
   ground(p, 0.9)
   p.c.drawImage(p.img, p.g.px, p.g.py, p.g.ps, p.g.ps)
-}
-
-/** The photograph as a line drawing: its edges, and lighter on the eyes and mouth, where lines get heavy. */
-export function outline(img: HTMLImageElement, ink: string, dark: boolean) {
-  const n = 800
-  const sheet = sheetOf(n, n)
-  const q = sheet.getContext('2d', { willReadFrequently: true })!
-  q.fillStyle = '#2a2a2a'
-  q.fillRect(0, 0, n, n)
-  q.filter = 'blur(1.1px)'
-  q.drawImage(img, 0, 0, n, n)
-  const d = q.getImageData(0, 0, n, n).data
-  const out = new ImageData(n, n)
-  const [r, g, b] = [1, 3, 5].map(i => parseInt(ink.slice(i, i + 2), 16)) as [number, number, number]
-  const v = (x: number, y: number) => d[(y * n + x) * 4]!
-  for (let y = 1; y < n - 1; y++) {
-    for (let x = 1; x < n - 1; x++) {
-      const gx = v(x + 1, y - 1) + 2 * v(x + 1, y) + v(x + 1, y + 1) - v(x - 1, y - 1) - 2 * v(x - 1, y) - v(x - 1, y + 1)
-      const gy = v(x - 1, y + 1) + 2 * v(x, y + 1) + v(x + 1, y + 1) - v(x - 1, y - 1) - 2 * v(x, y - 1) - v(x + 1, y - 1)
-      out.data.set([r, g, b, clamp((Math.hypot(gx, gy) - 26) * (dark ? 2.1 : 2.6), 0, 235)], (y * n + x) * 4)
-    }
-  }
-  q.filter = 'none'
-  q.clearRect(0, 0, n, n)
-  q.putImageData(out, 0, 0)
-  q.globalCompositeOperation = 'destination-out'
-  for (const [x, y] of [[0.391, 0.272], [0.548, 0.272], [0.44, 0.452], [0.5, 0.452]] as const) {
-    const a = q.createRadialGradient(x * n, y * n, 0, x * n, y * n, n * 0.07)
-    a.addColorStop(0, 'rgba(0,0,0,.72)')
-    a.addColorStop(0.6, 'rgba(0,0,0,.6)')
-    a.addColorStop(1, 'rgba(0,0,0,0)')
-    q.fillStyle = a
-    q.fillRect(0, 0, n, n)
-  }
-  return sheet
 }
 
 // ── Rixl: a film of a sailing boat, at night on a dark page and in the morning on a light one ──
@@ -81,9 +46,9 @@ function sky(dark: boolean) {
   q.arc(R, R, R - 1, 0, TAU)
   q.clip()
   const a = q.createRadialGradient(R * 0.72, R * 0.66, R * 0.1, R, R, R * 1.05)
-  a.addColorStop(0, dark ? '#fbf8f0' : '#fffefb')
-  a.addColorStop(0.6, dark ? '#e9e5da' : '#fdfaf3')
-  a.addColorStop(1, dark ? '#a9a69d' : '#efe8d9')
+  a.addColorStop(0, dark ? '#fbf8f0' : '#fffdf2')
+  a.addColorStop(0.6, dark ? '#e9e5da' : '#ffefc4')
+  a.addColorStop(1, dark ? '#a3a7b0' : '#fbcf86')
   q.fillStyle = a
   q.fillRect(0, 0, R * 2, R * 2)
   if (dark) {
@@ -112,7 +77,7 @@ function sky(dark: boolean) {
     p.filter = 'blur(16px)'
     for (let i = 0; i < 46; i++) {
       const v = spread(i, (k * 2 + 7) * 61, 97), e = Math.sin((i / 45) * Math.PI)
-      p.fillStyle = dark ? `rgba(${46 + k * 7},${45 + k * 7},${43 + k * 7},.34)` : `rgba(${252 - k * 5},${249 - k * 5},${241 - k * 6},.36)`
+      p.fillStyle = dark ? `rgba(${44 + k * 8},${60 + k * 8},${84 + k * 8},.34)` : `rgba(255,${240 - k * 9},${226 - k * 14},.34)`
       p.beginPath()
       p.ellipse(90 + 720 * (i / 45), 110 + (v - 0.5) * 46 * e, 58 + 50 * v, (9 + 22 * v) * e + 3, 0, 0, TAU)
       p.fill()
@@ -131,8 +96,9 @@ export function sea({ c, g, look, t }: Props) {
   const H = h * (phone ? 0.42 : 0.64), R = r * 0.42
   const mx = cx + Math.sin(t / 16000) * r * 0.25, my = H - r * (0.95 + 0.16 * Math.sin(t / 11000))
   let a = c.createLinearGradient(0, 0, 0, H)
-  a.addColorStop(0, dark ? '#12110f' : '#e6dfd0')
-  a.addColorStop(1, dark ? '#4f4c46' : '#bdb39f')
+  a.addColorStop(0, dark ? '#0c1a2a' : '#a3c3d4')
+  a.addColorStop(0.55, dark ? '#1f3a55' : '#eec9b0')
+  a.addColorStop(1, dark ? '#54708c' : '#f6b57c')
   c.fillStyle = a
   c.fillRect(0, 0, w, H)
   if (dark) {
@@ -142,8 +108,8 @@ export function sea({ c, g, look, t }: Props) {
     }
   }
   a = c.createRadialGradient(mx, my, R * 0.9, mx, my, R * 4)
-  a.addColorStop(0, dark ? 'rgba(244,241,234,.34)' : 'rgba(255,253,246,.75)')
-  a.addColorStop(1, 'rgba(255,253,246,0)')
+  a.addColorStop(0, dark ? 'rgba(214,230,246,.36)' : 'rgba(255,240,200,.85)')
+  a.addColorStop(1, dark ? 'rgba(214,230,246,0)' : 'rgba(255,240,200,0)')
   c.fillStyle = a
   c.fillRect(0, 0, w, H)
   c.drawImage(disc, mx - R, my - R, R * 2, R * 2)
@@ -154,8 +120,8 @@ export function sea({ c, g, look, t }: Props) {
   })
   c.globalAlpha = 1
   a = c.createLinearGradient(0, H, 0, h)
-  a.addColorStop(0, dark ? '#2f2d29' : '#8f8672')
-  a.addColorStop(1, dark ? '#0f0e0d' : '#cfc6b3')
+  a.addColorStop(0, dark ? '#1d3d5a' : '#2f6486')
+  a.addColorStop(1, dark ? '#0a1622' : '#9dbfce')
   c.fillStyle = a
   c.fillRect(0, H, w, h - H)
   for (const [x, z, k] of glints) {
@@ -163,7 +129,7 @@ export function sea({ c, g, look, t }: Props) {
     const v = (1 - Math.abs(x * 2 - 1)) * (0.5 + 0.5 * Math.sin(t / 420 + k * 40))
     if (v < 0.03) continue
     const l = (10 + k * 46) * (0.5 + d * 1.9)
-    c.fillStyle = `rgba(255,252,244,${((dark ? 0.75 : 0.95) * v).toFixed(3)})`
+    c.fillStyle = `rgba(${dark ? '226,238,250' : '255,226,176'},${((dark ? 0.75 : 0.95) * v).toFixed(3)})`
     c.fillRect(mx + (x * 2 - 1) * reach * 1.25 + Math.sin(t / 900 + k * 20) * 9 * (1 + d * 3) - l / 2, H + 3 + d * (h - H), l, 1.5 + d * 3)
   }
   // The boat, black against the light.
@@ -180,37 +146,35 @@ export function sea({ c, g, look, t }: Props) {
   }
 }
 
-// ── Eazyfit: the portrait as a drawing, measured across the shoulders and the chest ──
+// ── Eazyfit: the same photograph, measured across the shoulders ──
 export function measure(p: Props) {
   const { c, g, look, since } = p
-  ground(p, 0.9)
-  c.globalAlpha = look.dark ? 0.34 : 0.62
-  c.drawImage(p.img, g.px, g.py, g.ps, g.ps)
-  c.globalAlpha = look.dark ? 0.85 : 1
-  c.drawImage(p.lines, g.px, g.py, g.ps, g.ps)
-  c.globalAlpha = 1
+  portrait(p)
   c.font = `500 ${g.phone ? 14 : 16}px ${look.ui}`
-  ;([['shoulders', 0.115, 0.862, 0.655], ['chest', 0.145, 0.845, 0.85]] as const).forEach(([word, from, to, at], i) => {
+  ;([['shoulders', 0.15, 0.805, 0.545]] as const).forEach(([word, from, to, at], i) => {
     const u = ease(clamp((since - 300 - i * 500) / 800))
     if (u <= 0) return
     const a = g.px + from * g.ps, d = g.px + to * g.ps, y = g.py + at * g.ps, end = a + (d - a) * u
-    c.strokeStyle = look.ink
-    c.lineWidth = 2.5
+    // A tailor's tape, laid on the shirt. The shirt is white on both pages.
+    const ink = '#1a1815', deep = g.phone ? 20 : 28
+    c.save()
+    c.shadowColor = '#1a181566'
+    c.shadowBlur = 9
+    c.shadowOffsetY = 4
+    c.fillStyle = '#eebf3c'
+    c.fillRect(a, y - deep / 2, end - a, deep)
+    c.restore()
+    c.strokeStyle = ink
+    c.lineWidth = 1.3
     c.beginPath()
-    c.moveTo(a, y)
-    c.lineTo(end, y)
-    for (const x of [a, end]) { c.moveTo(x, y - 11); c.lineTo(x, y + 11) }
+    for (let x = a + 12, n = 1; x < end - 4; x += 12, n++) { c.moveTo(x, y - deep / 2); c.lineTo(x, y - deep / 2 + deep * (n % 5 ? 0.3 : 0.58)) }
     c.stroke()
-    c.lineWidth = 1.2
-    c.beginPath()
-    for (let x = a + 14, n = 1; x < end; x += 14, n++) { c.moveTo(x, y); c.lineTo(x, y + (n % 5 ? 6 : 11)) }
-    c.stroke()
+    c.fillStyle = '#8b8779'
+    for (const x of [a, end - 5]) c.fillRect(x, y - deep / 2 - 1, 5, deep + 2)
     if (u < 0.9) return
     const wide = c.measureText(word).width, x = (a + d) / 2 - wide / 2
-    c.fillStyle = look.bg
-    c.fillRect(x - 10, y - 36, wide + 20, 27)
-    c.fillStyle = look.ink
-    c.fillText(word, x, y - 17)
+    c.fillStyle = ink
+    c.fillText(word, x, y + deep / 2 + (g.phone ? 18 : 24))
   })
 }
 
@@ -219,7 +183,7 @@ function coin(c: CanvasRenderingContext2D, x: number, y: number, R: number, dark
   c.save()
   c.translate(x, y)
   let f = c.createLinearGradient(-R, -R, R, R)
-  f.addColorStop(0, '#ece8de'); f.addColorStop(0.45, '#938e83'); f.addColorStop(0.6, '#ccc7bb'); f.addColorStop(1, '#645f55')
+  f.addColorStop(0, '#f8e7ae'); f.addColorStop(0.45, '#b98a35'); f.addColorStop(0.6, '#e8c977'); f.addColorStop(1, '#7c5518')
   c.shadowColor = dark ? '#000b' : '#1a181559'
   c.shadowBlur = R * 0.16
   c.shadowOffsetY = R * 0.06
@@ -241,7 +205,7 @@ function coin(c: CanvasRenderingContext2D, x: number, y: number, R: number, dark
   c.arc(0, 0, R * 0.87, 0, TAU)
   c.stroke()
   f = c.createLinearGradient(R, R, -R, -R)
-  f.addColorStop(0, '#dad5c9'); f.addColorStop(1, '#7c766a')
+  f.addColorStop(0, '#efd692'); f.addColorStop(1, '#a87a2b')
   c.fillStyle = f
   c.beginPath()
   c.arc(0, 0, R * 0.85, 0, TAU)
@@ -260,7 +224,7 @@ function coin(c: CanvasRenderingContext2D, x: number, y: number, R: number, dark
   // The naira sign, drawn, with a lit edge so that it stands in the metal.
   c.lineJoin = 'miter'
   c.miterLimit = 20
-  for (const [o, tone] of [[R * 0.012, 'rgba(255,255,255,.55)'], [0, '#1c1a16']] as const) {
+  for (const [o, tone] of [[R * 0.012, 'rgba(255,255,255,.55)'], [0, '#33210a']] as const) {
     c.save()
     c.beginPath()
     c.rect(-R, -R * 0.34 + o, R * 2, R * 0.68)
@@ -321,13 +285,13 @@ function paper(c: CanvasRenderingContext2D, look: Look, x: number, y: number, z:
   c.fillStyle = '#575146'
   c.font = `500 ${Math.max(13, Math.round(z * 0.04))}px ${look.ui}`
   c.fillText(name, -z * 0.4, -z * 0.42)
-  c.fillStyle = '#bdb5a4'
+  c.fillStyle = '#c4bfcc'
   for (let i = 0; i < 13; i++) c.fillRect(-z * 0.4, -z * 0.32 + i * z * 0.068, z * (0.8 - 0.13 * ((i * 5) % 4)), z * 0.017)
   c.restore()
 }
 
 function stamp(c: CanvasRenderingContext2D, look: Look, x: number, y: number, R: number) {
-  const ink = '#1a1815', on = '#f6f2e9'
+  const ink = look.dark ? '#6a59ad' : look.own, on = '#ffffff'
   c.save()
   c.translate(x, y)
   c.shadowColor = '#0006'
@@ -368,8 +332,8 @@ export function papers(p: Props) {
   ground(p, 1)
   const z = g.r * 1.22, since = still ? 10_000 : p.since
   const n = Math.floor(since / 4200) + 1, u = ease(clamp(((since % 4200) - 900) / 1300))
-  const tone = (k: number) => ['#f7f4ec', '#fbf9f3', '#f1ede2'][k % 3]!
-  paper(c, look, g.cx - z * 0.13, g.cy + z * 0.05, z, -0.07, `Version ${Math.max(1, n - 1)}${n > 1 ? ', kept' : ''}`, '#d8d1c1')
+  const tone = (k: number) => ['#fbfaf7', '#ffffff', '#f6f4f1'][k % 3]!
+  paper(c, look, g.cx - z * 0.13, g.cy + z * 0.05, z, -0.07, `Version ${Math.max(1, n - 1)}${n > 1 ? ', kept' : ''}`, look.dark ? '#b9b2cf' : '#c3bad9')
   paper(c, look, g.cx, g.cy, z, 0.012, `Version ${n}`, tone(n))
   if (u > 0) paper(c, look, g.cx + (1 - u) * (g.w - g.cx + z), g.cy, z, 0.012 + 0.16 * (1 - u), `Version ${n + 1}`, tone(n + 1))
   stamp(c, look, g.cx + z * 0.3, g.cy + z * 0.42, z * 0.25)

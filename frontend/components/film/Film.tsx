@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Pause, Play } from 'lucide-react'
 import { Action } from '@/components/ui'
+import { onDesignChange } from '@/lib/design'
 import type { Film as Playing } from './engine'
 
 export interface Chapter { name: string, body: ReactNode }
@@ -20,18 +21,26 @@ export function Film({ chapters, photo }: { chapters: Chapter[], photo: ReactNod
   useEffect(() => {
     let gone = false
     const film = root.current!
-    // Another mode doesn't show the film, and a window without room for it has only its words. Then nothing is fetched.
-    if (getComputedStyle(film.querySelector('canvas')!).display === 'none') return
-    void import('./engine').then(({ playFilm }) => {
-      if (gone) return
-      playing.current = playFilm({
-        film, stage: film.querySelector('.film-stage')!, canvas: film.querySelector('canvas')!,
-        photo: matchMedia('(min-width: 50.0625em)').matches ? '/img/work/yusuf-cut-1200.webp' : '/img/work/yusuf-cut-800.webp',
-        onScene: setScene, onSay: setWords, onReady: () => setReady(true),
+    // Another mode doesn't show the film, and a window without room for it has only its words. Then nothing is fetched
+    // until the film is there to be seen.
+    let begun = false
+    const begin = () => {
+      if (begun || !film.offsetHeight || getComputedStyle(film.querySelector('canvas')!).display === 'none') return
+      begun = true
+      void import('./engine').then(({ playFilm }) => {
+        if (gone) return
+        playing.current = playFilm({
+          film, stage: film.querySelector('.film-stage')!, canvas: film.querySelector('canvas')!,
+          photo: matchMedia('(min-width: 50.0625em)').matches ? '/img/work/yusuf-head-1900.webp' : '/img/work/yusuf-head-1200.webp',
+          onScene: setScene, onSay: setWords, onReady: () => setReady(true),
+        })
       })
-    })
+    }
+    begin()
+    const off = onDesignChange(begin)
     return () => {
       gone = true
+      off()
       playing.current?.stop()
       playing.current = null
     }

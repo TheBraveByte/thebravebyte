@@ -1,9 +1,10 @@
 /* ── Editorial ────────────────────────────────────────────────────────────────
-   Paper, one ink, and the work. The home page opens with a film (editorial-film.css). This file is the palette, the type
-   and every other part. Every drawing has its own words, so nothing needs a key.
+   Ink on paper, and the work in colour. The home page opens with a film (editorial-film.css). This file is the palette,
+   the type and every other part. Every drawing has its own words, so nothing needs a key.
 
-   Importance comes from size and room, never from weight or a block of colour. Gold means one thing: work that was
-   done again after a fault. Red is what went wrong. Hatching, as in an engraving, is what isn't finished. */
+   My words and my portrait are black and white. A colour says whose work something is, and nothing else: each company
+   has one ink and one paper, picked for this site and not from its brand. In a drawing, gold is work that was done
+   again after a fault, and red is what went wrong. Hatching, as in an engraving, is what isn't finished. */
 
 [data-design='editorial'] {
   --p-bg: #f6f2e9; --p-surface: #f6f2e9; --p-muted: #ebe5d7; --p-line: #d5cdbc; --p-strong: #7f7768;
@@ -15,12 +16,18 @@
   --done: #3d382f; /* finished work in a drawing: the same ink, laid on */
   --gold: #9a7b3c;
   --deep: #1a1815;
-  --pattern: #cfc3a6; /* fine-line engraving, never behind words */
+  --pattern: #dcae83; /* fine-line engraving, never behind words */
   --live: #8f8674; /* work in progress: 3:1 on its ground, and its words 4.5:1 on it */
+  /* I am black and white, and the work has colour: one printing ink and one paper for each company. */
+  --me-ink: #1a1815; --me-tint: #f1d2b3;
+  --rixl-ink: #1f5a85; --rixl-tint: #cbdde7;
+  --eazyfit-ink: #983556; --eazyfit-tint: #efcdcc;
+  --paymax-ink: #2c6a49; --paymax-tint: #cddec6;
+  --busha-ink: #57488f; --busha-tint: #d9d2ea;
   --face-text: var(--font-newsreader), Georgia, serif;
   --face-ui: var(--font-franklin), ui-sans-serif, system-ui, sans-serif;
   --face-label: var(--face-ui);
-  --fs-hero: clamp(1.9rem, 7.4vw, 2.75rem);
+  --fs-hero: clamp(1.9rem, 7.4vw, 44px); /* a headline stops at 44px, also where the rest of the type grows */
   --fs-page: clamp(1.9rem, 4.6vw, 2.5rem);
   --fs-title: clamp(1.375rem, 2.2vw, 1.625rem);
   --fs-name: clamp(1.625rem, 2.4vw, 1.875rem);
@@ -35,7 +42,7 @@
   --ls-head: -0.018em;
   --ls-name: -0.012em;
   --measure: 38rem;
-  --page-max: 75rem;
+  --page-max: max(75rem, min(76vw, 104rem)); /* a large window gets a wider page, and not only wider margins */
   --fig-w: 1px;
   --fig-round: 0px;
   --fig-thin: 0.2;
@@ -51,11 +58,16 @@
   --p-bg: #131211; --p-surface: #131211; --p-muted: #1d1b18; --p-line: #38342d; --p-strong: #7f786b;
   --p-ink: #ece6da; --p-ink-2: #c9c2b4; --p-ink-3: #aaa396; --p-accent: #ece6da; --p-accent-text: #ece6da; --p-on-accent: #131211;
   --p-fail: #dd8a72;
-  --line: #9a917f; --done: #cfc8ba; --live: #6b6557; --gold: #c9a24b; --deep: #0b0a09; --pattern: #4a4130;
+  --line: #9a917f; --done: #cfc8ba; --live: #6b6557; --gold: #c9a24b; --deep: #0b0a09; --pattern: #6b4636;
+  --me-ink: #ece6da; --me-tint: #35211a; --rixl-ink: #8bbbe0; --rixl-tint: #13283a; --eazyfit-ink: #e597ad; --eazyfit-tint: #3a1a25;
+  --paymax-ink: #8fc79f; --paymax-tint: #16301f; --busha-ink: #b5a6ea; --busha-tint: #28213f;
 }
 /* The demo a page leads with is on the same paper, a shade darker. It isn't in the opposite theme here. */
 [data-design='editorial'] .opposite { --live: #857c6a; --p-bg: #ebe5d7; --p-surface: #ebe5d7; --p-muted: #ded7c6; --p-line: #ccc3b0; --p-strong: #756d5e; --p-ink: #1a1815; --p-ink-2: #454037; --p-ink-3: #4f493f; --p-accent: #1a1815; --p-accent-text: #1a1815; --p-on-accent: #ebe5d7; --p-fail: #94301f; }
 [data-design='editorial'].dark .opposite { --live: #736c5e; --p-bg: #1d1b18; --p-surface: #1d1b18; --p-muted: #2a2722; --p-line: #403b33; --p-strong: #8a8273; --p-ink: #ece6da; --p-ink-2: #c9c2b4; --p-ink-3: #b0a99c; --p-accent: #ece6da; --p-accent-text: #ece6da; --p-on-accent: #1d1b18; --p-fail: #dd8a72; }
+
+/* On a large window the type grows a little with the page. A reader's own text size still counts. */
+@media screen and (min-width: 100em) { html:is([data-design='editorial'], [data-design='product']) { font-size: min(100% + (100vw - 100em) * 0.003, 125%); } }
 
 /* What a drawing is made of, worked out again on each ground. */
 [data-design='editorial'], [data-design='editorial'] :where(.opposite, .fig-body, .piece-figure, .company-fault, .risk[data-drawn] > :last-child) {
@@ -70,8 +82,60 @@
 }
 [data-design='editorial'] { --panel-bg: var(--p-bg); --here: var(--p-bg); }
 
+/* Whose work it is. What is finished in a drawing has its company's ink, and what goes on is a paler one. My own
+   projects are ink on the paper that my portrait stands on. */
+[data-design='editorial'] {
+  --tint: var(--me-tint);
+  & [data-project] { --tint: var(--me-tint); }
+  & [data-project='rixl'] { --own: var(--rixl-ink); --tint: var(--rixl-tint); }
+  & [data-project='eazyfit'] { --own: var(--eazyfit-ink); --tint: var(--eazyfit-tint); }
+  & [data-project='paymax'] { --own: var(--paymax-ink); --tint: var(--paymax-tint); }
+  & [data-project='busha'] { --own: var(--busha-ink); --tint: var(--busha-tint); }
+  & :is([data-project='rixl'], [data-project='eazyfit'], [data-project='paymax'], [data-project='busha']) {
+    --done: var(--own); --fig-done: var(--own);
+    &, & .opposite { --live: color-mix(in srgb, var(--own) 62%, var(--panel-bg)); --fig-live: var(--live); }
+    & .problem-where { color: var(--own); }
+  }
+}
+
 @media screen {
   [data-design='editorial'] .opposite { --panel-bg: var(--p-bg); --here: var(--p-bg); background: var(--p-bg); }
+
+  /* Every page opens on a paper: a page about some work on that work's, and mine on my own. A drawing lies on it too,
+     and so does a demo. */
+  [data-design='editorial'] {
+    & [data-slot='tabs']:has(> .demos-bar) { --tint: var(--rixl-tint); &:has(.tab:nth-of-type(2)[data-active]) { --tint: var(--me-tint); } }
+    & :is(.project, .demos-frame) .opposite, & :is(.project-head, .page-head, .note-head, .about-intro, .about > .page-title, .company-fault, .piece-figure, .contrib-figure > .fig-body, .about .fig-body, .risk[data-drawn] > :last-child) {
+      --p-bg: var(--tint); --p-surface: var(--tint); --panel-bg: var(--tint); --here: var(--tint); --color-bg: var(--tint);
+      --p-muted: color-mix(in srgb, var(--p-ink) 8%, var(--tint)); --p-line: color-mix(in srgb, var(--p-ink) 20%, var(--tint)); --color-border: var(--p-line);
+      --p-strong: color-mix(in srgb, var(--p-ink) 52%, var(--tint));
+    }
+    & :is(.company-fault, .piece-figure, .contrib-figure > .fig-body, .risk[data-drawn] > :last-child) { background: var(--tint); }
+    & :is(.piece-figure, .contrib-figure > .fig-body, .risk[data-drawn] > :last-child) { padding: 1.25rem; }
+    & :is(.entries-notes, .note-link) .glyph { box-sizing: content-box; padding: 0.7rem 0.8rem; background: var(--tint); color: var(--own, var(--color-text)); }
+    & .entries-notes .glyph { box-sizing: border-box; width: 5.5rem; }
+    & .entries-notes .entry { grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 1.1rem; }
+    & .roles [data-project] b { color: var(--own, inherit); }
+    & .project[data-project] :is(.fig-body, .risk) { --color-accent: var(--own, var(--color-text)); }
+    & :is(.project-head, .page-head, .note-head, .bar) { --rule: 1px solid var(--color-border); --ink-rule: 1px solid color-mix(in srgb, var(--color-text) 45%, var(--color-bg)); }
+    & :is(.project-head, .page-head, .note-head) { padding-bottom: 2.25rem; }
+    & .page-head + .sec, & .note-body { margin-top: 2.5rem; }
+    & .note-body { border-top: 0; }
+    & :is(.project-head, .page-head, .note-head, .about-intro, .about > .page-title) { @media (forced-colors: none) { border-image: linear-gradient(var(--tint), var(--tint)) fill 0 / 0 / 0 100vw; } }
+    & .project-head .facts { border-bottom: 0; padding-bottom: 0; }
+    &:has(:is(.project, .page-head, .note-page, .about)) .bar { --color-bg: var(--now); background: var(--now); --color-border: color-mix(in srgb, var(--color-text) 20%, var(--now)); }
+    &:has(:is(.project, .page-head, .note-page, .about)) { --now: var(--me-tint); }
+    &:has(:is(.project, .note-page)[data-project='rixl']) { --now: var(--rixl-tint); }
+    &:has(:is(.project, .note-page)[data-project='eazyfit']) { --now: var(--eazyfit-tint); }
+    &:has(:is(.project, .note-page)[data-project='paymax']) { --now: var(--paymax-tint); }
+    &:has(:is(.project, .note-page)[data-project='busha']) { --now: var(--busha-tint); }
+
+    /* On About the portrait stands on the lower edge of that paper. */
+    & .about-intro { margin-top: 0; padding-top: 1.5rem; }
+    & .about-photo { align-self: end; justify-self: end; width: min(15rem, 62vw); overflow: visible; & img { transform: scale(1.15); transform-origin: 50% 100%; } }
+    @media (min-width: 56.25em) { & .about-photo { justify-self: center; max-width: 21rem; } }
+    & .about-words { padding-bottom: 2.5rem; }
+  }
 
   /* The request at the end of a page: the one dark object. */
   [data-design='editorial'] :is(.project-ask, .about .contact) {
@@ -132,7 +196,7 @@
   & [data-slot='tabs-list'] { gap: 0; padding: 0; border: 0; background: none; box-shadow: none; }
   & [data-slot='tabs-indicator'] { display: none; }
   & .tab { padding-inline: 1.15rem; font-weight: 450; color: var(--color-text-secondary); }
-  & .tab[data-active] { background: var(--color-bg-secondary); font-weight: 550; color: var(--color-text); }
+  & .tab[data-active] { background: var(--tint); font-weight: 550; color: var(--color-text); }
 
   /* Figures are numbered down the page and named by the words they belong to. */
   & .demos-frame > [data-phase] { display: none; }
@@ -163,7 +227,7 @@
   & .company-what { margin-top: 0.6rem; }
   & :is(.company-did, .problem-list) > li { border: 0; }
   & .company-did a { width: fit-content; padding: 0.28rem 0; }
-  & .company-fault { padding: 1rem 0 1.1rem; }
+  & .company-fault { padding: 1rem 1.25rem 1.1rem; }
 
   /* An interview: the question in bold, the answer after it, and where it comes from. */
   & .problem-group { display: grid; align-content: start; }
@@ -299,7 +363,7 @@
     & :is(.note-head, .note-body) { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 3.5rem; align-items: start; }
     & .note-head { grid-template-rows: auto 1fr; }
     & .note-head > * { grid-column: 2; }
-    & .note-head > .note-cover { display: block; grid-area: 1 / 1 / span 2; align-self: stretch; width: 100%; min-height: 13rem; padding: 2.5rem 3rem; background: var(--color-bg-secondary); }
+    & .note-head > .note-cover { display: block; grid-area: 1 / 1 / span 2; align-self: stretch; width: 100%; min-height: 13rem; padding: 2.5rem 3rem; background: var(--tint); color: var(--own, var(--color-text)); }
     & .note-side .glyph { display: none; }
     & .note-body { padding-top: 1rem; border-top: var(--rule); }
   }

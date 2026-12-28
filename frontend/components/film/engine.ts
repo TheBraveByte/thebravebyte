@@ -1,4 +1,4 @@
-import { clamp, ease, moves, outline, scenes, sheetOf, type Frame, type Look } from './scenes'
+import { clamp, ease, moves, scenes, sheetOf, type Frame, type Look } from './scenes'
 
 // The film is one picture cut into strips. 4 workers draw it, strip by strip. When one crashes its strip is lost,
 // another does that strip again, and the picture is whole. Scrolling turns the strips over, one after another, to the
@@ -6,7 +6,7 @@ import { clamp, ease, moves, outline, scenes, sheetOf, type Frame, type Look } f
 
 interface Strip { i: number, y: number, state: 'wait' | 'busy' | 'dead' | 'done', by: number, again: boolean, wait: number, glow: number }
 interface Worker { n: number, on: Strip | null, down: number }
-interface Scene { paint: (typeof scenes)[number], big: HTMLCanvasElement | null, small: HTMLCanvasElement | null, since: number, seen: boolean, fresh: boolean }
+interface Scene { paint: (typeof scenes)[number], look: Look, big: HTMLCanvasElement | null, small: HTMLCanvasElement | null, since: number, seen: boolean, fresh: boolean }
 
 export interface Film { crash(): void, go(scene: number): void, pause(paused: boolean): void, stop(): void }
 interface Parts { film: HTMLElement, stage: HTMLElement, canvas: HTMLCanvasElement, photo: string, onScene(i: number): void, onSay(words: string): void, onReady(): void }
@@ -19,7 +19,7 @@ export function playFilm({ film, stage, canvas, photo, onScene, onSay, onReady }
   const img = new Image()
   const over = new AbortController()
   let g: Frame = { w: 0, h: 0, phone: false, cx: 0, cy: 0, r: 0, ps: 0, px: 0, py: 0 }
-  let look: Look, gold = '', fail = '', lines: HTMLCanvasElement
+  let looks: Look[] = [], gold = '', fail = ''
   let D = 1, N = 16, W = 1
   let strips: Strip[] = [], queue: number[] = [], reel: Scene[] = []
   let first = !still, opening = !still, paused = false, dirty = true, key = ''
@@ -30,11 +30,14 @@ export function playFilm({ film, stage, canvas, photo, onScene, onSay, onReady }
   function dress() {
     const css = getComputedStyle(film), v = (name: string) => css.getPropertyValue(name).trim()
     const dark = document.documentElement.classList.contains('dark')
-    look = { dark, bg: v('--p-bg'), ink: v('--p-ink'), head: css.getPropertyValue('--font-newsreader') || 'serif', ui: css.getPropertyValue('--font-franklin') || 'sans-serif' }
+    // Each scene has its own ground and its own ink (app/designs/editorial.css).
+    looks = ['me', 'rixl', 'eazyfit', 'paymax', 'busha', ''].map(own => ({
+      dark, bg: v(own ? `--${own}-tint` : '--p-bg'), ink: v('--p-ink'), own: v(own ? `--${own}-ink` : '--p-ink'),
+      head: css.getPropertyValue('--font-newsreader') || 'serif', ui: css.getPropertyValue('--font-franklin') || 'sans-serif',
+    }))
     gold = v('--gold')
     fail = v('--p-fail')
-    lines = outline(img, look.ink, dark)
-    reel.forEach(s => { s.fresh = true })
+    reel.forEach((s, i) => { s.look = looks[i]!; s.fresh = true })
     dirty = true
   }
 
@@ -45,17 +48,17 @@ export function playFilm({ film, stage, canvas, photo, onScene, onSay, onReady }
     canvas.height = Math.round(h * D)
     N = phone ? 8 : 16
     W = w / N
-    const s = phone ? Math.min(w * 1.06, h * 0.56) : Math.min(h * 0.98, w * 0.68)
+    const s = phone ? Math.min(w * 1.28, h * 0.68) : Math.min(h * 1.3, w * (w / h < 1.5 ? 0.76 : 0.815))
     g = phone
-      ? { w, h, phone, cx: w / 2, cy: h * 0.31, r: Math.min(w * 0.42, h * 0.24), ps: s, px: (w - s) / 2, py: Math.min(72, h * 0.085) }
-      : { w, h, phone, cx: w * 0.685, cy: h * 0.48, r: Math.min(h * 0.36, w * 0.25), ps: s, px: w * 0.685 - s / 2, py: h - s }
+      ? { w, h, phone, cx: w / 2, cy: h * 0.31, r: Math.min(w * 0.42, h * 0.24), ps: s, px: (w - s) / 2, py: Math.min(88, h * 0.105) }
+      : { w, h, phone, cx: w * 0.685, cy: h * 0.48, r: Math.min(h * 0.36, w * 0.25), ps: s, px: w * (w < 1000 ? 0.76 : w / h < 1.5 ? 0.74 : 0.685) - s / 2, py: Math.max(h - s * 0.83, 64) }
     if (strips.length !== N) {
       strips = Array.from({ length: N }, (_, i) => ({ i, y: first ? 0 : 1, state: first ? 'wait' : 'done', by: 0, again: false, wait: 0, glow: 0 }))
       workers.forEach(v => { v.on = null })
       const mid = g.cx / W - 0.6
       queue = first ? [...strips.keys()].sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid)) : []
     }
-    reel = scenes.map(paint => ({ paint, big: null, small: null, since: 0, seen: false, fresh: true }))
+    reel = scenes.map((paint, i) => ({ paint, look: looks[i]!, big: null, small: null, since: 0, seen: false, fresh: true }))
     dirty = true
   }
 
@@ -65,7 +68,7 @@ export function playFilm({ film, stage, canvas, photo, onScene, onSay, onReady }
     if (!s.fresh && (!moves.has(s.paint) || still)) return
     const c = s.big.getContext('2d', { alpha: false })!
     c.setTransform(D, 0, 0, D, 0, 0)
-    s.paint({ c, g, look, img, lines, still, t: still ? 6000 : clock, since: still ? 10_000 : clock - s.since })
+    s.paint({ c, g, look: s.look, img, still, t: still ? 6000 : clock, since: still ? 10_000 : clock - s.since })
     s.fresh = false
     const q = s.small.getContext('2d')!
     q.imageSmoothingQuality = 'high'
@@ -122,6 +125,7 @@ export function playFilm({ film, stage, canvas, photo, onScene, onSay, onReady }
 
   // One strip of one scene, as wide as its turn leaves it.
   function drawStrip(scene: Scene, s: Strip, left: number, wide: number, shade: number) {
+    const { look } = scene
     if (wide < 0.6 || !scene.big || !scene.small) return
     const H = canvas.height, sx = s.i * W * D, sw = W * D, X = left * D, Q = wide * D + 0.8, y = Math.round(s.y * H)
     if (s.state !== 'done') {
@@ -173,6 +177,7 @@ export function playFilm({ film, stage, canvas, photo, onScene, onSay, onReady }
 
   function frame(now: number) {
     raf = requestAnimationFrame(frame)
+    if (!film.offsetHeight) return // another mode is on
     const dt = Math.min(50, now - last || 16)
     last = now
     if (!paused) clock += dt
@@ -210,13 +215,13 @@ export function playFilm({ film, stage, canvas, photo, onScene, onSay, onReady }
     x.setTransform(1, 0, 0, 1, 0, 0)
     for (const s of strips) {
       const q = ease(clamp(p * 1.7 - (s.i / N) * 0.7)), turn = (q * Math.PI) / 2
-      const c = Math.cos(turn), z = Math.sin(turn), r = c / (c + z), X = s.i * W, dim = look.dark ? 0.46 : 0.3
+      const c = Math.cos(turn), z = Math.sin(turn), r = c / (c + z), X = s.i * W, dark = a.look.dark, dim = dark ? 0.46 : 0.3
       if (q < 1) drawStrip(a, s, X, W * r, z * dim)
       if (q > 0) drawStrip(b, s, X + W * r, W * (1 - r), c * dim)
       if (q > 0 && q < 1) {
-        x.fillStyle = look.dark ? 'rgba(244,241,234,.28)' : 'rgba(26,24,21,.3)'
+        x.fillStyle = dark ? 'rgba(244,241,234,.28)' : 'rgba(26,24,21,.3)'
         x.fillRect((X + W * r) * D - D / 2, 0, D, canvas.height)
-        x.fillStyle = look.dark ? '#000' : 'rgba(26,24,21,.55)'
+        x.fillStyle = dark ? '#000' : 'rgba(26,24,21,.55)'
         x.fillRect(X * D - D / 2, 0, D, canvas.height)
       }
     }
@@ -225,16 +230,20 @@ export function playFilm({ film, stage, canvas, photo, onScene, onSay, onReady }
   function begin() {
     if (over.signal.aborted) return
     const { signal } = over
-    size()
     dress()
+    size()
     // A new height alone is a phone hiding its address bar.
     let width = stage.clientWidth
     addEventListener('resize', () => {
-      if (stage.clientWidth === width && g.phone && stage.clientHeight === g.h) return
+      if (!film.offsetHeight || (stage.clientWidth === width && g.phone && stage.clientHeight === g.h)) return
       width = stage.clientWidth
       size()
     }, { signal })
-    const themes = new MutationObserver(dress)
+    const themes = new MutationObserver(() => {
+      if (!film.offsetHeight) return
+      dress()
+      if (stage.clientWidth !== g.w || stage.clientHeight !== g.h) size() // the window changed while another mode was on
+    })
     themes.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-design'] })
     const near = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(raf)

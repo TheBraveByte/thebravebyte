@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { roles, type Role } from '@/data/career'
+import { pageOf } from '@/data/work'
 
 export const first = Math.min(...roles.map(r => r.from))
 const last = Math.max(...roles.map(r => r.to ?? r.from))
@@ -21,7 +22,7 @@ export function RoleYears() {
         {[...roles].reverse().map((r, row) => {
           const all = spans(r), from = all[0]!.at, to = all.at(-1)!.to
           return (
-            <li key={r.org} data-end={from > years.length / 2 || undefined} style={{ '--from': from, '--to': to, '--row': row } as CSSProperties}>
+            <li key={r.org} data-project={pageOf(r.org) || undefined} data-end={from > years.length / 2 || undefined} style={{ '--from': from, '--to': to, '--row': row } as CSSProperties}>
               <a href={`#${roleId(r)}`}>
                 <span className="ry-name">{r.org}</span>
                 {all.map(s => <i key={s.at} data-now={s.now || undefined} data-about={!r.spans || r.about ? '' : undefined} style={{ '--at': s.at, '--len': s.to - s.at } as CSSProperties} />)}

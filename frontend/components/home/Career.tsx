@@ -35,7 +35,7 @@ export function Career() {
         {roles.map(r => {
           const slug = pageOf(r.org)
           return (
-            <li key={r.org} id={roleId(r)} className="job" data-drawn={drawings[r.org] ? '' : undefined} data-reveal={drawings[r.org] ? '' : undefined}>
+            <li key={r.org} id={roleId(r)} className="job" data-project={slug || undefined} data-drawn={drawings[r.org] ? '' : undefined} data-reveal={drawings[r.org] ? '' : undefined}>
               <div className="job-text">
                 <h3 className="job-name">{r.org}</h3>
                 <p className="label job-title">{r.title}{r.terms && ` (${r.terms})`}<span>{dates(r)}</span></p>
