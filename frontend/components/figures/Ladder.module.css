@@ -5,7 +5,7 @@
 .cells, .source { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); align-items: center; height: 100%; }
 .cells { column-gap: 3px; }
 /* The source is one piece with the cuts marked on it. */
-.source { height: 100%; background: var(--fig-live); border-radius: min(var(--fig-round), 4px); box-shadow: var(--fig-edge); }
+.source { height: 100%; background: var(--fig-hatch, var(--fig-live)); border-radius: min(var(--fig-round), 4px); box-shadow: var(--fig-edge); }
 .source i + i { height: 100%; border-left: 1px dashed var(--color-text-muted); }
 .cells i { display: block; height: calc(var(--h) * 100%); border-radius: min(var(--fig-round), 3px); background: var(--fig-done); box-shadow: var(--fig-edge); }
 .cells i[data-again] { background: var(--fig-again); box-shadow: var(--fig-again-edge); }

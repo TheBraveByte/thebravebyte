@@ -1,4 +1,4 @@
-import { /* Commissioner, Google_Sans_Flex, IBM_Plex_Mono, Schibsted_Grotesk, */ Libre_Franklin, Piazzolla } from 'next/font/google'
+import { /* Commissioner, Google_Sans_Flex, IBM_Plex_Mono, Schibsted_Grotesk, */ Libre_Franklin, Newsreader } from 'next/font/google'
 
 // Each mode has its own typefaces. Only the font of the mode the site opens in is preloaded, so any other
 // mode's needs `preload: false`. A browser fetches those when the mode first uses them, or a moment
@@ -12,8 +12,8 @@ import { /* Commissioner, Google_Sans_Flex, IBM_Plex_Mono, Schibsted_Grotesk, */
 // const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-plex-mono', display: 'swap', preload: false })
 // Minimalistic
 // const commissioner = Commissioner({ subsets: ['latin'], axes: ['FLAR', 'VOLM'], variable: '--font-commissioner', display: 'swap', preload: false })
-// Editorial. Its stand-in while loading is cut to size by hand (app/designs/editorial.css).
-const piazzolla = Piazzolla({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['opsz'], variable: '--font-piazzolla', display: 'swap', adjustFontFallback: false })
+// Editorial. With its optical sizes: a headline is cut fine, and small text is cut sturdy.
+const newsreader = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['opsz'], variable: '--font-newsreader', display: 'swap' })
 const franklin = Libre_Franklin({ subsets: ['latin'], variable: '--font-franklin', display: 'swap' })
 
-export const fontVariables = [/* flex, schibsted, plexMono, commissioner, */ piazzolla, franklin].map(f => f.variable).join(' ')
+export const fontVariables = [/* flex, schibsted, plexMono, commissioner, */ newsreader, franklin].map(f => f.variable).join(' ')

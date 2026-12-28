@@ -411,6 +411,7 @@
 /* Forced colours take the bars away, and what is behind the open role. No design may undo this. */
 @media (forced-colors: active) {
   .xp-lane i:not([data-about]) { background: CanvasText !important; }
+  :is(.hero-photo, .about-photo) img { mix-blend-mode: normal !important; filter: none !important; }
   .xp-lane [data-now]::after { background: Highlight !important; forced-color-adjust: none; }
   .xp-years button[aria-pressed='true'] { background: Highlight; color: HighlightText !important; forced-color-adjust: none; }
   [open] > .xp-row:not(:focus-visible) { outline: 1px solid; outline-offset: 3px; }

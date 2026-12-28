@@ -11,8 +11,8 @@
 .row > i { width: 11px; height: 11px; border: max(1.5px, var(--fig-w)) solid var(--color-text-muted); border-radius: var(--ball-round); }
 .emails { display: flex; gap: 3px; }
 .emails i { flex: var(--took) 1 0; min-width: 0; min-height: 1.4rem; border-radius: min(var(--fig-round), 4px); background: var(--fig-done); box-shadow: var(--fig-edge); }
-.emails i[data-sending] { background: var(--fig-live); box-shadow: var(--fig-edge), inset 0 0 0 1px var(--fig-line); }
-.emails i[data-slow] { padding: 0.16rem min(0.6em, 4cqw); box-shadow: inset 0 0 0 2px var(--color-accent); font-style: normal; color: var(--color-text); }
+.emails i[data-sending] { background: linear-gradient(90deg, var(--fig-word, transparent) var(--word, 0px), transparent 0), var(--fig-hatch, linear-gradient(var(--fig-live) 0 0)); box-shadow: var(--fig-edge), inset 0 0 0 1px var(--fig-line); }
+.emails i[data-slow] { --word: 5.75em; padding: 0.16rem min(0.6em, 4cqw); box-shadow: inset 0 0 0 2px var(--color-accent); font-style: normal; color: var(--color-text); }
 @container (width < 8em) { .now { grid-column: 1 / -1; justify-self: end; } }
 /* With room beside it the queue stands on the left, and a line runs from it to each worker. */
 @container (width >= 14em) {
