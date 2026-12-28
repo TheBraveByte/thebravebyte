@@ -18,7 +18,18 @@
   p, li { orphans: 3; widows: 3; }
 
   /* Home. A demo does nothing on paper, so the work comes first, with words beside their drawing. */
-  .demos { display: none !important; }
+  .demos, .closing { display: none !important; }
+  html[data-design='editorial'] { --gap-sec: 2rem; }
+  html[data-design='editorial'] .contact { display: block; }
+  html[data-design='editorial'] .home .piece-figure { display: none; }
+  .about .routes-social { display: none; } /* the same links are at the top */
+  html[data-design='editorial'] .chapter { padding: 0.75rem 0; break-inside: avoid; }
+  .film-mark { display: none; }
+  html[data-design='editorial'] .career { padding-block: 1rem 0; }
+  html[data-design='editorial'] .career-list { display: block; columns: 2; column-gap: 2rem; }
+  html[data-design='editorial'] .job { display: block; margin: 0; padding: 0.9rem 0; border-top: 1px solid var(--color-border); break-inside: avoid; }
+  html[data-design='editorial'] .job .job-name { font-size: 1.5rem; }
+  .job::before, .job-figure { display: none !important; }
   html[data-design] .leads { --panel-pad: 1.1rem; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   html[data-design] .leads > .lead { display: grid; grid-area: auto; grid-template: repeat(6, auto) 1fr / minmax(0, 9fr) minmax(0, 11fr); column-gap: 1.5rem; }
   html[data-design] .leads > .lead > * { grid-column: 1; }
@@ -56,6 +67,7 @@
   [data-design] .roles li { grid-template-columns: 8.1rem 8rem minmax(0, 1fr); padding: 0.3rem 0; } /* “January 2025 to” in Mono’s type */
   [data-design] .roles .act { min-height: 0; padding: 0; margin: 0; }
   [data-design] .roles li:first-child { border-top: 0; padding-top: 0; }
+  html[data-design='editorial'] .about .contact.contact { padding: 1rem 0 0; & .sec-title { font-size: 1.5rem; } }
   .role-when { font-size: 12px; }
   .half h3 { padding-bottom: 0.8rem; }
   .half ul { margin-top: 0.7rem; }

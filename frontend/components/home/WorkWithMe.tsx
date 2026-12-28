@@ -1,7 +1,8 @@
 import Link from 'next/link'
-import { ArrowUp } from 'lucide-react'
+import { ArrowRight, ArrowUp } from 'lucide-react'
 import { OutLink } from '@/components/OutLink'
 import { SocialLinks } from '@/components/SocialLinks'
+import { FILM, OTHERS } from '@/data/designs'
 import { FOLDLABS } from '@/data/site'
 import { WorkWithMeEmail } from './WorkWithMeEmail'
 
@@ -15,8 +16,10 @@ export function WorkWithMe() {
           <WorkWithMeEmail label="Email me about a role" subject="Backend role" />
           {/* Together, so a phone doesn’t leave the second alone on a line. */}
           <span className="route-more">
-            <a href="#work-list" className="act">Selected work <ArrowUp className="h-4 w-4" aria-hidden="true" /></a>
-            <a href="#path" className="act">Experience <ArrowUp className="h-4 w-4" aria-hidden="true" /></a>
+            {FILM && <Link href="/work" className="act with-film">All my work <ArrowRight className="arrow-r h-4 w-4" aria-hidden="true" /></Link>}
+            {FILM && <a href="#roles" className="act with-film">Experience <ArrowUp className="h-4 w-4" aria-hidden="true" /></a>}
+            {OTHERS && <a href="#work-list" className="act without-film">Selected work <ArrowUp className="h-4 w-4" aria-hidden="true" /></a>}
+            {OTHERS && <a href="#path" className="act without-film">Experience <ArrowUp className="h-4 w-4" aria-hidden="true" /></a>}
           </span>
         </div>
       </div>

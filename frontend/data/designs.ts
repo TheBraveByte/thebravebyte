@@ -17,3 +17,8 @@ export const designs: readonly { id: Design, label: string, about: string }[] = 
 export const DEFAULT_DESIGN: Design = designs.find(d => d.id === 'product')?.id ?? designs[0]!.id
 
 export const MANY = designs.length > 1
+
+// Editorial opens with a film that ends in the years of every role. The others open with the headline and the demo,
+// and have Experience further down. Only what a shown mode needs is in the page.
+export const FILM = designs.some(d => d.id === 'editorial')
+export const OTHERS = designs.some(d => d.id !== 'editorial')
