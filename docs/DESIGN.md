@@ -31,37 +31,95 @@ contact line in `components/SocialLinks.tsx`, and the small pages on the opening
 
 ## Editorial
 
-A technical magazine: black on white, a press typeface, ruled columns, and drawings printed on plates. The first
-version was thin lines and small headings on one cream sheet, with teal that meant nothing, and the owner found it
-too basic. This one has 3 grounds, and each says something:
+**The portrait is the video.** The home page opens with a picture that 4 workers draw strip by strip. One of them
+crashes, another does its strip again, and the portrait is whole. Scrolling turns the same strips into a
+scene for Rixl, Eazyfit, Paymax and Busha, and then into the years of all 11 roles. The headline says my backends know
+what to do when things go wrong, and the picture does it.
 
-| Ground | What it means | Where |
-|---|---|---|
-| **Yellow** `#ffd21f` | Mine | "My part" on Home, on /work and on every project page, the caption of the portrait, all of Experience, and the request to employers |
-| **Black** `#141311` | The drawing or demo a page leads with | The demos on Home, the first drawing of a project, the drawing that opens a note |
-| **Grey** `#efeeea` | Every other drawing | Selected work, contributions, failures, writing |
+The repair glows gold while it happens and then it is gone. A first version left a gold line where the strip broke, after
+kintsugi, where a bowl is mended with gold. The owner asked what the marks on the photo were, so they were taken off:
+nothing is drawn over a face, and nothing here needs its idea explained.
 
-- **Yellow is never decoration.** The brief was to keep what a company did apart from what I did, and now a reader can
-  see it without reading. In a drawing yellow is the piece to look at, such as the range that was encoded again.
-- **Yellow never carries words on white.** It is 1.4:1 there. It is a ground under black words, or a mark on black.
-- **Links are black with a line under them,** and red is only for what went wrong.
-- **The dark theme** keeps the yellow blocks. Experience is a dark shade of yellow there, because a whole sheet of the
-  full one is too bright at night. The plate a page leads with is one step lighter than the others.
-- **Rules have 3 weights:** 6px under the name, 5px above a section, 1px inside one.
-- **Headings** are Piazzolla at weight 800, and what a company or project is about stands under its name in italics.
-- **Drawings are numbered,** and the text names the one it means.
+### Colour: Repair
+
+| | Light | Dark | For |
+|---|---|---|---|
+| Paper | `#f6f2e9` | `#131211` | The page |
+| Second paper | `#ebe5d7` | `#1d1b18` | The demo a page leads with, and behind the closing portrait |
+| Ink | `#1a1815` | `#ece6da` | Words, links, the main button |
+| Second and third ink | `#454037`, `#575146` | `#c9c2b4`, `#aaa396` | Longer text, labels |
+| Lines | `#d5cdbc` | `#38342d` | Rules between parts |
+| Edge | `#7f7768` | `#7f786b` | Controls |
+| Gold | `#9a7b3c` | `#c9a24b` | Only what broke and was done again |
+| Red | `#94301f` | `#dd8a72` | Only what broke |
+| Pattern | `#cfc3a6` | `#4a4130` | The engraving behind the portrait |
+
+- **Gold isn't an accent.** Links, buttons and headings are ink. If something is gold, it broke and was repaired.
+- **Each theme has its own gold.** No colour can reach 4.5:1 on both papers; the best possible is 4.1:1.
+- **Contrast:** on either paper the three inks are at 6.3:1 or more, red at 6.2:1, edges at 3.5:1, and gold marks
+  at 3.2:1. Gold is never used for words here.
+- The dark theme isn't the light one turned over. The paper is a warm black, red gets lighter and gold brighter, the
+  pattern gets quieter, and the scenes are painted again: a morning at sea becomes a night.
+- Values are written once, at the top of `app/designs/editorial.css`. The film reads paper, ink, gold and red from there, and
+  paints again when the theme changes. Moonlight, water, metal and printed paper have shades of their own in `scenes.ts`,
+  because they are pictures.
+
+How it was chosen, and the 5 directions it was compared with: [design-research.md](design-research.md).
+
+### Fills
+
+| Fill | What it says |
+|---|---|
+| Solid | Done |
+| Hatched, as in an engraving | Not finished yet, or only roughly dated |
+| Dashed or hollow | Not there |
+| Gold | Done again after a fault |
+| Red | What went wrong |
+
+Every drawing has its own words, so none needs a key. Fills say it a second time, and colour never says it alone.
+
+### Pattern
+
+Fine lines are used in 2 places, both where a banknote would have them: on the coin in Paymax's scene, and behind the
+closing portrait at the end. The rest of the page is clean. There is no pattern behind words, and none that is only
+there to fill a space: no waves, paper grain or crests.
+
+### Type, space and lines
+
+- **Type:** Newsreader at weight 400 for headings (at most 44px) and text (17px), Libre Franklin for labels and
+  controls (at least 13px). What a company is about stands under its name in italics.
+- **Importance comes from size and room,** never from weight or a block of colour.
+- **Grid:** 12 columns in 1200px (`75rem`, so it grows with the reader's text). The roles take 6 and 6, then 3 and 9,
+  9 and 3, 7 and 5, and 3, 7 and 2, as stories on a page of a paper. Below 64em there are 2 columns, and below 43.75em one.
+- **Lines** are 1px. A darker one opens a section, and a lighter one stands between parts.
+- **Edges** are square, and nothing has a shadow.
+- **One dark object** ends each project page and About. Home ends with the portrait.
+
+### The film
+
+`components/film/`: `engine.ts` moves the strips, `scenes.ts` paints each picture, and `Film.tsx` has the words and
+controls.
+
+- It never holds the scroll. The picture stays and the page moves on at the reader's own speed. A row at the foot
+  leads to every scene, and "All 11 roles" goes past all of them.
+- It can be paused, and a worker can be crashed on purpose. A status line says what happened.
+- With less motion asked for, the pictures change without turning.
+- **Without JavaScript, on paper, in a very small window or with text set very large, the words are plain sections**
+  (`film-fits` in `lib/boot.ts`).
+- The engine is 17 KB before compression and is fetched after the page. The first picture is an ordinary image, so the screen
+  is never empty.
 
 ## The 4 modes
 
 | | Mono | Minimalistic | Product | Editorial |
 |---|---|---|---|---|
-| **Idea** | A specification sheet | One thing at a time | A product site: the work comes first, running | A technical magazine |
-| **Type** | Schibsted Grotesk, with IBM Plex Mono for labels | Commissioner | Google Sans Flex | Piazzolla, with Libre Franklin for labels and controls |
-| **Colour** | Black, white and greys | Warm grey and 1 orange | Black, white, and 1 colour for each company | Black, white, and yellow for what is mine |
-| **Page** | Hairlines instead of cards. What is read keeps its title in the margin, and what is looked up has it on top | 2 edges: names start at the left one, and what I say about them starts in the middle | What opens is a card, and everything else is a list | Ruled columns, and drawings on plates. A drawing with a caption has a number, and the text names it |
-| **Experience** | A black ground as wide as the window, with white bars. The open role has its words under the names and its drawing under the bars | On white, as wide as the window, where the rest of the page is a warm grey. In the dark theme it is one step lighter | A dark sheet a little narrower than the window, and a raised slate one in the dark theme. The open role is a card in its company's colour | A yellow sheet as wide as the window. The open role is a white cutting laid on it |
-| **The end** | White, with one black box for employers after a longer pause | The request to employers, in the size of the headline | Light grey, with one dark card for employers | A yellow notice for employers, with the other 2 routes beside it |
-| **Motion** | One line runs from the headline down to the first demo. A row turns black at once under the pointer | Slow fades | Cards come up as they are reached, and what opens rises a little under the pointer | None, apart from the demos |
+| **Idea** | A specification sheet | One thing at a time | A product site: the work comes first, running | The portrait is the video: it breaks, and is drawn again in sight |
+| **Type** | Schibsted Grotesk, with IBM Plex Mono for labels | Commissioner | Google Sans Flex | Newsreader, with Libre Franklin for labels and controls |
+| **Colour** | Black, white and greys | Warm grey and 1 orange | Black, white, and 1 colour for each company | Ink on warm paper. Gold for what was done again, red for what broke |
+| **Page** | Hairlines instead of cards. What is read keeps its title in the margin, and what is looked up has it on top | 2 edges: names start at the left one, and what I say about them starts in the middle | What opens is a card, and everything else is a list | A film, then columns set like a paper, with drawings straight on the page |
+| **Experience** | A black ground as wide as the window, with white bars. The open role has its words under the names and its drawing under the bars | On white, as wide as the window, where the rest of the page is a warm grey. In the dark theme it is one step lighter | A dark sheet a little narrower than the window, and a raised slate one in the dark theme. The open role is a card in its company's colour | The years end the film, and all 11 roles stand open under them |
+| **The end** | White, with one black box for employers after a longer pause | The request to employers, in the size of the headline | Light grey, with one dark card for employers | The portrait again, beside the ways to reach me |
+| **Motion** | One line runs from the headline down to the first demo. A row turns black at once under the pointer | Slow fades | Cards come up as they are reached, and what opens rises a little under the pointer | Scrolling turns the strips of one picture. Below it only the drawings move, once |
 
 ### How it works
 
@@ -75,11 +133,13 @@ too basic. This one has 3 grounds, and each says something:
 - A part with a ground of its own (`.opposite`, `.path`, `.route-first`, `.xp-figure`) takes the colours from the
   tokens again, because a custom property is worked out where it is declared. The list is at the end of
   `tokens.css`.
+- Home has 2 openings. `FILM` and `OTHERS` in `data/designs.ts` say which of them a shown mode needs, so nothing is in the
+  page for a mode that is commented out. With all 4 on, both are there and CSS shows one (`.with-film`, `.without-film`).
 - `lib/boot.ts` picks the mode before the first paint: from `?design=` in the address, then from the last
   visit, then the default. `lib/design.ts` changes it in place, without a reload, and keeps the line you were
   reading where it was.
 - Demos and drawings lay themselves out by the room they are given (container queries).
-- No page asks which mode is on. If a drawing needs to look different, it reads a token.
+- Except for that opening, no page asks which mode is on. If a drawing needs to look different, it reads a token.
 - Only the typefaces of the mode the site opens in are preloaded. The others are fetched when somebody reaches for the menu or meets the
   opening screen.
 
@@ -155,6 +215,8 @@ To delete a mode, delete those lines and its stylesheet. When only one is left f
 belongs to Mono, but `WorkExhibit.tsx` takes its `Phase` type from it.
 
 ## The shape of the home page
+
+This is about Mono, Minimalistic and Product. Editorial has the film instead.
 
 Until 27 December 2026 the page was white for 86 percent of its length, and then "Work with me" turned black.
 The largest step came last, under the most important request on the page. Ten company sites were measured to find
@@ -242,10 +304,11 @@ since.
 
 ## Type
 
-Editorial is set in Piazzolla, a press typeface by Juan Pablo del Peral that stays clear at small sizes, with Libre
-Franklin for labels and controls. Both are under the SIL Open Font License. Until they arrive the page shows Times,
-sized to run as wide (`app/designs/editorial.css`), so nothing moves by more than 0.002 even when they are 2 seconds
-late.
+Editorial is set in Newsreader, which Production Type drew for reading on screens, with Libre Franklin for labels and
+controls. Both are under the SIL Open Font License. 8 faces were set with the real headline and compared (Newsreader,
+Source Serif 4, Spectral, Ibarra Real Nova, Piazzolla, Literata, Gupter, STIX Two Text). Newsreader has optical sizes,
+so a headline is cut fine and small text sturdy, and its italic is clear enough for the line under a name. The optical
+sizes make the fonts 302 KB in all. They were 184 KB before.
 
 Product is set in Google Sans Flex, the typeface of antigravity.google. Google publishes it under the SIL Open Font
 License, so its file may be served from this site and kept in a public repository. Only the weight axis is used, in
@@ -264,6 +327,13 @@ depths: the headline, the project names, and the demos.
 
 ## The home page
 
+In Editorial: the film (headline, Rixl, Eazyfit, Paymax, Busha, the years), what I did in each role with a drawing
+for 5 of them, the demos, the problems, more work, writing, and "Work with me" beside the closing portrait. "Selected work"
+isn't there, because its 3 projects have a scene in the film and their drawings stand in the roles. Before, the page
+told each of them 3 times.
+
+In the other modes:
+
 1. **Hero:** portrait and role, the headline, what I do at Busha and Rixl, "Email me", then "See the work".
    One quiet line says I am available, and takes contract clients to "Work with me". From 900px, the
    companies with a page stand in a strip at the foot of it, and the last one leads to all 11 roles. The header's Email button
@@ -271,8 +341,7 @@ depths: the headline, the project names, and the demos.
 2. **One main demo,** with a tab for each of video, payout and upload. On a wide screen all 3 are as tall as the
    tallest, so nothing moves when a tab is changed. On a phone each has its own height.
 3. **Selected work:** Busha, Rixl, Eazyfit, each with a drawing of the work and not of the company.
-4. **Experience:** all 11 roles under the years, with a bar for each stretch, so overlaps show. A bar that runs to a
-   dot is a current role, and a hollow one has dates that are only about right. A role opens to say what the company
+4. **Experience:** all 11 roles under the years, with a bar for each stretch, so overlaps show. A role opens to say what the company
    is, the dates, and what I did, in 1 or 2 sentences, with a drawing where one explains more. One is open at a time,
    and it starts with Paymax, because the companies before it have a card further up. Picking a year dims the roles of
    other years. On a phone the years stay at the top of the window while the roles scroll under them. A role that
@@ -296,7 +365,7 @@ someone who is hiring.
 
 Each kind of work gets its own kind of drawing, and only where it explains more than the text.
 `app/work/[slug]/exhibits.tsx` says which drawing belongs to which page and contribution, and
-`components/home/Experience.tsx` which one belongs to a role.
+`components/home/Career.tsx` (Editorial) and `components/home/Experience.tsx` (the others) which one belongs to a role.
 
 | Drawing | What it explains | Where |
 |---|---|---|
@@ -344,7 +413,7 @@ colour of that company.
 
 **The mark** is the YA monogram with the dot (`LogoMark.tsx`). The icons in `frontend/public/` are drawn from
 the same paths in the site's own colours. The share image, `og.png`, is the first screen again: the
-headline, and a worker that crashes while another takes its range, in black, white and yellow.
+headline, and the portrait.
 
 ## Motion
 
@@ -354,7 +423,8 @@ A state change moves; nothing moves to decorate. A mode sets the times and dista
 - **Words are there at once.** Sections don't fade in as they are reached. Only a drawing waits until it is seen.
 - A demo starts once most of it is on screen, so the failure is never missed. Demos and failure lines run once,
   then on request.
-- "Play the years" goes through the years of Experience one by one. It can be paused, and it isn't there for
+- In Editorial the film follows the scroll, and its own small movements can be paused.
+- "Play the years", in the other modes, goes through the years of Experience one by one. It can be paused, and it isn't there for
   somebody who asked for less motion.
 - The headline doesn't fade in either. It is the largest thing on the first screen, and hiding it at first made a
   slow phone wait a second longer for it.
@@ -378,7 +448,7 @@ Every page prints in the mode it is in, on white paper and in light colours, wit
 (`app/styles/print.css`; `lib/boot.ts` takes the dark theme off for the print and puts it back). A card
 becomes a thin line, and dark grounds are left out.
 
-- **Home** starts with the 3 projects, because a demo does nothing on paper. Every role is open and set as in a CV,
-  with its dates in words. It takes 7 or 8 pages.
+- **Home** starts with the words of the film in Editorial, then the years and every role in 2 columns. In the other modes it
+  starts with the 3 projects. It takes 7 or 8 pages.
 - **A project page** keeps its demo and shows how it ends. `useReducedMotion` counts paper as a wish for no motion.
 - **About** becomes a CV of 2 pages: contact line, roles, degree.

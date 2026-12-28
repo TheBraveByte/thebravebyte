@@ -409,3 +409,104 @@ Checked in Chrome on the final build:
 - A copy with all 4 modes switched on again passes the type check. It was not built or looked at.
 
 Not tested: Safari itself, Firefox, a real phone, a real screen reader.
+
+## Twelfth pass (27 and 28 December 2026): a quiet Editorial
+
+The owner found the yellow and black Editorial too busy, too bold and heavy, and asked for something learned from
+engraving and editorial design without copying it.
+
+**The first answer was wrong.** The rules of the page became the drawing: lines across the first screen parted where a
+role started, and each project had a strip of lines that did what its system does. It passed every check in the list
+below, and the owner's reaction was to ask what it was. The faults, seen afterwards:
+
+- A third of the first screen was a pattern that needed a caption.
+- The oldest and least important role was one of its largest shapes, because it was the longest.
+- The names in it stood again right below, in words.
+- The strips on the project pages weren't explained at all.
+
+15 sites of engineers and of companies that sell backends were studied before anything was changed
+([design-research.md](design-research.md)). Then all of it was taken out.
+
+| | Yellow and black | Now |
+|---|---|---|
+| First screen | Words and a portrait | The headline beside a running demo, with the roles under it |
+| Headings | Piazzolla at weight 800 | Newsreader at weight 400 |
+| Rules | 6, 5 and 1px | 1px |
+| Colour | Black, white and solid yellow | 1 ink on ivory. Gold only for what was done again |
+| Texture | None | Hatching for what isn't finished, inside labelled drawings |
+| Experience | Bars | Bars again. Where one isn't solid, the dates are rough |
+| The end | A yellow notice | One dark panel |
+| Fonts | 184 KB | 302 KB, for the optical sizes and a real italic |
+
+No word about the work changed.
+
+Checked in Chrome on the final build:
+
+- 15 pages at 11 widths from 320 to 1920px, light and dark, 330 loads: no overflow, cut text or script errors, and axe
+  found nothing on 60 of them.
+- The keyboard reaches everything on 6 pages with a visible ring. 17 links to a part of a page land on its title.
+- Picking a year, opening every role and the 3 demos work.
+- When the fonts are 2 seconds late the page moves by 0.02 at most. On a slowed connection and processor the largest part
+  of the first screen is there after 1.2 seconds. It was 2.0 with the lines.
+- With text at twice its size on a phone of 320px, nothing leaves the window on 5 pages.
+- About prints on 2 pages. Forced colours were looked at.
+- 4 pages in WebKit, the engine of Safari, and the static build for Cloudflare.
+- A copy with all 4 modes switched on builds, and its menu works.
+
+Not tested: Safari itself, Firefox, a real phone, a real screen reader. And nobody who hires has been asked what they see
+in the first seconds.
+
+Still open: the small page of Editorial on the opening screen shows an older version. Nobody sees it while there is one
+design. With 4 modes on, the first screens of Editorial and Product have the same layout.
+
+## Thirteenth pass (28 December 2026): the film, the roles and a colour system
+
+The owner rejected the headline beside a demo as not creative, chose the idea in which the portrait is the video, and then
+approved how it scrolls. This pass built it into the site, asked again how 11 roles should be shown, and replaced one gold with a
+colour system. The research is in [design-research.md](design-research.md) and the system in [DESIGN.md](DESIGN.md).
+
+| | Before | Now |
+|---|---|---|
+| First screen | The headline beside a demo | A portrait that breaks and is drawn again. It turns into the projects, then into the years |
+| Experience | A table whose rows open | The years as the end of the film, then all 11 roles open under them |
+| Selected work | A third telling of Busha, Rixl and Eazyfit | Gone from Editorial. Its drawings stand in the roles |
+| Colour | Blue-black ink, ivory and gold | Warm paper and ink. Gold for a repair, red for a fault, in both themes |
+| Pattern | None | An engraving on a coin and behind the portrait |
+| The end | A dark panel | The portrait again, beside the 3 ways to reach me |
+
+No claim about the work changed.
+
+**Found and fixed on the way:**
+
+- Gold lines stayed on the portrait where a strip had been mended. The owner asked what they were, so they are gone.
+- The demos stood in the right half of the page with nothing beside them.
+- On a small or low window the headline ran under the header, and the years were cut off.
+- With text set to 150 percent or more on a phone, the words of the film ran over the header. They are plain sections there now.
+- In forced colours the bars of the years couldn't be seen.
+- About printed on 3 pages, and Home on 10. They take 2 and 7.
+- The list of roles had no heading of its own for a screen reader. It has one now.
+- The film's row of names slid under the clear header as the film left. The header gets its ground before that.
+
+**Checked in Chrome on the final build:**
+
+- 15 pages at 11 widths from 320 to 1920px, light and dark, 330 loads: no overflow, cut text or script errors, and axe found
+  nothing on 60 of them.
+- The film at 8 window sizes, from 320 by 568 to 1920 by 1080, and a phone on its side.
+- The theme follows the system, live, until one is chosen. The choice is kept, is set before the first paint, and repaints the film.
+- Every scene can be reached from the row at its foot and by keyboard. Pause, "Crash a worker", links into the years, a bar
+  that leads to its role, Back and Forward work.
+- Less motion, no JavaScript, forced colours, paper, and the browser's own text size at 150 and 200 percent.
+- On a slowed connection and a processor 4 times slower, the largest part of the first screen is there after 2 seconds on a
+  desktop and 0.6 on a phone, the page moves by 0.005 at most, and the film runs at 60 frames a second.
+- Home, Work and Writing in WebKit, the engine of Safari, and the static build for Cloudflare.
+- A copy with all 4 modes switched on: Mono, Minimalistic and Product open with their own first screen and have nothing of
+  the film on it, and the menu works.
+
+Not tested: Safari itself, Firefox, a real phone, a real screen reader. There are no automated tests or lint rules in this
+repository; the type check and the build stand in for them.
+
+Still open:
+
+- With all 4 modes on, the other 3 also fetch the cut-out portrait, though they don't show it.
+- The small page of Editorial on the opening screen shows an older version.
+- Nobody who hires has been asked what they see in the first seconds.

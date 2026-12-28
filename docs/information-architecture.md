@@ -30,8 +30,8 @@ inside work and writing.
 Flat. Everything is one click from home.
 
 ```
-/                     Home: hero with the recent roles, one main demo, 3 lead projects (Busha, Rixl, Eazyfit),
-                      every role by year, problems I've worked on, more work, writing, work with me
+/                     Home: a film (who I am, Rixl, Eazyfit, Paymax, Busha, the years), what I did in every role,
+                      the demos, problems I've worked on, more work, writing, work with me
 /work                 Companies, the other roles, independent projects, client systems, my studio
 /work/[slug]          One company or project, opened by its demo where it has one
 /writing              What I wrote for companies, engineering notes, then articles listed from Hashnode
