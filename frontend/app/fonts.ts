@@ -1,4 +1,4 @@
-import { /* Commissioner, Google_Sans_Flex, IBM_Plex_Mono, Schibsted_Grotesk, */ Libre_Franklin, Newsreader } from 'next/font/google'
+import { /* Commissioner, IBM_Plex_Mono, Schibsted_Grotesk, */ Google_Sans_Flex, Libre_Franklin, Newsreader } from 'next/font/google'
 
 // Each mode has its own typefaces. Only the font of the mode the site opens in is preloaded, so any other
 // mode's needs `preload: false`. A browser fetches those when the mode first uses them, or a moment
@@ -6,7 +6,7 @@ import { /* Commissioner, Google_Sans_Flex, IBM_Plex_Mono, Schibsted_Grotesk, */
 
 // Product. The typeface of antigravity.google, which Google publishes under the SIL Open Font License. Only
 // its weight axis: the optical sizes are another 84 KB, and at these sizes nobody could tell (docs/DESIGN.md).
-// const flex = Google_Sans_Flex({ subsets: ['latin'], variable: '--font-flex', display: 'swap' })
+const flex = Google_Sans_Flex({ subsets: ['latin'], variable: '--font-flex', display: 'swap', preload: false })
 // Mono
 // const schibsted = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-schibsted', display: 'swap', preload: false })
 // const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-plex-mono', display: 'swap', preload: false })
@@ -16,4 +16,4 @@ import { /* Commissioner, Google_Sans_Flex, IBM_Plex_Mono, Schibsted_Grotesk, */
 const newsreader = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['opsz'], variable: '--font-newsreader', display: 'swap' })
 const franklin = Libre_Franklin({ subsets: ['latin'], variable: '--font-franklin', display: 'swap' })
 
-export const fontVariables = [/* flex, schibsted, plexMono, commissioner, */ newsreader, franklin].map(f => f.variable).join(' ')
+export const fontVariables = [/* schibsted, plexMono, commissioner, */ flex, newsreader, franklin].map(f => f.variable).join(' ')

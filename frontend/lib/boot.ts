@@ -1,4 +1,4 @@
-import { designs, MANY } from '@/data/designs'
+import { ASK, designs, MANY } from '@/data/designs'
 
 // Which mode to show: the one in the address (?design=), then the one from the last visit. Only written
 // into the page while there is more than one mode to choose from (data/designs.ts).
@@ -23,7 +23,7 @@ if(d.dataset.intro)setTimeout(function(){if(!window.__intro)delete d.dataset.int
 // started in time, everything shows.
 export const boot = `(function(d,m){
 function get(k){try{return localStorage.getItem(k)}catch(e){}}
-${MANY ? choose + first : ''}function theme(){var t=get('theme');d.classList.toggle('dark',t?t==='dark':m.matches)}
+${MANY ? choose + (ASK ? first : '') : ''}function theme(){var t=get('theme');d.classList.toggle('dark',t?t==='dark':m.matches)}
 if(matchMedia('(min-width:19em) and (min-height:22em)').matches)d.classList.add('film-fits');theme();m.addEventListener('change',theme);addEventListener('storage',theme);
 var was;addEventListener('beforeprint',function(){was=d.classList.contains('dark');d.classList.remove('dark')});
 addEventListener('afterprint',function(){d.classList.toggle('dark',was)});

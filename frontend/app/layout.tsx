@@ -4,7 +4,7 @@ import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { Intro } from '@/components/intro/Intro'
 import { Reveal } from '@/components/Reveal'
-import { DEFAULT_DESIGN, MANY } from '@/data/designs'
+import { ASK, DEFAULT_DESIGN } from '@/data/designs'
 import { boot } from '@/lib/boot'
 import { SITE } from '@/lib/seo'
 import { fontVariables } from './fonts'
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main id="main" tabIndex={-1}>{children}</main>
           <Footer />
         </div>
-        {MANY && <Intro />}
+        {ASK && <Intro />}
         <Reveal />
       </body>
     </html>

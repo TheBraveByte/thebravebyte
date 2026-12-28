@@ -1,7 +1,7 @@
 'use client'
 import { useRef, useState, type UIEvent } from 'react'
 import { flushSync } from 'react-dom'
-import { designs, type Design } from '@/data/designs'
+import { ASK, designs, type Design } from '@/data/designs'
 import { root, setDesign, useDesign, warmFonts } from '@/lib/design'
 import { askIntro } from '@/lib/intro'
 import { Action, dropdownMenu } from './ui'
@@ -9,7 +9,7 @@ import { Action, dropdownMenu } from './ui'
 // The opening screen in small, as a phone lays it out. The sheet of the mode that is on is filled.
 const Sheets = ({ on }: { on?: number }) => (
   <svg className="sheets" viewBox="0 0 14 16" aria-hidden="true">
-    {designs.map((d, i) => <rect key={d.id} x={i % 2 * 8 + 0.625} y={(i >> 1) * 9 + 0.625} width="4.75" height="5.75" data-on={i === on ? '' : undefined} />)}
+    {designs.map((d, i) => <rect key={d.id} x={i % 2 * 8 + 0.625} y={(ASK ? (i >> 1) * 9 : 4.5) + 0.625} width="4.75" height="5.75" data-on={i === on ? '' : undefined} />)}
   </svg>
 )
 
@@ -32,7 +32,8 @@ export function DesignSwitch() {
     waiting.current = true
     const parts = await dropdownMenu().catch(() => undefined)
     waiting.current = false
-    if (!parts) return askIntro() // the opening screen is here already, and offers the same choice
+    // Without the menu, the opening screen offers the same choice, and where there is none the other mode comes on.
+    if (!parts) return ASK ? askIntro() : setDesign(designs.find(d => d.id !== design)!.id)
     if (![button.current, document.body].includes(document.activeElement as HTMLElement)) return // gone on to something else
     flushSync(() => setUi(parts))
     if (byKey) button.current?.click() // so the first row is ready for the arrow keys
@@ -93,8 +94,8 @@ export function DesignSwitch() {
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>
-        <DropdownMenuSeparator className="mode-line" />
-        <DropdownMenuItem className="mode-row mode-all" onClick={all}><Sheets />{`See all ${designs.length} side by side`}</DropdownMenuItem>
+        {ASK && <DropdownMenuSeparator className="mode-line" />}
+        {ASK && <DropdownMenuItem className="mode-row mode-all" onClick={all}><Sheets />{`See all ${designs.length} side by side`}</DropdownMenuItem>}
       </DropdownMenuContent>
     </DropdownMenu>
   )

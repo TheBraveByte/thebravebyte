@@ -28,7 +28,7 @@
 @import "./styles/switcher.css";
 /* @import "./designs/mono.css"; */
 /* @import "./designs/minimal.css"; */
-/* @import "./designs/product.css"; */
+@import "./designs/product.css";
 @import "./designs/editorial.css";
 @import "./designs/editorial-film.css";
 @import "./styles/print.css";

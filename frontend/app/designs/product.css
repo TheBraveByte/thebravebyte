@@ -1,5 +1,5 @@
 /* ── Product ──────────────────────────────────────────────────────────────────
-   Black, white, and one colour for each company. The site opens in this mode (data/designs.ts).
+   Black, white, and one colour for each company, the same hue as in Editorial.
 
    White, black and grey are mine: the words, my buttons and my own projects. A colour is a company I worked
    for. It stands behind the words or beside them, and has 3 shades:
@@ -26,10 +26,10 @@
     --tint: var(--deep); /* what a project's name, marks and buttons are drawn in */
     --dot: oklch(from var(--deep) calc(l + c) c h); /* a dot is small, so it needs more light to show its colour */
   }
-  & [data-project='busha'] { --deep: #025936; --pale: #dcf4e5; --bright: #63d99b; }
+  & [data-project='busha'] { --deep: #4a3b86; --pale: #ebe6fa; --bright: #b9a8f2; }
   & [data-project='rixl'] { --deep: #1b44ae; --pale: #e4edfe; --bright: #98baff; }
   & [data-project='eazyfit'] { --deep: #851b55; --pale: #fde6ef; --bright: #f79ec5; }
-  & [data-project='paymax'] { --deep: #8f4102; --pale: #fee8da; --bright: #ffb481; }
+  & [data-project='paymax'] { --deep: #0d5a38; --pale: #ddf3e3; --bright: #7fd6a2; }
 }
 [data-design='product'].dark, .dark [data-design='product'] {
   --p-bg: #0b0d12; --p-surface: #171a23; --p-muted: #20242f; --p-line: #2a2f3c; --p-strong: #6f798d;
@@ -70,7 +70,7 @@
   --face-text: var(--font-flex), ui-sans-serif, system-ui, sans-serif;
   --face-label: var(--face-text);
   --fs-hero: clamp(2rem, 8.4vw, 2.5rem);
-  --fs-page: clamp(2rem, 5vw, 2.875rem);
+  --fs-page: clamp(2rem, 5vw, 44px);
   --fs-title: clamp(1.4rem, 2.2vw, 1.625rem);
   --fs-sec: clamp(1.375rem, 3vw, 1.625rem);
   --fs-item: 1.125rem;
@@ -88,6 +88,7 @@
   --chosen: var(--p-ink); --on-chosen: var(--p-bg); /* the chosen one of several buttons */
   --card-edge: 0 solid;
   @media (forced-colors: active) { --card-edge: 1px solid; --panel-line: 1px solid; } /* forced colours take the fills away */
+  --page-max: max(74rem, min(76vw, 104rem)); /* a large window gets a wider page, as in Editorial */
   --gap: 1.25rem; /* between cards, so each colour has white around it */
   --columns: 3.5rem; /* between two columns of a list */
   --enter-time: 380ms;
@@ -423,7 +424,8 @@
     & .home > * { grid-column: 1 / -1; }
     & .home > :is(.hero, .demos) { padding: 1.75rem 0 0; }
     & .home > .hero { grid-column: 1; display: flex; flex-direction: column; min-height: 52rem; }
-    & .home > .demos { grid-column: 2; }
+    & .home > .hero ~ .demos { grid-column: 2; }
+    & .home:not(:has(> .hero)) > .demos { padding-top: 4rem; }
     & .hero-who { min-height: 52px; }
     & .hero-title { margin-top: 1.4rem; font-size: clamp(2.25rem, 3.4vw, 2.5rem); }
     & .hero-title .br-3 { display: inline; }

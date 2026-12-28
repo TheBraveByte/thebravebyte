@@ -5,6 +5,7 @@ import { Film } from '@/components/film/Film'
 import { Career } from '@/components/home/Career'
 import { Closing } from '@/components/home/Closing'
 import { Experience } from '@/components/home/Experience'
+import { First } from '@/components/home/First'
 import { LeadProjects } from '@/components/home/LeadProjects'
 import { MoreWork } from '@/components/home/MoreWork'
 import { Problems } from '@/components/home/Problems'
@@ -17,7 +18,7 @@ import { Dot } from '@/components/Dot'
 import { JsonLd } from '@/components/JsonLd'
 import { Media } from '@/components/Media'
 import { roles, when } from '@/data/career'
-import { FILM, OTHERS } from '@/data/designs'
+import { FILM, OPENING, OTHERS, SHIRT } from '@/data/designs'
 import { summary } from '@/data/site'
 import { pageOf } from '@/data/work'
 import { pageMeta, personGraph, personId, SITE } from '@/lib/seo'
@@ -98,9 +99,10 @@ export default function Home() {
     <>
       <JsonLd graph={graph} />
       {FILM && <Film chapters={chapters} photo={<Media name="yusuf-head" alt="" width={1900} height={1900} widths={[480, 800, 1200, 1900]} sizes="(min-width: 801px) 82vw, 128vw" eager />} />}
+      {SHIRT && <First />}
       <div className="page home">
         {FILM && <Career />}
-        {OTHERS && <Opening />}
+        {OPENING && <Opening />}
 
         <section className="demos enter" style={nth(3)} aria-labelledby="work"><WorkExhibit /></section>
 
