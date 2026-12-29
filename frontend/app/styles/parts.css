@@ -343,7 +343,7 @@
   .role-when { font-variant-numeric: lining-nums tabular-nums; }
   .role-when[data-now] { color: var(--color-text); }
 
-  /* One line through both halves: dashed while AI is only suggesting, solid from the dot on, where I
+  /* One line through both halves: dashed while the agents work, solid from the dot on, where I
      take over. It runs down the side on a phone, and under the two headings from 768px. */
   .handover { --line: var(--fig-w) dashed var(--fig-line); container-type: inline-size; }
   .half { position: relative; padding: 0 0 1.75rem 1.5rem; border-left: var(--line); }
@@ -418,7 +418,7 @@
 }
 /* Playing the years needs a script, and movement. Printing from a button needs a script. */
 @media (scripting: none), (prefers-reduced-motion: reduce) { .xp-play { display: none !important; } }
-@media (scripting: none), print { .print-cv { display: none !important; } }
+@media print { .cv-link, .sec.print\:hidden { display: none !important; } } /* a mode gives some sections a grid, which would show them again */
 /* A window this narrow means large text on a phone. There is one column, and no room for the years. */
 @media (width < 20em) {
   .xp-years, .xp-key, .xp-figure { display: none !important; }

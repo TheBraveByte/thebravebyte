@@ -2,6 +2,7 @@
 import { useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { ArrowDown, ArrowRight } from 'lucide-react'
+import { CvLink } from '@/components/CvLink'
 import { Dot } from '@/components/Dot'
 import { Media } from '@/components/Media'
 import { roles } from '@/data/career'
@@ -25,8 +26,8 @@ export function First() {
       <div className={css.in}>
         <div className={css.words}>
           <h1>I build backends that know what to do when things go <span className="whitespace-nowrap">wrong<Dot /></span></h1>
-          <p>I’m Yusuf, a backend engineer in Nigeria. I’m available for remote roles and <a href="#contract">contract work</a>.</p>
-          <div className={css.actions}><WorkWithMeEmail label="Email me" /><a href="#path" className="act">All {roles.length} roles <ArrowDown className="h-4 w-4" aria-hidden="true" /></a></div>
+          <p>I’m Yusuf, a backend engineer in Nigeria, mostly in Go. I’m available for remote roles and <a href="#contract">contract work</a>.</p>
+          <div className={css.actions}><WorkWithMeEmail label="Email me" /><CvLink /><a href="#path" className="act">All {roles.length} roles <ArrowDown className="h-4 w-4" aria-hidden="true" /></a></div>
         </div>
         <div className={css.photo}>
           <Media name="yusuf-tee" alt="Yusuf Akinleye in a white T-shirt" width={1900} height={1900} widths={[800, 1200, 1900]} sizes="(min-width: 56em) min(80vw, 114vh), 150vw" />

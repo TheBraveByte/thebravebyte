@@ -4,24 +4,24 @@ import { Alarm } from '@/components/Alarm'
 import { Dot } from '@/components/Dot'
 import { JsonLd } from '@/components/JsonLd'
 import { Media } from '@/components/Media'
-import { PrintButton } from '@/components/PrintButton'
+import { CvLink } from '@/components/CvLink'
 import { PrintContact, SocialLinks } from '@/components/SocialLinks'
 import { WorkWithMeEmail } from '@/components/home/WorkWithMeEmail'
 import { NewTab, OutLink } from '@/components/OutLink'
-import { dates, roles } from '@/data/career'
-import { FOLDLABS } from '@/data/site'
+import { dates, roles, training } from '@/data/career'
+import { FOLDLABS, SKILLS } from '@/data/site'
 import { pageOf } from '@/data/work'
 import { pageMeta, personGraph, personId, SITE } from '@/lib/seo'
 
 export const metadata = pageMeta({
   title: 'About Yusuf Akinleye, backend engineer',
-  description: 'Yusuf Akinleye is a backend engineer in Nigeria who works in Go at Busha and Rixl, and the founder of FoldLabs. Experience, education and code review with AI.',
+  description: 'Yusuf Akinleye is a backend engineer in Nigeria who works in Go at Busha and Rixl, and the founder of FoldLabs. Experience, education and how I work with AI.',
   path: '/about',
   type: 'profile',
 })
 
-const aiSteps = ['Matches the pull request to its task', 'Lists the gaps', 'Suggests failure cases']
-const mySteps = ['Read the diff', 'Check the tests']
+const agentSteps = ['Read the code and propose a plan', 'Draft the change', 'Review it, with one agent for each risk', 'Try to prove each finding wrong']
+const mySteps = ['Approve the plan', 'Read the diff', 'Check the tests', 'Say when to commit, push and merge']
 
 export default function AboutPage() {
   return (
@@ -55,7 +55,7 @@ export default function AboutPage() {
             <a href="https://rust-lang.org/learn/" target="_blank" rel="noopener" className="quiet-link">Rust<NewTab /></a>,
             and some of my recent work at Rixl is in it.
           </p>
-          <PrintButton />
+          <CvLink className="print:hidden" />
         </div>
       </section>
 
@@ -70,12 +70,21 @@ export default function AboutPage() {
                 <b>{slug ? <Link href={`/work/${slug}`} className="quiet-link">{r.org}</Link> : r.org}</b>
                 <div>
                   <p className="role-title">{r.title}{r.terms && <> <span className="whitespace-nowrap">({r.terms})</span></>}</p>
-                  {r.what && <p>{r.what}. {r.did?.join(' ') ?? `${r.work}.`}</p>}
+                  {r.what && <p>{r.what}. {r.result && <strong>{r.result}</strong>} {r.did?.join(' ') ?? `${r.work}.`}</p>}
                   {r.link && <OutLink {...r.link} className="act" />}
                 </div>
               </li>
             )
           })}
+        </ul>
+      </section>
+
+      <section className="sec cv" aria-labelledby="training">
+        <h2 id="training" className="sec-title">AI training</h2>
+        <ul className="roles">
+          {training.map(t => (
+            <li key={t.org}><span className="role-when label">{t.when}</span><b>{t.org}</b><div><p className="role-title">{t.title} <span className="whitespace-nowrap">({t.terms})</span></p><p>{t.did}</p></div></li>
+          ))}
         </ul>
       </section>
 
@@ -86,7 +95,7 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="sec cv" aria-labelledby="alarm" data-reveal>
+      <section className="sec cv print:hidden" aria-labelledby="alarm" data-reveal>
         <h2 id="alarm" className="sec-title">My fire detector</h2>
         <div className="sec-body">
           <Alarm />
@@ -99,17 +108,21 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="sec cv" aria-labelledby="how-i-use-ai" data-reveal>
-        <h2 id="how-i-use-ai" className="sec-title">How I review code with AI</h2>
+      <section className="sec cv print:hidden" aria-labelledby="how-i-use-ai" data-reveal>
+        <h2 id="how-i-use-ai" className="sec-title">How I work with AI</h2>
         <div className="handover draws">
           <div className="half">
-            <h3>AI suggests what to check</h3>
-            <ul>{aiSteps.map(s => <li key={s}>{s}</li>)}</ul>
+            <h3>Coding agents do the first pass</h3>
+            <ul>{agentSteps.map(s => <li key={s}>{s}</li>)}</ul>
           </div>
           <div className="half mine">
-            <h3><i className="signal" aria-hidden="true" />I read the code and decide</h3>
+            <h3><i className="signal" aria-hidden="true" />I decide</h3>
             <ul>{mySteps.map(s => <li key={s}>{s}</li>)}</ul>
           </div>
+        </div>
+        <div className="flex flex-wrap gap-x-6">
+          <Link href="/writing/spec-before-the-code" className="act">Why I write a spec first <ArrowRight className="arrow-r h-4 w-4" aria-hidden="true" /></Link>
+          <OutLink href={SKILLS} label="The skills I use, on GitHub" className="act" />
         </div>
       </section>
 

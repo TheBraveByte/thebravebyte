@@ -57,14 +57,14 @@
   /* About is a CV of 2 pages: contact line, roles and degree, with no cards. */
   html[data-design] .about :is(.about-intro, .roles, .handover) { border: 0; border-radius: 0; background: none; }
   html[data-design] .about :is(.roles, .handover) { padding: 0; }
-  [data-design] .about .cv { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 1.75rem; margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid var(--color-border); }
+  [data-design] .about .cv { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 1.75rem; margin-top: 0.7rem; padding-top: 0.6rem; border-top: 1px solid var(--color-border); }
   [data-design] .about .cv > .sec-title + * { margin-top: 0; }
   [data-design] .about .sec-title, [data-design] .about .sec h3 { font-size: 13px; }
   [data-design] .about-intro { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 1.75rem; margin-top: 0; padding: 1rem 0 0; }
   [data-design] .about-photo { width: 100%; }
-  [data-design] .about-words > p, .about .sec p, .about .sec li { font-size: 13px; line-height: 1.5; }
+  [data-design] .about-words > p, .about .sec p, .about .sec li { font-size: 13px; line-height: 1.45; }
   [data-design] .about-words > .message { max-width: none; font-size: 22px; line-height: 1.2; }
-  [data-design] .roles li { grid-template-columns: 8.1rem 8rem minmax(0, 1fr); padding: 0.3rem 0; } /* “January 2025 to” in Mono’s type */
+  [data-design] .roles li { grid-template-columns: 8.1rem 8rem minmax(0, 1fr); padding: 0.2rem 0; } /* “January 2025 to” in Mono’s type */
   [data-design] .roles .act { min-height: 0; padding: 0; margin: 0; }
   [data-design] .roles li:first-child { border-top: 0; padding-top: 0; }
   html[data-design='editorial'] .about .contact.contact { padding: 1rem 0 0; & .sec-title { font-size: 1.5rem; } }

@@ -2,6 +2,8 @@ import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import { ArrowDown, ArrowRight } from 'lucide-react'
 import { Film } from '@/components/film/Film'
+import { CvLink } from '@/components/CvLink'
+import { AiWork } from '@/components/home/AiWork'
 import { Career } from '@/components/home/Career'
 import { Closing } from '@/components/home/Closing'
 import { Experience } from '@/components/home/Experience'
@@ -37,9 +39,10 @@ const chapters = [
   { name: 'Yusuf', body: (
     <>
       <h1>I build backends that know what to do when things go wrong<Dot /></h1>
-      <p>At Busha, a Nigerian <span className="whitespace-nowrap">digital-asset</span> exchange, I work on business verification and staff tools. At Rixl, a video platform, I work on encoding, billing and analytics.</p>
-      <p className="chapter-also">I’m available for remote roles and <a href="#contract" className="act">contract work</a>.</p>
-      <div className="chapter-go"><WorkWithMeEmail label="Email me" /><a href="#roles" className="act">All {roles.length} roles <ArrowDown className="h-4 w-4" aria-hidden="true" /></a></div>
+      <p>I’m a backend engineer, mostly in Go. I build payment, video and verification systems, now at Busha and Rixl, and an audit trail for AI agents.</p>
+      <p className="chapter-also">I’m in Nigeria (UTC+1), and available for remote roles and <a href="#contract" className="act">contract work</a>.</p>
+      <p className="label chapter-stack">Go, PostgreSQL, gRPC, ClickHouse</p>
+      <div className="chapter-go"><WorkWithMeEmail label="Email me" /><CvLink /><a href="#roles" className="act">All {roles.length} roles <ArrowDown className="h-4 w-4" aria-hidden="true" /></a></div>
     </>
   ) },
   { name: 'Rixl', body: <><h2>Rixl</h2><p><span className="fault">A worker crashes while encoding a video.</span> Another one does that short range again. The rest is kept, and the film goes on.</p>{more('Rixl')}</> },
@@ -115,6 +118,7 @@ export default function Home() {
           </section>
         )}
         {OTHERS && <Experience />}
+        <AiWork />
         <Problems />
         <MoreWork />
         <Writing />
