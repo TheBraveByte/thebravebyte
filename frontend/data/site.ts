@@ -17,6 +17,10 @@ export const address = 'ayaaakinleye@gmail.com'
 export const SITE = 'https://yusuf.foldlabs.pro'
 
 export const FOLDLABS = 'https://foldlabs.pro'
+export const SKILLS = 'https://github.com/TheBraveByte/skills'
+
+/** The résumé I send, set in LaTeX, without the phone number. Its source isn't in this repository. */
+export const CV = '/yusuf-akinleye-cv.pdf'
 
 // Search results, share cards and structured data. It opens with the home page's headline.
 export const summary = 'Yusuf Akinleye builds backends that know what to do when things go wrong: business verification at Busha, video encoding and billing at Rixl, mostly in Go.'
