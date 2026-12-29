@@ -549,3 +549,34 @@ Still open:
 - Product also fetches the portrait of Editorial, which it doesn't show. On a slowed connection its own photo is there after 3.4
   seconds on a desktop, against 1.9 for Editorial.
 - The small page of Editorial on the opening screen shows an older version. Nobody sees it with fewer than 3 modes.
+
+## Fifteenth pass (29 December 2026): facts first
+
+A review of the live site gave the concept and the look high marks, and proof of impact and a quick read for recruiters low ones.
+The design stayed. This pass put facts on top of it.
+
+| | Before | Now |
+|---|---|---|
+| First screen | What I do at 2 companies | "Mostly in Go", what I build, where I am, the tools, and "Download CV" |
+| Roles in Editorial | 11, all open | The 4 companies with a page, and 7 more behind one line |
+| A role | What I did | One sentence on what changed, then what I did |
+| Volomn | "Backend work in Go" | The product, Wayg, and what people did with it |
+| AI | babit in "More work" | A section of its own, a note on writing the spec first, and AI training on About |
+| AI work | Mercor | 2 contracts, with no project, client or rate. The skills I use with coding agents are public and linked |
+| CV | None to download | The résumé, 2 pages, checked by reading its text back in order |
+| AI on About | "How I review code with AI", 3 steps and 2 | "How I work with AI": what coding agents do first, and the 4 decisions that stay with me |
+| The encode on Home | 6 times | 4 times, and the demos open on Payout |
+
+**New numbers, measured on 29 December 2026 on an Apple M4:** bloom-parser reads a CSV of 10,000 rows in about 11 milliseconds and
+the same rows in XLSX in about 50. babit checks a receipt, with 2 permissions in its chain, in about 0.06. Both are my own projects.
+
+**Found and fixed on the way:** in print, About showed its contact section although it was marked as hidden.
+
+**Checked in Chrome, in both modes:** 16 pages at 8 widths from 320 to 3440px, light and dark, 512 loads and 128 axe scans, no faults.
+The 7 roles opened, at 7 widths. The film at 11 window sizes. A link to a folded role from the years and from outside, the keyboard, print and
+no JavaScript. The years were complete after each of 3 jumps to "All 11 roles", on a desktop and a phone size.
+
+Not tested: Safari, Firefox, a real phone, a real screen reader.
+
+**Needs the owner:** hours or a start date, a quote from somebody I worked with, what AI got wrong in a real change, an email address on
+the own domain, and whether the talk on AI governance was given. The page says "Slides of a talk", which is true either way.

@@ -36,12 +36,12 @@ Flat. Everything is one click from home.
 /work/[slug]          One company or project, opened by its demo where it has one
 /writing              What I wrote for companies, engineering notes, then articles listed from Hashnode
 /writing/[slug]       One note (articles open on Hashnode)
-/about                Short bio, the full record of roles, education, the alarm, how I review code with AI, contact
+/about                Short bio, the full record of roles, education, the alarm, how I work with AI, contact
 ```
 
 Removed: `/process` (its useful content moves into `/work` entries and notes),
 `/blog` and `/article/[slug]` (renamed, see redirects), `/cv` (merged into
-`/about`, which prints as a CV of 2 pages, and has a button for it; there is no CV download).
+`/about`, which prints as a CV of 2 pages, and links to the résumé as a PDF).
 
 Articles live on Hashnode (ayaacodes.hashnode.dev), the only article CMS. The site
 reads the blog's RSS feed and links straight to each post; the old Go/Mongo CMS and

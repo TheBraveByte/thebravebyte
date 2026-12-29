@@ -342,7 +342,9 @@ depths: the headline, the project names, and the demos.
 ## The home page
 
 In Editorial: the film (headline, Rixl, Eazyfit, Paymax, Busha, the years), what I did in each role with a drawing
-for 5 of them, the demos, the problems, more work, writing, and "Work with me" beside the closing portrait. "Selected work"
+for 5 of them, the demos, work with AI, the problems, more work, writing, and "Work with me" beside the closing portrait.
+The 4 companies with a page are open, and the other 7 roles are behind one line (`MoreRoles.tsx`), which opens for a link to one of
+them, for print and without JavaScript. "Selected work"
 isn't there, because its 3 projects have a scene in the film and their drawings stand in the roles. Before, the page
 told each of them 3 times.
 
@@ -360,13 +362,19 @@ In the other modes:
    and it starts with Paymax, because the companies before it have a card further up. Picking a year dims the roles of
    other years. On a phone the years stay at the top of the window while the roles scroll under them. A role that
    was pressed stays where it is when the one above it closes, and Back finds the same one open.
-5. **Problems I've worked on:** the breadth, as questions a visitor may have had too. Each one links to
+5. **Work with AI:** what I built, how I use it, what I say about it and what I teach it. Every line but one opens something.
+   No logos.
+6. **Problems I've worked on:** the breadth, as questions a visitor may have had too. Each one links to
    the project that answers it (`data/problems.ts`).
-6. **More work:** Paymax, my own projects, and private client systems by what they do.
-7. **Writing:** what I wrote for companies, then the engineering notes, each with its small drawing.
-8. **Work with me:** the three routes, then contact links.
+7. **More work:** Paymax, my own projects, and private client systems by what they do.
+8. **Writing:** what I wrote for companies, then the engineering notes, each with its small drawing.
+9. **Work with me:** the three routes, then contact links.
 
-The roles are in `data/career.ts`. Home and About both read them from there.
+The roles are in `data/career.ts`. Home and About both read them from there. `result` is one sentence on what the work changed. It
+needs code or a public page behind it, and a role without one has no result line.
+
+The encode has a scene in the film, a drawing in the role, a demo and a page. So the demos open on Payout, and neither the problems
+nor the notes on Home tell it again.
 
 ## A project page
 
@@ -465,4 +473,6 @@ becomes a thin line, and dark grounds are left out.
 - **Home** starts with the words of the film in Editorial, then the years and every role in 2 columns. In the other modes it
   starts with the 3 projects. It takes 7 or 8 pages.
 - **A project page** keeps its demo and shows how it ends. `useReducedMotion` counts paper as a wish for no motion.
-- **About** becomes a CV of 2 pages: contact line, roles, degree.
+- **About** becomes a CV of 2 pages: contact line, roles, AI training, degree. "Download CV" gives the résumé
+  instead (`public/yusuf-akinleye-cv.pdf`), which is set in LaTeX outside this repository. After a change to
+  `data/career.ts`, check that the two still agree.
