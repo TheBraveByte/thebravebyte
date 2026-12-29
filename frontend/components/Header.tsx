@@ -22,7 +22,12 @@ const outlined = { __html: email(`${buttonVariants({ variant: 'outline' })} btn-
 function toggleTheme() {
   let dark = false
   atOnce(() => { dark = document.documentElement.classList.toggle('dark') })
-  try { localStorage.setItem('theme', dark ? 'dark' : 'light') } catch { /* storage is blocked: the choice lasts for this page */ }
+  // Back to what the system has is no choice at all: from then on the page follows the system again.
+  const system = matchMedia('(prefers-color-scheme: dark)').matches
+  try {
+    if (dark === system) localStorage.removeItem('theme')
+    else localStorage.setItem('theme', dark ? 'dark' : 'light')
+  } catch { /* storage is blocked: the choice lasts for this page */ }
   matchBrowserBars()
 }
 
