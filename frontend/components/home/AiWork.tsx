@@ -14,7 +14,7 @@ const items: Item[] = [
   { name: 'Rixl’s MCP server', text: 'AI agents can search and read Rixl’s API, within the caller’s permissions', meta: ['I built the first version', 'Rixl, 2026'], to: 'https://developers.rixl.com/mcp', slug: 'rixl' },
   { name: 'How I work with coding agents', text: 'They plan, draft and check each other. I approve the plan, read the diff and decide what ships', meta: ['Written down as skills', 'Open source, 2026'], to: SKILLS },
   { name: 'AI governance for business', text: 'What an AI system may do, how to prove what it did, and how to stop it', meta: ['Slides of a talk', 'December 2026'], to: 'https://ai-business-2027.vercel.app' },
-  { name: 'Training AI models', text: 'I rate AI answers, write training material and have built backend tasks that test AI models', meta: ['2 contracts, one at Mercor', 'Since August 2026'] },
+  { name: 'Training AI models', text: 'I rate AI answers, write training material and have built backend tasks that test AI models', meta: ['Contracts at Mercor and Turing', 'Since August 2026'] },
 ]
 
 /** The work with AI, as things that can be opened: what I built, how I use it, what I say about it and what I teach it. */

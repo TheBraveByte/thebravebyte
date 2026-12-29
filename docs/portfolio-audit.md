@@ -562,7 +562,7 @@ The design stayed. This pass put facts on top of it.
 | A role | What I did | One sentence on what changed, then what I did |
 | Volomn | "Backend work in Go" | The product, Wayg, and what people did with it |
 | AI | babit in "More work" | A section of its own, a note on writing the spec first, and AI training on About |
-| AI work | Mercor | 2 contracts, with no project, client or rate. The skills I use with coding agents are public and linked |
+| AI work | Mercor | Mercor and Turing, named as contracts, with no project, client or rate. The skills I use with coding agents are public and linked |
 | CV | None to download | The résumé, 2 pages, checked by reading its text back in order |
 | AI on About | "How I review code with AI", 3 steps and 2 | "How I work with AI": what coding agents do first, and the 4 decisions that stay with me |
 | The encode on Home | 6 times | 4 times, and the demos open on Payout |

@@ -116,7 +116,7 @@ export const training = [
     did: 'I rate AI answers against written criteria and write training material. One contract was on backend engineering.',
   },
   {
-    org: 'An AI company', title: 'Software engineer', terms: 'contract', when: 'September to October 2026',
+    org: 'Turing', title: 'Software engineer', terms: 'contract', when: 'September to October 2026',
     did: 'I built backend tasks in Python that test AI models.',
   },
 ]
