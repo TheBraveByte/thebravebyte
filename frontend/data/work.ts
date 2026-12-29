@@ -37,6 +37,7 @@ export interface WorkItem {
   stack: string
   links: WorkLink[]
   note?: string
+  otherNote?: string // a second note about it, which its page doesn’t show
 }
 
 // Private client work. Named by what it does, never by client or product name, and never
@@ -145,6 +146,7 @@ export const work: WorkItem[] = [
       { label: 'Go SDK', href: 'https://github.com/rixlhq/rixl-go' },
     ],
     note: 'one-range-one-retry',
+    otherNote: 'spec-before-the-code',
   },
   {
     slug: 'eazyfit',
@@ -245,7 +247,7 @@ export const work: WorkItem[] = [
     contributions: [
       { title: 'Permission that can be passed on', kind: 'Identity and access', text: 'Every permission is signed. An agent can pass its permission to a second agent, and the second one’s list is checked against the first one’s.' },
       { title: 'A ledger that only grows', kind: 'Records', text: 'Each event carries the hash of the one before it, and a database trigger rejects any update or delete.' },
-      { title: 'Receipts', kind: 'Records', text: 'A receipt holds one action, its signature and the permissions behind it. One command checks it offline.' },
+      { title: 'Receipts', kind: 'Records', text: 'A receipt holds one action, its signature and the permissions behind it. One command checks it offline. The check itself takes about 0.06 milliseconds on an Apple M4.' },
       { title: 'Services and a console', kind: 'Services and APIs', text: 'gRPC services with a REST gateway, and a React console.' },
     ],
     risks: [
@@ -274,7 +276,7 @@ export const work: WorkItem[] = [
       'Invoices and reports arrive as scans, PDFs and spreadsheets. The code that reads them shouldn’t care which.',
     ],
     contributions: [
-      { title: '4 adapters, 1 document', kind: 'Document processing', text: '4 adapters turn 11 input formats into the same document, so everything after them is written once.' },
+      { title: '4 adapters, 1 document', kind: 'Document processing', text: '4 adapters turn 11 input formats into the same document, so everything after them is written once. On an Apple M4, a CSV of 10,000 rows takes about 11 milliseconds, and the same rows in XLSX about 50.' },
       { title: 'Tables', kind: 'Document processing', text: 'Table extraction, backed by a Python pipeline.' },
       { title: 'Exports', kind: 'Integrations', text: 'The document can be exported to CSV, XLSX and Power BI.' },
     ],
@@ -325,7 +327,7 @@ export const work: WorkItem[] = [
 
 export const findWork = (slug: string) => work.find(w => w.slug === slug)
 /** The project a note is about, where it has one. */
-export const projectOf = (note: string) => work.find(w => w.note === note)
+export const projectOf = (note: string) => work.find(w => w.note === note || w.otherNote === note)
 /** The company a project belongs to. My own projects have none. */
 export const companyOf = (project?: WorkItem) => project?.kind === 'company' ? project.slug : undefined
 /** The project page of a company in data/career.ts, where it has one. */

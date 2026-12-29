@@ -7,8 +7,9 @@ import { Ladder } from '@/components/figures/Ladder'
 import { Measure } from '@/components/figures/Measure'
 import { OutLink } from '@/components/OutLink'
 import { Track } from '@/components/Track'
-import { dates, roles } from '@/data/career'
+import { dates, roles, type Role } from '@/data/career'
 import { pageOf } from '@/data/work'
+import { MoreRoles } from './MoreRoles'
 import { roleId } from './RoleYears'
 
 // What a role's work does, for the work that can be drawn.
@@ -25,31 +26,38 @@ const drawings: Record<string, ReactNode> = {
   ]} />,
 }
 
-/** What I did in each role, under the years that end the film. All of it is open, and set as a page of a paper: a role
- *  takes the room its words need. */
+function Job({ role: r }: { role: Role }) {
+  const slug = pageOf(r.org)
+  return (
+    <li id={roleId(r)} className="job" data-project={slug || undefined} data-drawn={drawings[r.org] ? '' : undefined} data-reveal={drawings[r.org] ? '' : undefined}>
+      <div className="job-text">
+        <h3 className="job-name">{r.org}</h3>
+        <p className="label job-title">{r.title}{r.terms && ` (${r.terms})`}<span>{dates(r)}</span></p>
+        {r.what && <p className="job-what">{r.what}.</p>}
+        {r.result && <p className="job-result">{r.result}</p>}
+        {r.did?.map(d => <p key={d}>{d}</p>)}
+        {!r.did && r.work && <p>{r.work}.</p>}
+        {slug && <Link href={`/work/${slug}`} className="act">More about {r.org} <ArrowRight className="arrow-r h-4 w-4" aria-hidden="true" /></Link>}
+        {r.link && <OutLink {...r.link} className="act" />}
+      </div>
+      {drawings[r.org] && <div className="job-figure"><div className="draws">{drawings[r.org]}</div></div>}
+    </li>
+  )
+}
+
+// The companies with a page of their own come first and are open. The others are one press away.
+const main = roles.filter(r => pageOf(r.org))
+const others = roles.filter(r => !pageOf(r.org))
+
+/** What I did in each role, under the years that end the film, set as a page of a paper. */
 export function Career() {
   return (
     <section className="career" aria-labelledby="career">
       <h2 id="career" className="sr-only">What I did in each role</h2>
-      <ul className="career-list">
-        {roles.map(r => {
-          const slug = pageOf(r.org)
-          return (
-            <li key={r.org} id={roleId(r)} className="job" data-project={slug || undefined} data-drawn={drawings[r.org] ? '' : undefined} data-reveal={drawings[r.org] ? '' : undefined}>
-              <div className="job-text">
-                <h3 className="job-name">{r.org}</h3>
-                <p className="label job-title">{r.title}{r.terms && ` (${r.terms})`}<span>{dates(r)}</span></p>
-                {r.what && <p className="job-what">{r.what}.</p>}
-                {r.did?.map(d => <p key={d}>{d}</p>)}
-                {!r.did && r.work && <p>{r.work}.</p>}
-                {slug && <Link href={`/work/${slug}`} className="act">More about {r.org} <ArrowRight className="arrow-r h-4 w-4" aria-hidden="true" /></Link>}
-                {r.link && <OutLink {...r.link} className="act" />}
-              </div>
-              {drawings[r.org] && <div className="job-figure"><div className="draws">{drawings[r.org]}</div></div>}
-            </li>
-          )
-        })}
-      </ul>
+      <ul className="career-list">{main.map(r => <Job key={r.org} role={r} />)}</ul>
+      <MoreRoles count={others.length} names={others.map(r => r.org).join(', ')}>
+        <ul className="career-list career-others">{others.map(r => <Job key={r.org} role={r} />)}</ul>
+      </MoreRoles>
     </section>
   )
 }

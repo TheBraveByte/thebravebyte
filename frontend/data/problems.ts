@@ -30,7 +30,6 @@ const groups: ProblemGroup[] = [
     id: 'media',
     kind: 'Media and files',
     items: [
-      { ask: 'How do you encode a long video when machines crash?', did: 'Short ranges across many workers, so a crash costs one range.', slug: 'rixl', part: 'Distributed encoding' },
       { ask: 'How do you measure someone without a tape?', did: 'An engine estimates the measurements from photos. Only the front one is required.', slug: 'eazyfit', part: 'Measurements from photos' },
       { ask: 'How do 11 file formats become one?', did: '4 adapters that all produce the same document.', slug: 'bloom-parser', part: '4 adapters, 1 document' },
     ],

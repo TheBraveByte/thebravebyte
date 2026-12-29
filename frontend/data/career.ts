@@ -14,6 +14,7 @@ export interface Role {
   spans?: [start: string, end: string | null][]
   about?: string // the dates in words, where the months are only about right
   work?: string // what I worked on, in one line
+  result?: string // what the work changed, in one sentence that the code or a public page can show
   did?: string[] // one or two sentences, and only what I did myself
   link?: WorkLink // where to see it, for a role without a project page
 }
@@ -23,18 +24,17 @@ export const roles: Role[] = [
     org: 'Busha', what: 'A Nigerian exchange for digital assets', title: 'Backend engineer',
     from: 2026, to: null, spans: [['2026-06', null]],
     work: 'Business verification and staff tools',
-    did: [
-      'I built the document history that lets a verified business replace a document and stay verified.',
-      'The notice about each review is saved with the decision, so if the email fails it is tried again.',
-    ],
+    result: 'A verified business can replace a document and stay verified.',
+    did: ['I built the document history behind that. The notice about each review is saved with the decision, so if the email fails it is tried again.'],
   },
   {
     org: 'Rixl', what: 'A video and media platform that other products build on', title: 'Software engineer, backend', terms: 'contract',
     from: 2025, to: null, spans: [['2025-05', null]],
     work: 'Video encoding, billing, analytics and SDKs',
+    result: 'A crash costs one short range of a video, not the whole encode.',
     did: [
-      'I built the step that cuts a video into short ranges, so a crash costs one range and not the whole encode.',
-      'I also wrote most of the billing and the analytics service, and moved the core services to gRPC with a teammate.',
+      'I built the step that cuts a video into ranges. I also wrote most of the billing and the analytics service, and started all 8 SDKs.',
+      'With a teammate I moved the core services to gRPC, and made the first gRPC commits in all 6.',
     ],
   },
   {
@@ -48,8 +48,9 @@ export const roles: Role[] = [
     org: 'Eazyfit', what: 'A marketplace in Nigeria for outfits made to order', title: 'Principal backend engineer',
     from: 2025, to: 2026, spans: [['2025-06', '2026-08']],
     work: 'Payments, payouts and body measurements',
+    result: 'A stylist gets 70 percent at the start, to make the outfit, and 30 percent when the order is completed.',
     did: [
-      'I wrote most of the backend: requests, offers, orders, chat, payments, and the payouts to stylists.',
+      'I wrote those payouts, and most of the backend around them: requests, offers, orders, chat and payments.',
       'I also wrote most of an engine that estimates body measurements from photos.',
     ],
   },
@@ -57,22 +58,25 @@ export const roles: Role[] = [
     org: 'Paymax', what: 'Many daily services in one app, from transport and health to payments', title: 'Backend engineer', terms: 'part-time',
     from: 2025, to: 2026, spans: [['2025-01', '2026-04'], ['2026-10', '2026-10']],
     work: 'Transport, health, voting and payments',
+    result: 'Delivery moved into the main application, with 3 fewer systems to run.',
     did: [
-      'I built most of the transport, medical, elections, groups and restaurant parts of its first app, and moved delivery into it.',
+      'I carried out that move, and built most of the transport, medical, elections, groups and restaurant parts of the first app.',
       'In October 2026 I came back for a month to work on payments in its new app.',
     ],
   },
   {
-    org: 'Volomn', what: 'A software studio', title: 'Backend engineer', terms: 'contract',
+    org: 'Volomn', what: 'A software studio. In 2024 its product, Wayg, sold gift cards', title: 'Backend engineer', terms: 'contract',
     from: 2024, to: 2024, spans: [['2024-08', '2024-10']], about: 'About 3 months in 2024',
-    work: 'Backend work in Go',
+    work: 'The backend of Wayg, in Go',
+    did: ['I worked on the backend of Wayg, in Go. People bought a gift card and sent it to someone, who redeemed it at the shop.'],
   },
   {
     org: 'NHIA complaints app', what: 'A phone app for complaints about health insurance. NHIA is Nigeria’s National Health Insurance Authority', title: 'Software engineer', terms: 'contract',
     from: 2023, to: 2024, spans: [['2023-10', '2024-06']],
     work: 'The server behind the app',
+    result: 'I built the whole server, in Go.',
     did: [
-      'I built the whole server in Go: sign-in, complaints with a reference number, status updates, and statistics for each state.',
+      'It has sign-in, complaints with a reference number, status updates, and statistics for each state.',
       '2 colleagues built the phone app.',
     ],
   },
@@ -95,12 +99,26 @@ export const roles: Role[] = [
     org: '1go Technologies', what: 'A bus service for students at the University of Ilorin', title: 'Founding software engineer',
     from: 2022, to: 2024, spans: [['2022-11', '2023-09'], ['2024-11', '2024-11']],
     work: 'Bookings, seats and payments for buses',
+    result: 'A booking waits for a saved payment.',
     did: [
-      'I wrote the API behind its booking site, in Go. Payment tracking moved from memory into the database, so a booking waits for a saved payment.',
+      'I wrote the API behind its booking site, in Go, and moved payment tracking from memory into the database.',
       'Before that I wrote most of the server code for Travas, a marketplace for tours.',
     ],
   },
   { org: 'Fiverr', title: 'Python freelancer', from: 2019, to: 2021 },
+]
+
+/** Contract work that isn't backend engineering, so it stands beside the roles and not among them. It says
+ *  contract, and leaves out clients, projects, tasks, tools and rates. */
+export const training = [
+  {
+    org: 'Mercor', title: 'AI trainer', terms: 'contract', when: 'Since August 2026',
+    did: 'I rate AI answers against written criteria and write training material. One contract was on backend engineering.',
+  },
+  {
+    org: 'An AI company', title: 'Software engineer', terms: 'contract', when: 'September to October 2026',
+    did: 'I built backend tasks in Python that test AI models.',
+  },
 ]
 
 /** "2025 to 2026", for a list. */

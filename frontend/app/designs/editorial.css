@@ -104,7 +104,7 @@
   /* Every page opens on a paper: a page about some work on that work's, and mine on my own. A drawing lies on it too,
      and so does a demo. */
   [data-design='editorial'] {
-    & [data-slot='tabs']:has(> .demos-bar) { --tint: var(--rixl-tint); &:has(.tab:nth-of-type(2)[data-active]) { --tint: var(--me-tint); } }
+    & [data-slot='tabs']:has(> .demos-bar) { --tint: var(--rixl-tint); &:has(.tab:nth-of-type(1)[data-active]) { --tint: var(--me-tint); } }
     & :is(.project, .demos-frame) .opposite, & :is(.project-head, .page-head, .note-head, .about-intro, .about > .page-title, .company-fault, .piece-figure, .contrib-figure > .fig-body, .about .fig-body, .risk[data-drawn] > :last-child) {
       --p-bg: var(--tint); --p-surface: var(--tint); --panel-bg: var(--tint); --here: var(--tint); --color-bg: var(--tint);
       --p-muted: color-mix(in srgb, var(--p-ink) 8%, var(--tint)); --p-line: color-mix(in srgb, var(--p-ink) 20%, var(--tint)); --color-border: var(--p-line);
@@ -243,6 +243,7 @@
 
   /* The other projects, as an index. */
   & .row { gap: 0.2rem; padding-right: 0; }
+  & div.row .row-name { text-decoration: none; } /* not a link */
   & .rows > li:first-child { border-top: var(--rule); }
   & .row-name { font-size: 1.375rem; }
   & :is(.row-text, .piece-text) { font-size: 1.125rem; font-style: italic; line-height: 1.25; color: var(--color-text); }

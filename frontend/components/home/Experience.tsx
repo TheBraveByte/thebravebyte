@@ -73,6 +73,7 @@ export function Experience() {
                       <p className="xp-what">{r.what}.</p>
                       <p className="xp-when label">{dates(r)}</p>
                       <div className="xp-text">
+                        {r.result && <p className="xp-did xp-result">{r.result}</p>}
                         {r.did.map(d => <p key={d} className="xp-did">{d}</p>)}
                         {slug && <Link href={`/work/${slug}`} className="act">More about {r.org} <ArrowRight className="arrow-r h-4 w-4" aria-hidden="true" /></Link>}
                         {r.link && <OutLink {...r.link} className="act" />}
