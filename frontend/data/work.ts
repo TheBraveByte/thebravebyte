@@ -112,7 +112,7 @@ export const work: WorkItem[] = [
       'Around the encoder is a whole platform. Customers sign in, services call each other, and every upload, encode and gigabyte has to be counted.',
     ],
     contributions: [
-      { title: 'Distributed encoding', kind: 'Media processing', text: 'A video is cut into short ranges, encoded at each size by many workers, then joined and packaged for streaming. I wrote nearly all of the splitting and packaging. Most of the encoder settings are a teammate’s.' },
+      { title: 'Distributed encoding', kind: 'Media processing', text: 'A video is cut into short ranges, encoded at each size by many workers, then joined and packaged for streaming. In a test, a film of 2 hours 35 minutes kept all 222,877 frames. I wrote nearly all of the splitting and packaging. Most of the encoder settings are a teammate’s.' },
       { title: 'The queue behind it', kind: 'Distributed systems', text: 'Workers claim ranges from Postgres with queries I wrote, so two can never take the same one. When a worker goes quiet, its range goes back in the queue.' },
       { title: 'Payment events', kind: 'Reliability', text: 'I built the part that takes in events from Stripe. Each one is saved together with the job it starts, before Stripe gets an answer. If that fails, Stripe sends it again. One that arrives twice is handled once.' },
       { title: 'Usage and billing', kind: 'Payments', text: 'I wrote most of the checkout, the subscriptions and the plan limits, on Stripe. Uploads, encoding minutes, storage and bandwidth are measured, and limits are checked when an upload starts.' },
@@ -156,7 +156,7 @@ export const work: WorkItem[] = [
     headline: 'Payments, payouts and measurements from photos',
     what: 'A marketplace where people in Nigeria order custom outfits from approved stylists.',
     myRole: 'I wrote most of the main API, with its payment code, a second backend for staff, and most of an engine that estimates body measurements from photos.',
-    role: 'Principal backend engineer',
+    role: 'Co-founder and principal backend engineer',
     years: '2025 to 2026',
     status: 'On Google Play',
     problem: [

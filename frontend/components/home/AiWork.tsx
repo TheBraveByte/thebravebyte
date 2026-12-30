@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Chain } from '@/components/figures/Chain'
 import { NewTab } from '@/components/OutLink'
+import { talk } from '@/data/career'
 import { SKILLS } from '@/data/site'
 import { findWork } from '@/data/work'
 
@@ -13,7 +14,7 @@ const items: Item[] = [
   { name: babit.name, text: babit.headline, meta: [babit.role, `${babit.context}, ${babit.years}`], to: '/work/babit', slug: 'babit', tag: babit.status, drawing: <><Chain /><p className="fig-cap">In babit, editing one event breaks the chain.</p></> },
   { name: 'Rixl’s MCP server', text: 'AI agents can search and read Rixl’s API, within the caller’s permissions', meta: ['I built the first version', 'Rixl, 2026'], to: 'https://developers.rixl.com/mcp', slug: 'rixl' },
   { name: 'How I work with coding agents', text: 'They plan, draft and check each other. I approve the plan, read the diff and decide what ships', meta: ['Written down as skills', 'Open source, 2026'], to: SKILLS },
-  { name: 'AI governance for business', text: 'What an AI system may do, how to prove what it did, and how to stop it', meta: ['Slides of a talk', 'December 2026'], to: 'https://ai-business-2027.vercel.app' },
+  { name: 'AI governance for business', text: 'What an AI system may do, how to prove what it did, and how to stop it', meta: [`Guest speaker, ${talk.event}`, talk.when], to: talk.href },
   { name: 'Training AI models', text: 'I rate AI answers, write training material and have built backend tasks that test AI models', meta: ['Contracts at Mercor and Turing', 'Since August 2026'] },
 ]
 

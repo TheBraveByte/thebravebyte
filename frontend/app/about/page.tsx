@@ -8,7 +8,7 @@ import { CvLink } from '@/components/CvLink'
 import { PrintContact, SocialLinks } from '@/components/SocialLinks'
 import { WorkWithMeEmail } from '@/components/home/WorkWithMeEmail'
 import { NewTab, OutLink } from '@/components/OutLink'
-import { dates, roles, training } from '@/data/career'
+import { dates, roles, talk, training } from '@/data/career'
 import { FOLDLABS, SKILLS } from '@/data/site'
 import { pageOf } from '@/data/work'
 import { pageMeta, personGraph, personId, SITE } from '@/lib/seo'
@@ -85,6 +85,13 @@ export default function AboutPage() {
           {training.map(t => (
             <li key={t.org}><span className="role-when label">{t.when}</span><b>{t.org}</b><div><p className="role-title">{t.title} <span className="whitespace-nowrap">({t.terms})</span></p><p>{t.did}</p></div></li>
           ))}
+        </ul>
+      </section>
+
+      <section className="sec cv" aria-labelledby="talks">
+        <h2 id="talks" className="sec-title">Talks</h2>
+        <ul className="roles">
+          <li><span className="role-when label">{talk.when}</span><b>{talk.event}</b><div><p className="role-title">Guest speaker <span className="whitespace-nowrap">(online)</span></p><p>What an AI system in a business may do, how to prove what it did, and how to stop it. Hosted by {talk.host}.</p><OutLink href={talk.href} label="See the slides" className="act" /></div></li>
         </ul>
       </section>
 

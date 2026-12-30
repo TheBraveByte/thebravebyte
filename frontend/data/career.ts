@@ -33,7 +33,7 @@ export const roles: Role[] = [
     work: 'Video encoding, billing, analytics and SDKs',
     result: 'A crash costs one short range of a video, not the whole encode.',
     did: [
-      'I built the step that cuts a video into ranges. I also wrote most of the billing and the analytics service, and started all 8 SDKs.',
+      'I built the step that cuts a video into ranges. In a test, a film of 2 hours 35 minutes kept all 222,877 frames. I also wrote most of the billing and the analytics service, and started all 8 SDKs.',
       'With a teammate I moved the core services to gRPC, and made the first gRPC commits in all 6.',
     ],
   },
@@ -45,13 +45,13 @@ export const roles: Role[] = [
     link: { label: 'foldlabs.pro', href: 'https://foldlabs.pro' },
   },
   {
-    org: 'Eazyfit', what: 'A marketplace in Nigeria for outfits made to order', title: 'Principal backend engineer',
+    org: 'Eazyfit', what: 'A marketplace in Nigeria for outfits made to order', title: 'Co-founder and principal backend engineer',
     from: 2025, to: 2026, spans: [['2025-06', '2026-08']],
     work: 'Payments, payouts and body measurements',
-    result: 'A stylist gets 70 percent at the start, to make the outfit, and 30 percent when the order is completed.',
+    result: 'Stylists get 70 percent up front to make each outfit, through a payout system I wrote.',
     did: [
-      'I wrote those payouts, and most of the backend around them: requests, offers, orders, chat and payments.',
-      'I also wrote most of an engine that estimates body measurements from photos.',
+      'The rest follows when the order is completed. I also wrote most of the backend around it: requests, offers, orders, chat and payments.',
+      'Most of the engine that estimates body measurements from photos is mine too.',
     ],
   },
   {
@@ -102,7 +102,7 @@ export const roles: Role[] = [
     result: 'A booking waits for a saved payment.',
     did: [
       'I wrote the API behind its booking site, in Go, and moved payment tracking from memory into the database.',
-      'Before that I wrote most of the server code for Travas, a marketplace for tours.',
+      'Before that I wrote most of the server code for Travas, a marketplace for tours. In November 2024 I came back for a day to repair the seat count.',
     ],
   },
   { org: 'Fiverr', title: 'Python freelancer', from: 2019, to: 2021 },
@@ -120,6 +120,8 @@ export const training = [
     did: 'I built backend tasks in Python that test AI models.',
   },
 ]
+
+export const talk = { event: 'The Connected Enterprise 2027', host: 'Fernwood Systems', when: '17 December 2026', href: 'https://ai-business-2027.vercel.app' }
 
 /** "2025 to 2026", for a list. */
 export const when = (r: Role) =>
