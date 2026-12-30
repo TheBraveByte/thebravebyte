@@ -563,6 +563,8 @@ The design stayed. This pass put facts on top of it.
 | Volomn | "Backend work in Go" | The product, Wayg, and what people did with it |
 | AI | babit in "More work" | A section of its own, a note on writing the spec first, and AI training on About |
 | AI work | Mercor | Mercor and Turing, named as contracts, with no project, client or rate. The skills I use with coding agents are public and linked |
+| Real figures | None at a company | A film of 2 hours 35 minutes kept all 222,877 frames in a test at Rixl |
+| The talk | "Slides of a talk" | The event and the date, on Home and About |
 | CV | None to download | The résumé, 2 pages, checked by reading its text back in order |
 | AI on About | "How I review code with AI", 3 steps and 2 | "How I work with AI": what coding agents do first, and the 4 decisions that stay with me |
 | The encode on Home | 6 times | 4 times, and the demos open on Payout |
@@ -578,5 +580,7 @@ no JavaScript. The years were complete after each of 3 jumps to "All 11 roles", 
 
 Not tested: Safari, Firefox, a real phone, a real screen reader.
 
-**Needs the owner:** hours or a start date, a quote from somebody I worked with, what AI got wrong in a real change, an email address on
-the own domain, and whether the talk on AI governance was given. The page says "Slides of a talk", which is true either way.
+**Confirmed by the owner on 29 and 30 December 2026:** the talk was given, the film test may be published, there is no start date on
+the site, and the role at Eazyfit is co-founder and principal backend engineer.
+
+**Needs the owner:** a quote that a colleague agrees to publish, what AI got wrong in a real change, and an email address on the own domain.
