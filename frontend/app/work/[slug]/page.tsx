@@ -81,6 +81,7 @@ export default async function ProjectPage({ params }: Props) {
           <div><dt className="label">My part</dt><dd>{item.myRole}</dd></div>
         </dl>
         {item.links.length > 0 && <p className="project-links enter [--i:4]">{item.links.map(l => <OutLink key={l.href} {...l} className="act" />)}</p>}
+        {item.linkNote && <p className="label enter [--i:4]">{item.linkNote}</p>}
         <dl className="facts enter [--i:5]">
           {facts.map(([k, v]) => <div key={k}><dt className="label">{k}</dt><dd>{v}</dd></div>)}
         </dl>

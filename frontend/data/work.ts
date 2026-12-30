@@ -36,6 +36,8 @@ export interface WorkItem {
   risks: Risk[] // when this goes wrong, what the system does. A track only where there is a recovery to draw
   stack: string
   links: WorkLink[]
+  /** What to know before opening a link. */
+  linkNote?: string
   note?: string
   otherNote?: string // a second note about it, which its page doesn’t show
 }
@@ -185,6 +187,7 @@ export const work: WorkItem[] = [
     links: [
       { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.anonymous.eazyfit' },
     ],
+    linkNote: 'The app is an early launch.',
   },
   {
     slug: 'paymax',
@@ -240,15 +243,15 @@ export const work: WorkItem[] = [
     role: 'Sole author',
     context: 'Personal project, source available',
     years: '2026',
-    status: 'Live site',
+    status: 'Early project',
     problem: [
       'An AI agent can act for someone, and afterwards nobody can prove what it did or who allowed it. A log on my server isn’t proof, because I could change it.',
     ],
     contributions: [
       { title: 'Permission that can be passed on', kind: 'Identity and access', text: 'Every permission is signed. An agent can pass its permission to a second agent, and the second one’s list is checked against the first one’s.' },
-      { title: 'A ledger that only grows', kind: 'Records', text: 'Each event carries the hash of the one before it, and a database trigger rejects any update or delete.' },
+      { title: 'A ledger that only grows', kind: 'Records', text: 'Each event carries the hash of the one before it, and a database trigger rejects any update or delete. The ledger isn’t published in a public log yet.' },
       { title: 'Receipts', kind: 'Records', text: 'A receipt holds one action, its signature and the permissions behind it. One command checks it offline. The check itself takes about 0.06 milliseconds on an Apple M4.' },
-      { title: 'Services and a console', kind: 'Services and APIs', text: 'gRPC services with a REST gateway, and a React console.' },
+      { title: 'Services and a console', kind: 'Services and APIs', text: 'gRPC services with a REST gateway, and a React console. The browsers and their recordings are Solari’s, and babit began as an answer to a challenge from that team.' },
     ],
     risks: [
       { when: 'someone edits a receipt', then: 'the content no longer matches its signature, so the check fails. Tests cover this.' },
@@ -258,7 +261,9 @@ export const work: WorkItem[] = [
     links: [
       { label: 'Project site', href: 'https://babit-inky.vercel.app' },
       { label: 'View source', href: 'https://github.com/TheBraveByte/babit' },
+      { label: 'My post about it', href: 'https://x.com/thebravebyte/status/2095816418528739652' },
     ],
+    linkNote: 'An early project, not a commercial service.',
   },
   {
     slug: 'bloom-parser',
@@ -288,6 +293,7 @@ export const work: WorkItem[] = [
       { label: 'Try the demo', href: 'https://bloom-parser.onrender.com' },
       { label: 'View source', href: 'https://github.com/TheBraveByte/bloom-parser' },
     ],
+    linkNote: 'The demo can take up to a minute to start.',
   },
   {
     slug: 'remittance-ledger',
