@@ -121,6 +121,8 @@ export const training = [
   },
 ]
 
+export const praise = { words: 'You’ve been doing great work.', from: 'A colleague at Rixl, in a message in May 2026' }
+
 export const talk = { event: 'The Connected Enterprise 2027', host: 'Fernwood Systems', when: '17 December 2026', href: 'https://ai-business-2027.vercel.app' }
 
 /** "2025 to 2026", for a list. */

@@ -65,6 +65,8 @@
   /* A section: a title, then its content. */
   .sec { margin-top: var(--gap-sec); }
   .sec-title { font-size: var(--fs-sec); line-height: 1.25; text-wrap: balance; }
+  .praise blockquote { max-width: 24ch; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.15; letter-spacing: var(--ls-head); text-wrap: balance; }
+  .praise figcaption { margin-top: 0.9rem; }
   .sec > .sec-title + * { margin-top: var(--gap-body); }
   .sec-body > p, .sec-note { max-width: var(--measure); color: var(--color-text-secondary); text-wrap: pretty; }
   .sec-body > p + p { margin-top: 0.8rem; }

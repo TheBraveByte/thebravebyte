@@ -10,6 +10,7 @@ import { Experience } from '@/components/home/Experience'
 import { First } from '@/components/home/First'
 import { LeadProjects } from '@/components/home/LeadProjects'
 import { MoreWork } from '@/components/home/MoreWork'
+import { Praise } from '@/components/home/Praise'
 import { Problems } from '@/components/home/Problems'
 import { RoleYears, first } from '@/components/home/RoleYears'
 import { WorkExhibit } from '@/components/home/WorkExhibit'
@@ -122,6 +123,7 @@ export default function Home() {
         <Problems />
         <MoreWork />
         <Writing />
+        <Praise />
 
         <section className="sec contact" aria-labelledby="contact">
           <h2 id="contact" className="sec-title">Work with me<Dot /></h2>
