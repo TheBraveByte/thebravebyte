@@ -270,6 +270,7 @@
   & .routes { gap: var(--gap); }
   & .route-first p { text-wrap: balance; }
   & .contact { padding-block: clamp(3rem, 7vw, 4.5rem) 2rem; }
+  & .contact > .routes { margin-top: var(--gap-body); } /* the hidden closing picture stands between it and the title */
 
   /* ── Work index ── */
   & .page-head + .sec { margin-top: 2.75rem; }
