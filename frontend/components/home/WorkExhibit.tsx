@@ -1,7 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui'
-import { OPENING } from '@/data/designs'
 import { useReducedMotion } from '@/lib/useReducedMotion'
 import { PayoutDemo } from './PayoutDemo'
 import { SignalLine, type Phase } from './SignalLine'
@@ -9,10 +8,8 @@ import { UploadDemo } from './UploadDemo'
 import { VideoDemo } from './VideoDemo'
 import css from './WorkExhibit.module.css'
 
-// Editorial's film and Product's shirt have shown the encode, so there the payout comes first. The other modes open on it.
-const tabs = OPENING
-  ? [['video', 'Video'], ['payout', 'Payout'], ['upload', 'Upload']] as const
-  : [['payout', 'Payout'], ['upload', 'Upload'], ['video', 'Video']] as const
+// Company work comes first. The payout is from a project of my own, still in development.
+const tabs = [['video', 'Video'], ['payout', 'Payout'], ['upload', 'Upload']] as const
 
 // The opening plays once a visit. Coming back to the page finds it finished, on the tab that was open.
 let played = false

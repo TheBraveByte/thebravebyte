@@ -72,7 +72,7 @@ export function UploadDemo({ active }: { active: boolean }) {
       <Choice label="Upload method" options={methods} value={method} onChange={(id) => { setMethod(id); rest(sent === 0 || complete ? DROPPED_AT : sent) }} />
       <Actions>
         <Action className={css.primary} onClick={toggle}><Icon aria-hidden="true" />{action}</Action>
-        <OutLink href="https://github.com/rixlhq/rixl-go/pull/37" label="View the code" className={css.out} />
+        <OutLink href="https://github.com/rixlhq/rixl-go/blob/main/sdk/tus.go" label="View the code" className={css.out} />
       </Actions>
       <Result>
         <Rows rows={[{ name: 'upload', state: status, live: true }, { name: 'sent', state: `${sent} / ${SIZE} MiB` }]} />
