@@ -38,7 +38,7 @@ export const roles: Role[] = [
     ],
   },
   {
-    org: 'FoldLabs', what: 'My own studio for products, brands and websites', title: 'Founder',
+    org: 'foldlab', what: 'My own studio for products, brands and websites', title: 'Founder',
     from: 2026, to: null, spans: [['2026-09', null]],
     work: 'Product design, brands and websites',
     did: ['I design products there and write the code.'],

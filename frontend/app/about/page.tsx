@@ -15,7 +15,7 @@ import { pageMeta, personGraph, personId, SITE } from '@/lib/seo'
 
 export const metadata = pageMeta({
   title: 'About Yusuf Akinleye, backend engineer',
-  description: 'Yusuf Akinleye is a backend engineer in Nigeria who works in Go at Busha and Rixl, and the founder of FoldLabs. Experience, education and how I work with AI.',
+  description: 'Yusuf Akinleye is a backend engineer in Nigeria who works in Go at Busha and Rixl, and the founder of foldlab. Experience, education and how I work with AI.',
   path: '/about',
   type: 'profile',
 })
@@ -49,7 +49,7 @@ export default function AboutPage() {
             marketplace, transport and health services, research prototypes and booking systems.
           </p>
           <p>
-            I founded <a href={FOLDLABS} target="_blank" rel="noopener" className="quiet-link">FoldLabs<NewTab /></a>,
+            I founded <a href={FOLDLABS} target="_blank" rel="noopener" className="quiet-link">foldlab<NewTab /></a>,
             my own studio, where I design products and write the code. I also research AI, robotics and
             automation. I’m learning{' '}
             <a href="https://rust-lang.org/learn/" target="_blank" rel="noopener" className="quiet-link">Rust<NewTab /></a>,
@@ -138,7 +138,7 @@ export default function AboutPage() {
         <div className="sec-body">
           <p>
             I’m available for remote roles and for contract work. Email me and tell me what you’re building.
-            To work with my studio, go to <a href={FOLDLABS} target="_blank" rel="noopener" className="quiet-link">FoldLabs<NewTab /></a>.
+            To work with my studio, go to <a href={FOLDLABS} target="_blank" rel="noopener" className="quiet-link">foldlab<NewTab /></a>.
           </p>
           <p className="mt-5"><WorkWithMeEmail label="Email me" /></p>
           <SocialLinks className="routes-social" />

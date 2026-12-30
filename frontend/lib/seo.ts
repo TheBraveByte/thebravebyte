@@ -50,7 +50,7 @@ export const personGraph = (): GraphNode[] => [
     knowsAbout: ['Backend engineering', 'Go', 'PostgreSQL', 'gRPC', 'Payments', 'Business verification', 'Video processing'],
     sameAs: profiles.map(p => p.href),
   },
-  { '@type': 'Organization', '@id': `${SITE}/#foldlabs`, name: 'FoldLabs', url: FOLDLABS, founder: personId() },
+  { '@type': 'Organization', '@id': `${SITE}/#foldlabs`, name: 'foldlab', url: FOLDLABS, founder: personId() },
 ]
 
 export const crumbs = (trail: [name: string, path: string][]): GraphNode => ({

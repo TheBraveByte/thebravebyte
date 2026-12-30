@@ -2,7 +2,7 @@
 
 I build backends that know what to do when things go wrong: an event arrives twice, a worker dies halfway, a payout comes back unclear.
 
-I’m a backend engineer and I mostly write Go. At [Busha](https://busha.io) I work on business verification and staff tools. At [Rixl](https://rixl.com) I work on video encoding, billing and analytics. I founded [FoldLabs](https://foldlabs.pro), my own studio, and I’m learning [Rust](https://rust-lang.org/learn/).
+I’m a backend engineer and I mostly write Go. At [Busha](https://busha.io) I work on business verification and staff tools. At [Rixl](https://rixl.com) I work on video encoding, billing and analytics. I founded [foldlab](https://foldlabs.pro), my own studio, and I’m learning [Rust](https://rust-lang.org/learn/).
 
 Most of that code is private. These two are public:
 

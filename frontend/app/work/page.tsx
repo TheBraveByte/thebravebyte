@@ -15,7 +15,7 @@ import { pageMeta, personId, SITE } from '@/lib/seo'
 const companies = work.filter(w => w.kind === 'company')
 const independent = work.filter(w => w.kind === 'independent')
 // The roles with no page of their own here. My studio has its own section below.
-const others = new Intl.ListFormat('en-GB').format(roles.filter(r => !pageOf(r.org) && r.org !== 'FoldLabs').map(r => r.org))
+const others = new Intl.ListFormat('en-GB').format(roles.filter(r => !pageOf(r.org) && r.org !== 'foldlab').map(r => r.org))
 
 export const metadata = pageMeta({
   title: 'Work: Busha, Rixl and independent projects',
@@ -91,7 +91,7 @@ export default function WorkPage() {
       <section className="sec" aria-labelledby="studio">
         <h2 id="studio" className="sec-title">My studio</h2>
         <div className="sec-body">
-          <h3 className="item-title">FoldLabs</h3>
+          <h3 className="item-title">foldlab</h3>
           <p className="muted">My own studio, since 2026. I design products there and write the code.</p>
           <OutLink href={FOLDLABS} label="foldlabs.pro" className="act" />
         </div>

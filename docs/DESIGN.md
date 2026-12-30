@@ -20,7 +20,7 @@ demos that let a visitor cause the failure.
 
 ## Who it is for
 
-In this order: employers hiring a backend engineer, contract clients, FoldLabs customers. All three
+In this order: employers hiring a backend engineer, contract clients, foldlab customers. All three
 get a route in "Work with me"; employers get the first and largest. Routes are worded from the
 visitor's side ("Hiring a backend engineer?").
 

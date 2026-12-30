@@ -2,7 +2,7 @@
 
 ## Summary
 
-The site is Yusuf's personal engineering home. GitHub holds the code; FoldLabs
+The site is Yusuf's personal engineering home. GitHub holds the code; foldlab
 (foldlabs.pro) is where clients hire the studio; this site holds the narrative:
 what I've built, how I think about it, and my history. Three sections, one
 URL pattern per content type, and the engineering notes come from one source of
@@ -16,7 +16,7 @@ In priority order. Where two of them pull apart, the first wins.
 |---|---|---|
 | Employer: hiring engineer or recruiter | LinkedIn, GitHub, a CV | Role, domain, strongest work, experience, a way to email |
 | Contract client | Contra, GitHub | Proof of the same kind of work, then a way to email |
-| FoldLabs customer | foldlabs.pro, Contra | Who is behind the studio, then a way back to it |
+| foldlab customer | foldlabs.pro, Contra | Who is behind the studio, then a way back to it |
 
 Senior engineers also arrive from the README or a shared note, to see how I reason about failures.
 They are usually reading for the first group.
@@ -72,7 +72,7 @@ its admin were removed on 2026-10-03.
 - **Footer:** the same menu, plus email, GitHub, LinkedIn and Hashnode. Home and About end
   with those contact links, so there the footer keeps only the menu.
 - The menu and profile links come from one file, `data/site.ts`.
-- **FoldLabs:** linked from Home ("Work with me"), Work and About.
+- **foldlab:** linked from Home ("Work with me"), Work and About.
 - **Breadcrumb:** on project pages and notes, back to Work or Writing.
 
 ## Content types and metadata

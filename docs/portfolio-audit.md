@@ -589,4 +589,6 @@ has a note that it starts slowly. The sites of babit and bloom-parser live in th
 
 **Decided by the owner on 30 December 2026:** the site gives no hours, and asks people to get in touch. The upload demo links to the code on the main branch, not to a pull request.
 
+**The studio's name** is foldlab, as on its own site and in its brand guide. Its domain is foldlabs.pro.
+
 **Needs the owner:** a quote that a colleague agrees to publish, what AI got wrong in a real change, and an email address on the own domain.

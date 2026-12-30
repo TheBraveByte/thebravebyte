@@ -31,7 +31,7 @@ export function WorkWithMe() {
       </div>
       <div className="route">
         <h3>Need a product, brand or website designed?</h3>
-        <p>FoldLabs is my own studio. It does product and interface design, brand and identity, and websites and web apps.</p>
+        <p>Foldlab is my own studio. It does product and interface design, brand and identity, and websites and web apps.</p>
         <OutLink href={FOLDLABS} label="foldlabs.pro" className="act" />
       </div>
       <SocialLinks className="routes-social" />
