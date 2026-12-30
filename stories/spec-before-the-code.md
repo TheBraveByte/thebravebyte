@@ -40,12 +40,12 @@ A small fix doesn’t get one.
 
 ## Result
 
-About 550 lines of client and 480 lines of tests, merged in December 2026. The pull request
-also lists 3 questions that the spec didn’t settle. The server side isn’t live yet, so this
-has been tested with the stand-in and not with real uploads.
+About 550 lines of client and 480 lines of tests, in the public SDK since December 2026. The
+server side isn’t live yet, so this has been tested with the stand-in and not with real
+uploads.
 
 [Read the spec](https://github.com/rixlhq/rixl-go/tree/main/openspec/changes/resumable-tus-uploads)
-or [the pull request](https://github.com/rixlhq/rixl-go/pull/37).
+or [the code](https://github.com/rixlhq/rixl-go/blob/main/sdk/tus.go).
 
 ## What I learned
 
