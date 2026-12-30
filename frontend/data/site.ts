@@ -17,7 +17,10 @@ export const address = 'ayaaakinleye@gmail.com'
 export const SITE = 'https://yusuf.foldlabs.pro'
 
 export const FOLDLABS = 'https://foldlabs.pro'
-export const SKILLS = 'https://github.com/TheBraveByte/skills'
+const SKILLS = 'https://github.com/TheBraveByte/skills/blob/main'
+/** One skill to read, and the page that shows how they follow each other. The repository's front page explains less. */
+export const PLAN_FIRST = `${SKILLS}/planning/plan-first/SKILL.md`
+export const SKILLS_FLOW = `${SKILLS}/docs/workflow.md`
 
 /** The résumé I send, set in LaTeX, without the phone number. Its source isn't in this repository. */
 export const CV = '/yusuf-akinleye-cv.pdf'

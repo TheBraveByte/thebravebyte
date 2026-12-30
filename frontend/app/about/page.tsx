@@ -9,7 +9,7 @@ import { PrintContact, SocialLinks } from '@/components/SocialLinks'
 import { WorkWithMeEmail } from '@/components/home/WorkWithMeEmail'
 import { NewTab, OutLink } from '@/components/OutLink'
 import { dates, roles, talk, training } from '@/data/career'
-import { FOLDLABS, SKILLS } from '@/data/site'
+import { FOLDLABS, SKILLS_FLOW } from '@/data/site'
 import { pageOf } from '@/data/work'
 import { pageMeta, personGraph, personId, SITE } from '@/lib/seo'
 
@@ -129,7 +129,7 @@ export default function AboutPage() {
         </div>
         <div className="flex flex-wrap gap-x-6">
           <Link href="/writing/spec-before-the-code" className="act">Why I write a spec first <ArrowRight className="arrow-r h-4 w-4" aria-hidden="true" /></Link>
-          <OutLink href={SKILLS} label="The skills I use, on GitHub" className="act" />
+          <OutLink href={SKILLS_FLOW} label="The skills I use, on GitHub" className="act" />
         </div>
       </section>
 
