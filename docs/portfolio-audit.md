@@ -320,7 +320,7 @@ name private repositories and colleagues. What changed on the site:
 | Busha | ID checks on the owners of a business | The type and expiry date of an owner's ID, and a daily job that finds the ones about to expire |
 | Rixl | The largest contributor to the core API, auth, gateway and analytics services | The main author of the core API and the analytics service. Sign-in and the gateway are shared with a teammate |
 | Eazyfit | Escrow in 2 stages, and guest checkout | Payouts in 2 parts. Guest checkout is a colleague's work that the owner reviewed and merged |
-| Paymax | Back in September and October 2026, with almost a third of the merged pull requests | Back for October 2026. What teammates started is named as theirs |
+| Paymax | Back in September and October 2026 | Back for October 2026. What teammates started is named as theirs |
 | Volomn | A title and a year | A software studio, about 3 months in 2024 |
 | NHIA | Senior software engineer | Software engineer on a contract, who built the whole server of a complaints app. 2 colleagues built the app |
 | SQE.io | Applied ML researcher | Python developer of research prototypes. The neural networks stayed experiments |
@@ -567,7 +567,7 @@ The design stayed. This pass put facts on top of it.
 | The talk | "Slides of a talk" | The event and the date, on Home and About |
 | CV | None to download | The résumé, 2 pages, checked by reading its text back in order |
 | AI on About | "How I review code with AI", 3 steps and 2 | "How I work with AI": what coding agents do first, and the 4 decisions that stay with me |
-| The encode on Home | 6 times | 4 times, and the demos open on Payout |
+| The encode on Home | 6 times | 4 times |
 
 **New numbers, measured on 29 December 2026 on an Apple M4:** bloom-parser reads a CSV of 10,000 rows in about 11 milliseconds and
 the same rows in XLSX in about 50. babit checks a receipt, with 2 permissions in its chain, in about 0.06. Both are my own projects.
@@ -582,5 +582,11 @@ Not tested: Safari, Firefox, a real phone, a real screen reader.
 
 **Confirmed by the owner on 29 and 30 December 2026:** the talk was given, the film test may be published, there is no start date on
 the site, and the role at Eazyfit is co-founder and principal backend engineer.
+
+**A review of the places this site links to, 30 December 2026.** On this site: the demos open on Video, babit is called an early project and
+credits Solari with a link to the public post about it, Eazyfit is called an early launch, and the skills links open the skill and the page they talk about. bloom-parser's demo
+has a note that it starts slowly. The sites of babit and bloom-parser live in their own repositories.
+
+**Decided by the owner on 30 December 2026:** the site gives no hours, and asks people to get in touch. The upload demo links to the code on the main branch, not to a pull request.
 
 **Needs the owner:** a quote that a colleague agrees to publish, what AI got wrong in a real change, and an email address on the own domain.

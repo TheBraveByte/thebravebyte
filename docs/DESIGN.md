@@ -373,8 +373,8 @@ In the other modes:
 The roles are in `data/career.ts`. Home and About both read them from there. `result` is one sentence on what the work changed. It
 needs code or a public page behind it, and a role without one has no result line.
 
-The encode has a scene in the film, a drawing in the role, a demo and a page. So the demos open on Payout, and neither the problems
-nor the notes on Home tell it again.
+The encode has a scene in the film, a drawing in the role, a demo and a page, so neither the problems nor the notes on Home tell it
+again. The demos open on Video, because that is company work. The payout belongs to a project of my own, still in development.
 
 ## A project page
 
