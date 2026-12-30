@@ -1,4 +1,4 @@
-# Information architecture: yusuf.foldlabs.pro
+# Information architecture: the portfolio
 
 ## Summary
 
@@ -107,18 +107,17 @@ fewer than twenty pieces, they would be empty scaffolding. Revisit at around twe
 
 ## Where it runs
 
-- **yusuf.foldlabs.pro** is the site. Vercel builds it from `main` at every push, and Cloudflare holds the
-  domain.
-- **thebravebyte.pages.dev** is a Cloudflare Pages project. It changes only when someone puts a copy of the
-  site there by hand. In `frontend/`:
+- **thebravebyte.pages.dev** is the site, a Cloudflare Pages project. A push doesn't change it. Someone has to
+  deploy it by hand, in `frontend/`:
 
   ```
   npm run build:pages
   npx wrangler pages deploy out --project-name thebravebyte --branch main
   ```
 
-  It is made of files only, so its article list is the one from the day it was built. Its pages name
-  yusuf.foldlabs.pro as their address, so search engines treat it as a copy.
+  It is made of files only, so its article list is the one from the day it was built.
+- **yusuf.foldlabs.pro** was the site until 30 December 2026. It mixed up the studio and the person, so now it only
+  forwards to the same page on the new address. Vercel does that, with a rule in `next.config.ts`.
 
 ## Content rules
 

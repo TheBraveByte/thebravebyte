@@ -1,4 +1,4 @@
-# Design: yusuf.foldlabs.pro
+# Design: the portfolio
 
 Structure: [information-architecture.md](information-architecture.md). Copy:
 [voice.md](voice.md). The sites this was measured against: [design-research.md](design-research.md).

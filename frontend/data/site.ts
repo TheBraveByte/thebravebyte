@@ -14,7 +14,7 @@ export const profiles = [
 
 export const address = 'ayaaakinleye@gmail.com'
 
-export const SITE = 'https://yusuf.foldlabs.pro'
+export const SITE = 'https://thebravebyte.pages.dev'
 
 export const FOLDLABS = 'https://foldlabs.pro'
 const SKILLS = 'https://github.com/TheBraveByte/skills/blob/main'

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yusuf.foldlabs.pro/sitemap.xml
+Sitemap: https://thebravebyte.pages.dev/sitemap.xml

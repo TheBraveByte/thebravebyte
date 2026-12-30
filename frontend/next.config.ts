@@ -17,5 +17,9 @@ export default {
   outputFileTracingIncludes: { '/writing': ['../stories/*.md'] },
   ...(asFiles
     ? { output: 'export' }
-    : { redirects: async () => moved.map(([source, destination]) => ({ source, destination, statusCode: 301 })) }),
+    // The site moved off the studio's domain. Its old address only forwards, so links and CVs already sent still work.
+    : { redirects: async () => [
+        { source: '/:path*', has: [{ type: 'host' as const, value: 'yusuf.foldlabs.pro' }], destination: 'https://thebravebyte.pages.dev/:path*', permanent: false },
+        ...moved.map(([source, destination]) => ({ source, destination, statusCode: 301 })),
+      ] }),
 } satisfies NextConfig
