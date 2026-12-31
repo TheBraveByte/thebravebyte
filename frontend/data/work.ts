@@ -1,6 +1,6 @@
 // The only source for work entries: the home page, /work, each project page, the sitemap and
-// structured data all read it. The statements were checked against merged code, commits and documents
-// (docs/portfolio-audit.md). Add nothing that can't be shown the same way. See docs/voice.md.
+// structured data all read it. The statements were checked against merged code, commits and documents.
+// Add nothing that can't be shown the same way. See docs/voice.md.
 //
 // An entry keeps two things apart: what the company or product is (`what`), and what I did
 // (`headline`, `myRole`, `contributions`, `decisions`).
