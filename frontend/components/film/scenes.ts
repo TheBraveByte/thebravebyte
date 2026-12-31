@@ -178,94 +178,88 @@ export function measure(p: Props) {
   })
 }
 
-// ── Paymax: the same transfer arrives twice and is paid once ──
-function coin(c: CanvasRenderingContext2D, x: number, y: number, R: number, dark: boolean) {
-  c.save()
-  c.translate(x, y)
-  let f = c.createLinearGradient(-R, -R, R, R)
-  f.addColorStop(0, '#f8e7ae'); f.addColorStop(0.45, '#b98a35'); f.addColorStop(0.6, '#e8c977'); f.addColorStop(1, '#7c5518')
-  c.shadowColor = dark ? '#000b' : '#1a181559'
-  c.shadowBlur = R * 0.16
-  c.shadowOffsetY = R * 0.06
-  c.fillStyle = f
+// ── Paymax: one app for many services, and delivery moves into it ──
+// The signs are Lucide's, as on the rest of the page.
+const services: [name: string, sign: string][] = [
+  ['Rides', 'M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3M9 18h5M5 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M14 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0'],
+  ['Food', 'M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7'],
+  ['Doctors', 'M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3M18 10a2 2 0 1 0 4 0a2 2 0 1 0-4 0'],
+  ['Elections', 'm9 12 2 2 4-4M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5zM22 19H2'],
+  ['Groups', 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0'],
+  ['Delivery', 'M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zM12 22V12M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15'],
+]
+
+function box(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   c.beginPath()
-  c.arc(0, 0, R, 0, TAU)
-  c.fill()
-  c.shadowColor = 'transparent'
-  c.strokeStyle = 'rgba(18,17,15,.55)'
-  c.lineWidth = R * 0.011
-  c.beginPath()
-  for (let i = 0; i < 150; i++) {
-    const A = (i / 150) * TAU
-    c.moveTo(Math.cos(A) * R * 0.985, Math.sin(A) * R * 0.985)
-    c.lineTo(Math.cos(A) * R * 0.93, Math.sin(A) * R * 0.93)
-  }
-  c.stroke()
-  c.beginPath()
-  c.arc(0, 0, R * 0.87, 0, TAU)
-  c.stroke()
-  f = c.createLinearGradient(R, R, -R, -R)
-  f.addColorStop(0, '#efd692'); f.addColorStop(1, '#a87a2b')
-  c.fillStyle = f
-  c.beginPath()
-  c.arc(0, 0, R * 0.85, 0, TAU)
-  c.fill()
-  // The fine rings that make a banknote hard to copy.
-  c.strokeStyle = 'rgba(18,17,15,.17)'
-  c.lineWidth = 1
-  for (let k = 0; k < 26; k++) {
-    c.beginPath()
-    for (let i = 0; i <= 120; i++) {
-      const A = (i / 120) * TAU, q = R * (0.7 + 0.085 * Math.sin(A * 12 + k * 0.24))
-      c.lineTo(Math.cos(A) * q, Math.sin(A) * q)
-    }
-    c.stroke()
-  }
-  // The naira sign, drawn, with a lit edge so that it stands in the metal.
-  c.lineJoin = 'miter'
-  c.miterLimit = 20
-  for (const [o, tone] of [[R * 0.012, 'rgba(255,255,255,.55)'], [0, '#33210a']] as const) {
-    c.save()
-    c.beginPath()
-    c.rect(-R, -R * 0.34 + o, R * 2, R * 0.68)
-    c.clip()
-    c.strokeStyle = tone
-    c.lineWidth = R * 0.085
-    c.beginPath()
-    for (const e of [-1, 1]) { c.moveTo(e * R * 0.24 + o, R * 0.4); c.lineTo(e * R * 0.24 + o, -R * 0.4) }
-    c.moveTo(-R * 0.265 + o, -R * 0.36 + o)
-    c.lineTo(R * 0.265 + o, R * 0.36 + o)
-    c.stroke()
-    c.lineWidth = R * 0.05
-    c.beginPath()
-    for (const e of [-0.075, 0.075]) { c.moveTo(-R * 0.4 + o, e * R + o); c.lineTo(R * 0.4 + o, e * R + o) }
-    c.stroke()
-    c.restore()
-  }
-  c.restore()
+  c.roundRect(x, y, w, h, r)
 }
 
-export function coins(p: Props) {
+// One service, around the middle of its square.
+function tile(c: CanvasRenderingContext2D, look: Look, i: number, z: number, own = false) {
+  const [name, sign] = services[i]!
+  c.fillStyle = own ? '#d9ab6c' : '#e3efe0'
+  box(c, -z / 2, -z / 2, z, z, z * 0.16)
+  c.fill()
+  c.shadowColor = 'transparent'
+  c.fillStyle = c.strokeStyle = own ? '#3a2408' : '#1f5438'
+  c.save()
+  const k = (z * 0.42) / 24
+  c.translate(-12 * k, -z * 0.12 - 12 * k)
+  c.scale(k, k)
+  c.lineWidth = 1.7
+  c.lineCap = c.lineJoin = 'round'
+  c.stroke(new Path2D(sign))
+  c.restore()
+  c.font = `500 ${Math.max(13, Math.round(z * 0.13))}px ${look.ui}`
+  c.textAlign = 'center'
+  c.fillText(name, 0, z * 0.36)
+  c.textAlign = 'left'
+}
+
+export function app(p: Props) {
   const { c, g, look, since, still } = p
   ground(p, 1)
-  const R = g.r * 0.76, u = still ? 1 : (since % 5200) / 5200
-  coin(c, g.cx, g.cy, R, look.dark)
-  if (u < 0.36) coin(c, g.w + R * 1.2 - (g.w + R * 1.2 - g.cx) * ease(clamp(u / 0.36)), g.cy, R, look.dark)
-  const go = (u - 0.36) / 0.16
-  if (go > 0 && go < 1) {
-    c.globalAlpha = 1 - go
-    c.strokeStyle = look.ink
-    c.lineWidth = 3
-    c.beginPath()
-    c.arc(g.cx, g.cy, R * (1 + go * 0.3), 0, TAU)
-    c.stroke()
-    c.globalAlpha = 1
+  const h = g.r * 1.86, w = h * 0.66, x = g.cx - w / 2, y = g.cy - g.r * 0.1 - h / 2, edge = w * 0.032
+  c.save()
+  c.shadowColor = look.dark ? '#000b' : '#1a181552'
+  c.shadowBlur = g.r * 0.16
+  c.shadowOffsetY = g.r * 0.06
+  c.fillStyle = '#171a18'
+  box(c, x, y, w, h, w * 0.12)
+  c.fill()
+  c.restore()
+  c.fillStyle = '#fbfaf6'
+  box(c, x + edge, y + edge, w - edge * 2, h - edge * 2, w * 0.092)
+  c.fill()
+  c.fillStyle = '#171a18'
+  box(c, g.cx - w * 0.12, y + edge * 2, w * 0.24, w * 0.035, w)
+  c.fill()
+  const z = w * 0.41, gap = w * 0.035, top = y + (h - z * 3 - gap * 2) / 2 + w * 0.035
+  const at = (i: number) => [g.cx + (i % 2 ? 1 : -1) * (z + gap) / 2, top + z / 2 + Math.floor(i / 2) * (z + gap)] as const
+  for (let i = 0; i < 5; i++) {
+    c.save()
+    c.translate(...at(i))
+    tile(c, look, i, z)
+    c.restore()
   }
-  c.font = `italic 400 ${g.phone ? 18 : 21}px ${look.head}`
-  c.textAlign = 'center'
-  c.fillStyle = look.ink
-  c.fillText(u < 0.36 ? 'the same transfer, again' : 'paid once', g.cx, g.cy + R * 1.22)
-  c.textAlign = 'left'
+  // The place that waits for the last one, and then the last one.
+  const [ex, ey] = at(5), u = still ? 1 : ease(clamp((since - 700) / 1500))
+  c.save()
+  c.globalAlpha = 1 - u
+  c.strokeStyle = '#1f543888'
+  c.lineWidth = 1.5
+  c.setLineDash([6, 6])
+  box(c, ex - z / 2, ey - z / 2, z, z, z * 0.16)
+  c.stroke()
+  c.restore()
+  c.save()
+  c.translate(ex + (1 - u) * (g.phone ? w * 0.42 : w * 0.66), ey - (1 - u) * h * 0.1)
+  c.rotate((1 - u) * 0.2)
+  c.shadowColor = '#0007'
+  c.shadowBlur = z * 0.22 * (1 - u)
+  c.shadowOffsetY = z * 0.08 * (1 - u)
+  tile(c, look, 5, z, true)
+  c.restore()
 }
 
 // ── Busha: the document changes, and the stamp stays ──
@@ -342,5 +336,5 @@ export function papers(p: Props) {
 // ── The years: the strips turn to plain paper, and the roles are laid on it (home/RoleYears.tsx) ──
 const years = (p: Props) => ground(p)
 
-export const scenes = [portrait, sea, measure, coins, papers, years] as const
-export const moves = new Set<(typeof scenes)[number]>([sea, measure, coins, papers])
+export const scenes = [portrait, sea, measure, app, papers, years] as const
+export const moves = new Set<(typeof scenes)[number]>([sea, measure, app, papers])

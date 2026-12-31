@@ -88,9 +88,9 @@ Every drawing has its own words, so none needs a key. Fills say it a second time
 
 ### Pattern
 
-Fine lines are used in 2 places, both where a banknote would have them: on the coin in Paymax's scene, and behind the
-closing portrait at the end. The rest of the page is clean. There is no pattern behind words, and none that is only
-there to fill a space: no waves, paper grain or crests.
+Fine lines are used in one place, where a banknote would have them: behind the closing portrait at the end. The rest
+of the page is clean. There is no pattern behind words, and none that is only there to fill a space: no waves, paper
+grain or crests.
 
 ### Type, space and lines
 
@@ -245,7 +245,7 @@ out how they avoid that ([design-research.md](design-research.md)), and none of 
 ## Product's first screen
 
 `components/home/First.tsx`. The same blocks, in my own white T-shirt, printed with the work of the company that
-is picked: a coin that was sent twice and paid once, a document that is verified, a tape, and a play sign made of pieces.
+is picked: 4 services of one app, a document that is verified, a tape, and a play sign made of pieces.
 The ground is the company's bright shade in light and its deep one in dark. One sentence says what the print means.
 
 ## Product's colours

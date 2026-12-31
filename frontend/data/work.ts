@@ -225,7 +225,7 @@ export const work: WorkItem[] = [
       { chose: 'The balance check and the transfer in one transaction', why: 'In the new app, two transfers at the same moment can’t both spend the same money.' },
     ],
     risks: [
-      { when: 'the same transfer request arrives twice', then: 'the second gets the first one’s result, and no more money moves.' },
+      { when: 'the new app stops while it is holding a buyer’s money', then: 'the next try finds the payment and finishes the job. The buyer isn’t charged again.' },
       { when: 'a transfer arrives with a missing or wrong PIN', then: 'it stops before any money moves.' },
       { when: 'several people approve the same payout at once', then: 'it is paid once, and the others see the same payout.' },
     ],

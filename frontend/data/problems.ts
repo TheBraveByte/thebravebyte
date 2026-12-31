@@ -12,7 +12,7 @@ const groups: ProblemGroup[] = [
     items: [
       { ask: 'Did that payout happen or not?', did: 'An unclear answer is its own state, and nothing is sent again until it is known.', slug: 'remittance-ledger', part: 'Unclear payout answers' },
       { ask: 'When should the seller be paid?', did: '70 percent at the start, to make the outfit, and 30 percent when the order is completed.', slug: 'eazyfit', part: 'Payouts in 2 parts' },
-      { ask: 'What if the same transfer arrives twice?', did: 'The second gets the first one’s result, and no more money moves.', slug: 'paymax', part: 'Rules around a transfer' },
+      { ask: 'What if the app stops while it holds money?', did: 'The next try finds the payment and finishes the job.', slug: 'paymax', part: 'Held money after a crash' },
       { ask: 'What if a payment event is lost halfway?', did: 'It is saved together with the job it starts, or not at all, and Stripe sends it again.', slug: 'rixl', part: 'Payment events' },
     ],
   },

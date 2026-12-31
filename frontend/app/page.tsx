@@ -45,7 +45,7 @@ const chapters = [
   ) },
   { name: 'Rixl', body: <><h2>Rixl</h2><p><span className="fault">A worker crashes while encoding a video.</span> Another one does that short range again. The rest is kept, and the film goes on.</p>{more('Rixl')}</> },
   { name: 'Eazyfit', body: <><h2>Eazyfit</h2><p>An engine estimates your measurements from a photo, so an outfit can be made to fit. <span className="fault">If it crashes or runs too long,</span> it is stopped and tried again, up to 3 times.</p>{more('Eazyfit')}</> },
-  { name: 'Paymax', body: <><h2>Paymax</h2><p><span className="fault">The same transfer request arrives twice.</span> The second gets the first one’s result, and no more money moves.</p>{more('Paymax')}</> },
+  { name: 'Paymax', body: <><h2>Paymax</h2><p><span className="fault">Delivery ran on its own, and needed 3 more systems.</span> I moved it into the main app. I also built nearly all of its rides, food, doctors and elections.</p>{more('Paymax')}</> },
   { name: 'Busha', body: <><h2>Busha</h2><p><span className="fault">A verified business has to replace a document.</span> The new version is checked, the old one is kept, and the business stays verified.</p>{more('Busha')}</> },
   { name: 'All roles', body: (
     <>
