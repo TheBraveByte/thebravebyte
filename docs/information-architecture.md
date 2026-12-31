@@ -107,7 +107,8 @@ fewer than twenty pieces, they would be empty scaffolding. Revisit at around twe
 
 ## Where it runs
 
-- **thebravebyte.pages.dev** is the site, a Cloudflare Pages project. A push doesn't change it. Someone has to
+- **akinleye.dev** is the site since 31 December 2026, a Cloudflare Pages project called `thebravebyte`. The same files also answer at
+  thebravebyte.pages.dev, and every page names akinleye.dev as its own address. A push doesn't change it. Someone has to
   deploy it by hand, in `frontend/`:
 
   ```

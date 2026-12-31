@@ -14,4 +14,4 @@ Most of that code is private. These two are public:
   <img alt="Contributions and streaks over the last 12 months, and languages across all repositories: mostly Go, then TypeScript, Vue and Python." src="stats/card-light.svg" width="800">
 </picture>
 
-[Website](https://thebravebyte.pages.dev) · [LinkedIn](https://www.linkedin.com/in/yusuf-akinleye-bb35981b4/) · [Hashnode](https://ayaacodes.hashnode.dev) · [Email](mailto:ayaaakinleye@gmail.com)
+[Website](https://akinleye.dev) · [LinkedIn](https://www.linkedin.com/in/yusuf-akinleye-bb35981b4/) · [Hashnode](https://ayaacodes.hashnode.dev) · [Email](mailto:ayaaakinleye@gmail.com)

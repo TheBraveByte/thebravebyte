@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thebravebyte.pages.dev/sitemap.xml
+Sitemap: https://akinleye.dev/sitemap.xml

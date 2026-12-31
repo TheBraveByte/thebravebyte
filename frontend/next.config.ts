@@ -19,7 +19,7 @@ export default {
     ? { output: 'export' }
     // The site moved off the studio's domain. Its old address only forwards, so links and CVs already sent still work.
     : { redirects: async () => [
-        { source: '/:path*', has: [{ type: 'host' as const, value: 'yusuf.foldlabs.pro' }], destination: 'https://thebravebyte.pages.dev/:path*', permanent: false },
+        { source: '/:path*', has: [{ type: 'host' as const, value: 'yusuf.foldlabs.pro' }], destination: 'https://akinleye.dev/:path*', permanent: false },
         ...moved.map(([source, destination]) => ({ source, destination, statusCode: 301 })),
       ] }),
 } satisfies NextConfig
