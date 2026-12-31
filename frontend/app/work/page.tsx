@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { Ask } from '@/components/Ask'
 import { ClientWork } from '@/components/ClientWork'
-import { Problems } from '@/components/Problems'
+// import { Problems } from '@/components/Problems'
 import { Dot } from '@/components/Dot'
 import { JsonLd } from '@/components/JsonLd'
 import { Meta } from '@/components/Meta'
@@ -87,7 +87,7 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <Problems />
+      {/* Off since 31 December 2026: it said again what is listed above. <Problems /> */}
 
       <Ask>Hiring, or have a project in mind?</Ask>
     </div>

@@ -8,5 +8,5 @@ export const PayoutStandalone = () => (
   <div className={`demos-panel opposite ${css.exhibit}`}><div className={css.panel}><PayoutDemo active alone /></div></div>
 )
 export const VideoStandalone = () => (
-  <div className={`demos-panel opposite ${css.exhibit}`}><div className={css.panel}><VideoDemo active alone go /></div></div>
+  <div className={`demos-panel opposite ${css.exhibit}`}><div className={css.panel}><VideoDemo active alone /></div></div>
 )

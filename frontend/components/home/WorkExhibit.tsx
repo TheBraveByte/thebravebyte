@@ -5,11 +5,12 @@ import { useReducedMotion } from '@/lib/useReducedMotion'
 import { PayoutDemo } from './PayoutDemo'
 import { SignalLine, type Phase } from './SignalLine'
 import { UploadDemo } from './UploadDemo'
-import { VideoDemo } from './VideoDemo'
+// import { VideoDemo } from './VideoDemo'
 import css from './WorkExhibit.module.css'
 
-// Company work comes first. The payout is from a project of my own, still in development.
-const tabs = [['video', 'Video'], ['payout', 'Payout'], ['upload', 'Upload']] as const
+// The video demo is only on Rixl's page, because the opening of this one tells the same story. The upload doesn't come
+// first: its server side isn't live yet.
+const tabs = [/* ['video', 'Video'], */ ['payout', 'Payout'], ['upload', 'Upload']] as const
 
 // The opening plays once a visit. Coming back to the page finds it finished, on the tab that was open.
 let played = false
@@ -21,14 +22,17 @@ export function WorkExhibit() {
   const [mode, setMode] = useState(last)
   const [phase, setPhase] = useState<Phase>(seen ? 'inside' : 'waiting')
 
-  // Where a design draws a line from the headline to this card, a dot runs down it and the Video demo
-  // starts when it lands. Anywhere else the demo just starts. Someone who scrolls first, or comes from
-  // another page, doesn't wait either.
+  // Where a design draws a line from the headline to this card, a dot runs down it once. Someone who scrolls first,
+  // or comes from another page, finds it there already.
   useEffect(() => {
     if (seen) return
     let gone = false
     let timer: ReturnType<typeof setTimeout> | undefined
-    const arrive = () => { if (!gone) setPhase(now => now === 'inside' ? now : 'arrived') }
+    const arrive = () => {
+      if (gone) return
+      played = true
+      setPhase('inside')
+    }
     const root = document.documentElement
     const run = root.classList.contains('is-nav') ? 0 : Number(getComputedStyle(root).getPropertyValue('--line-run'))
     const landed = run ? document.querySelector('h1 .dot')?.getAnimations()[0]?.finished : undefined
@@ -45,10 +49,6 @@ export function WorkExhibit() {
     }
   }, [seen])
 
-  function start() {
-    played = true
-    setPhase('inside')
-  }
   function choose(tab: string) {
     last = tab
     setMode(tab)
@@ -64,9 +64,9 @@ export function WorkExhibit() {
         </TabsList>
       </div>
       <div className={`demos-frame ${css.frame}`}>
-        {/* All three stay mounted, so on a wide screen the exhibit is always as tall as the tallest. The CSS hides the inert ones. */}
+        {/* All of them stay mounted, so on a wide screen the exhibit is always as tall as the tallest. The CSS hides the inert ones. */}
         <div className={`demos-panel opposite ${css.exhibit}`}>
-          <TabsContent {...panel('video', 'rixl')}><VideoDemo active={mode === 'video'} go={phase === 'arrived' || phase === 'inside'} seen={seen} onStart={start} /></TabsContent>
+          {/* <TabsContent {...panel('video', 'rixl')}><VideoDemo active={mode === 'video'} /></TabsContent> */}
           <TabsContent {...panel('payout', 'remittance-ledger')}><PayoutDemo active={mode === 'payout'} /></TabsContent>
           <TabsContent {...panel('upload', 'rixl')}><UploadDemo active={mode === 'upload'} /></TabsContent>
         </div>

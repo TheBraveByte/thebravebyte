@@ -111,7 +111,8 @@ controls.
 
 - It never holds the scroll. The picture stays and the page moves on at the reader's own speed. A row at the foot
   leads to every scene, and "All 10 roles" goes past all of them.
-- It can be paused, and a worker can be crashed on purpose. A status line says what happened.
+- It can be paused. In Rixl's scene a worker can be crashed on purpose, and a status line says what happened. The other scenes
+  have neither, because their work has no workers.
 - With less motion asked for, the pictures change without turning.
 - **Without JavaScript, on paper, in a very small window or with text set very large, the words are plain sections**
   (`film-fits` in `lib/boot.ts`).
@@ -345,7 +346,7 @@ People scan: they read 20 to 28 percent of a page's words (NN/g). The home page 
 depths: the headline, the project names, and the demos.
 
 The home page was 14 screens long on a desktop and 19 on a phone until 31 December 2026, and is now 9.5 and 11 in
-Editorial. The film kept its 6 scenes, with 50% of a window of scrolling for each instead of 115%. The problems and the list of other
+Editorial. The film kept its 6 scenes, with 50% of a window of scrolling for each instead of 115%. The list of other
 work moved to `/work`, and the pieces written for companies stay on `/writing`, where they already were. On a phone the
 roles are told in words, because the film above them has just drawn that work.
 
@@ -364,7 +365,7 @@ In the other modes:
    One quiet line says I am available, and takes contract clients to "Work with me". From 900px, the
    companies with a page stand in a strip at the foot of it, and the last one leads to all 10 roles. The header's Email button
    is an outline on this page only, so the hero has one primary button.
-2. **One main demo,** with a tab for each of video, payout and upload. On a wide screen all 3 are as tall as the
+2. **One main demo,** with a tab for the payout and one for the upload. On a wide screen both are as tall as the
    tallest, so nothing moves when a tab is changed. On a phone each has its own height.
 3. **Selected work:** Busha, Rixl, Eazyfit, each with a drawing of the work and not of the company, and a link to all of it.
 4. **Experience:** all 10 roles under the years, with a bar for each stretch, so overlaps show. A role opens to say what the company
@@ -377,14 +378,15 @@ In the other modes:
 6. **Writing:** the engineering notes, each with its small drawing, and a link to the rest.
 7. **Work with me:** the three routes, then contact links.
 
-**Problems I've worked on** is on `/work`: the breadth, as questions a visitor may have had too. Each one links to
-the project that answers it (`data/problems.ts`).
+**Problems I've worked on** was on `/work` until 31 December 2026, and is commented out there (`components/Problems.tsx`). It
+said again, as questions, what the list of companies above it says.
 
-The roles are in `data/career.ts`. Home and About both read them from there. `result` is one sentence on what the work changed. It
+The roles are in `data/career.ts`. Home and About both read them from there: Home says what I did, and About has 1 line for each. `result` is one sentence on what the work changed. It
 needs code or a public page behind it, and a role without one has no result line.
 
-The encode has a scene in the film, a drawing in the role, a demo and a page, so neither the problems nor the notes on Home tell it
-again. The demos open on Video, because that is company work. The payout belongs to a project of my own, still in development.
+The encode has a scene in the film, a drawing in the role and a page with its demo, so neither the demos nor the notes on Home
+tell it again. The demos open on Payout, from a project of my own, still in development. Upload comes second, because its server
+side isn't live yet.
 
 ## A project page
 
@@ -401,7 +403,7 @@ Each kind of work gets its own kind of drawing, and only where it explains more 
 
 | Drawing | What it explains | Where |
 |---|---|---|
-| Video demo | A crashed worker costs one range | Home, /work/rixl |
+| Video demo | A crashed worker costs one range | /work/rixl |
 | Payout demo | An unclear answer is not a failure | Home, /work/remittance-ledger |
 | Upload demo | A dropped upload carries on | Home |
 | Versions | A business stays verified while a document is replaced | Home, /work/busha |
@@ -483,6 +485,6 @@ becomes a thin line, and dark grounds are left out.
 - **Home** starts with the words of the film in Editorial, then the years and every role in 2 columns. In the other modes it
   starts with the 3 projects. It takes 7 or 8 pages.
 - **A project page** keeps its demo and shows how it ends. `useReducedMotion` counts paper as a wish for no motion.
-- **About** becomes a CV of 2 pages: contact line, roles, AI training, degree. "Download CV" gives the résumé
+- **About** becomes a short CV: contact line, roles, AI training, degree. "Download CV" gives the résumé
   instead (`public/yusuf-akinleye-cv.pdf`), which is set in LaTeX outside this repository. After a change to
   `data/career.ts`, check that the two still agree.

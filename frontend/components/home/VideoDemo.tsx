@@ -25,20 +25,17 @@ const verdicts = [...Object.values(before), ...Object.values(after).map(a => a.v
 const PACE = 1.6
 
 // A worker crashes in the middle of an encode. Each run has one crash; the button brings it forward.
-export function VideoDemo({ active, alone, go, seen, onStart }: { active: boolean, alone?: boolean, go: boolean, seen?: boolean, onStart?: () => void }) {
+export function VideoDemo({ active, alone }: { active: boolean, alone?: boolean }) {
   const still = useStill()
   const [stageRef, visible] = useOnScreen()
   const [method, setMethod] = useState<Method>('ranges')
   const [crash, setCrash] = useState(crashIn('ranges'))
   const { end } = plan(method, crash)
-  const [clock, setClock] = useState(seen ? end : 0)
+  const [clock, setClock] = useState(0)
   const [touched, setTouched] = useState(false)
 
   const t = still ? end : clock
-  useFrames(active && (go || touched) && watched(visible, touched || clock > 0) && t < end, seconds => {
-    if (clock === 0) onStart?.()
-    setClock(Math.min(clock + seconds * PACE, end))
-  })
+  useFrames(active && watched(visible, touched || clock > 0) && t < end, seconds => setClock(Math.min(clock + seconds * PACE, end)))
 
   function crashOne() {
     const worker = t < crash.at ? victimAt(method, t) : undefined

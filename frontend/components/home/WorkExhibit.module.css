@@ -1,12 +1,12 @@
 @media (forced-colors: active) { .tabs [data-slot='tabs-indicator'] { border: 2px solid Highlight; } }
 .frame { position: relative; }
-/* Three demos in one cell, sharing four rows (words, drawing, controls, note), so a tab changes
+/* The demos in one cell, sharing four rows (words, drawing, controls, note), so a tab changes
    what is drawn and never where it is. */
 .exhibit { container: exhibit / inline-size; display: grid; grid-template: auto auto auto 1fr / minmax(0, 1fr); row-gap: 1.25rem; border: var(--panel-line); border-radius: var(--radius-panel); background: var(--panel-bg); }
 .panel { display: grid; grid-area: 1 / 1 / -1; grid-template-rows: subgrid; min-width: 0; padding: var(--panel-pad); }
 .panel:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -4px; box-shadow: none; border-radius: var(--radius-panel); }
 .panel[inert] { visibility: hidden; animation: none; }
-/* On a phone the tallest of them would leave a hole in the other two, so there each has its own height. */
+/* On a phone the tallest of them would leave a hole in the others, so there each has its own height. */
 @media (width < 40em) { .panel[inert] { display: none; } }
 @media (max-width: 26.25em) {
   .tabs { width: 100%; }

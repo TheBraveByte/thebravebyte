@@ -9,6 +9,7 @@ import { PrintContact, SocialLinks } from '@/components/SocialLinks'
 import { WorkWithMeEmail } from '@/components/home/WorkWithMeEmail'
 import { NewTab, OutLink } from '@/components/OutLink'
 import { dates, roles, talk, training } from '@/data/career'
+import { FILM, OTHERS } from '@/data/designs'
 import { FOLDLABS, SKILLS_FLOW } from '@/data/site'
 import { pageOf } from '@/data/work'
 import { pageMeta, personGraph, personId, SITE } from '@/lib/seo'
@@ -70,13 +71,14 @@ export default function AboutPage() {
                 <b>{slug ? <Link href={`/work/${slug}`} className="quiet-link">{r.org}</Link> : r.org}</b>
                 <div>
                   <p className="role-title">{r.title}{r.terms && <> <span className="whitespace-nowrap">({r.terms})</span></>}</p>
-                  {r.what && <p>{r.what}. {r.result && <strong>{r.result}</strong>} {r.did?.join(' ') ?? `${r.work}.`}</p>}
-                  {r.link && <OutLink {...r.link} className="act" />}
+                  {r.work && <p>{r.link ? <OutLink href={r.link.href} label={r.work} className="quiet-link" /> : r.work}</p>}
                 </div>
               </li>
             )
           })}
         </ul>
+        {FILM && <Link href="/#roles" className="act with-film print:hidden">What I did in each role <ArrowRight className="arrow-r h-4 w-4" aria-hidden="true" /></Link>}
+        {OTHERS && <Link href="/#path" className="act without-film print:hidden">What I did in each role <ArrowRight className="arrow-r h-4 w-4" aria-hidden="true" /></Link>}
       </section>
 
       <section className="sec cv" aria-labelledby="training">
