@@ -24,7 +24,7 @@ import { summary } from '@/data/site'
 import { pageOf } from '@/data/work'
 import { pageMeta, personGraph, personId, SITE } from '@/lib/seo'
 
-export const metadata = pageMeta({ title: 'Yusuf Akinleye | Backend engineer: Go, payments, video', description: summary, path: '/' })
+export const metadata = pageMeta({ title: 'Yusuf Akinleye | Backend engineer', description: summary, path: '/' })
 
 const graph = [
   { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Yusuf Akinleye', inLanguage: 'en', author: personId() },

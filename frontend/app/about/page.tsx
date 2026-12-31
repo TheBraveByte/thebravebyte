@@ -15,7 +15,7 @@ import { pageMeta, personGraph, personId, SITE } from '@/lib/seo'
 
 export const metadata = pageMeta({
   title: 'About Yusuf Akinleye, backend engineer',
-  description: 'Yusuf Akinleye is a backend engineer in Nigeria who works mostly in Go, and the founder of foldlab. Experience, education and how I work with AI.',
+  description: 'Yusuf Akinleye is a backend engineer in Nigeria and the founder of foldlab. Experience, education and how I work with AI.',
   path: '/about',
   type: 'profile',
 })
