@@ -15,8 +15,7 @@
   & :is(.film-photo, .film-picture, .film-shade, .film-foot) { display: none; }
   & .chapter :is(h1, h2) { font-size: clamp(1.9rem, 3.06vw, 44px); font-weight: 400; line-height: 1.1; letter-spacing: -0.022em; text-wrap: balance; }
   & .chapter p { max-width: 30rem; margin-top: 1rem; font-size: 1.1875rem; line-height: 1.46; }
-  & .chapter .chapter-also { margin-top: 0.6rem; font-size: 1.0625rem; }
-  & .chapter-also .act { min-height: 0; font: inherit; }
+  & .chapter p .act { min-height: 0; font: inherit; }
   & .chapter p.chapter-stack.label { margin-top: 0.7rem; font-size: 0.9375rem; line-height: 1.4; color: var(--color-text-secondary); }
   & .fault { color: var(--color-fail); }
   & .chapter-go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.4rem; }
@@ -53,6 +52,8 @@
   /* The drawing lies on its company's paper, where the page has one. */
   & .job[data-project] .job-figure { --color-accent: var(--own); --panel-bg: var(--tint); --here: var(--tint); align-self: start; padding: 1.1rem; background: var(--tint); }
   & .job-note { margin-top: 0.9rem; }
+  /* On a phone the film has just drawn this work, so here it is told in words. Every project page has the drawing. */
+  @media (max-width: 43.6875em) { & .job-figure { display: none; } }
   & .job:target .job-name { text-decoration: underline 2px; text-underline-offset: 0.18em; }
   @media (min-width: 43.75em) {
     & .career-list { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 0; row-gap: 0; }
@@ -114,7 +115,7 @@
 @media screen {
   .film-fits[data-design='editorial'] {
     /* On a small window the picture is taller than the window, and stops with its foot in view. */
-    & .film { --stage: max(100svh, 46rem); --ry-edge: max(var(--gutter), calc(50vw - var(--page-max) / 2 + var(--gutter))); height: calc(575svh + var(--stage)); }
+    & .film { --stage: max(100svh, 46rem); --ry-edge: max(var(--gutter), calc(50vw - var(--page-max) / 2 + var(--gutter))); height: calc(320svh + var(--stage)); }
     &:has(.film) { --now: var(--me-tint); }
     &:has(.film[data-scene='1']) { --now: var(--rixl-tint); }
     &:has(.film[data-scene='2']) { --now: var(--eazyfit-tint); }
@@ -135,7 +136,6 @@
     & .chapter { position: absolute; left: var(--ry-edge); bottom: 9.25rem; width: min(29.5rem, 100% - 2 * var(--gutter)); max-width: none; margin: 0; padding: 0; visibility: hidden; opacity: 0; transform: translateY(14px); transition: opacity 350ms, transform 500ms var(--ease), visibility 0s 350ms; }
     & .chapter[data-on] { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
     & .chapter p { font-size: 1.0625rem; margin-top: 0.7rem; }
-    & .chapter .chapter-also { font-size: 1rem; margin-top: 0.4rem; }
     & .chapter-go { margin-top: 1rem; }
 
     & .film-foot { inset: auto var(--ry-edge) 1.1rem; }
@@ -170,7 +170,6 @@
       & .film-photo { --w: min(var(--stage) * 1.3, 81.5vw); top: max(var(--stage) - var(--w) * 0.83, 64px); left: 68.5vw; width: var(--w); @media (max-aspect-ratio: 1.4999) { --w: min(var(--stage) * 1.3, 76vw); left: 74vw; } @media (width < 1000px) { left: 76vw; } }
       & .film-shade { background: linear-gradient(90deg, color-mix(in srgb, var(--color-bg) 94%, transparent), color-mix(in srgb, var(--color-bg) 70%, transparent) 30%, transparent 52%), linear-gradient(transparent 76%, color-mix(in srgb, var(--color-bg) 90%, transparent) 90%, var(--color-bg)); }
       & .chapter p { font-size: 1.1875rem; margin-top: 1rem; }
-      & .chapter .chapter-also { font-size: 1.0625rem; margin-top: 0.6rem; }
       & .chapter-go { margin-top: 1.4rem; }
       & .film .ry { --row-h: clamp(1.4rem, (100svh - 13.5rem) / 11, 3.4rem); margin-top: calc(var(--stage) - 100svh + 5.25rem); }
       & .film .ry-rows i { height: calc(var(--row-h) - 1.75rem); min-height: 5px; bottom: 0.2rem; }

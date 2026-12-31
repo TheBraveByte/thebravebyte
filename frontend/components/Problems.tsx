@@ -5,7 +5,7 @@ import { problems } from '@/data/problems'
 // The breadth of the work as questions. Two projects can share a subject and still ask different things.
 export function Problems() {
   return (
-    <section className="sec" aria-labelledby="problems">
+    <section className="sec problems" aria-labelledby="problems">
       <h2 id="problems" className="sec-title">Problems I’ve worked on</h2>
       <div className="problem-groups">
         {problems.map(group => (

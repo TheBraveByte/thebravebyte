@@ -145,7 +145,6 @@
   & .piece { grid-template-rows: none; align-content: start; }
   & .piece-figure { order: 1; margin: 1.35rem 0 0; }
   & .guide-parts li { padding: 0.2rem 0; }
-  & .notes-title { margin-top: 3rem; }
   & :is(.note-list, .entries-notes) { --color-accent: var(--color-text); }
   & .note-link { width: fit-content; padding: 0.5rem 0; column-gap: 1.25rem; }
 

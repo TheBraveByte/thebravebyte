@@ -9,9 +9,7 @@ import { Closing } from '@/components/home/Closing'
 import { Experience } from '@/components/home/Experience'
 import { First } from '@/components/home/First'
 import { LeadProjects } from '@/components/home/LeadProjects'
-import { MoreWork } from '@/components/home/MoreWork'
 import { Praise } from '@/components/home/Praise'
-import { Problems } from '@/components/home/Problems'
 import { RoleYears, first } from '@/components/home/RoleYears'
 import { WorkExhibit } from '@/components/home/WorkExhibit'
 import { WorkWithMe } from '@/components/home/WorkWithMe'
@@ -40,8 +38,7 @@ const chapters = [
   { name: 'Yusuf', body: (
     <>
       <h1>I build backends that know what to do when things go wrong<Dot /></h1>
-      <p>I’m a backend engineer, mostly in Go. I build payment, video and verification systems, now at Busha and Rixl, and an audit trail for AI agents.</p>
-      <p className="chapter-also">I’m in Nigeria (UTC+1), and available for remote roles and <a href="#contract" className="act">contract work</a>.</p>
+      <p>I’m Yusuf, a backend engineer in Nigeria (UTC+1), available for remote roles and <a href="#contract" className="act">contract work</a>.</p>
       <p className="label chapter-stack">Go, PostgreSQL, gRPC, ClickHouse</p>
       <div className="chapter-go"><WorkWithMeEmail label="Email me" /><CvLink /><a href="#roles" className="act">All {roles.length} roles <ArrowDown className="h-4 w-4" aria-hidden="true" /></a></div>
     </>
@@ -78,8 +75,7 @@ function Opening() {
         I build backends <br className="br-3" />that know <br className="br-2" />what to do <br className="br-3" />when things go <span className="whitespace-nowrap">wrong<Dot /></span>
       </h1>
       <p className="hero-lede enter" style={nth(2)}>
-        At Busha, a Nigerian <span className="whitespace-nowrap">digital-asset</span> exchange, I work on business verification and staff tools.
-        At Rixl, a video platform, I work on encoding, billing and analytics.
+        I’m Yusuf, a backend engineer in Nigeria (UTC+1).
       </p>
       <div className="hero-actions enter" style={nth(3)}>
         <WorkWithMeEmail label="Email me" />
@@ -116,12 +112,11 @@ export default function Home() {
           <section id="work-list" className="sec without-film" aria-labelledby="work-list-title">
             <h2 id="work-list-title" className="sec-title">Selected work</h2>
             <LeadProjects />
+            <Link href="/work" className="act home-more">All my work <ArrowRight className="arrow-r h-4 w-4" aria-hidden="true" /></Link>
           </section>
         )}
         {OTHERS && <Experience />}
         <AiWork />
-        <Problems />
-        <MoreWork />
         <Writing />
         <Praise />
 

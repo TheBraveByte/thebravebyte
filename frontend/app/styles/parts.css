@@ -65,6 +65,7 @@
   /* A section: a title, then its content. */
   .sec { margin-top: var(--gap-sec); }
   .sec-title { font-size: var(--fs-sec); line-height: 1.25; text-wrap: balance; }
+  .home-more { width: fit-content; margin-top: 1.25rem; }
   .praise blockquote { max-width: 24ch; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.15; letter-spacing: var(--ls-head); text-wrap: balance; }
   .praise figcaption { margin-top: 0.9rem; }
   .sec > .sec-title + * { margin-top: var(--gap-body); }
@@ -172,7 +173,6 @@
   .guide-parts li { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.45rem 0; border-top: 1px solid var(--color-border); }
   .guide-parts li::before { counter-increment: part; content: counter(part); width: 1rem; font-family: var(--face-label); font-size: var(--fs-draw); font-variant-numeric: tabular-nums; color: var(--color-text-secondary); }
   .guide-parts li:first-child { border-top-color: var(--color-text); }
-  .notes-title { margin-top: 2.25rem; font-size: var(--fs-item); line-height: 1.35; }
   .note-list { display: grid; margin-top: 0.75rem; }
   .note-link { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: center; column-gap: 1.1rem; min-height: 44px; padding: 0.55rem 0; line-height: 1.4; }
   .note-link b { font-size: var(--fs-small); font-weight: 500; text-wrap: balance; }

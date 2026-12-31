@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { Ask } from '@/components/Ask'
 import { ClientWork } from '@/components/ClientWork'
+import { Problems } from '@/components/Problems'
 import { Dot } from '@/components/Dot'
 import { JsonLd } from '@/components/JsonLd'
 import { Meta } from '@/components/Meta'
@@ -87,6 +88,8 @@ export default function WorkPage() {
           <ClientWork />
         </div>
       </section>
+
+      <Problems />
 
       <section className="sec" aria-labelledby="studio">
         <h2 id="studio" className="sec-title">My studio</h2>

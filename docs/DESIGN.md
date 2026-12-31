@@ -232,8 +232,8 @@ out how they avoid that ([design-research.md](design-research.md)), and none of 
   all 11 roles, and then the page is light again.
 - **The page ends quietly.** One dark object stands on it, the card or the button for somebody who is hiring.
 - **Each section has its own form,** so the page doesn't look like one long list. Selected
-  work is 1 wide story and 2 beside each other, Experience is a table under the years, the problems are an interview
-  in 4 columns, More work is an index, and Writing is 7 parts and 5.
+  work is 1 wide story and 2 beside each other, Experience is a table under the years, Work with AI is an index, and Writing is
+  4 small drawings.
 - **A few things are drawn, and the rest are rows.**
 
 ## Product's first screen
@@ -339,10 +339,15 @@ Every typeface on the site is open source and comes through `next/font`, so no v
 People scan: they read 20 to 28 percent of a page's words (NN/g). The home page works at three
 depths: the headline, the project names, and the demos.
 
+The home page was 14 screens long on a desktop and 19 on a phone until 31 December 2026, and is now 9.5 and 11 in
+Editorial. The film kept its 6 scenes, with 64% of a window of scrolling for each instead of 115%. The problems and the list of other
+work moved to `/work`, and the pieces written for companies stay on `/writing`, where they already were. On a phone the
+roles are told in words, because the film above them has just drawn that work.
+
 ## The home page
 
 In Editorial: the film (headline, Rixl, Eazyfit, Paymax, Busha, the years), what I did in each role with a drawing
-for 5 of them, the demos, work with AI, the problems, more work, writing, and "Work with me" beside the closing portrait.
+for 5 of them, the demos, work with AI, writing, a colleague's words, and "Work with me" beside the closing portrait.
 The 4 companies with a page are open, and the other 7 roles are behind one line (`MoreRoles.tsx`), which opens for a link to one of
 them, for print and without JavaScript. "Selected work"
 isn't there, because its 3 projects have a scene in the film and their drawings stand in the roles. Before, the page
@@ -350,13 +355,13 @@ told each of them 3 times.
 
 In the other modes:
 
-1. **Hero:** portrait and role, the headline, what I do at Busha and Rixl, "Email me", then "See the work".
+1. **Hero:** portrait and role, the headline, one sentence with who I am and where, "Email me", then "See the work".
    One quiet line says I am available, and takes contract clients to "Work with me". From 900px, the
    companies with a page stand in a strip at the foot of it, and the last one leads to all 11 roles. The header's Email button
    is an outline on this page only, so the hero has one primary button.
 2. **One main demo,** with a tab for each of video, payout and upload. On a wide screen all 3 are as tall as the
    tallest, so nothing moves when a tab is changed. On a phone each has its own height.
-3. **Selected work:** Busha, Rixl, Eazyfit, each with a drawing of the work and not of the company.
+3. **Selected work:** Busha, Rixl, Eazyfit, each with a drawing of the work and not of the company, and a link to all of it.
 4. **Experience:** all 11 roles under the years, with a bar for each stretch, so overlaps show. A role opens to say what the company
    is, the dates, and what I did, in 1 or 2 sentences, with a drawing where one explains more. One is open at a time,
    and it starts with Paymax, because the companies before it have a card further up. Picking a year dims the roles of
@@ -364,11 +369,12 @@ In the other modes:
    was pressed stays where it is when the one above it closes, and Back finds the same one open.
 5. **Work with AI:** what I built, how I use it, what I say about it and what I teach it. Every line but one opens something.
    No logos.
-6. **Problems I've worked on:** the breadth, as questions a visitor may have had too. Each one links to
-   the project that answers it (`data/problems.ts`).
-7. **More work:** Paymax, my own projects, and private client systems by what they do.
-8. **Writing:** what I wrote for companies, then the engineering notes, each with its small drawing.
-9. **Work with me:** the three routes, then contact links.
+6. **Writing:** the engineering notes, each with its small drawing, and a link to the rest.
+7. **A colleague's words,** as a block quote.
+8. **Work with me:** the three routes, then contact links.
+
+**Problems I've worked on** is on `/work`: the breadth, as questions a visitor may have had too. Each one links to
+the project that answers it (`data/problems.ts`).
 
 The roles are in `data/career.ts`. Home and About both read them from there. `result` is one sentence on what the work changed. It
 needs code or a public page behind it, and a role without one has no result line.

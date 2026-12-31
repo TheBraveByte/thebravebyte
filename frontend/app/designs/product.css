@@ -237,7 +237,6 @@
 
   & .pieces { gap: var(--gap); }
   & .piece { padding: var(--panel-pad); background: var(--pale); --panel-bg: var(--pale); --here: var(--pale); --color-border: color-mix(in srgb, var(--tint) 26%, var(--pale)); }
-  & .notes-title { font-size: 1.125rem; }
 
   /* ── Experience ──
      The one dark part of the page: a sheet a little narrower than the window. */

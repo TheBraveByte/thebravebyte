@@ -232,7 +232,6 @@
   /* An interview: the question in bold, the answer after it, and where it comes from. */
   & .problem-group { display: grid; align-content: start; }
   & .problem-kind { margin-bottom: 0.35rem; font-size: 1.375rem; }
-  & .notes-title { padding-top: 0.9rem; border-top: var(--rule); font-size: 1.375rem; }
   & .problem { display: block; padding: 0.5rem 0; line-height: 1.4; text-wrap: pretty; }
   & .problem-ask { font-weight: 550; }
   & .problem-where { white-space: nowrap; }
@@ -355,9 +354,9 @@
 
     & .about-intro { grid-template-columns: 4fr 8fr; column-gap: 3.5rem; }
     & .about-photo { width: 100%; }
-    & :is(.about, .work-index) .sec:not(.contact, :has(.companies, .rows)) { display: grid; grid-template-columns: 4fr 8fr; column-gap: 3.5rem; }
-    & :is(.about, .work-index) .sec:not(.contact, :has(.companies, .rows)) > * { grid-column: 2; margin-top: 0; }
-    & :is(.about, .work-index) .sec:not(.contact, :has(.companies, .rows)) > .sec-title { grid-column: 1; grid-row: 1; }
+    & :is(.about, .work-index) .sec:not(.contact, .problems, :has(.companies, .rows)) { display: grid; grid-template-columns: 4fr 8fr; column-gap: 3.5rem; }
+    & :is(.about, .work-index) .sec:not(.contact, .problems, :has(.companies, .rows)) > * { grid-column: 2; margin-top: 0; }
+    & :is(.about, .work-index) .sec:not(.contact, .problems, :has(.companies, .rows)) > .sec-title { grid-column: 1; grid-row: 1; }
     & .roles li:first-child { padding-top: 0; }
     /* A note opens with its drawing on a plate, and its title starts where its text does. */
     & .note-page { --glyph: 1; }
