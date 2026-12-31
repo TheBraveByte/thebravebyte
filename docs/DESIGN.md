@@ -20,7 +20,7 @@ demos that let a visitor cause the failure.
 
 ## Who it is for
 
-In this order: employers hiring a backend engineer, contract clients, foldlab customers. All three
+In this order: employers hiring a backend engineer, contract clients. Both
 get a route in "Work with me"; employers get the first and largest. Routes are worded from the
 visitor's side ("Hiring a backend engineer?").
 
@@ -33,7 +33,7 @@ contact line in `components/SocialLinks.tsx`, and the small pages on the opening
 
 **The portrait is the video.** The home page opens with a picture that 4 workers draw strip by strip. One of them
 crashes, another does its strip again, and the portrait is whole. Scrolling turns the same strips into a
-scene for Rixl, Eazyfit, Paymax and Busha, and then into the years of all 11 roles. The headline says my backends know
+scene for Rixl, Eazyfit, Paymax and Busha, and then into the years of all 10 roles. The headline says my backends know
 what to do when things go wrong, and the picture does it.
 
 The picture itself is my photo split into square blocks, small where there is detail and large where it is flat, the way
@@ -110,7 +110,7 @@ there to fill a space: no waves, paper grain or crests.
 controls.
 
 - It never holds the scroll. The picture stays and the page moves on at the reader's own speed. A row at the foot
-  leads to every scene, and "All 11 roles" goes past all of them.
+  leads to every scene, and "All 10 roles" goes past all of them.
 - It can be paused, and a worker can be crashed on purpose. A status line says what happened.
 - With less motion asked for, the pictures change without turning.
 - **Without JavaScript, on paper, in a very small window or with text set very large, the words are plain sections**
@@ -126,7 +126,7 @@ controls.
 | **Type** | Schibsted Grotesk, with IBM Plex Mono for labels | Commissioner | Google Sans Flex | Newsreader, with Libre Franklin for labels and controls |
 | **Colour** | Black, white and greys | Warm grey and 1 orange | Black, white, and 1 colour for each company | Ink on warm paper, and 1 ink and 1 paper for each company. Gold for what was done again, red for what broke |
 | **Page** | Hairlines instead of cards. What is read keeps its title in the margin, and what is looked up has it on top | 2 edges: names start at the left one, and what I say about them starts in the middle | What opens is a card, and everything else is a list | A film, then columns set like a paper, with drawings straight on the page |
-| **Experience** | A black ground as wide as the window, with white bars. The open role has its words under the names and its drawing under the bars | On white, as wide as the window, where the rest of the page is a warm grey. In the dark theme it is one step lighter | A dark sheet a little narrower than the window, and a raised slate one in the dark theme. The open role is a card in its company's colour | The years end the film, and all 11 roles stand open under them |
+| **Experience** | A black ground as wide as the window, with white bars. The open role has its words under the names and its drawing under the bars | On white, as wide as the window, where the rest of the page is a warm grey. In the dark theme it is one step lighter | A dark sheet a little narrower than the window, and a raised slate one in the dark theme. The open role is a card in its company's colour | The years end the film, and all 10 roles stand open under them |
 | **The end** | White, with one black box for employers after a longer pause | The request to employers, in the size of the headline | Light grey, with one dark card for employers | The portrait again, beside the ways to reach me |
 | **Motion** | One line runs from the headline down to the first demo. A row turns black at once under the pointer | Slow fades | Cards come up as they are reached, and what opens rises a little under the pointer | Scrolling turns the strips of one picture. Below it only the drawings move, once |
 
@@ -234,7 +234,7 @@ The largest step came last, under the most important request on the page. Ten co
 out how they avoid that ([design-research.md](design-research.md)), and none of their home pages does it.
 
 - **One part of the page has a ground of its own,** and it stands in the middle: Experience. It has a subject,
-  all 11 roles, and then the page is light again.
+  all 10 roles, and then the page is light again.
 - **The page ends quietly.** One dark object stands on it, the card or the button for somebody who is hiring.
 - **Each section has its own form,** so the page doesn't look like one long list. Selected
   work is 1 wide story and 2 beside each other, Experience is a table under the years, Work with AI is an index, and Writing is
@@ -362,12 +362,12 @@ In the other modes:
 
 1. **Hero:** portrait and role, the headline, one sentence with who I am and where, "Email me", then "See the work".
    One quiet line says I am available, and takes contract clients to "Work with me". From 900px, the
-   companies with a page stand in a strip at the foot of it, and the last one leads to all 11 roles. The header's Email button
+   companies with a page stand in a strip at the foot of it, and the last one leads to all 10 roles. The header's Email button
    is an outline on this page only, so the hero has one primary button.
 2. **One main demo,** with a tab for each of video, payout and upload. On a wide screen all 3 are as tall as the
    tallest, so nothing moves when a tab is changed. On a phone each has its own height.
 3. **Selected work:** Busha, Rixl, Eazyfit, each with a drawing of the work and not of the company, and a link to all of it.
-4. **Experience:** all 11 roles under the years, with a bar for each stretch, so overlaps show. A role opens to say what the company
+4. **Experience:** all 10 roles under the years, with a bar for each stretch, so overlaps show. A role opens to say what the company
    is, the dates, and what I did, in 1 or 2 sentences, with a drawing where one explains more. One is open at a time,
    and it starts with Paymax, because the companies before it have a card further up. Picking a year dims the roles of
    other years. On a phone the years stay at the top of the window while the roles scroll under them. A role that

@@ -1,9 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, ArrowUp } from 'lucide-react'
-import { OutLink } from '@/components/OutLink'
 import { SocialLinks } from '@/components/SocialLinks'
 import { FILM, OTHERS } from '@/data/designs'
-import { FOLDLABS } from '@/data/site'
 import { WorkWithMeEmail } from './WorkWithMeEmail'
 
 export function WorkWithMe() {
@@ -28,11 +26,6 @@ export function WorkWithMe() {
         <p>I work on contract for <Link href="/work/rixl" className="quiet-link">Rixl</Link>, on video encoding, billing and analytics. For other clients I’ve worked on systems for attendance, compliance, crypto arbitrage, WhatsApp sales and parcel delivery. I’ve also written payment code for <Link href="/work/eazyfit" className="quiet-link">Eazyfit</Link> and for <Link href="/work/paymax" className="quiet-link">Paymax</Link>’s new app.</p>
         <p>Tell me what you’re building, what exists today and what you need.</p>
         <div className="route-links"><WorkWithMeEmail look="line" label="Email me about a project" subject="Contract project" /></div>
-      </div>
-      <div className="route">
-        <h3>Need a product, brand or website designed?</h3>
-        <p>Foldlab is my own studio. It does product and interface design, brand and identity, and websites and web apps.</p>
-        <OutLink href={FOLDLABS} label="foldlabs.pro" className="act" />
       </div>
       <SocialLinks className="routes-social" />
     </div>

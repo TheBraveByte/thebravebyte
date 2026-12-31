@@ -2,7 +2,7 @@
 
 Backend engineer. I build backends that know what to do when things go wrong.
 
-I also run [foldlab](https://foldlabs.pro), my own studio, and I'm learning [Rust](https://rust-lang.org/learn/).
+On the side I'm building [foldlab](https://foldlabs.pro) and learning [Rust](https://rust-lang.org/learn/).
 
 Most of my code is private. These two projects are public:
 

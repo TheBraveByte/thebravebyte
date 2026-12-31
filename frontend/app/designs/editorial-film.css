@@ -72,14 +72,11 @@
     /* Busha and Rixl, then Eazyfit and Paymax. A drawing starts on the same line as the one beside it. */
     & .career-list:not(.career-others) > .job { grid-column: span 6; grid-row: span 2; grid-template: subgrid / minmax(0, 1fr); & .job-name { font-size: 2.25rem; } & .job-figure { align-self: stretch; margin-top: 1.5rem; &:has(> .draws > :only-child) { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; } } }
     & .career-list:not(.career-others) > .job:nth-child(-n + 2) { padding-top: 0; &::before { top: 0; } }
-    /* foldlab, Volomn, NHIA. SQE.io, Earthly. 1go, Fiverr. */
-    & .career-others > .job { grid-column: span 4; }
-    & .career-others > .job:is(:nth-child(4), :nth-child(5)) { grid-column: span 6; }
-    & .career-others > .job:nth-child(6) { grid-column: span 9; column-gap: 1.75rem; }
-    & .career-others > .job:nth-child(7) { grid-column: span 3; }
-    & .career-others > .job:nth-child(3) { border-top: 0; }
-    & :is(.career-list:not(.career-others) > :nth-child(odd), .career-others > :is(:nth-child(1), :nth-child(4), :nth-child(6))) { padding-left: 0; &::before { display: none; } }
-    & :is(.career-list:not(.career-others) > :nth-child(even), .career-others > :is(:nth-child(3), :nth-child(5), :nth-child(7))) { padding-right: 0; }
+    /* Volomn, NHIA. SQE.io, Earthly. 1go, Fiverr. */
+    & .career-others > .job:nth-child(5) { grid-column: span 9; column-gap: 1.75rem; }
+    & .career-others > .job:nth-child(6) { grid-column: span 3; }
+    & .career-list > :nth-child(odd) { padding-left: 0; &::before { display: none; } }
+    & .career-list > :nth-child(even) { padding-right: 0; }
   }
 
   /* The other roles, behind one line. */
@@ -152,7 +149,7 @@
     /* The years fill the stage, and their words take the corner that the early years leave empty. */
     & .chapter:has(.ry) { inset: 0; width: auto; pointer-events: none; transform: none; & a { pointer-events: auto; } }
     /* All of it fits in the window, also where the stage is taller. */
-    & .film .ry { --row-h: clamp(1.4rem, (100svh - 25rem) / 11, 2.75rem); margin: min(var(--stage) - 100svh + 2.25rem, var(--stage) - 35rem) var(--ry-edge) 0; }
+    & .film .ry { --row-h: clamp(1.4rem, (100svh - 25rem) / 10, 2.75rem); margin: min(var(--stage) - 100svh + 2.25rem, var(--stage) - 35rem) var(--ry-edge) 0; }
     & .film .ry-rows i { height: calc(var(--row-h) - 1.4rem); min-height: 5px; bottom: 0.1rem; }
     & .film .ry-name { font-size: 0.9375rem; }
     & .chapter-words { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 4.6rem; background: var(--color-bg); & p { font-size: 1rem; line-height: 1.4; } }
@@ -171,7 +168,7 @@
       & .film-shade { background: linear-gradient(90deg, color-mix(in srgb, var(--color-bg) 94%, transparent), color-mix(in srgb, var(--color-bg) 70%, transparent) 30%, transparent 52%), linear-gradient(transparent 76%, color-mix(in srgb, var(--color-bg) 90%, transparent) 90%, var(--color-bg)); }
       & .chapter p { font-size: 1.1875rem; margin-top: 1rem; }
       & .chapter-go { margin-top: 1.4rem; }
-      & .film .ry { --row-h: clamp(1.4rem, (100svh - 13.5rem) / 11, 3.4rem); margin-top: calc(var(--stage) - 100svh + 5.25rem); }
+      & .film .ry { --row-h: clamp(1.4rem, (100svh - 13.5rem) / 10, 3.4rem); margin-top: calc(var(--stage) - 100svh + 5.25rem); }
       & .film .ry-rows i { height: calc(var(--row-h) - 1.75rem); min-height: 5px; bottom: 0.2rem; }
       & .film .ry-name { font-size: 1.0625rem; }
       & .chapter-words { left: var(--ry-edge); right: auto; width: min(27rem, 43vw - var(--ry-edge)); padding: 1.25rem 1.5rem 0 0; bottom: 6.5rem; & p { font-size: 1.0625rem; } }

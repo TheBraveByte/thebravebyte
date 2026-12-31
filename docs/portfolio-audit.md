@@ -591,4 +591,7 @@ has a note that it starts slowly. The sites of babit and bloom-parser live in th
 
 **The studio's name** is foldlab, as on its own site and in its brand guide. Its domain is foldlabs.pro.
 
+**Decided by the owner on 31 December 2026:** foldlab is something they are building, not a registered company, and it is not in the spotlight here. It left the
+roles, the Work page, "Work with me" and the structured data, and keeps one link in the introduction on About.
+
 **Needs the owner:** a quote that a colleague agrees to publish, what AI got wrong in a real change, and an email address on the own domain.

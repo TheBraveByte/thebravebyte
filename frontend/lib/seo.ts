@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { roles } from '@/data/career'
-import { FOLDLABS, profiles, SITE, summary } from '@/data/site'
+import { profiles, SITE, summary } from '@/data/site'
 
 export { SITE }
 
@@ -50,7 +50,6 @@ export const personGraph = (): GraphNode[] => [
     knowsAbout: ['Backend engineering', 'Go', 'PostgreSQL', 'gRPC', 'Payments', 'Business verification', 'Video processing'],
     sameAs: profiles.map(p => p.href),
   },
-  { '@type': 'Organization', '@id': `${SITE}/#foldlabs`, name: 'foldlab', url: FOLDLABS, founder: personId() },
 ]
 
 export const crumbs = (trail: [name: string, path: string][]): GraphNode => ({

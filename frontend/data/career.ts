@@ -38,13 +38,6 @@ export const roles: Role[] = [
     ],
   },
   {
-    org: 'foldlab', what: 'My own studio for products, brands and websites', title: 'Founder',
-    from: 2026, to: null, spans: [['2026-09', null]],
-    work: 'Product design, brands and websites',
-    did: ['I design products there and write the code.'],
-    link: { label: 'foldlabs.pro', href: 'https://foldlabs.pro' },
-  },
-  {
     org: 'Eazyfit', what: 'A marketplace in Nigeria for outfits made to order', title: 'Co-founder and principal backend engineer',
     from: 2025, to: 2026, spans: [['2025-06', '2026-08']],
     work: 'Payments, payouts and body measurements',

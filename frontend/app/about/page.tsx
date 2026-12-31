@@ -15,7 +15,7 @@ import { pageMeta, personGraph, personId, SITE } from '@/lib/seo'
 
 export const metadata = pageMeta({
   title: 'About Yusuf Akinleye, backend engineer',
-  description: 'Yusuf Akinleye is a backend engineer in Nigeria and the founder of foldlab. Experience, education and how I work with AI.',
+  description: 'Yusuf Akinleye is a backend engineer in Nigeria. Experience, education and how I work with AI.',
   path: '/about',
   type: 'profile',
 })
@@ -49,9 +49,9 @@ export default function AboutPage() {
             marketplace, transport and health services, research prototypes and booking systems.
           </p>
           <p>
-            I founded <a href={FOLDLABS} target="_blank" rel="noopener" className="quiet-link">foldlab<NewTab /></a>,
-            my own studio, where I design products and write the code. I also research AI, robotics and
-            automation. I’m learning{' '}
+            I research AI, robotics and automation, and on the side I’m building{' '}
+            <a href={FOLDLABS} target="_blank" rel="noopener" className="quiet-link">foldlab<NewTab /></a>,
+            where I design products and write the code. I’m learning{' '}
             <a href="https://rust-lang.org/learn/" target="_blank" rel="noopener" className="quiet-link">Rust<NewTab /></a>,
             and some of my recent work at Rixl is in it.
           </p>
@@ -137,9 +137,7 @@ export default function AboutPage() {
         <h2 id="contact" className="sec-title">Get in touch<Dot /></h2>
         <div className="sec-body">
           <p>
-            I’m available for remote roles and for contract work. Email me and tell me what you’re building.
-            To work with my studio, go to <a href={FOLDLABS} target="_blank" rel="noopener" className="quiet-link">foldlab<NewTab /></a>.
-          </p>
+            I’m available for remote roles and for contract work. Email me and tell me what you’re building.          </p>
           <p className="mt-5"><WorkWithMeEmail label="Email me" /></p>
           <SocialLinks className="routes-social" />
         </div>

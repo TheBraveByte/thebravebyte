@@ -2,8 +2,7 @@
 
 ## Summary
 
-The site is Yusuf's personal engineering home. GitHub holds the code; foldlab
-(foldlabs.pro) is where clients hire the studio; this site holds the narrative:
+The site is Yusuf's personal engineering home. GitHub holds the code; this site holds the narrative:
 what I've built, how I think about it, and my history. Three sections, one
 URL pattern per content type, and the engineering notes come from one source of
 truth shared with the GitHub profile.
@@ -16,7 +15,6 @@ In priority order. Where two of them pull apart, the first wins.
 |---|---|---|
 | Employer: hiring engineer or recruiter | LinkedIn, GitHub, a CV | Role, domain, strongest work, experience, a way to email |
 | Contract client | Contra, GitHub | Proof of the same kind of work, then a way to email |
-| foldlab customer | foldlabs.pro, Contra | Who is behind the studio, then a way back to it |
 
 Senior engineers also arrive from the README or a shared note, to see how I reason about failures.
 They are usually reading for the first group.
@@ -32,7 +30,7 @@ Flat. Everything is one click from home.
 ```
 /                     Home: a film (who I am, Rixl, Eazyfit, Paymax, Busha, the years), what I did in every role,
                       the demos, problems I've worked on, more work, writing, work with me
-/work                 Companies, the other roles, independent projects, client systems, my studio
+/work                 Companies, the other roles, independent projects, client systems
 /work/[slug]          One company or project, opened by its demo where it has one
 /writing              What I wrote for companies, engineering notes, then articles listed from Hashnode
 /writing/[slug]       One note (articles open on Hashnode)
@@ -72,7 +70,8 @@ its admin were removed on 2026-10-03.
 - **Footer:** the same menu, plus email, GitHub, LinkedIn and Hashnode. Home and About end
   with those contact links, so there the footer keeps only the menu.
 - The menu and profile links come from one file, `data/site.ts`.
-- **foldlab:** linked from Home ("Work with me"), Work and About.
+- **foldlab:** one link, in the introduction on About. It is something I'm building on the side, not a registered company, so it isn't among
+  the roles and has no section of its own.
 - **Breadcrumb:** on project pages and notes, back to Work or Writing.
 
 ## Content types and metadata
@@ -101,8 +100,7 @@ fewer than twenty pieces, they would be empty scaffolding. Revisit at around twe
 
 - **GitHub profile:** opens with the same message, then the two public projects. It links
   here for the rest.
-- **foldlabs.pro:** where studio customers go. This site points there and does not sell
-  the studio's services.
+- **foldlabs.pro:** has its own site. This one links to it once and does not sell its services.
 - **Hashnode:** where articles live. Linked from Writing and the footer.
 
 ## Where it runs

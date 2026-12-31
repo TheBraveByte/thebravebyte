@@ -6,17 +6,15 @@ import { Problems } from '@/components/Problems'
 import { Dot } from '@/components/Dot'
 import { JsonLd } from '@/components/JsonLd'
 import { Meta } from '@/components/Meta'
-import { OutLink } from '@/components/OutLink'
 import { Track } from '@/components/Track'
-import { FOLDLABS } from '@/data/site'
 import { roles } from '@/data/career'
 import { anchor, pageOf, work } from '@/data/work'
 import { pageMeta, personId, SITE } from '@/lib/seo'
 
 const companies = work.filter(w => w.kind === 'company')
 const independent = work.filter(w => w.kind === 'independent')
-// The roles with no page of their own here. My studio has its own section below.
-const others = new Intl.ListFormat('en-GB').format(roles.filter(r => !pageOf(r.org) && r.org !== 'foldlab').map(r => r.org))
+// The roles with no page of their own here.
+const others = new Intl.ListFormat('en-GB').format(roles.filter(r => !pageOf(r.org)).map(r => r.org))
 
 export const metadata = pageMeta({
   title: 'Work: Busha, Rixl and independent projects',
@@ -37,7 +35,7 @@ export default function WorkPage() {
       <header className="page-head">
         <h1 className="page-title enter">Work<Dot /></h1>
         <p className="intro enter [--i:1]">
-          The companies I’ve worked for, my own projects, private client systems, and the studio I founded.
+          The companies I’ve worked for, my own projects and private client systems.
         </p>
       </header>
 
@@ -90,15 +88,6 @@ export default function WorkPage() {
       </section>
 
       <Problems />
-
-      <section className="sec" aria-labelledby="studio">
-        <h2 id="studio" className="sec-title">My studio</h2>
-        <div className="sec-body">
-          <h3 className="item-title">foldlab</h3>
-          <p className="muted">My own studio, since 2026. I design products there and write the code.</p>
-          <OutLink href={FOLDLABS} label="foldlabs.pro" className="act" />
-        </div>
-      </section>
 
       <Ask>Hiring, or have a project in mind?</Ask>
     </div>
