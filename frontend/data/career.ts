@@ -38,7 +38,7 @@ export const roles: Role[] = [
     ],
   },
   {
-    org: 'Eazyfit', what: 'A marketplace in Nigeria for outfits made to order', title: 'Co-founder and principal backend engineer',
+    org: 'Eazyfit', what: 'A marketplace in Nigeria for outfits made to order', title: 'Co-founder and software engineer',
     from: 2025, to: 2026, spans: [['2025-06', '2026-08']],
     work: 'Payments, payouts and body measurements',
     result: 'Stylists get 70 percent up front to make each outfit, through a payout system I wrote.',
