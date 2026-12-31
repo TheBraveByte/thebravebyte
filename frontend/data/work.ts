@@ -159,7 +159,7 @@ export const work: WorkItem[] = [
     headline: 'Payments, payouts and measurements from photos',
     what: 'A marketplace where people in Nigeria order custom outfits from approved stylists.',
     myRole: 'I wrote most of the main API, with its payment code, a second backend for staff, and most of an engine that estimates body measurements from photos.',
-    role: 'Co-founder and principal backend engineer',
+    role: 'Co-founder and software engineer',
     years: '2025 to 2026',
     status: 'On Google Play',
     problem: [
