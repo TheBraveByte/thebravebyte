@@ -13,10 +13,11 @@ export function Film({ chapters, photo }: { chapters: Chapter[], photo: ReactNod
   const root = useRef<HTMLDivElement>(null)
   const playing = useRef<Playing>(null)
   const [scene, setScene] = useState(0)
-  const [words, setWords] = useState('4 workers are drawing this picture.')
+  const [words, setWords] = useState('')
   const [ready, setReady] = useState(false)
   const [paused, setPaused] = useState(false)
   const last = chapters.length - 1
+  const crashes = scene === 1 // Rixl. Its work is what the workers do, so only there one can be crashed.
 
   useEffect(() => {
     let gone = false
@@ -58,11 +59,11 @@ export function Film({ chapters, photo }: { chapters: Chapter[], photo: ReactNod
         ))}
         <div className="film-foot">
           <div className="film-live" data-off={scene === last || undefined}>
-            <p role="status">{words}</p>
+            <p role="status">{crashes && words}</p>
             <Action variant="ghost" className="film-pause" aria-label={paused ? 'Play the film' : 'Pause the film'} onClick={() => { playing.current?.pause(!paused); setPaused(!paused) }}>
               {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
             </Action>
-            <Action variant="outline" onClick={() => playing.current?.crash()}>Crash a worker</Action>
+            {crashes && <Action variant="outline" onClick={() => playing.current?.crash()}>Crash a worker</Action>}
           </div>
           <ol className="film-reel">
             {chapters.map(({ name }, i) => (

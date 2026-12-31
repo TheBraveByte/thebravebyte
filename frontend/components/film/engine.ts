@@ -12,6 +12,7 @@ export interface Film { crash(): void, go(scene: number): void, pause(paused: bo
 interface Parts { film: HTMLElement, stage: HTMLElement, canvas: HTMLCanvasElement, photo: string, onScene(i: number): void, onSay(words: string): void, onReady(): void }
 
 const LAST = scenes.length - 1
+const RIXL = 1 // the scene where a visitor can crash a worker
 
 export function playFilm({ film, stage, canvas, photo, onScene, onSay, onReady }: Parts): Film {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -192,6 +193,7 @@ export function playFilm({ film, stage, canvas, photo, onScene, onSay, onReady }
       at = on
       onScene(on)
       crashAt = on === 1 || on === 2 ? clock + 1500 : 0
+      if (on === RIXL) onSay('4 workers drew this picture. Crash one.')
     }
     // Once in each of these 2 scenes, a worker crashes without being asked, each time on another strip.
     if (crashAt && clock > crashAt && !still && !paused) {
@@ -252,8 +254,7 @@ export function playFilm({ film, stage, canvas, photo, onScene, onSay, onReady }
     })
     near.observe(film)
     signal.addEventListener('abort', () => { themes.disconnect(); near.disconnect(); cancelAnimationFrame(raf) })
-    canvas.addEventListener('click', e => hit(Math.floor(e.offsetX / W)), { signal })
-    onSay(still ? '4 workers drew this picture. Crash one.' : '4 workers are drawing this picture.')
+    canvas.addEventListener('click', e => { if (at === RIXL) hit(Math.floor(e.offsetX / W)) }, { signal })
     onReady()
   }
 

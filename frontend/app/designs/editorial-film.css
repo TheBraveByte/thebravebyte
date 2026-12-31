@@ -122,7 +122,8 @@
     & .film-stage, &:has(.film[data-over]) .bar { --ground: var(--now); --color-bg: var(--ground); --color-border: color-mix(in srgb, var(--color-text) 22%, var(--ground)); transition: --ground 450ms; }
     & .film-stage { position: sticky; top: calc(100svh - var(--stage)); height: var(--stage); overflow: clip; background: var(--color-bg); }
     & :is(.film-photo, .film-picture, .film-shade, .film-foot) { display: block; position: absolute; }
-    & .film-picture { inset: 0; width: 100%; height: 100%; cursor: crosshair; opacity: 0; }
+    & .film-picture { inset: 0; width: 100%; height: 100%; opacity: 0; }
+    & .film[data-scene='1'] .film-picture { cursor: crosshair; }
     & .film[data-ready] { & .film-picture { opacity: 1; } & .film-photo { visibility: hidden; } }
     /* Where the canvas puts the portrait (engine.ts, size). */
     & .film-photo { left: 50%; top: min(88px, var(--stage) * 0.105); width: min(128vw, var(--stage) * 0.68); aspect-ratio: 1; translate: -50%; }
@@ -138,7 +139,7 @@
     & .film-foot { inset: auto var(--ry-edge) 0.6rem; }
     & .film-live { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; margin-bottom: 0.75rem; & p { flex: 1; font-style: italic; line-height: 1.25; } &[data-off] { visibility: hidden; } }
     & .film-live .btn-line { background: var(--color-bg); }
-    & .film-pause { width: 44px; padding: 0; flex: none; }
+    & .film-pause { width: 44px; padding: 0; flex: none; &:last-child { justify-content: flex-end; } }
     & .film-reel { display: flex; gap: 6px; & li { flex: 1; } }
     & .film-reel button { position: relative; width: 100%; min-height: 44px; padding: 0.7rem 0 0.85rem; text-align: left; font: 450 0.9375rem / 1.3 var(--face-ui); color: var(--color-text-secondary); white-space: nowrap; }
     & .film-reel button::before, & .film-reel button::after { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: var(--color-border); }
