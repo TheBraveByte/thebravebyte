@@ -9,7 +9,7 @@ import { Closing } from '@/components/home/Closing'
 import { Experience } from '@/components/home/Experience'
 import { First } from '@/components/home/First'
 import { LeadProjects } from '@/components/home/LeadProjects'
-import { Praise } from '@/components/home/Praise'
+// import { Praise } from '@/components/home/Praise'
 import { RoleYears, first } from '@/components/home/RoleYears'
 import { WorkExhibit } from '@/components/home/WorkExhibit'
 import { WorkWithMe } from '@/components/home/WorkWithMe'
@@ -118,7 +118,7 @@ export default function Home() {
         {OTHERS && <Experience />}
         <AiWork />
         <Writing />
-        <Praise />
+        {/* Off since 31 December 2026: it needs a name and one specific result. <Praise /> */}
 
         <section className="sec contact" aria-labelledby="contact">
           <h2 id="contact" className="sec-title">Work with me<Dot /></h2>

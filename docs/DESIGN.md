@@ -345,14 +345,14 @@ People scan: they read 20 to 28 percent of a page's words (NN/g). The home page 
 depths: the headline, the project names, and the demos.
 
 The home page was 14 screens long on a desktop and 19 on a phone until 31 December 2026, and is now 9.5 and 11 in
-Editorial. The film kept its 6 scenes, with 64% of a window of scrolling for each instead of 115%. The problems and the list of other
+Editorial. The film kept its 6 scenes, with 50% of a window of scrolling for each instead of 115%. The problems and the list of other
 work moved to `/work`, and the pieces written for companies stay on `/writing`, where they already were. On a phone the
 roles are told in words, because the film above them has just drawn that work.
 
 ## The home page
 
 In Editorial: the film (headline, Rixl, Eazyfit, Paymax, Busha, the years), what I did in each role with a drawing
-for 5 of them, the demos, work with AI, writing, a colleague's words, and "Work with me" beside the closing portrait.
+for 5 of them, the demos, work with AI, writing, and "Work with me" beside the closing portrait.
 The 4 companies with a page are open, and the other 7 roles are behind one line (`MoreRoles.tsx`), which opens for a link to one of
 them, for print and without JavaScript. "Selected work"
 isn't there, because its 3 projects have a scene in the film and their drawings stand in the roles. Before, the page
@@ -375,8 +375,7 @@ In the other modes:
 5. **Work with AI:** what I built, how I use it, what I say about it and what I teach it. Every line but one opens something.
    No logos.
 6. **Writing:** the engineering notes, each with its small drawing, and a link to the rest.
-7. **A colleague's words,** as a block quote.
-8. **Work with me:** the three routes, then contact links.
+7. **Work with me:** the three routes, then contact links.
 
 **Problems I've worked on** is on `/work`: the breadth, as questions a visitor may have had too. Each one links to
 the project that answers it (`data/problems.ts`).
