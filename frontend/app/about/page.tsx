@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { Alarm } from '@/components/Alarm'
+import { BookCall } from '@/components/BookCall'
 import { Dot } from '@/components/Dot'
 import { JsonLd } from '@/components/JsonLd'
 import { Media } from '@/components/Media'
@@ -10,7 +11,7 @@ import { WorkWithMeEmail } from '@/components/home/WorkWithMeEmail'
 import { NewTab, OutLink } from '@/components/OutLink'
 import { dates, roles, talk, training } from '@/data/career'
 import { FILM, OTHERS } from '@/data/designs'
-import { FOLDLABS, SKILLS_FLOW } from '@/data/site'
+import { CALL_OPEN, FOLDLABS, SKILLS_FLOW } from '@/data/site'
 import { pageOf } from '@/data/work'
 import { pageMeta, personGraph, personId, SITE } from '@/lib/seo'
 
@@ -139,8 +140,9 @@ export default function AboutPage() {
         <h2 id="contact" className="sec-title">Get in touch<Dot /></h2>
         <div className="sec-body">
           <p>
-            I’m available for remote roles and for contract work. Email me and tell me what you’re building.          </p>
-          <p className="mt-5"><WorkWithMeEmail label="Email me" /></p>
+            I’m available for remote roles and for contract work. {CALL_OPEN ? 'Email me, or pick a time to talk.' : 'Email me and tell me what you’re building.'}
+          </p>
+          <p className="ask-ways mt-5"><WorkWithMeEmail label="Email me" /><BookCall /></p>
           <SocialLinks className="routes-social" />
         </div>
       </section>

@@ -319,6 +319,7 @@
 
   /* The last line of a page that doesn't end in “Work with me”. */
   :not(.end-nav) + .project-end { margin-top: var(--gap-sec); }
+  .ask-ways { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
   .project-ask { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem 0.5rem; margin-top: 1rem; color: var(--color-text-secondary); text-wrap: balance; }
   .end-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; margin-top: 1rem; }
   .project > .end-nav { margin-top: 3.5rem; }

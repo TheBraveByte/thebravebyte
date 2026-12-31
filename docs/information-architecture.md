@@ -70,6 +70,8 @@ its admin were removed on 2026-10-03.
 - **Footer:** the same menu, plus email, GitHub, LinkedIn and Hashnode. Home and About end
   with those contact links, so there the footer keeps only the menu.
 - The menu and profile links come from one file, `data/site.ts`.
+- **Booking a call:** `components/BookCall.tsx` goes beside the email buttons. `CALL_OPEN` in `data/site.ts` shows or
+  hides all of it. It is off until the calendar takes bookings.
 - **foldlab:** one link, in the introduction on About. It is something I'm building on the side, not a registered company, so it isn't among
   the roles and has no section of its own.
 - **Breadcrumb:** on project pages and notes, back to Work or Writing.

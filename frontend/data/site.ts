@@ -13,6 +13,10 @@ export const profiles = [
 ]
 
 export const address = 'ayaaakinleye@gmail.com'
+/** A call, booked by the visitor. Off while the calendar takes no bookings: every link to it hides, and the words
+ *  beside them ask for an email instead. */
+export const CALL = 'https://calendly.com/ayaaakinleye/30min'
+export const CALL_OPEN: boolean = false
 
 export const SITE = 'https://akinleye.dev'
 

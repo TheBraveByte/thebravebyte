@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import { ArrowRight, ArrowUp } from 'lucide-react'
+import { BookCall } from '@/components/BookCall'
 import { SocialLinks } from '@/components/SocialLinks'
 import { FILM, OTHERS } from '@/data/designs'
+import { CALL_OPEN } from '@/data/site'
 import { WorkWithMeEmail } from './WorkWithMeEmail'
 
 export function WorkWithMe() {
@@ -14,18 +16,16 @@ export function WorkWithMe() {
           <WorkWithMeEmail label="Email me about a role" subject="Backend role" />
           {/* Together, so a phone doesn’t leave the second alone on a line. */}
           <span className="route-more">
+            <BookCall />
             {FILM && <Link href="/work" className="act with-film">All my work <ArrowRight className="arrow-r h-4 w-4" aria-hidden="true" /></Link>}
-            {FILM && <a href="#roles" className="act with-film">Experience <ArrowUp className="h-4 w-4" aria-hidden="true" /></a>}
             {OTHERS && <a href="#work-list" className="act without-film">Selected work <ArrowUp className="h-4 w-4" aria-hidden="true" /></a>}
-            {OTHERS && <a href="#path" className="act without-film">Experience <ArrowUp className="h-4 w-4" aria-hidden="true" /></a>}
           </span>
         </div>
       </div>
       <div className="route">
-        <h3 id="contract">Have a contract project?</h3>
-        <p>I work on contract for <Link href="/work/rixl" className="quiet-link">Rixl</Link>, on video encoding, billing and analytics. For other clients I’ve worked on systems for attendance, compliance, crypto arbitrage, WhatsApp sales and parcel delivery. I’ve also written payment code for <Link href="/work/eazyfit" className="quiet-link">Eazyfit</Link> and for <Link href="/work/paymax" className="quiet-link">Paymax</Link>’s new app.</p>
-        <p>Tell me what you’re building, what exists today and what you need.</p>
-        <div className="route-links"><WorkWithMeEmail look="line" label="Email me about a project" subject="Contract project" /></div>
+        <h3 id="contract">Need a backend built, or one fixed?</h3>
+        <p>I’ve built <Link href="/work/eazyfit" className="quiet-link">payouts for a marketplace</Link>, <Link href="/work/rixl" className="quiet-link">video encoding that survives a crash</Link> and a WhatsApp assistant for small shops. {CALL_OPEN ? 'Pick a time and tell me what you need.' : 'Tell me what you need.'}</p>
+        <div className="route-links"><BookCall button /><WorkWithMeEmail look={CALL_OPEN ? 'act' : 'line'} label={CALL_OPEN ? 'Or email me' : 'Email me about a project'} subject="Contract project" /></div>
       </div>
       <SocialLinks className="routes-social" />
     </div>
