@@ -31,7 +31,7 @@ export function Film({ chapters, photo }: { chapters: Chapter[], photo: ReactNod
         if (gone) return
         playing.current = playFilm({
           film, stage: film.querySelector('.film-stage')!, canvas: film.querySelector('canvas')!,
-          photo: matchMedia('(min-width: 50.0625em)').matches ? '/img/work/yusuf-head-1900.webp' : '/img/work/yusuf-head-1200.webp',
+          photo: matchMedia('(min-width: 50.0625em)').matches ? '/img/work/yusuf-blocks-head-1900.webp' : '/img/work/yusuf-blocks-head-1200.webp',
           onScene: setScene, onSay: setWords, onReady: () => setReady(true),
         })
       })

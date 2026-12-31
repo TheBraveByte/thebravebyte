@@ -36,6 +36,11 @@ crashes, another does its strip again, and the portrait is whole. Scrolling turn
 scene for Rixl, Eazyfit, Paymax and Busha, and then into the years of all 11 roles. The headline says my backends know
 what to do when things go wrong, and the picture does it.
 
+The picture itself is my photo split into square blocks, small where there is detail and large where it is flat, the way
+a video encoder splits a frame. `scripts/blocks.mjs` draws it from the photos in `assets/originals/`. The gaps are a
+darker shade of each block, so the page never shows through as lines on the face. About keeps the plain photo, so there is always a
+page with my real face.
+
 The repair glows gold while it happens and then it is gone. A first version left a gold line where the strip broke, after
 kintsugi, where a bowl is mended with gold. The owner asked what the marks on the photo were, so they were taken off:
 nothing is drawn over a face, and nothing here needs its idea explained.
@@ -238,7 +243,7 @@ out how they avoid that ([design-research.md](design-research.md)), and none of 
 
 ## Product's first screen
 
-`components/home/First.tsx`. The black and white photo again, in my own white T-shirt, printed with the work of the company that
+`components/home/First.tsx`. The same blocks, in my own white T-shirt, printed with the work of the company that
 is picked: a coin that was sent twice and paid once, a document that is verified, a tape, and a play sign made of pieces.
 The ground is the company's bright shade in light and its deep one in dark. One sentence says what the print means.
 

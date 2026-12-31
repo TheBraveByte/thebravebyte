@@ -30,7 +30,7 @@ export function First() {
           <div className={css.actions}><WorkWithMeEmail label="Email me" /><CvLink /><a href="#path" className="act">All {roles.length} roles <ArrowDown className="h-4 w-4" aria-hidden="true" /></a></div>
         </div>
         <div className={css.photo}>
-          <Media name="yusuf-tee" alt="Yusuf Akinleye in a white T-shirt" width={1900} height={1900} widths={[800, 1200, 1900]} sizes="(min-width: 56em) min(80vw, 114vh), 150vw" />
+          <Media name="yusuf-blocks-tee" alt="Yusuf Akinleye in a white T-shirt, drawn in square blocks" width={1900} height={1900} widths={[800, 1200, 1900]} sizes="(min-width: 56em) min(80vw, 114vh), 150vw" />
           <svg key={now.id} viewBox="0 0 200 200" className={css.print} aria-hidden="true">{now.print}</svg>
         </div>
         <div className={css.side}>

@@ -98,7 +98,7 @@ export default function Home() {
   return (
     <>
       <JsonLd graph={graph} />
-      {FILM && <Film chapters={chapters} photo={<Media name="yusuf-head" alt="" width={1900} height={1900} widths={[480, 800, 1200, 1900]} sizes="(min-width: 801px) 82vw, 128vw" eager />} />}
+      {FILM && <Film chapters={chapters} photo={<Media name="yusuf-blocks-head" alt="" width={1900} height={1900} widths={[480, 800, 1200, 1900]} sizes="(min-width: 801px) 82vw, 128vw" eager />} />}
       {SHIRT && <First />}
       <div className="page home">
         {FILM && <Career />}
