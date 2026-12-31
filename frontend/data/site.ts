@@ -26,4 +26,4 @@ export const SKILLS_FLOW = `${SKILLS}/docs/workflow.md`
 export const CV = '/yusuf-akinleye-cv.pdf'
 
 // Search results, share cards and structured data. It opens with the home page's headline.
-export const summary = 'Yusuf Akinleye builds backends that know what to do when things go wrong: business verification at Busha, video encoding and billing at Rixl, mostly in Go.'
+export const summary = 'Yusuf Akinleye is a backend engineer in Nigeria who builds backends that know what to do when things go wrong. Available for remote roles and contract work.'

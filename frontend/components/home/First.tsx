@@ -26,7 +26,7 @@ export function First() {
       <div className={css.in}>
         <div className={css.words}>
           <h1>I build backends that know what to do when things go <span className="whitespace-nowrap">wrong<Dot /></span></h1>
-          <p>I’m Yusuf, a backend engineer in Nigeria, mostly in Go. I’m available for remote roles and <a href="#contract">contract work</a>.</p>
+          <p>I’m Yusuf, a backend engineer in Nigeria (UTC+1), available for remote roles and <a href="#contract">contract work</a>.</p>
           <div className={css.actions}><WorkWithMeEmail label="Email me" /><CvLink /><a href="#path" className="act">All {roles.length} roles <ArrowDown className="h-4 w-4" aria-hidden="true" /></a></div>
         </div>
         <div className={css.photo}>

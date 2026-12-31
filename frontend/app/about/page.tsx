@@ -15,7 +15,7 @@ import { pageMeta, personGraph, personId, SITE } from '@/lib/seo'
 
 export const metadata = pageMeta({
   title: 'About Yusuf Akinleye, backend engineer',
-  description: 'Yusuf Akinleye is a backend engineer in Nigeria who works in Go at Busha and Rixl, and the founder of foldlab. Experience, education and how I work with AI.',
+  description: 'Yusuf Akinleye is a backend engineer in Nigeria who works mostly in Go, and the founder of foldlab. Experience, education and how I work with AI.',
   path: '/about',
   type: 'profile',
 })
@@ -36,7 +36,7 @@ export default function AboutPage() {
           <Media name="yusuf-head" alt="Yusuf Akinleye" width={1200} height={1200} widths={[480, 800, 1200]} sizes="(min-width: 900px) 500px, 202px" eager />
         </div>
         <div className="about-words enter [--i:2]">
-          <p className="message">I’m Yusuf, a backend engineer in Nigeria. I mostly write Go.</p>
+          <p className="message">I’m Yusuf, a backend engineer in Nigeria.</p>
           <PrintContact />
           <p>
             I build payments, APIs and the background work that has to stay correct when a provider
