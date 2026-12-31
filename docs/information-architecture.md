@@ -114,8 +114,9 @@ fewer than twenty pieces, they would be empty scaffolding. Revisit at around twe
   npx wrangler pages deploy out --project-name thebravebyte --branch main
   ```
 
-  It is made of files only, so its article list is the one from the day it was built.
-- **yusuf.foldlabs.pro** was the site until 30 December 2026. It mixed up the studio and the person, so now it only
+  It is made of files only, so its article list is the one from the day it was built. Visits are counted with Cloudflare Web
+  Analytics, which is turned on in the Pages project and uses no cookies.
+- **yusuf.foldlabs.pro** was the site until 30 December 2026. It mixed up foldlab and the person, so now it only
   forwards to the same page on the new address. Vercel does that, with a rule in `next.config.ts`.
 
 ## Content rules
